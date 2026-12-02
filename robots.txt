@@ -1,2 +1,6 @@
 User-agent: *
-Disallow: /
+Allow: /
+
+# Every page carries <meta name="robots" content="noindex, nofollow">.
+# Crawling stays open so search engines can read that tag (Google: robots.txt
+# blocking hides noindex). Link-preview bots can fetch share cards.
