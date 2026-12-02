@@ -7,7 +7,7 @@ page can disagree with another. The run also checks itself (self_test) before it
 writes anything: 72-72 records, the tiebreak rules on made-up cases, and the
 tiebreak order of every tied group in the real standings.
 
-Run from anywhere:  python3 league-media/sample/_data/season.py
+Run from anywhere:  python3 league-desk/sample/_data/season.py
 Python 3 standard library only.
 """
 import hashlib
@@ -23,7 +23,7 @@ from pathlib import Path
 
 SEED = 619
 HERE = Path(__file__).resolve().parent
-SITE = HERE.parent.parent  # league-media/
+SITE = HERE.parent.parent  # league-desk/
 
 LEAGUE = "The Harbor Twelve"
 EDITOR = "Marlowe Reyes"
@@ -1624,7 +1624,7 @@ def cards_html(aw, say, label, period="week"):
 
 
 # ---------------------------------------------------------------- share previews and the icon
-BASE_URL = "https://wehelpforless.com/league-media/"
+BASE_URL = "https://wehelpforless.com/league-desk/"
 # One share card per page (rubric S1), keyed by page. Each is drawn from an HTML source in
 # _data/art/ and rendered to img/og-<key>.png at 1200 x 630, the privacy page included.
 OG_PAGES = {"offer": "index.html", "sample": "sample/index.html", "recap": "sample/recap/index.html",
