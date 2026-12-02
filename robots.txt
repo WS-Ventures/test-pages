@@ -1,2 +1,22 @@
 User-agent: *
 Disallow: /
+
+User-agent: Twitterbot
+Allow: /league-media/
+Allow: /draftdesk/
+Disallow: /
+
+User-agent: facebookexternalhit
+Allow: /league-media/
+Allow: /draftdesk/
+Disallow: /
+
+User-agent: LinkedInBot
+Allow: /league-media/
+Allow: /draftdesk/
+Disallow: /
+
+User-agent: Slackbot
+Allow: /league-media/
+Allow: /draftdesk/
+Disallow: /
