@@ -54,18 +54,7 @@ HYPHEN_TEAMS = [t for t, _ in TEAMS if "-" in t]  # printed with non-breaking hy
 # Every player in the league gets a first name and a surname no other player has,
 # so no team and no page repeats either one. Surnames of well-known football
 # players were left out of the list.
-FIRST = """Adam Alex Andre Andy Ben Blake Brad Brandon Brent Brett Brian Bryce Caleb Cam Carl Carlos
-Casey Chad Charlie Chris Clay Cody Cole Connor Corey Craig Curtis Dale Damon Dan Danny Darius Darren
-Derek Devin Dillon Doug Drew Dustin Dylan Eddie Eli Eric Ethan Evan Frank Gabe Garrett Gavin Glenn
-Grant Greg Hank Hector Ian Isaac Jack Jake Jamal James Jared Jason Jay Jeff Jeremy Jesse Joel Jordan
-Jorge Josh Juan Julian Justin Kai Keith Ken Kevin Kyle Lance Leo Levi Logan Lucas Malik Marco Mark
-Martin Matt Max Micah Miles Mitch Neil Nick Noah Omar Owen Pat Paul Phil Quinn Rashad Ray Reggie Rick
-Rob Rory Ross Ryan Sam Scott Sean Seth Shane Shawn Simon Spencer Steve Ted Terrell Tim Toby Todd Tom
-Tony Travis Trent Trey Troy Ty Tyler Victor Vince Walt Warren Will Xavier Zach Zane Abe Archie Barry
-Benny Bobby Bruce Calvin Cedric Clint Colin Dean Dennis Desmond Dominic Don Duane Earl Edgar Elijah
-Emmett Felix Floyd Fred Gene Gordon Hugh Ivan Jerome Joey Kurt Larry Lewis Lloyd Lonnie Luke Manny
-Marvin Mason Maurice Mel Mike Norm Oscar Pablo Perry Ralph Randy Rex Roger Ron Roy Rudy Ruben Sal Stan
-Stuart Terry Theo Vern Wayne""".split()
+FIRST = """Adam Alex Andre Andy Ben Blake Brad Brandon Brent Brett Bryce Caleb Cam Carl Carlos Casey Chad Charlie Clay Cody Connor Corey Curtis Dale Damon Darius Darren Derek Devin Dillon Doug Drew Dustin Dylan Eddie Eli Eric Ethan Evan Frank Gabe Garrett Gavin Glenn Grant Greg Hank Hector Ian Isaac Jack Jamal Jared Jason Jay Jeff Jeremy Jesse Joel Jordan Jorge Josh Juan Julian Justin Kai Ken Kevin Kyle Lance Leo Levi Logan Lucas Malik Marco Mark Martin Matt Max Micah Miles Mitch Neil Nick Noah Omar Owen Pat Phil Quinn Rashad Ray Reggie Rob Rory Ryan Sam Scott Sean Seth Shane Shawn Simon Spencer Steve Ted Terrell Tim Toby Todd Tom Tony Travis Trent Trey Troy Ty Tyler Victor Vince Walt Warren Will Xavier Zach Zane Abe Archie Barry Benny Bobby Bruce Calvin Cedric Clint Colin Dean Dennis Desmond Dominic Don Duane Earl Edgar Elijah Emmett Felix Floyd Fred Gene Gordon Hugh Ivan Jerome Kurt Larry Lewis Lloyd Lonnie Luke Manny Marvin Mason Maurice Mel Mike Norm Oscar Pablo Perry Ralph Randy Rex Roger Ron Roy Rudy Ruben Sal Stan Stuart Terry Theo Vern Wayne""".split()
 LAST = """Abbott Ackerman Aldridge Ames Arnett Ashby Atwood Babcock Bain Barlow Becker Bellamy Benton
 Bishop Blackwell Blaine Bolton Bowen Boyle Brennan Buckley Burgess Burnett Cahill Carver Cash Childs
 Corbett Cormier Crane Crowley Cullen Darby Delaney Dennison Draper Duffy Dunbar Durham Easton Eckert
@@ -1502,7 +1491,7 @@ def render(d, a, sim):
                 + (" A tied record is listed once for each team that holds it." if any(len(e) > 1 for _, e in rb) else ""))
 
     body = f"""<section>
-<p class="lede">A made-up league showing what League Desk sends a commissioner: a newspaper for the league's playoffs. <a href="../">Get it for yours: $200.</a></p>
+<p class="lede">A made-up league showing what League Desk sends a commissioner: a newspaper for the league's playoffs. League Desk is a test; nothing is charged now. <a href="../">Get it for yours: $200.</a></p>
 <p class="byline">How a real league's data gets in: the commissioner sends the league ID from Sleeper or ESPN, and League Desk reads the scores, rosters and past seasons from there.</p>
 <h1>{esc(LEAGUE)}</h1>
 <p class="for">Twelve owners, the same twelve since {FIRST_SEASON}. This is season {SEASON - FIRST_SEASON + 1}, and one week of the regular season is left.</p>
