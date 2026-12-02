@@ -13,9 +13,11 @@ Python 3 standard library only.
 import html
 import itertools
 import json
+import math
 import random
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
+from fractions import Fraction
 from pathlib import Path
 
 SEED = 619
@@ -79,9 +81,18 @@ ROSTER_SHAPE = [  # (position, starter slot or None for bench)
     ("TE", "TE"), ("RB", "FLEX"), ("K", "K"),
     ("QB", None), ("RB", None), ("WR", None), ("WR", None), ("TE", None),
 ]
+# The roster has a defense (DEF) in the starting lineup, as Sleeper's default does. The
+# sixth roster spot, first drawn as a third starting receiver, is that defense: its points
+# are drawn exactly as before (draw_pos), so every score, result and seed is unchanged.
+# Defenses are named for made-up towns.
+DEF_INDEX = 5
+DEFENSES = ["Alderpoint", "Brannock", "Corvale", "Dunmere", "Esterwick", "Fallowby", "Greywater", "Hollinford",
+            "Iverton", "Juniper", "Kestrel", "Lanmore"]
 POS_MEAN = {"QB": 21, "RB": 14, "WR": 13, "TE": 9, "K": 9}
 POS_SD = {"QB": 7, "RB": 7, "WR": 7, "TE": 5, "K": 4}
-POS_WORD = {"QB": "quarterback", "RB": "running back", "WR": "receiver", "TE": "tight end", "K": "kicker"}
+POS_WORD = {"QB": "quarterback", "RB": "running back", "WR": "receiver", "TE": "tight end", "K": "kicker", "DEF": "defense"}
+POS_ORDER = ["QB", "RB", "WR", "TE", "K", "DEF"]
+LINEUP = ["QB", "RB", "RB", "WR", "WR", "TE", "FLEX", "K", "DEF"]  # the starting slots, as Sleeper sets them by default
 FLEX_OK = {"RB", "WR", "TE"}
 DAYS = ["Thursday", "Sunday", "Monday"]
 NB = "\u2011"  # non-breaking hyphen, used inside scores and records
@@ -316,7 +327,7 @@ def play_week(rng, rosters, pairs, wk, kind="regular"):
         for t in (a, b):
             lines = []
             for p in rosters[t]:
-                pts = max(0, round(rng.gauss(p["mean"], POS_SD[p["pos"]] * (1 if p["slot"] else 0.8))))
+                pts = max(0, round(rng.gauss(p["mean"], POS_SD[p.get("draw_pos", p["pos"])] * (1 if p["slot"] else 0.8))))
                 day = rng.choices(DAYS, weights=[12, 76, 12])[0]
                 lines.append({"name": p["name"], "pos": p["pos"], "slot": p["slot"], "pts": pts, "day": day})
             box[t] = lines
@@ -353,6 +364,9 @@ def build(seed=SEED):
             team.append({"name": names[k], "pos": pos, "slot": slot, "mean": round(mean, 1)})
             k += 1
         rosters.append(team)
+    for t in range(N):
+        p = rosters[t][DEF_INDEX]
+        p.update(name=DEFENSES[t], pos="DEF", slot="DEF", draw_pos="WR")
     spare_name = names[k]  # the player a waiver claim sends back to the pool
 
     rounds = round_robin(rng.sample(range(N), N))
@@ -365,8 +379,20 @@ def build(seed=SEED):
             break
         games += play_week(rng, rosters, pairs, wk)
     remaining = [tuple(p) for p in schedule[REG_WEEKS - 1]]
+    add_projections(games, rosters, seed + 29)
     return {"seed": seed, "history": history, "rosters": rosters, "schedule": schedule,
             "games": games, "remaining": remaining, "spare_name": spare_name, "transactions": []}
+
+
+def add_projections(games, rosters, seed):
+    """A projection for every rostered player in every game, starters and bench, as the app
+    shows before kickoff. Its own generator, so no score changes: a player's projection is his
+    season mean times a draw between 0.85 and 1.15, to one decimal."""
+    rng = random.Random(seed)
+    for g in sorted(games, key=lambda g: (g["week"], g["a"])):
+        for t in (g["a"], g["b"]):
+            for i, x in enumerate(g["box"][str(t)]):
+                x["proj"] = round(max(1.0, rosters[t][i]["mean"] * rng.uniform(0.85, 1.15)), 1)
 
 
 # ---------------------------------------------------------------- transactions
@@ -383,7 +409,7 @@ def add_trade(d, fa, fb):
     meet = next(g for g in d["games"] if {g["a"], g["b"]} == {fa, fb} and g["week"] > TRADE_WEEK)
     win = winner_of(meet)[0]
     lose = fb if win == fa else fa
-    wr = [i for i, (pos, slot) in enumerate(ROSTER_SHAPE) if pos == "WR" and slot == "WR"]
+    wr = [i for i, p in enumerate(d["rosters"][win]) if p["pos"] == "WR" and p["slot"] == "WR"]
     best = max(((i, j) for i in wr for j in wr),
                key=lambda ij: (meet["box"][str(win)][ij[0]]["pts"], -ij[1]))
     i_win, i_lose = best
@@ -745,6 +771,17 @@ def tn(t):
     return TEAMS[t][0]
 
 
+def cap(s):
+    return s[:1].upper() + s[1:]
+
+
+def scored_at(x):
+    """A player's line in words: "Noah Stanton scored 40 at quarterback", "the Greywater defense scored 26"."""
+    if x["pos"] == "DEF":
+        return f"the {x['name']} defense scored {x['pts']}"
+    return f"{x['name']} scored {x['pts']} at {POS_WORD[x['pos']]}"
+
+
 def on(t):
     return TEAMS[t][1]
 
@@ -902,6 +939,630 @@ def week12_lines(d, a, wk12, cb, seat):
     return assigned, lines, lineup_story
 
 
+# ---------------------------------------------------------------- the app's weekly cards (rubric P11)
+# The free app's weekly report shows these cards. Each one is worked out here from the box
+# scores, and recheck_awards works every one out again a second way for the self-test.
+def team_score(g, t):
+    return g["sa"] if g["a"] == t else g["sb"]
+
+
+def opp_of(g, t):
+    return g["b"] if g["a"] == t else g["a"]
+
+
+def tenths(v):
+    return round(v * 10)
+
+
+def team_proj10(g, t):
+    """A team's projection, in tenths of a point: the sum of its starters' projections."""
+    return sum(tenths(x["proj"]) for x in starters(g, t))
+
+
+def max_lineup(box):
+    """The most points a roster could have started under the league's lineup (LINEUP): the best
+    player at each fixed slot by position, then the best running back, receiver or tight end left
+    for FLEX. Filling the fixed slots first is safe because FLEX takes any of those players."""
+    left = sorted(box, key=lambda x: (-x["pts"], x["name"]))
+    picks = []
+    for slot in LINEUP:
+        x = next(x for x in left if (x["pos"] in FLEX_OK if slot == "FLEX" else x["pos"] == slot))
+        left.remove(x)
+        picks.append((slot, x))
+    return sum(x["pts"] for _, x in picks), picks
+
+
+def legal_lineup(players):
+    """True when these players can fill LINEUP: one QB, one K, one DEF, at least two RB, two WR
+    and one TE, and the one player left over is a RB, WR or TE for FLEX."""
+    c = Counter(x["pos"] for x in players)
+    return (len(players) == len(LINEUP) and c["QB"] == 1 and c["K"] == 1 and c["DEF"] == 1
+            and c["RB"] >= 2 and c["WR"] >= 2 and c["TE"] >= 1)
+
+
+def brute_max(box):
+    """max_lineup the slow way, for the self-test: every set of nine players on the roster."""
+    return max(sum(x["pts"] for x in combo) for combo in itertools.combinations(box, len(LINEUP))
+               if legal_lineup(combo))
+
+
+def lead(rows, key):
+    if not rows:
+        return []
+    top = max(key(r) for r in rows)
+    return [r for r in rows if key(r) == top]
+
+
+def week_awards(games):
+    rows, players = [], []
+    for g in games:
+        for t in (g["a"], g["b"]):
+            o = opp_of(g, t)
+            s = team_score(g, t)
+            mx, picks = max_lineup(g["box"][str(t)])
+            p10 = team_proj10(g, t)
+            won = winner_of(g)[0] == t
+            rows.append({"team": t, "opp": o, "score": s, "opp_score": team_score(g, o), "won": won,
+                         "proj10": p10, "max": mx, "pct": Fraction(s, mx), "diff10": s * 10 - p10,
+                         "game": g, "picks": picks})
+            for x in g["box"][str(t)]:
+                players.append({"x": x, "team": t, "opp": o, "won": won, "starter": bool(x["slot"]),
+                                "share": Fraction(x["pts"], s), "game": g})
+
+    def by_pos(starter):
+        out = {}
+        for pos in POS_ORDER:
+            pool = [p for p in players if p["starter"] == starter and p["x"]["pos"] == pos]
+            if not pool:
+                out[pos] = None
+                continue
+            top = max(p["x"]["pts"] for p in pool)
+            # the league's tie rule for player awards: the player whose team won, then the one
+            # whose points were the bigger share of his team's score
+            tied = sorted((p for p in pool if p["x"]["pts"] == top),
+                          key=lambda p: (not p["won"], -p["share"], p["x"]["name"]))
+            out[pos] = {"pick": tied[0], "tied": tied}
+        return out
+
+    return {"rows": rows, "players": by_pos(True), "bench": by_pos(False),
+            "best_team": lead(rows, lambda r: r["score"]), "worst_team": lead(rows, lambda r: -r["score"]),
+            "best_manager": lead(rows, lambda r: r["pct"]), "worst_manager": lead(rows, lambda r: -r["pct"]),
+            "high_loss": lead([r for r in rows if not r["won"]], lambda r: r["score"]),
+            "low_win": lead([r for r in rows if r["won"]], lambda r: -r["score"]),
+            "over": lead(rows, lambda r: r["diff10"]), "under": lead(rows, lambda r: -r["diff10"]),
+            "performance": sorted(rows, key=lambda r: (-r["pct"], -r["score"], r["team"]))}
+
+
+def recheck_awards(games):
+    """Every card again, a second way, for the self-test: team scores summed from the starters'
+    slot flags, the maximum by brute force over every legal lineup, plain loops throughout.
+    Returns {award: (the names that share the top, the value as the page prints it)}."""
+    teams, pl = {}, []
+    for g in games:
+        for t, o in ((g["a"], g["b"]), (g["b"], g["a"])):
+            box = g["box"][str(t)]
+            score = sum(x["pts"] for x in box if x["slot"])
+            opp = sum(x["pts"] for x in g["box"][str(o)] if x["slot"])
+            proj = sum(round(x["proj"] * 10) for x in box if x["slot"])
+            teams[tn(t)] = {"score": score, "won": score > opp, "diff": score * 10 - proj, "max": brute_max(box)}
+            pl += [(x, score > opp) for x in box]
+    out = {}
+
+    def top(pool, f, show):
+        if not pool:
+            return
+        best = max(f(v) for v in pool.values())
+        return sorted(k for k, v in pool.items() if f(v) == best), show(best)
+
+    out["best-team"] = top(teams, lambda v: v["score"], str)
+    out["worst-team"] = top(teams, lambda v: -v["score"], lambda b: str(-b))
+    out["high-loss"] = top({k: v for k, v in teams.items() if not v["won"]}, lambda v: v["score"], str)
+    out["low-win"] = top({k: v for k, v in teams.items() if v["won"]}, lambda v: -v["score"], lambda b: str(-b))
+    out["over"] = top(teams, lambda v: v["diff"], lambda b: f"{b / 10:.1f}")
+    out["under"] = top(teams, lambda v: -v["diff"], lambda b: f"{-b / 10:.1f}")
+    out["best-manager"] = top(teams, lambda v: Fraction(v["score"], v["max"]), lambda b: pct_s(b))
+    out["worst-manager"] = top(teams, lambda v: -Fraction(v["score"], v["max"]), lambda b: pct_s(-b))
+    for pos in POS_ORDER:
+        for kind, starter in (("player", True), ("bench", False)):
+            pool = {x["name"]: x["pts"] for x, _ in pl if bool(x["slot"]) == starter and x["pos"] == pos}
+            r = top(pool, lambda v: v, str)
+            if r:
+                out[f"{kind}-{pos}"] = r
+    out["performance"] = [k for k, v in sorted(teams.items(), key=lambda kv: (-Fraction(kv[1]["score"], kv[1]["max"]),
+                                                                          -kv[1]["score"], [x[0] for x in TEAMS].index(kv[0])))]
+    return out
+
+
+def pct_s(fr):
+    return "100" if fr == 1 else f"{float(fr) * 100:.1f}"
+
+
+def proj_s(p10):
+    return f"{p10 / 10:.1f}"
+
+
+def initials(name):
+    parts = name.split()
+    return (parts[0][0] + parts[1][0]) if len(parts) > 1 else name[:2].upper()
+
+
+# ---------------------------------------------------------------- art (rubric P12)
+# Original art for the made-up league, drawn as SVG in the paper's own tokens (league.css):
+# ink is currentColor, the accent and paper come from var(--accent) and var(--paper), so light
+# and dark mode follow the page. No typed colors, no gradients, no glows, no photos.
+def star_points(cx, cy, r_out, r_in, n=5):
+    pts = []
+    for i in range(2 * n):
+        r = r_out if i % 2 == 0 else r_in
+        ang = math.radians(-90 + i * 180 / n)
+        pts.append((round(cx + r * math.cos(ang), 2), round(cy + r * math.sin(ang), 2)))
+    return pts
+
+
+def poly_d(pts):
+    return "M" + " L".join(f"{x} {y}" for x, y in pts) + " Z"
+
+
+INK = 'fill="currentColor"'
+ACC = 'style="fill:var(--accent)"'
+ACC_S = 'style="stroke:var(--accent)"'
+_STAR = poly_d(star_points(16, 20.5, 5.5, 2.3))
+_STAR_SMALL = poly_d(star_points(25, 6.5, 4.2, 1.8))
+# One mark per team, each on a 32 x 32 grid, told apart by shape first and color second.
+MARKS = {
+    # Fourth and Forever: four tally marks in a frame
+    0: '<rect x="3.5" y="3.5" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>'
+       + "".join(f'<rect x="{x}" y="9" width="3" height="14" rx="1" {ACC}/>' for x in (8.5, 13, 17.5, 22)),
+    # Lake Effect: three waves, the lowest in the accent
+    1: "".join(f'<path d="M3 {y} q3.25 -4.5 6.5 0 t6.5 0 t6.5 0 t6.5 0" fill="none" stroke-width="3" '
+               f'stroke-linecap="round" ' + ('stroke="currentColor"' if i < 2 else ACC_S) + "/>"
+               for i, y in enumerate((9, 16.5, 24))),
+    # Kickers Matter: a ball on a tee
+    2: f'<path d="M9 29.5 L16 20.5 L23 29.5 Z" {ACC}/>'
+       '<ellipse cx="16" cy="11" rx="10.5" ry="6" transform="rotate(-30 16 11)" fill="currentColor"/>',
+    # Garbage Time All-Stars: a can with a star cut out of it
+    3: f'<rect x="5" y="6.5" width="22" height="3.5" rx="1" {INK}/>'
+       '<rect x="12.5" y="2.5" width="7" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="2"/>'
+       f'<path fill-rule="evenodd" {INK} d="M7.5 12 H24.5 L22.5 29.5 H9.5 Z {_STAR}"/>',
+    # The Handoff: two arrows passing
+    4: f'<path d="M3 7 H19 V3 L27.5 9 L19 15 V11 H3 Z" {INK}/>'
+       f'<path d="M29 21 H13 V17 L4.5 23 L13 29 V25 H29 Z" {ACC}/>',
+    # Prevent Defense: a shield with two bars cut out
+    5: f'<path fill-rule="evenodd" {INK} d="M16 2.5 L28 6.5 V15 C28 22 22.5 27 16 30 C9.5 27 4 22 4 15 V6.5 Z '
+       'M9 11 H23 V14 H9 Z M9 17.5 H23 V20.5 H9 Z"/>',
+    # Two-Minute Drill: a stopwatch, its first sixth in the accent
+    6: '<circle cx="16" cy="18.5" r="11" fill="none" stroke="currentColor" stroke-width="3"/>'
+       f'<rect x="12.5" y="1.5" width="7" height="3.5" rx="1" {INK}/><rect x="15" y="4" width="2" height="4" {INK}/>'
+       f'<path d="M16 18.5 L16 10 A8.5 8.5 0 0 1 23.36 14.25 Z" {ACC}/>',
+    # Practice Squad Heroes: a training cone on its base
+    7: f'<path d="M12 3 H20 L21.9 10.5 H10.1 Z" {ACC}/><path d="M9.4 13.5 H22.6 L24 19 H8 Z" {ACC}/>'
+       f'<path d="M7.3 21.5 H24.7 L25.8 25.5 H6.2 Z" {ACC}/><rect x="3" y="26.5" width="26" height="3" rx="1" {INK}/>',
+    # Bye Week Bandits: a mask with eye holes
+    8: f'<path fill-rule="evenodd" {INK} d="M1.5 10 Q16 3 30.5 10 V21 Q23 25 16 20.5 Q9 25 1.5 21 Z '
+       'M5 14.8 a5 3.6 0 1 0 10 0 a5 3.6 0 1 0 -10 0 Z M17 14.8 a5 3.6 0 1 0 10 0 a5 3.6 0 1 0 -10 0 Z"/>'
+       f'<path d="M16 24 V30" fill="none" stroke-width="3" stroke-linecap="round" {ACC_S}/>',
+    # Punt Return Club: a U-turn arrow
+    9: '<path d="M8 29 V14 A8 8 0 0 1 24 14 V20" fill="none" stroke="currentColor" stroke-width="3.5"/>'
+       f'<path d="M18 19 L24 28.5 L30 19 Z" {ACC}/>',
+    # The Commissioner's Nephew: a gavel over its block
+    10: f'<g transform="rotate(-40 17 13)"><rect x="7" y="2.5" width="20" height="9" rx="1.5" {INK}/>'
+        f'<rect x="15" y="11" width="4" height="16" rx="1" {INK}/></g>'
+        f'<rect x="2" y="25" width="17" height="4.5" rx="1" {ACC}/>',
+    # Waiver Wire Wizards: a wizard's hat and a star
+    11: f'<path d="M14 3 L23.5 25 H6 Z" {INK}/><rect x="2.5" y="24" width="25" height="4.5" rx="2" {INK}/>'
+        f'<path d="{_STAR_SMALL}" {ACC}/>',
+}
+MARK_IDEA = ["four tally marks in a frame", "three waves", "a ball on a tee", "a can with a star cut out",
+             "two arrows passing", "a shield with two bars", "a stopwatch", "a training cone",
+             "a mask", "a U-turn arrow", "a gavel over its block", "a wizard's hat and a star"]
+
+
+def marks_sprite():
+    return ('<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">'
+            + "".join(f'<symbol id="mk{t}" viewBox="0 0 32 32">{MARKS[t]}</symbol>' for t in range(N)) + "</svg>")
+
+
+def mark(t, size=32, label=False):
+    a11y = (f'role="img" aria-label="{esc(tn(t))} team mark: {MARK_IDEA[t]}"' if label else 'aria-hidden="true"')
+    return f'<svg class="mk" width="{size}" height="{size}" viewBox="0 0 32 32" {a11y}><use href="#mk{t}"/></svg>'
+
+
+_chart_ids = itertools.count(1)
+
+
+def svg_head(title, desc, height, cls="chart"):
+    i = next(_chart_ids)
+    return (f'<svg class="{cls}" width="100%" height="{height}" role="img" aria-labelledby="g{i}t g{i}d">'
+            f'<title id="g{i}t">{esc(title)}</title><desc id="g{i}d">{esc(desc)}</desc>')
+
+
+def bar_chart(items, title, desc):
+    """Horizontal bars with a label above each bar. x is in percent and y in pixels, so the text
+    stays at its real size at every width. An item is a bar (label, value, frac, tip, and
+    optional tick, alt, data) or a heading row (head) or a rule row (rule)."""
+    y = 0
+    body = []
+    for it in items:
+        if "head" in it:
+            body.append(f'<text x="0" y="{y + 20}" class="ch">{esc(it["head"])}</text>')
+            y += 28
+            continue
+        if "rule" in it:
+            body.append(f'<line x1="0" x2="100%" y1="{y + 8}" y2="{y + 8}" class="cut"/>'
+                        f'<text x="0" y="{y + 28}" class="cm">{esc(it["rule"])}</text>')
+            y += 40
+            continue
+        data = "".join(f' data-{k}="{esc(v)}"' for k, v in it.get("data", {}).items())
+        tick = ""
+        if it.get("tick") is not None:
+            tick = (f'<line x1="{100 * it["tick"]:.2f}%" x2="{100 * it["tick"]:.2f}%" y1="{y + 21}" y2="{y + 39}" '
+                    f'class="tick"/>')
+        body.append(f'<g{data}><title>{esc(it["tip"])}</title>'
+                    f'<text x="0" y="{y + 16}" class="cl">{esc(it["label"])}</text>'
+                    f'<text x="100%" y="{y + 16}" class="cv" text-anchor="end">{esc(it["value"])}</text>'
+                    f'<rect x="0" y="{y + 24}" width="100%" height="12" rx="4" class="track"/>'
+                    f'<rect x="0" y="{y + 24}" width="{100 * it["frac"]:.2f}%" height="12" rx="4" '
+                    f'class="bar{" alt" if it.get("alt") else ""}"/>{tick}</g>')
+        y += 48
+    return svg_head(title, desc, y + 4) + "".join(body) + "</svg>"
+
+
+def line_chart(series, n_weeks, title, desc, lo, hi, step):
+    """Weekly scores as lines. series: [(label, values, style)], style "a" (ink, circles),
+    "b" (accent, dashed, squares) or "avg" (muted, dotted, no markers)."""
+    H, top, bot = 256, 12, 224
+    xl, xr = 10, 80
+    X = lambda w: xl + (w - 1) * (xr - xl) / (n_weeks - 1)
+    Y = lambda v: bot - (v - lo) / (hi - lo) * (bot - top)
+    out = [svg_head(title, desc, H)]
+    for v in range(lo, hi + 1, step):
+        out.append(f'<line x1="{xl}%" x2="{xr}%" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="grid"/>'
+                   f'<text x="{xl - 2}%" y="{Y(v) + 5:.1f}" text-anchor="end" class="ax">{v}</text>')
+    for w in range(1, n_weeks + 1):
+        out.append(f'<text x="{X(w):.2f}%" y="{H - 8}" text-anchor="middle" class="ax">{w}</text>')
+    ends = []
+    for label, vals, style in series:
+        cls = {"a": "ln", "b": "ln alt", "avg": "ln avg"}[style]
+        for w in range(1, len(vals)):
+            out.append(f'<line x1="{X(w):.2f}%" y1="{Y(vals[w - 1]):.1f}" x2="{X(w + 1):.2f}%" y2="{Y(vals[w]):.1f}" class="{cls}"/>')
+        for w, v in enumerate(vals, 1):
+            tip = f"<title>{esc(label)}, Week {w}: {v:g}</title>"
+            if style == "a":
+                out.append(f'<circle cx="{X(w):.2f}%" cy="{Y(v):.1f}" r="4.5" class="pt">{tip}</circle>')
+            elif style == "b":
+                out.append(f'<rect x="{X(w):.2f}%" y="{Y(v) - 4.5:.1f}" width="9" height="9" transform="translate(-4.5 0)" class="pt alt">{tip}</rect>')
+        ends.append([Y(vals[-1]), label])
+    ends.sort()
+    for i in range(1, len(ends)):
+        ends[i][0] = max(ends[i][0], ends[i - 1][0] + 18)
+    for yv, label in ends:
+        out.append(f'<text x="{xr + 2}%" y="{yv + 5:.1f}" class="cl">{esc(label)}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def poster(sim, d):
+    """The championship poster for the sample's simulated final: the champion's mark, the score,
+    and his road through the bracket drawn to scale."""
+    champ, runner = sim["champion"], sim["runner_up"]
+    seeds = sim["seeds"]
+    road = [g for g in sim["games"] if champ in (g["a"], g["b"])]
+    final = road[-1]
+    cs, rs = team_score(final, champ), team_score(final, runner)
+    scale = max(max(g["sa"], g["sb"]) for g in road)
+    rows = []
+    y = 600
+    if seeds.index(champ) < BYES:
+        rows.append(("First round", "Bye as the No. %d seed" % (seeds.index(champ) + 1), None, None))
+    for g in road:
+        o = opp_of(g, champ)
+        rows.append((ROUND_NAME[g["week"]], f"Beat {tn(o)}", (team_score(g, champ), team_score(g, o)), o))
+    body = [f'<line x1="48" x2="552" y1="{y - 36}" y2="{y - 36}" class="pl"/>']
+    for name_, what, sc_, o in rows:
+        body.append(f'<text x="48" y="{y}" class="ps"><tspan font-weight="700">{esc(name_)}</tspan>  {esc(what)}</text>')
+        if sc_:
+            for k, (v, cl, who) in enumerate(((sc_[0], "pbar", on(champ)), (sc_[1], "pbar o", on(o)))):
+                yy = y + 16 + k * 30
+                body.append(f'<rect x="48" y="{yy}" width="{380 * v / scale:.1f}" height="16" rx="4" class="{cl}"/>'
+                            f'<text x="{58 + 380 * v / scale:.1f}" y="{yy + 15}" class="pn">{v} {esc(who)}</text>')
+            y += 112
+        else:
+            y += 56
+    name = tn(champ)
+    fs = 52 if len(name) <= 16 else 40
+    desc = (f"Poster: {name}, {on(champ)}'s team, wins the made-up Harbor Twelve's {SEASON} final over {tn(runner)}, "
+            f"{cs} to {rs}. " + " ".join(f"{a}: {b}" + (f", {c[0]} to {c[1]}" if c else "") + "." for a, b, c, _ in rows))
+    h = y + 40
+    return (f'<svg class="poster" viewBox="0 0 600 {h}" role="img" aria-labelledby="pst psd">'
+            f'<title id="pst">{esc(LEAGUE)} {SEASON} champion: {esc(name)}</title><desc id="psd">{esc(desc)}</desc>'
+            f'<rect x="6" y="6" width="588" height="{h - 12}" rx="4" class="pf"/>'
+            f'<rect x="16" y="16" width="568" height="{h - 32}" rx="2" class="pl"/>'
+            f'<text x="300" y="72" text-anchor="middle" class="pk">{esc(LEAGUE.upper())}</text>'
+            f'<text x="300" y="128" text-anchor="middle" class="pt1">{SEASON} Champion</text>'
+            f'<svg x="210" y="152" width="180" height="180" viewBox="0 0 32 32" class="pmk"><use href="#mk{champ}"/></svg>'
+            f'<text x="300" y="392" text-anchor="middle" class="pt2" style="font-size:{fs}px">{esc(name)}</text>'
+            f'<text x="300" y="430" text-anchor="middle" class="ps">{esc(on(champ))}\'s team</text>'
+            f'<text x="300" y="490" text-anchor="middle" class="pt3">{cs}{NB}{rs}</text>'
+            f'<text x="300" y="518" text-anchor="middle" class="ps">over {esc(tn(runner))} in the Week 16 final</text>'
+            + "".join(body) +
+            f'<text x="300" y="{h - 44}" text-anchor="middle" class="pm">Made-up sample league, simulated</text>'
+            "</svg>")
+
+
+# ---------------------------------------------------------------- the cards, as the paper prints them
+def card_says(aw, pool, scope, season_aws=None):
+    """Marlowe's line beside each card, each one worked out from the data. pool is every score
+    the card is measured against (this season's weeks, or every playoff game since the start);
+    scope names it."""
+    rows = aw["rows"]
+    others = len(rows) - 1
+    say = {}
+    b, w_ = aw["best_team"][0], aw["worst_team"][0]
+    higher = sum(1 for s in pool if s > b["score"])
+    own_best = season_aws and max(r["score"] for a_ in season_aws for r in a_["rows"] if r["team"] == b["team"]) == b["score"]
+    if higher and own_best:
+        say["teams"] = f"{b['score']} is {on(b['team'])}'s best score of the season."
+    elif higher == 0:
+        say["teams"] = f"{b['score']} is the most any team has scored {scope['in_one']} {scope['span']}."
+    else:
+        say["teams"] = (f"{word(higher).capitalize()} {scope.get('kind', '')}{plural(higher, 'score')} {scope['span']} "
+                        f"{'has' if higher == 1 else 'have'} been higher than {on(b['team'])}'s {b['score']}.")
+    if season_aws:
+        own = [r["score"] for a_ in season_aws for r in a_["rows"] if r["team"] == w_["team"]]
+        if min(own) == w_["score"]:
+            say["teams"] += f" {w_['score']} is {on(w_['team'])}'s lowest of the season."
+    wm = aw["worst_manager"][0]
+    gap = wm["max"] - wm["score"]
+    if not wm["won"] and wm["max"] > wm["opp_score"]:
+        m_ = (f"{on(wm['team'])} left {gap} points out of his lineup; his best one scored {wm['max']}, "
+              f"enough to beat {on(wm['opp'])}'s {wm['opp_score']}.")
+    elif not wm["won"]:
+        m_ = f"{on(wm['team'])} left {gap} points out of his lineup, and his best one would still have lost."
+    else:
+        m_ = f"{on(wm['team'])} left {gap} points out of his lineup and won anyway."
+    perfect = [r for r in rows if r["pct"] == 1]
+    if perfect:
+        m_ = (join_and(on(r["team"]) for r in perfect) + f" started the best lineup {'his' if len(perfect) == 1 else 'their'} "
+              f"{'roster' if len(perfect) == 1 else 'rosters'} allowed. " + m_)
+    say["managers"] = m_
+    hl, lw = aw["high_loss"][0], aw["low_win"][0]
+    beat = sum(1 for r in rows if r is not hl and r["score"] < hl["score"])
+    lost = sum(1 for r in rows if r is not lw and r["score"] > lw["score"])
+    say["close"] = (f"{on(hl['team'])}'s {hl['score']} would have beaten {word(beat)} of the other {word(others)} teams "
+                    f"{scope['unit']}; {on(lw['team'])}'s {lw['score']} would have lost to {word(lost)} of them.")
+    ov, un = aw["over"][0], aw["under"][0]
+    sx = lambda r: starters(r["game"], r["team"])
+    po = max(sx(ov), key=lambda x: (tenths(x["pts"]) - tenths(x["proj"]), x["name"]))
+    pu = min(sx(un), key=lambda x: (tenths(x["pts"]) - tenths(x["proj"]), x["name"]))
+    nm = lambda x: f"the {x['name']} defense" if x["pos"] == "DEF" else x["name"]
+    say["proj"] = (f"{cap(nm(po))} did the most for {on(ov['team'])}, {po['pts']} against a projection of {po['proj']:.1f}. "
+                   f"For {on(un['team'])}, {nm(pu)} scored {pu['pts']} against {pu['proj']:.1f}.")
+    bits = []
+    for pos in POS_ORDER:
+        c = aw["players"][pos]
+        if c and len(c["tied"]) > 1:
+            bits.append(f"{join_and(p['x']['name'] for p in c['tied'])} each scored {c['pick']['x']['pts']} at "
+                        f"{POS_WORD[pos]}; the league's rule gives a tie to the player whose team won, then to the "
+                        f"one whose points were the bigger share of his team's score, so the card goes to "
+                        f"{c['pick']['x']['name'].split()[0]}.")
+    if season_aws:
+        led = []
+        for pos in POS_ORDER:
+            c = aw["players"][pos]
+            n_ = sum(1 for a_ in season_aws if a_["players"][pos] and
+                     any(p["x"]["name"] == c["pick"]["x"]["name"] for p in a_["players"][pos]["tied"]))
+            led.append((n_, pos, c["pick"]["x"]))
+        n_, pos, x = max(led, key=lambda z: (z[0], -POS_ORDER.index(z[1])))
+        if n_ >= 2:
+            who = f"The {x['name']} defense has" if pos == "DEF" else f"{x['name'].split()[0]} has"
+            bits.append(f"{who} led the league at {POS_WORD[pos]} in {word(n_)} of the {word(len(season_aws))} weeks.")
+    say["players"] = " ".join(bits) or None
+    flips = []
+    for pos in POS_ORDER:
+        c = aw["bench"][pos]
+        if not c:
+            continue
+        p = c["pick"]
+        if p["won"]:
+            continue
+        g = p["game"]
+        margin = team_score(g, p["opp"]) - team_score(g, p["team"])
+        can = [x for x in starters(g, p["team"]) if (x["pos"] == pos or (x["slot"] == "FLEX" and pos in FLEX_OK))]
+        if can:
+            s_ = min(can, key=lambda x: (x["pts"], x["name"]))
+            if p["x"]["pts"] - s_["pts"] > margin:
+                flips.append((p, s_, margin))
+    if flips:
+        p, s_, m = flips[0]
+        say["bench"] = (f"Of these, {p['x']['name']} is the one who would have changed a result: in for "
+                        f"{s_['name']} ({s_['pts']}), he turns {on(p['team'])}'s loss by {word(m)} into a win.")
+    else:
+        say["bench"] = "None of these would have changed a result."
+        small = []
+        for r in sorted(rows, key=lambda r: r["opp_score"] - r["score"]):
+            sw = best_swap(r["game"], r["team"])
+            if not r["won"] and sw and sw[0] > r["opp_score"] - r["score"]:
+                small.append(f"{sw[1]['name']}'s {sw[1]['pts']} for {on(r['team'])}, who lost by "
+                             f"{word(r['opp_score'] - r['score'])}")
+        if small:
+            say["bench"] = ("None of these would have changed a result, but smaller bench scores did "
+                            f"{'once' if len(small) == 1 else 'on ' + word(len(small)) + ' benches'}: " + ("; ".join(small[:-1]) + "; and " + small[-1] if len(small) > 1 else small[0]) + ".")
+    tot_s, tot_m = sum(r["score"] for r in rows), sum(r["max"] for r in rows)
+    say["perf"] = (f"Together the {word(len(rows))} teams started {pct_s(Fraction(tot_s, tot_m))}% of the points "
+                   f"their rosters had: {fmt(tot_s)} of {fmt(tot_m)}.")
+    return say
+
+
+def say_p(text):
+    return f'<p class="say"><b>Marlowe:</b> {esc(text)}</p>' if text else ""
+
+
+def cards_html(aw, say, label):
+    def block(award, tag, lst, value, num, sub):
+        who = "|".join(tn(r["team"]) for r in lst)
+        rows = "".join(
+            f'<div class="row">{mark(r["team"])}<p class="who"><span class="tag">{tag}</span><br>{esc(tn(r["team"]))}'
+            f'<br><span class="byline">{esc(on(r["team"]))}</span></p><p class="num">{num(r)}</p></div>'
+            f'<p class="sub">{esc(sub(r))}</p>' for r in lst)
+        return f'<div class="aw" data-award="{award}" data-who="{esc(who)}" data-value="{value(lst[0])}">{rows}</div>'
+
+    res = lambda r: (f"Beat {tn(r['opp'])} {sc(r['score'], r['opp_score'])}" if r["won"]
+                     else f"Lost to {tn(r['opp'])} {sc(r['score'], r['opp_score'])}")
+    sc_v = lambda r: str(r["score"])
+    pct_v = lambda r: pct_s(r["pct"])
+    dif_v = lambda r: f"{r['diff10'] / 10:.1f}"
+    teams = (block("best-team", "Best team", aw["best_team"], sc_v, sc_v, lambda r: f"Projected {proj_s(r['proj10'])}. {res(r)}.")
+             + block("worst-team", "Worst team", aw["worst_team"], sc_v, sc_v, lambda r: f"Projected {proj_s(r['proj10'])}. {res(r)}."))
+    mgrs = (block("best-manager", "Best manager", aw["best_manager"], pct_v, lambda r: pct_s(r["pct"]) + "%",
+                  lambda r: f"{r['score']} of a possible {r['max']}.")
+            + block("worst-manager", "Worst manager", aw["worst_manager"], pct_v, lambda r: pct_s(r["pct"]) + "%",
+                    lambda r: f"{r['score']} of a possible {r['max']}."))
+    close = (block("high-loss", "Highest in a loss", aw["high_loss"], sc_v, sc_v, lambda r: res(r) + ".")
+             + block("low-win", "Lowest in a win", aw["low_win"], sc_v, sc_v, lambda r: res(r) + "."))
+    proj = (block("over", "Overachiever", aw["over"], dif_v, lambda r: f"+{r['diff10'] / 10:.1f}",
+                  lambda r: f"{r['score']} against a projection of {proj_s(r['proj10'])}.")
+            + block("under", "Underachiever", aw["under"], dif_v, lambda r: f"{r['diff10'] / 10:.1f}".replace("-", "−"),
+                    lambda r: f"{r['score']} against a projection of {proj_s(r['proj10'])}."))
+
+    def tile(pos):
+        c = aw["players"][pos]
+        p = c["pick"]
+        x = p["x"]
+        nm = f"{x['name']} defense" if pos == "DEF" else x["name"]
+        return (f'<div class="pc" data-award="player-{pos}" data-who="{esc(x["name"])}" data-value="{x["pts"]}">'
+                f'<div class="tile"><span class="ini" aria-hidden="true">{initials(x["name"])}</span>{mark(p["team"])}</div>'
+                f'<p class="pos">{pos}</p><p class="pn">{esc(nm)}</p><p class="num">{x["pts"]}</p>'
+                f'<p class="sub">{esc(tn(p["team"]))} vs {esc(tn(p["opp"]))}. Projected {x["proj"]:.1f}.</p></div>')
+
+    bench = []
+    for pos in POS_ORDER:
+        c = aw["bench"][pos]
+        if not c:
+            continue
+        p = c["pick"]
+        also = ""
+        if len(c["tied"]) > 1:
+            also = " Tied with " + join_and(f"{q['x']['name']} ({on(q['team'])})" for q in c["tied"][1:]) + "."
+        bench.append(f'<li data-award="bench-{pos}" data-who="{esc(p["x"]["name"])}" data-value="{p["x"]["pts"]}">'
+                     f'<b>{pos}</b> {esc(p["x"]["name"])}, {p["x"]["pts"]}, on {esc(on(p["team"]))}\'s bench '
+                     f'(projected {p["x"]["proj"]:.1f}).{esc(also)}</li>')
+    missing = [pos for pos in POS_ORDER if not aw["bench"][pos]]
+    if missing:
+        bench.append(f'<li><b>{" and ".join(missing)}</b> No team carries a bench '
+                     f'{join_and([POS_WORD[p_] for p_ in missing], "or")}.</li>')
+    perf = aw["performance"]
+    chart = bar_chart(
+        [{"label": f"{i}. {tn(r['team'])}", "value": pct_s(r["pct"]) + "%", "frac": float(r["pct"]),
+          "tip": f"{tn(r['team'])}: {r['score']} of a possible {r['max']}",
+          "data": {"team": tn(r["team"]), "value": pct_s(r["pct"])}} for i, r in enumerate(perf, 1)],
+        f"Team performance, {label}", f"Each team's points as a share of the most its roster could have started, "
+        f"highest first. Bar length is the share; the full width is 100 percent. " + " ".join(
+            f"{tn(r['team'])} {pct_s(r['pct'])} percent, {r['score']} of {r['max']}." for r in perf))
+    return f"""<div class="cards">
+<article class="card"><h3>Best and worst team</h3>{teams}{say_p(say["teams"])}</article>
+<article class="card"><h3>Best and worst manager</h3>{mgrs}<p class="byline">Points scored as a share of the best lineup each roster could have started.</p>{say_p(say["managers"])}</article>
+<article class="card"><h3>Highest in a loss, lowest in a win</h3>{close}{say_p(say["close"])}</article>
+<article class="card"><h3>Overachiever and underachiever</h3>{proj}<p class="byline">Points scored against the starters' projection.</p>{say_p(say["proj"])}</article>
+</div>
+<h3>Players of the week</h3>
+<p class="byline">The top-scoring starter at each position.</p>
+<div class="pcs">{''.join(tile(pos) for pos in POS_ORDER)}</div>
+{say_p(say["players"])}
+<h3>Benchwarmers of the week</h3>
+<p class="byline">The most points left on a bench at each position.</p>
+<ul class="bench">{''.join(bench)}</ul>
+{say_p(say["bench"])}
+<h3>Team performance</h3>
+<p class="byline">Each team's points as a share of its best possible lineup. The full bar is 100 percent.</p>
+{chart}
+{say_p(say["perf"])}"""
+
+
+# ---------------------------------------------------------------- share previews and the icon
+BASE_URL = "https://wehelpforless.com/league-media/"
+OG = {"offer": ("img/og-offer.png", "League Desk: a newspaper for your fantasy league's playoffs, $200 for the whole playoff run."),
+      "sample": ("img/og-sample.png", "The Harbor Twelve, a made-up sample league printed by League Desk.")}
+
+
+def tokens_css():
+    """The paper's token lines from league.css, pasted as they are into the art's own files."""
+    lines = (SITE / "league.css").read_text(encoding="utf-8").splitlines()
+    return lines[0], lines[1]
+
+
+def share_card_html(kind):
+    light, _ = tokens_css()
+    if kind == "offer":
+        mid = ('<h1>A newspaper for your fantasy league\'s playoffs</h1>'
+               '<p class="price">$200 for the whole playoff run</p>')
+        small = "A test. The sample league on the site is made up."
+        line = "Playoff edition"
+    else:
+        mid = ('<h1>The Harbor Twelve</h1>'
+               '<p class="sub">A made-up fantasy league: the Week 12 recap, the Week 13 preview and a playoff recap</p>')
+        small = "Every name, team, player and number in it is made up."
+        line = "Week 12 edition"
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>
+{light}
+*{{margin:0;padding:0;box-sizing:border-box}}
+body{{width:1200px;height:630px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;padding:48px 96px}}
+.mast{{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:72px;text-align:center;line-height:1.1}}
+.line{{text-align:center;color:var(--muted);font-size:30px;border-top:8px double var(--ink);margin-top:16px;padding-top:16px}}
+h1{{font-family:Georgia,"Times New Roman",serif;font-size:72px;line-height:1.1;margin-top:48px;text-align:center}}
+.price{{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:56px;color:var(--accent);text-align:center;margin-top:32px}}
+.sub{{font-size:40px;line-height:1.25;text-align:center;margin-top:32px}}
+.small{{margin-top:auto;text-align:center;color:var(--muted);font-size:28px}}
+</style></head><body><p class="mast">League Desk</p><p class="line">{line}</p>{mid}<p class="small">{small}</p></body></html>"""
+
+
+def icon_svg():
+    light, dark = tokens_css()
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><style>
+{light}
+{dark}
+.g{{fill:var(--paper);stroke:var(--ink);stroke-width:2}} .i{{fill:var(--ink)}} .a{{fill:var(--accent)}}
+</style><rect class="g" x="2" y="2" width="28" height="28" rx="3"/><rect class="i" x="7" y="7" width="18" height="5"/>
+<rect class="i" x="7" y="14" width="18" height="1.5"/><rect class="i" x="7" y="17" width="18" height="1.5"/>
+<rect class="a" x="7" y="21" width="8" height="4"/><rect class="i" x="17" y="21" width="8" height="1.5"/>
+<rect class="i" x="17" y="23.5" width="8" height="1.5"/></svg>
+"""
+
+
+def png_size(path):
+    with open(path, "rb") as fh:
+        head = fh.read(24)
+    assert head[:8] == b"\x89PNG\r\n\x1a\n", path
+    return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+
+
+def render_art():
+    """Write the share cards' sources and the icon, and render the cards to PNG when Playwright
+    is installed (the only step outside the standard library). Without it, the PNGs already in
+    img/ stay, and the self-test still checks they exist at 1200 x 630."""
+    art = HERE / "art"
+    art.mkdir(exist_ok=True)
+    (SITE / "img").mkdir(exist_ok=True)
+    (SITE / "img/icon.svg").write_text(icon_svg(), encoding="utf-8")
+    for kind in OG:
+        (art / f"og-{kind}.html").write_text(share_card_html(kind), encoding="utf-8")
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("art: Playwright not installed, share cards not re-rendered")
+        return
+    with sync_playwright() as p:
+        try:
+            b = p.chromium.launch()
+        except Exception:
+            b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
+        pg = b.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
+        for kind, (rel, _) in OG.items():
+            pg.goto((art / f"og-{kind}.html").as_uri())
+            pg.wait_for_timeout(300)
+            pg.screenshot(path=str(SITE / rel))
+        b.close()
+
+
 # ---------------------------------------------------------------- html
 NAV = [("", "Offer"), ("sample/", "League"), ("sample/playoffs/round-1/", "Recap"),
        ("sample/preview/", "Preview"), ("sample/editor/", "Editor")]
@@ -938,7 +1599,7 @@ def unbreak(body):
     return "".join(parts)
 
 
-def page(path, title, desc, line, body, note, jsonld=None, offer_link=True):
+def page(path, title, desc, line, body, note, jsonld=None, offer_link=True, og="sample"):
     depth = path.count("/")
     up = "../" * depth
     cur = path.rsplit("index.html", 1)[0]
@@ -955,9 +1616,21 @@ def page(path, title, desc, line, body, note, jsonld=None, offer_link=True):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="League Desk">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{BASE_URL}{cur}">
+<meta property="og:image" content="{BASE_URL}{OG[og][0]}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(OG[og][1])}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{up}img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{up}league.css">{ld}
 </head>
 <body>
+{marks_sprite() if "#mk" in body else ""}
 <header>
 <div class="mast wrap"><a class="name" href="{up}">League Desk</a><p class="line">{line}</p></div>
 <nav class="wrap" aria-label="League Desk pages">{nav}</nav>
@@ -1119,7 +1792,7 @@ def render_round_one(d, a, sim):
             seed_note = (f" A No. {seed[wn]} seed has won {word(n_)} of the league's {word(len(d['history']))} titles"
                          + ("." if not n_ else f", in {yrs[0]}." if n_ == 1 else f", the last in {yrs[-1]}."))
         p1 = (f"{team_owner(wn)}, the No. {seed[wn]} seed, beat {team_owner(ls_)}, the No. {seed[ls_]} seed, "
-              f"{sc(ws, lsc)}.{seed_note} {tw['name']} scored {tw['pts']} at {POS_WORD[tw['pos']]}; {on(ls_)}'s best was "
+              f"{sc(ws, lsc)}.{seed_note} {cap(scored_at(tw))}; {on(ls_)}'s best was "
               f"{tl['name']}, with {tl['pts']}.")
         hx, sf = history_text(wn, ls_, g)
         series_facts.append(sf)
@@ -1128,6 +1801,34 @@ def render_round_one(d, a, sim):
         games_html.append(
             f"<h2>{esc(on(wn))} Beats {esc(on(ls_))}, {sc(ws, lsc)}</h2>"
             f"<p>{esc(p1)}</p><p>{esc(p2)}</p><p>{esc(p3)}</p>")
+
+    # the app's cards for the round, measured against every playoff game the league has played
+    aw1 = week_awards(r1)
+    po_pool = [team_score(g, t) for g in f["played"] if g["type"] != "regular" for t in (g["a"], g["b"])]
+    say1 = card_says(aw1, po_pool, {"in_one": "in a playoff game", "span": f"since {FIRST_SEASON}", "unit": "this round", "kind": "playoff "})
+    rscale = max(max(team_score(g, t), team_proj10(g, t) / 10) for g in r1 for t in (g["a"], g["b"]))
+    rscale = -(-rscale // 20) * 20
+    score_chart = bar_chart(
+        [it for g in r1 for it in (
+            [{"head": f"No. {seed[g['a']]} against No. {seed[g['b']]}"}]
+            + [{"label": f"{tn(t)}" + (" (won)" if winner_of(g)[0] == t else ""), "value": str(team_score(g, t)),
+                "frac": team_score(g, t) / rscale, "tick": team_proj10(g, t) / 10 / rscale,
+                "tip": f"{tn(t)}: {team_score(g, t)}, projected {proj_s(team_proj10(g, t))}",
+                "data": {"team": tn(t), "value": team_score(g, t)}}
+               for t in sorted((g["a"], g["b"]), key=lambda t: -team_score(g, t))])],
+        "First-round scores against projection",
+        f"Each first-round game, the winner first. The bar is the team's score on a scale to {int(rscale)}; the short "
+        f"mark across it is its starters' projection. " + " ".join(
+            f"{tn(t)} scored {team_score(g, t)}, projected {proj_s(team_proj10(g, t))}." for g in r1 for t in (g["a"], g["b"])))
+    _, _, _, pa13, _ = tally(f["reg"])
+
+    def streak13(t):
+        res_ = [("W" if winner_of(g)[0] == t else "L") for g in sorted((g for g in f["reg"] if t in (g["a"], g["b"])),
+                                                                       key=lambda g: g["week"])]
+        n_ = 1
+        while n_ < len(res_) and res_[-n_ - 1] == res_[-1]:
+            n_ += 1
+        return f"{res_[-1]}{n_}"
 
     # the editor's bench note: the biggest gain left on a bench in the round
     swaps = [(best_swap(g, t), g, t) for g in r1 for t in (g["a"], g["b"]) if best_swap(g, t)]
@@ -1166,8 +1867,8 @@ def render_round_one(d, a, sim):
     tb = [x for x in tiebreak_lines(f["reg"], w, f["l"], pf, f["notes"], order=f["order"])
           if any(x.startswith(f"At {lv}{NB}") for lv in top_levels)]
     seed_rows = "".join(
-        f'<tr><td class="n">{seed[t]}</td><td>{nw(tn(t))}<br><span class="byline">{esc(on(t))}</span></td>'
-        f'<td class="n">{rec(t)}</td><td class="n wide">{fmt(pf[t])}</td>'
+        f'<tr><td class="n">{seed[t]}</td><td>{esc(tn(t))}<br><span class="byline">{esc(on(t))}</span></td>'
+        f'<td class="n">{rec(t)}</td><td class="n">{fmt(pf[t])}</td><td class="n">{fmt(pa13[t])}</td><td class="n">{streak13(t)}</td>'
         f'<td>{"Bye" if seed[t] <= BYES else ("Won" if t in winners else "Lost")}</td></tr>'
         for t in seeds)
     wk13_rows = "".join(
@@ -1222,6 +1923,13 @@ def render_round_one(d, a, sim):
 <section>
 {games_html[1]}
 </section>
+<section id="cards">
+<h2>The first round by the numbers</h2>
+<p>The best and worst of the round, from the two box scores, measured against every playoff game since {FIRST_SEASON}.</p>
+{score_chart}
+<p class="byline">The bar is each team's score; the short mark across it is what its starters were projected to score.</p>
+{cards_html(aw1, say1, "first round")}
+</section>
 <section>
 <h2>Marlowe's bench note</h2>
 <p>{esc(bench_line)}</p>
@@ -1230,10 +1938,10 @@ def render_round_one(d, a, sim):
 <h2>How the bracket was set</h2>
 <p>{esc(set_line)}</p>
 <ul>{wk13_rows}</ul>
-<table class="seeds"><thead><tr><th class="n">Seed</th><th>Team</th><th class="n">W-L</th><th class="n wide">PF</th><th>Week 14</th></tr></thead><tbody>
+<table class="seeds"><thead><tr><th class="n"><abbr title="Seed">No.</abbr></th><th>Team</th><th class="n">W-L</th><th class="n">PF</th><th class="n">PA</th><th class="n">Strk</th><th>Wk 14</th></tr></thead><tbody>
 {seed_rows}
 </tbody></table>
-<p class="byline">Seeds after Week 13. PF is points for; on a phone it is hidden.</p>
+<p class="byline">Seeds after Week 13, numbered by seed. PF is points for, PA points against and Strk the streak at the end of the regular season; Wk 14 is the first round.</p>
 <p class="byline">{esc(TIEBREAK)}</p>
 <p class="byline">{esc(" ".join(tb))}</p>
 </section>
@@ -1262,7 +1970,7 @@ def render_round_one(d, a, sim):
     page(R1_PATH, f"First-round recap: {head}",
          "The first playoff round in a made-up sample league, simulated: both games, how the bracket was set, the semifinals and the record book.",
          f"{esc(LEAGUE)} · First round", body, NOTE_SAMPLE)
-    return {"head": head, "r1": r1, "winners": winners, "losers": [winner_of(g)[2] for g in r1],
+    return {"head": head, "r1": r1, "winners": winners, "awards": aw1, "losers": [winner_of(g)[2] for g in r1],
             "series": series_facts, "seeds": seeds, "semis": semis, "facts": f,
             "bench": {"team": bt, "game": bg, "bench": bp, "starter": sp, "gain": gain, "line": bench_line}}
 
@@ -1289,6 +1997,13 @@ def render(d, a, sim):
     assigned, glines, lineup = week12_lines(d, a, wk12, cb, seat)
     scen, ok = scenarios(d, a)
     tb_lines = tiebreak_lines(d["games"], a["w"], a["l"], a["pf"], a["tiebreak_notes"], order=a["order"])
+
+    # the app's weekly cards, every week of the season (Week 12 is printed; the others give
+    # Marlowe his season context)
+    season_aws = [week_awards([g for g in d["games"] if g["week"] == wk]) for wk in range(1, PLAYED_WEEKS + 1)]
+    aw12 = season_aws[-1]
+    pool12 = [r["score"] for a_ in season_aws for r in a_["rows"]]
+    say12 = card_says(aw12, pool12, {"in_one": "in a week", "span": "this season", "unit": "this week"}, season_aws)
 
     # week 12 awards
     sides = [(g["sa"], g["a"], g) for g in wk12] + [(g["sb"], g["b"], g) for g in wk12]
@@ -1392,6 +2107,24 @@ def render(d, a, sim):
         return ('<table class="standings"><thead><tr><th class="n">#</th><th>Team</th><th class="n">W-L</th><th class="n">PF</th>'
                 '<th class="n wide">PA</th><th class="n wide">Strk</th><th class="n wide">GB</th></tr></thead><tbody>'
                 + "".join(rows) + "</tbody></table>")
+
+    def standings_full():
+        rows = "".join(
+            f'<tr><td class="n">{r["seat"]}</td><td>{esc(tn(r["team"]))}<br><span class="byline">{esc(on(r["team"]))}</span></td>'
+            f'<td class="n">{r["w"]}-{r["l"]}</td><td class="n">{fmt(r["pf"])}</td><td class="n">{fmt(r["pa"])}</td>'
+            f'<td class="n">{r["streak"]}</td></tr>' for r in t13)
+        return ('<table class="standings full"><thead><tr><th class="n">#</th><th>Team</th><th class="n">W-L</th>'
+                '<th class="n">PF</th><th class="n">PA</th><th class="n">Strk</th></tr></thead><tbody>' + rows + "</tbody></table>")
+
+    pf_chart = bar_chart(
+        [it for r in t13 for it in (
+            [{"label": f"{r['seat']}. {tn(r['team'])}, {r['w']}-{r['l']}", "value": fmt(r["pf"]),
+              "frac": r["pf"] / max(x["pf"] for x in t13), "tip": f"{tn(r['team'])}: {fmt(r['pf'])} points for, {r['w']}-{r['l']}",
+              "data": {"team": tn(r["team"]), "value": r["pf"]}}]
+            + ([{"rule": "The top six make the playoffs"}] if r["seat"] == SEATS else []))],
+        "Points for after Week 12, in standings order",
+        "One bar per team in standings order, its length the team's points for this season; a line marks the "
+        "six playoff seats. " + " ".join(f"{r['seat']}. {tn(r['team'])}, {r['w']}-{r['l']}, {fmt(r['pf'])} points." for r in t13))
 
     tiebreak = TIEBREAK
 
@@ -1509,6 +2242,14 @@ def render(d, a, sim):
 <p class="byline">PF is points for, PA points against, Strk the current streak, GB games behind first. On a phone, PA, Strk and GB are hidden. {tiebreak}</p>
 <h3>How the ties were broken</h3>
 {''.join(f'<p class="byline">{esc(x)}</p>' for x in tb_lines)}
+<h3>Points for, in standings order</h3>
+<p class="byline">Points for breaks a tie only when head to head cannot, so a team high on this chart can still sit below one with fewer points.</p>
+{pf_chart}
+</section>
+<section id="teams">
+<h2>The twelve teams</h2>
+<p>Each team has its own mark, drawn for this league, and every player card in the paper carries it.</p>
+<ul class="teams">{''.join(f'<li>{mark(t, 40, label=True)}<p>{nw(tn(t))}<br><span class="byline">{esc(on(t))}, {rec(t)}, ' + (f'{word(len(titles[t]))} {plural(len(titles[t]), "title")}' if titles[t] else 'no titles yet') + '</span></p></li>' for t in order)}</ul>
 </section>
 <section>
 <h2>The playoff picture</h2>
@@ -1554,17 +2295,28 @@ def render(d, a, sim):
 <p>{esc(stake)} {esc(hist_line)}</p>
 <p class="inline"><a href="../#champions">Every past final</a></p>
 </section>
+<section id="cards">
+<h2>Week 12 by the numbers</h2>
+<p>The best and worst of the week, from the twelve box scores: every starter, every bench player and each one's projection.</p>
+{cards_html(aw12, say12, "Week 12")}
+</section>
 <section>
 <h2>Every Week 12 game</h2>
 <ul class="games">{stories}</ul>
 </section>
 <section>
-<h2>Week 12 awards</h2>
+<h2>More from Week 12</h2>
 <ul>{''.join(f'<li>{esc(x)}</li>' for x in awards)}</ul>
+</section>
+<section>
+<h2>Standings after Week 12</h2>
+{standings_full()}
+<p class="byline">PF is points for, PA points against and Strk the current streak.</p>
+<p class="inline"><a href="../">How the ties were broken, on the league home</a></p>
 <p class="inline"><a href="../preview/">Next: the Week 13 preview</a></p>
 </section>"""
     page("sample/recap/index.html", f"Week 12 recap: {cb_head}",
-         "Week 12 in a made-up sample league: every game, the Monday comeback and the awards.",
+         "Week 12 in a made-up sample league: the Monday comeback, every game, the week's best and worst in numbers, and the standings.",
          f"{esc(LEAGUE)} · Week 12 recap", body, NOTE_SAMPLE)
 
     # ================================================================ preview
@@ -1777,11 +2529,21 @@ def render(d, a, sim):
                      f"<strong>{esc(tn(y))}</strong> ({rec(y)}, seat {seat[y]}). "
                      f"{esc(' '.join(notes))}</li>")
     scen_lines = "".join(f"<li>{esc(s['text'])}</li>" for s in scen)
-    vs = (f'<div class="vs"><div class="team"><p class="big">{rec(fa)}</p><p>{esc(tn(fa))}</p>'
+    vs = (f'<div class="vs"><div class="team">{mark(fa, 48, label=True)}<p class="big">{rec(fa)}</p><p>{esc(tn(fa))}</p>'
           f'<p class="byline">{esc(on(fa))}, seat {seat[fa]}</p></div><p class="big">vs</p>'
-          f'<div class="team"><p class="big">{rec(fb)}</p><p>{esc(tn(fb))}</p>'
+          f'<div class="team">{mark(fb, 48, label=True)}<p class="big">{rec(fb)}</p><p>{esc(tn(fb))}</p>'
           f'<p class="byline">{esc(on(fb))}, seat {seat[fb]}</p></div></div>')
     pv_head = f"{tn(fa)} and {tn(fb)} Play for {race_word}"
+    avg = [sum(g["sa"] + g["sb"] for g in d["games"] if g["week"] == wk) / N for wk in range(1, PLAYED_WEEKS + 1)]
+    allv = scores_of(fa) + scores_of(fb) + avg
+    lo_, hi_ = int(min(allv) // 20 * 20), int(-(-max(allv) // 20) * 20)
+    season_chart = line_chart(
+        [(on(fa), scores_of(fa), "a"), (on(fb), scores_of(fb), "b"), ("League", [round(v, 1) for v in avg], "avg")],
+        PLAYED_WEEKS, f"{tn(fa)} and {tn(fb)}, every week of the season",
+        f"Weekly scores, Weeks 1 to {PLAYED_WEEKS}. {tn(fa)} ({on(fa)}) is the solid line with circles, {tn(fb)} ({on(fb)}) "
+        f"the dashed line with squares, and the league average the dotted line. " + " ".join(
+            f"Week {wk}: {on(fa)} {x}, {on(fb)} {y}, league {v:.1f}." for wk, (x, y, v) in
+            enumerate(zip(scores_of(fa), scores_of(fb), avg), 1)), lo_, hi_, 20)
     lwp = top_scorer(last, lw)
     story3 = (f"{on(lw)} won the Week {last['week']} meeting {sc(lws, lls)}, with {lwp['pts']} from {lwp['name']} ({lwp['pos']}).")
     body = f"""<section>
@@ -1791,6 +2553,9 @@ def render(d, a, sim):
 <p>{esc(story1)}</p>
 <p>{esc(story2)} {esc(story_opp)}</p>
 <p>{esc(story3)}</p>
+<h3>Their seasons, week by week</h3>
+<p class="legend"><span class="li"><span class="k ka" aria-hidden="true"></span>{esc(on(fa))}, {esc(tn(fa))}, solid</span> <span class="li"><span class="k kb" aria-hidden="true"></span>{esc(on(fb))}, {esc(tn(fb))}, dashed</span> <span class="li"><span class="k kv" aria-hidden="true"></span>League average, dotted</span></p>
+{season_chart}
 </section>
 <section>
 <h2>Who the winner plays in Week 14</h2>
@@ -1855,11 +2620,26 @@ def render(d, a, sim):
                  f"more than anyone else in the {LEAGUE.replace('The ', '')}, and lost all {word(len(lf['finals']))}: "
                  f"{lost_list}. {loser_ed}, so the paragraph about a "
                  f"{ORD_WORDS[len(lf['finals']) + 1]} final is half written, just in case, and I have left the score blank.")
+    fscale = max(s_["final"]["winner_score"] for s_ in lf["finals"])
+    finals_chart = bar_chart(
+        [it for s_ in lf["finals"] for it in (
+            {"head": f"{s_['year']} final"},
+            {"label": tn(s_["champion"]), "value": str(s_["final"]["winner_score"]), "frac": s_["final"]["winner_score"] / fscale,
+             "tip": f"{s_['year']}: {tn(s_['champion'])} {s_['final']['winner_score']}", "alt": True},
+            {"label": tn(loser), "value": str(s_["final"]["loser_score"]), "frac": s_["final"]["loser_score"] / fscale,
+             "tip": f"{s_['year']}: {tn(loser)} {s_['final']['loser_score']}"})],
+        f"{on(loser)}'s {word(len(lf['finals']))} lost finals",
+        f"For each final {on(loser)} lost, two bars: the champion's score, then his. " + " ".join(
+            f"{s_['year']}: {tn(s_['champion'])} {s_['final']['winner_score']}, {tn(loser)} {s_['final']['loser_score']}."
+            for s_ in lf["finals"]))
     body = f"""<section>
 <h1>{esc(EDITOR)} edits the Harbor Twelve paper</h1>
 <p class="for">{esc(EDITOR)} is a made-up editor for a made-up league. Each league that signs up gets its own editor, with a name and a voice picked to fit that league.</p>
 <p>I write the preview before each playoff round and the recap after it. {esc(voice)}</p>
 <p>{esc(finals_ed)}</p>
+<h3>{esc(on(loser))}'s lost finals</h3>
+<p class="byline">In each pair the champion's score is the top bar, drawn in the accent color, and {esc(on(loser))}'s is the bottom bar.</p>
+{finals_chart}
 <p>If a sentence of mine can't be checked against the league's own data, it does not run.</p>
 </section>
 <section>
@@ -1909,6 +2689,7 @@ def render(d, a, sim):
 <p>{esc(recap_desc)}</p>
 <p class="label" id="feature">Part of the championship feature League Desk wrote for the Harbor Twelve, from the same simulated playoff.</p>
 <blockquote><p class="kicker">{esc(feat['head'])}</p>{''.join(f'<p>{esc(p)}</p>' for p in feat['paras'])}</blockquote>
+<figure class="poster-fig">{poster(sim, d)}<figcaption class="byline">The poster that runs with the championship feature: the champion's mark and his road through the bracket, each bar drawn to scale.</figcaption></figure>
 <p class="inline"><a href="sample/">See the sample league</a></p>
 </section>
 <section>
@@ -1953,7 +2734,7 @@ def render(d, a, sim):
               "offers": {"@type": "Offer", "price": "200", "priceCurrency": "USD"}}
     page("index.html", "League Desk: a newspaper for your league's playoffs",
          "League Desk writes up your fantasy football league's playoff run from your Sleeper or ESPN league's own data. $200 for the whole playoff run.",
-         "Playoff edition", body, NOTE_OFFER, jsonld=jsonld, offer_link=False)
+         "Playoff edition", body, NOTE_OFFER, jsonld=jsonld, offer_link=False, og="offer")
 
     # ================================================================ privacy
     body = ("<section>\n<h1>Privacy notice</h1>\n"
@@ -1961,10 +2742,10 @@ def render(d, a, sim):
             + '<p class="inline"><a href="../">Back to the League Desk offer</a></p>\n</section>')
     page("privacy/index.html", "League Desk privacy notice",
          "What the League Desk test keeps and for how long.",
-         "Privacy notice", body, NOTE_OFFER, offer_link=False)
+         "Privacy notice", body, NOTE_OFFER, offer_link=False, og="offer")
     return {"featured": [fa, fb], "comeback": cb, "scenarios": scen, "scenarios_ok": ok,
             "history_line": hist_line, "tiebreak_lines": tb_lines, "shapes": assigned, "lines": glines,
-            "lineup": lineup, "top_player": best, "top_tied": tied, "paths": paths, "round1": r1,
+            "lineup": lineup, "top_player": best, "awards12": aw12, "top_tied": tied, "paths": paths, "round1": r1,
             "paper_line": paper_line}
 
 
@@ -1992,6 +2773,7 @@ def simulate_playoffs(d, seed=SEED):
     f1 = play(seeds[0], low, 15, "playoff")
     f2 = play(seeds[1], high, 15, "playoff")
     play(f1, f2, 16, "final")
+    add_projections(wk13 + games, rosters, seed + 31)
     final = games[-1]
     champ, cs, runner, rs = winner_of(final)
     hist = d["history"]
@@ -2006,7 +2788,8 @@ def simulate_playoffs(d, seed=SEED):
     head = f"{on(champ)} Wins the Harbor Twelve"
     p1 = (f"{team_owner(champ)} beat {team_owner(runner)} {sc(cs, rs)} in the Week 16 final, and {on(champ)} has "
           + ("his first title. " if not prior else f"his {ORD_WORDS.get(len(prior) + 1, ordinal(len(prior) + 1))} title. ")
-          + f"{top['name']} led the way with {top['pts']} at {POS_WORD[top['pos']]}; {on(runner)}'s best was "
+          + (f"The {top['name']} defense led the way with {top['pts']}" if top["pos"] == "DEF" else
+             f"{top['name']} led the way with {top['pts']} at {POS_WORD[top['pos']]}") + f"; {on(runner)}'s best was "
           f"{rtop['name']}, with {rtop['pts']}.")
     if lost_finals and not prior:
         p2 = (f"{on(champ)} had been to the final {word(len(lost_finals))} {plural(len(lost_finals), 'time')} and lost "
@@ -2138,9 +2921,9 @@ def self_test(d, a):
     assert len(fb["Highest score"]) == 2 and len(fb["Lowest score"]) == 2 and len(fb["Widest final"]) == 1
     assert {e["who"] for e in fb["Lowest score"]} == {1, 2}
     # names: no player's first name and surname start with the same letter
-    assert not any(alliterative(*p["name"].split()) for r in d["rosters"] for p in r)
+    assert not any(alliterative(*p["name"].split()) for r in d["rosters"] for p in r if p["pos"] != "DEF")
     # names: every player name, first name and surname is unique in the league
-    allp = [p["name"] for r in d["rosters"] for p in r] + [d["spare_name"]]
+    allp = [p["name"] for r in d["rosters"] for p in r if p["pos"] != "DEF"] + [d["spare_name"]]
     assert len({n.split()[0] for n in allp}) == len(allp)
     assert len({n.split()[1] for n in allp}) == len(allp)
     owners = {o for _, o in TEAMS} | set(EDITOR.split())
@@ -2256,7 +3039,7 @@ def round_one_checks(d, a, sim, info):
     home = text_of("sample/index.html")
     for t in seeds:
         assert f"{w[t]}‑{l[t]}" in txt
-    seed_cells = [c for cls, c in table_cells(R1_PATH) if cls == "seeds" and c[0] != "Seed"]
+    seed_cells = [c for cls, c in table_cells(R1_PATH) if cls == "seeds" and c[0] != "No."]
     assert [int(c[0]) for c in seed_cells] == list(range(1, SEATS + 1))
     assert [c[1].split("  ")[0].replace("‑", "-").strip() for c in seed_cells] == [tn(t) for t in seeds]
     rec_cells = [c for cls, c in table_cells(R1_PATH) if cls == "records" and c[0] != "Record"]
@@ -2319,7 +3102,7 @@ def tiebreak_checks(d, a, sim, info):
     reg = d["games"] + sim["week13"]
     exp13 = tiebreak_from_games(reg)
     assert sim["order"] == exp13 and info["round1"]["seeds"] == exp13[:SEATS]
-    seed_rows = [c for cls, c in table_cells(R1_PATH) if cls == "seeds" and c[0] != "Seed"]
+    seed_rows = [c for cls, c in table_cells(R1_PATH) if cls == "seeds" and c[0] != "No."]
     assert [by_name[c[1].split("  ")[0].replace("‑", "-").strip()] for c in seed_rows] == exp13[:SEATS]
     # every tie group at each level, listed in the order the printed rule gives
     for games, order in ((d["games"], exp12), (reg, exp13)):
@@ -2440,15 +3223,139 @@ def page_checks(info, d):
                 assert name not in html.unescape(h), (path, h)
         plain = re.sub(r"<[^>]+>", " ", txt)
         # no player first name or surname appears for two different players on one page
-        allp = [p["name"] for r in d["rosters"] for p in r] + [d["spare_name"]]
+        allp = [p["name"] for r in d["rosters"] for p in r if p["pos"] != "DEF"] + [d["spare_name"]]
         present = [n for n in allp if n in plain]
         firsts = [n.split()[0] for n in present]
         lasts = [n.split()[1] for n in present]
         assert len(set(firsts)) == len(firsts) and len(set(lasts)) == len(lasts), path
 
 
+ALL_PAGES = ("index.html", "sample/index.html", "sample/recap/index.html", "sample/preview/index.html",
+             "sample/editor/index.html", R1_PATH, "privacy/index.html")
+
+
+def page_awards(path, start, end=None):
+    """The cards a page prints, read back from their data attributes: {award: (who, value)}."""
+    src = (SITE / path).read_text(encoding="utf-8")
+    src = src[src.index(start):src.index(end) if end else None]
+    out = {}
+    for m in re.finditer(r'data-award="([^"]+)" data-who="([^"]*)" data-value="([^"]*)"', src):
+        out[m.group(1)] = (html.unescape(m.group(2)).split("|"), m.group(3))
+    perf = src[src.index("<h3>Team performance</h3>"):]
+    perf = perf[:perf.index("</svg>")]
+    out["performance"] = [html.unescape(x) for x in re.findall(r'<g data-team="([^"]+)"', perf)]
+    return out, src
+
+
+def cards_json(aw):
+    team = lambda lst: [{"team": tn(r["team"]), "score": r["score"], "proj": r["proj10"] / 10, "max": r["max"],
+                         "pct": float(pct_s(r["pct"]))} for r in lst]
+    pl = lambda c: c and {"name": c["pick"]["x"]["name"], "team": tn(c["pick"]["team"]), "opp": tn(c["pick"]["opp"]),
+                          "pts": c["pick"]["x"]["pts"], "proj": c["pick"]["x"]["proj"]}
+    return {k: team(aw[k]) for k in ("best_team", "worst_team", "best_manager", "worst_manager", "high_loss",
+                                     "low_win", "over", "under", "performance")} | {
+        "players": {p: pl(aw["players"][p]) for p in POS_ORDER}, "bench": {p: pl(aw["bench"][p]) for p in POS_ORDER}}
+
+
+def art_checks(d, sim, info):
+    """Rubric P11 and P12: the box scores behind the cards, every card recomputed, the art's rules."""
+    every = d["games"] + sim["week13"] + sim["games"]
+    # team score is the sum of its starters, every week, and every lineup is legal
+    for g in every:
+        for t in (g["a"], g["b"]):
+            box = g["box"][str(t)]
+            st = [x for x in box if x["slot"]]
+            assert team_score(g, t) == sum(x["pts"] for x in st), (g["week"], tn(t))
+            assert sorted(x["slot"] for x in st) == sorted(LINEUP), (g["week"], tn(t))
+            assert all(x["pos"] == x["slot"] or (x["slot"] == "FLEX" and x["pos"] in FLEX_OK) for x in st)
+            assert legal_lineup(st) and len(box) == len(ROSTER_SHAPE)
+            assert all(isinstance(x.get("proj"), float) and x["proj"] > 0 for x in box)
+            # the max lineup is the true max under the roster rules: brute force agrees, and it is
+            # never below what was started
+            mx, picks = max_lineup(box)
+            assert mx == brute_max(box) >= team_score(g, t), (g["week"], tn(t))
+            assert legal_lineup([x for _, x in picks])
+    # max_lineup on cases made to trip it: the FLEX must go to the best RB, WR or TE left over
+    mk_ = lambda pos, pts: {"name": f"{pos}{pts}", "pos": pos, "pts": pts}
+    case = [mk_("QB", 20), mk_("QB", 25), mk_("RB", 10), mk_("RB", 9), mk_("RB", 8), mk_("WR", 30), mk_("WR", 2),
+            mk_("WR", 1), mk_("TE", 15), mk_("TE", 14), mk_("K", 5), mk_("DEF", 7)]
+    assert max_lineup(case)[0] == brute_max(case) == 25 + 10 + 9 + 30 + 2 + 15 + 14 + 5 + 7
+    assert dict(max_lineup(case)[1])["FLEX"]["name"] == "TE14"
+    # every card on the Week 12 recap and the first-round recap, worked out again a second way
+    for path, games, start in (("sample/recap/index.html", [g for g in d["games"] if g["week"] == PLAYED_WEEKS], 'id="cards"'),
+                               (R1_PATH, [g for g in sim["games"] if g["week"] == 14], 'id="cards"')):
+        got, src = page_awards(path, start)
+        want = recheck_awards(games)
+        need = ["best-team", "worst-team", "best-manager", "worst-manager", "high-loss", "low-win", "over", "under"]
+        need += [f"player-{p}" for p in POS_ORDER] + [k for k in want if k.startswith("bench-")]
+        for k in need:
+            assert k in got, (path, k)
+            who, val = got[k]
+            names, v = want[k]
+            assert val == v, (path, k, val, v)
+            if k.startswith(("player-", "bench-")):
+                assert len(who) == 1 and who[0] in names, (path, k, who, names)
+            else:
+                assert who == names, (path, k, who, names)
+            assert val.replace("-", "\u2212") in src or val in src.replace("\u2011", "-"), (path, k, val)
+        assert got["performance"] == want["performance"], (path, got["performance"])
+        assert len(got["performance"]) == 2 * len(games)
+        for pos in POS_ORDER:
+            if not any(not x["slot"] and x["pos"] == pos for g in games for t in (g["a"], g["b"]) for x in g["box"][str(t)]):
+                assert f"bench-{pos}" not in got and "No team carries a bench" in src
+    # standings with points for, points against and streak, on the recap and the round-one page
+    full = [c for cls, c in table_cells("sample/recap/index.html") if cls == "standings full" and c[0] != "#"]
+    home = [c for cls, c in table_cells("sample/index.html") if cls == "standings" and c[0] != "#"]
+    norm = lambda cells: [" ".join(x.split()) for x in cells]
+    assert [norm(c) for c in full] == [norm(c[:6]) for c in home], "recap standings differ from the home page"
+    seeds = [c for cls, c in table_cells(R1_PATH) if cls == "seeds" and c[0] != "No."]
+    reg = d["games"] + sim["week13"]
+    for c in seeds:
+        t = next(t for t in range(N) if c[1].replace("\u2011", "-").startswith(tn(t)))
+        assert c[3] == fmt(sum(team_score(g, t) for g in reg if t in (g["a"], g["b"])))
+        assert c[4] == fmt(sum(team_score(g, opp_of(g, t)) for g in reg if t in (g["a"], g["b"])))
+    # every page: a share preview whose image is there at 1200 x 630, an icon, a data graphic,
+    # and no photo, gradient, glow or typed color in the art
+    icon = SITE / "img/icon.svg"
+    assert icon.exists()
+    for path in ALL_PAGES:
+        src = (SITE / path).read_text(encoding="utf-8")
+        tags = dict(re.findall(r'<meta (?:property|name)="((?:og|twitter):[^"]+)" content="([^"]*)"', src))
+        for k in ("og:title", "og:description", "og:type", "og:url", "og:image", "og:image:width", "og:image:height",
+                  "og:image:alt", "twitter:card"):
+            assert tags.get(k), (path, k)
+        assert tags["og:url"] == BASE_URL + path.rsplit("index.html", 1)[0], (path, tags["og:url"])
+        assert tags["og:image"].startswith(BASE_URL) and tags["twitter:card"] == "summary_large_image"
+        img = SITE / tags["og:image"][len(BASE_URL):]
+        assert img.exists(), (path, img)
+        assert png_size(img) == (1200, 630) == (int(tags["og:image:width"]), int(tags["og:image:height"])), (path, img)
+        assert img.stat().st_size < 300_000, img
+        assert '<link rel="icon" href="' in src and (SITE / path).parent.joinpath(
+            re.search(r'<link rel="icon" href="([^"]+)"', src).group(1)).resolve() == icon.resolve()
+        if path != "privacy/index.html":
+            assert re.search(r'<svg class="(chart|poster)"', src), path
+        assert not re.search(r"<img|<image|Gradient|<filter|feGaussian|drop-shadow|box-shadow", src), path
+        assert not re.search(r'(fill|stroke|color)\s*[:=]\s*"?#[0-9a-fA-F]{3,8}', src), path
+        for svg in re.findall(r"<svg.*?</svg>", src, re.S):
+            assert "<title" in svg or 'aria-hidden="true"' in svg or 'aria-label="' in svg, (path, svg[:80])
+        weight = len(src.encode()) + (SITE / "league.css").stat().st_size + icon.stat().st_size
+        assert weight < 500_000, (path, weight)
+    css = (SITE / "league.css").read_text(encoding="utf-8")
+    assert not re.search(r"gradient|box-shadow|drop-shadow|blur\(", css)
+    # the marks: twelve, all different, drawn only in currentColor and the paper's tokens
+    assert len(MARKS) == N and len(set(MARKS.values())) == N
+    for m_ in MARKS.values():
+        assert "#" not in m_ and not re.search(r"rgb|hsl", m_)
+    home = (SITE / "sample/index.html").read_text(encoding="utf-8")
+    assert all(f'href="#mk{t}"' in home for t in range(N))
+    # the poster runs only with the championship feature, never on the round-one page
+    assert 'class="poster"' in (SITE / "index.html").read_text(encoding="utf-8")
+    assert 'class="poster"' not in (SITE / R1_PATH).read_text(encoding="utf-8")
+
+
 # ---------------------------------------------------------------- main
 def main():
+    render_art()
     d = build(SEED)
     a = analyse(d)
     checks(d, a)
@@ -2458,6 +3365,7 @@ def main():
     page_checks(info, d)
     round_one_checks(d, a, sim, info)
     tiebreak_checks(d, a, sim, info)
+    art_checks(d, sim, info)
     hf = history_facts(d)
     data = {
         "note": "Made up. Every name, team, player and number in this file is invented for the League Desk sample.",
@@ -2477,6 +3385,12 @@ def main():
                      "final": s["final"], "seeds": [TEAMS[t][1] for t in s["seeds"]],
                      "records": {TEAMS[t][1]: v for t, v in s["record"].items()}, "games": s["games"]}
                     for s in d["history"]],
+        "lineup": {"starters": LINEUP, "flex": sorted(FLEX_OK),
+                   "note": "Each game's box lists every rostered player with pos, slot (None on the bench), pts and proj. "
+                           "A team's score is the sum of its starters. The DEF spot is drawn as the old third receiver "
+                           "spot was, so no score changed when it was named."},
+        "week12_cards": cards_json(info["awards12"]),
+        "round1_cards": cards_json(info["round1"]["awards"]),
         "all_time_regular_season": {TEAMS[t][1]: v for t, v in hf["alltime"].items()},
         "simulated_playoffs": {
             "note": "Simulated, for the sample first-round recap (Week 13 and Week 14) and the offer page's championship feature (Weeks 15 and 16). The other sample pages stop after Week 12.",
