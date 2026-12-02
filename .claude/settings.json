@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git push:*)",
+      "Bash(git -c push.negotiate=true push:*)",
+      "Bash(gh api -X POST repos/WS-Ventures/test-pages/pages:*)",
+      "Bash(gh api -X PUT repos/WS-Ventures/test-pages/pages:*)"
+    ]
+  }
+}
