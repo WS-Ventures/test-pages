@@ -108,14 +108,15 @@ ul.teams li{display:flex;align-items:center;gap:16px;margin:0}
 ul.teams p{margin:0;line-height:1.3}
 .vs .team .mk{margin:0 auto 8px}
 .chart{display:block;margin:0 0 16px;overflow:visible}
-.chart text{font:15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}
+.chart text{font:16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}
 .chart .cv{font-variant-numeric:tabular-nums;font-weight:600}
 .chart .ch{font-weight:700}
 .chart .cm,.chart .ax{fill:var(--muted)}
-.chart .ax{font-size:13px}
+.chart .ax{font-size:16px}
 .chart .track{fill:var(--panel)}
 .chart .bar{fill:var(--ink)}
 .chart .bar.alt{fill:var(--accent)}
+.chart .tickh{stroke:var(--paper);stroke-width:7}
 .chart .tick{stroke:var(--accent);stroke-width:3}
 .chart .cut{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}
 .chart .grid{stroke:var(--rule);stroke-width:1}
@@ -136,16 +137,21 @@ ul.teams p{margin:0;line-height:1.3}
 .poster .pf{fill:var(--paper);stroke:var(--ink);stroke-width:3}
 .poster .pl{fill:none;stroke:var(--ink);stroke-width:1}
 .poster text{fill:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.poster .pk{font-size:22px;letter-spacing:.2em;fill:var(--muted)}
+.poster .pk{font-size:27px;letter-spacing:.2em;fill:var(--muted)}
 .poster .pt1{font-family:Georgia,"Times New Roman",serif;font-size:54px;font-weight:700}
 .poster .pt2{font-family:Georgia,"Times New Roman",serif;font-weight:700}
 .poster .pt3{font-family:Georgia,"Times New Roman",serif;font-size:44px;font-weight:700;fill:var(--accent)}
-.poster .ps{font-size:24px}
-.poster .pn{font-size:22px;font-weight:600}
-.poster .pm{font-size:22px;fill:var(--muted)}
+.poster .ps{font-size:27px}
+.poster .pn{font-size:27px;font-weight:600}
+.poster .pm{font-size:27px;fill:var(--muted)}
 .poster .pbar{fill:var(--ink)}
 .poster .pbar.o{fill:var(--muted)}
 .poster .pmk{color:var(--ink)}
 .poster .pmk use{color:var(--ink)}
 table.full td,table.full th{padding:8px 4px}
-@media (max-width:480px){table.full{font-size:.95rem}table.seeds{font-size:.875rem}table.seeds td,table.seeds th{padding:8px 4px}}
+@media (max-width:480px){table.seeds td,table.seeds th{padding:8px 4px}}
+.pc .pos{display:flex;align-items:baseline;gap:8px;margin:0 0 8px}
+.pc .pos b{font-family:Georgia,"Times New Roman",serif;font-size:1.6rem}
+.pc .pos span{color:var(--muted);font-size:1rem}
+.who-row{display:flex;align-items:center;gap:8px}
+.who-row .pn{margin:0;min-width:0}

@@ -2,14 +2,15 @@
 :root{--paper:#ffffff;--ink:#16161a;--muted:#55555f;--rule:#d6d6dc;--accent:#b3261e;--panel:#f3f3f5;--r:4px;--gut:16px}
 .mk{display:block;flex:none;color:var(--ink)}
 .chart{display:block;margin:0 0 16px;overflow:visible}
-.chart text{font:15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}
+.chart text{font:16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}
 .chart .cv{font-variant-numeric:tabular-nums;font-weight:600}
 .chart .ch{font-weight:700}
 .chart .cm,.chart .ax{fill:var(--muted)}
-.chart .ax{font-size:13px}
+.chart .ax{font-size:16px}
 .chart .track{fill:var(--panel)}
 .chart .bar{fill:var(--ink)}
 .chart .bar.alt{fill:var(--accent)}
+.chart .tickh{stroke:var(--paper);stroke-width:7}
 .chart .tick{stroke:var(--accent);stroke-width:3}
 .chart .cut{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}
 .chart .grid{stroke:var(--rule);stroke-width:1}
@@ -25,37 +26,38 @@
 .poster .pf{fill:var(--paper);stroke:var(--ink);stroke-width:3}
 .poster .pl{fill:none;stroke:var(--ink);stroke-width:1}
 .poster text{fill:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.poster .pk{font-size:22px;letter-spacing:.2em;fill:var(--muted)}
+.poster .pk{font-size:27px;letter-spacing:.2em;fill:var(--muted)}
 .poster .pt1{font-family:Georgia,"Times New Roman",serif;font-size:54px;font-weight:700}
 .poster .pt2{font-family:Georgia,"Times New Roman",serif;font-weight:700}
 .poster .pt3{font-family:Georgia,"Times New Roman",serif;font-size:44px;font-weight:700;fill:var(--accent)}
-.poster .ps{font-size:24px}
-.poster .pn{font-size:22px;font-weight:600}
-.poster .pm{font-size:22px;fill:var(--muted)}
+.poster .ps{font-size:27px}
+.poster .pn{font-size:27px;font-weight:600}
+.poster .pm{font-size:27px;fill:var(--muted)}
 .poster .pbar{fill:var(--ink)}
 .poster .pbar.o{fill:var(--muted)}
 .poster .pmk{color:var(--ink)}
 .poster .pmk use{color:var(--ink)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1200px;height:630px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex}
-.side{width:540px;flex:none;background:var(--ink);color:var(--paper);padding:52px 48px;display:flex;flex-direction:column}
-.name{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:44px;line-height:1.1;padding-bottom:16px;border-bottom:6px double var(--paper)}
-.kicker{font-size:36px;line-height:1.2;margin-top:20px;color:var(--rule)}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:54px;line-height:1.12;margin-top:auto}
-.art{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 40px}
-.marks{display:grid;grid-template-columns:repeat(4,104px);gap:28px 40px}
-.marks .mk{width:104px;height:104px}
-.duo{display:flex;align-items:flex-start;gap:24px;width:100%;justify-content:center}
-.duo .t{width:236px;text-align:center}
-.duo .mk{width:200px;height:200px;margin:0 auto}
+.side{width:600px;flex:none;background:var(--ink);color:var(--paper);padding:44px;display:flex;flex-direction:column}
+.name{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:48px;line-height:1.1;padding-bottom:14px;border-bottom:6px double var(--paper)}
+.kicker{font-size:48px;line-height:1.15;margin-top:16px;color:var(--rule)}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:52px;line-height:1.1;margin-top:auto;text-wrap:balance}
+.kicker{text-wrap:balance}
+.art{width:600px;flex:none;display:flex;align-items:center;justify-content:center;padding:28px 40px}
+.marks{display:grid;grid-template-columns:repeat(4,96px);gap:32px}
+.marks .mk{width:96px;height:96px}
+.duo{display:flex;align-items:flex-start;gap:16px;width:100%;justify-content:center}
+.duo .t{width:220px;text-align:center}
+.duo .mk{width:180px;height:180px;margin:0 auto}
 .duo .big{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:72px;line-height:1.1;margin-top:18px}
-.duo .who{font-size:30px;line-height:1.2;margin-top:6px;color:var(--muted)}
-.duo .vs{font-family:Georgia,"Times New Roman",serif;font-size:40px;font-weight:700;align-self:center;color:var(--accent)}
-.zoom{zoom:2;width:290px}
-.zoom .chart{margin:0}
-.cap{font-size:30px;line-height:1.2;margin-bottom:20px;font-weight:600}
-.cap.sub{font-weight:400;color:var(--muted);margin:16px 0 0}
-.posterbox .poster{height:540px;width:563px;max-width:none;margin:0}
-.posterbox .poster .pk,.posterbox .poster .ps{font-size:30px}
+.duo .who{font-size:48px;line-height:1.2;margin-top:6px;color:var(--muted)}
+.duo .vs{font-family:Georgia,"Times New Roman",serif;font-size:48px;font-weight:700;align-self:center;color:var(--accent)}
+.cardchart{display:block;margin:0;overflow:visible}
+.cardchart text{font-size:48px}
+.cardchart .tick{stroke-width:8}
+.cardchart .tickh{stroke-width:20}
+.posterbox .poster{height:550px;width:520px;max-width:none;margin:0}
+.cardchart .no{stroke-width:5}
 </style></head><body><div class="side"><p class="name">League Desk</p><p class="kicker">Made-up sample league<br>First-round recap</p>
-<h1>Nate and Ramon Reach the Semifinals</h1></div><div class="art"><div><p class="cap">First-round scores</p><div class="zoom"><svg class="chart" width="100%" height="252" role="img" aria-labelledby="g6t g6d"><title id="g6t">First-round scores against projection</title><desc id="g6d">Each first-round game, the winner first. The bar is the team&#x27;s score on a scale to 160; the short mark across it is its starters&#x27; projection. Kickers Matter scored 104, projected 131.7. Prevent Defense scored 153, projected 143.5. The Commissioner&#x27;s Nephew scored 132, projected 135.1. Two-Minute Drill scored 159, projected 134.3.</desc><text x="0" y="20" class="ch">No. 3 against No. 6</text><g data-team="Prevent Defense" data-value="153"><title>Prevent Defense: 153, projected 143.5</title><text x="0" y="44" class="cl">Prevent Defense (won)</text><text x="100%" y="44" class="cv" text-anchor="end">153</text><rect x="0" y="52" width="100%" height="12" rx="4" class="track"/><rect x="0" y="52" width="95.62%" height="12" rx="4" class="bar"/><line x1="89.69%" x2="89.69%" y1="49" y2="67" class="tick"/></g><g data-team="Kickers Matter" data-value="104"><title>Kickers Matter: 104, projected 131.7</title><text x="0" y="92" class="cl">Kickers Matter</text><text x="100%" y="92" class="cv" text-anchor="end">104</text><rect x="0" y="100" width="100%" height="12" rx="4" class="track"/><rect x="0" y="100" width="65.00%" height="12" rx="4" class="bar"/><line x1="82.31%" x2="82.31%" y1="97" y2="115" class="tick"/></g><text x="0" y="144" class="ch">No. 4 against No. 5</text><g data-team="Two-Minute Drill" data-value="159"><title>Two-Minute Drill: 159, projected 134.3</title><text x="0" y="168" class="cl">Two-Minute Drill (won)</text><text x="100%" y="168" class="cv" text-anchor="end">159</text><rect x="0" y="176" width="100%" height="12" rx="4" class="track"/><rect x="0" y="176" width="99.38%" height="12" rx="4" class="bar"/><line x1="83.94%" x2="83.94%" y1="173" y2="191" class="tick"/></g><g data-team="The Commissioner&#x27;s Nephew" data-value="132"><title>The Commissioner&#x27;s Nephew: 132, projected 135.1</title><text x="0" y="216" class="cl">The Commissioner&#x27;s Nephew</text><text x="100%" y="216" class="cv" text-anchor="end">132</text><rect x="0" y="224" width="100%" height="12" rx="4" class="track"/><rect x="0" y="224" width="82.50%" height="12" rx="4" class="bar"/><line x1="84.44%" x2="84.44%" y1="221" y2="239" class="tick"/></g></svg></div></div></div></body></html>
+<h1>Nate and Ramon Reach the Semifinals</h1></div><div class="art"><svg class="chart cardchart" width="520" height="504" viewBox="0 0 520 504" role="img" aria-hidden="true"><text x="0" y="44" class="cl">Nate, won</text><text x="520" y="44" class="cv" text-anchor="end">153</text><rect x="0" y="60" width="520" height="28" rx="6" class="track"/><rect x="0" y="60" width="497.2" height="28" rx="6" class="bar"/><line x1="466.4" x2="466.4" y1="52" y2="96" class="tickh"/><line x1="466.4" x2="466.4" y1="54" y2="94" class="tick"/><text x="0" y="148" class="cl">Tomás</text><text x="520" y="148" class="cv" text-anchor="end">104</text><rect x="0" y="164" width="520" height="28" rx="6" class="track"/><rect x="0" y="164" width="338.0" height="28" rx="6" class="bar"/><line x1="428.0" x2="428.0" y1="156" y2="200" class="tickh"/><line x1="428.0" x2="428.0" y1="158" y2="198" class="tick"/><text x="0" y="276" class="cl">Ramon, won</text><text x="520" y="276" class="cv" text-anchor="end">159</text><rect x="0" y="292" width="520" height="28" rx="6" class="track"/><rect x="0" y="292" width="516.8" height="28" rx="6" class="bar"/><line x1="436.5" x2="436.5" y1="284" y2="328" class="tickh"/><line x1="436.5" x2="436.5" y1="286" y2="326" class="tick"/><text x="0" y="380" class="cl">Colby</text><text x="520" y="380" class="cv" text-anchor="end">132</text><rect x="0" y="396" width="520" height="28" rx="6" class="track"/><rect x="0" y="396" width="429.0" height="28" rx="6" class="bar"/><line x1="439.1" x2="439.1" y1="388" y2="432" class="tickh"/><line x1="439.1" x2="439.1" y1="390" y2="430" class="tick"/><text x="0" y="492" class="cm">Red mark: projected</text></svg></div></body></html>

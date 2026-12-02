@@ -80,7 +80,7 @@
     "slot": "RB"
    },
    {
-    "name": "Barry Lyons",
+    "name": "Barry Tolliver",
     "pos": "RB",
     "slot": "RB"
    },
@@ -192,7 +192,7 @@
     "slot": null
    },
    {
-    "name": "Glenn Healy",
+    "name": "Glenn Brockway",
     "pos": "RB",
     "slot": null
    },
@@ -316,7 +316,7 @@
     "slot": "DEF"
    },
    {
-    "name": "Ralph Kimball",
+    "name": "Ralph Ashdown",
     "pos": "TE",
     "slot": "TE"
    },
@@ -388,12 +388,12 @@
     "slot": "DEF"
    },
    {
-    "name": "Phil Hartley",
+    "name": "Phil Corwin",
     "pos": "TE",
     "slot": "TE"
    },
    {
-    "name": "Jordan Mooney",
+    "name": "Jordan Pettibone",
     "pos": "RB",
     "slot": "FLEX"
    },
@@ -445,7 +445,7 @@
     "slot": "RB"
    },
    {
-    "name": "Mark Hagen",
+    "name": "Mark Wexley",
     "pos": "WR",
     "slot": "WR"
    },
@@ -470,7 +470,7 @@
     "slot": "FLEX"
    },
    {
-    "name": "Simon Crane",
+    "name": "Simon Ferrand",
     "pos": "K",
     "slot": "K"
    },
@@ -748,7 +748,7 @@
     "slot": "DEF"
    },
    {
-    "name": "Terry Molloy",
+    "name": "Terry Ballantyne",
     "pos": "TE",
     "slot": "TE"
    },
@@ -855,7 +855,7 @@
     "slot": null
    },
    {
-    "name": "Roy Kerr",
+    "name": "Roy Fennimore",
     "pos": "TE",
     "slot": null
    }
@@ -902,7 +902,7 @@
     "slot": "FLEX"
    },
    {
-    "name": "Ryan Yates",
+    "name": "Ryan Gatwood",
     "pos": "K",
     "slot": "K"
    },
@@ -1398,7 +1398,7 @@
       "proj": 10.8
      },
      {
-      "name": "Phil Hartley",
+      "name": "Phil Corwin",
       "pos": "TE",
       "slot": "TE",
       "pts": 12,
@@ -1406,7 +1406,7 @@
       "proj": 6.0
      },
      {
-      "name": "Jordan Mooney",
+      "name": "Jordan Pettibone",
       "pos": "RB",
       "slot": "FLEX",
       "pts": 10,
@@ -1669,7 +1669,7 @@
       "proj": 14.2
      },
      {
-      "name": "Glenn Healy",
+      "name": "Glenn Brockway",
       "pos": "RB",
       "slot": null,
       "pts": 17,
@@ -1767,7 +1767,7 @@
       "proj": 12.9
      },
      {
-      "name": "Ryan Yates",
+      "name": "Ryan Gatwood",
       "pos": "K",
       "slot": "K",
       "pts": 7,
@@ -1876,7 +1876,7 @@
       "proj": 12.1
      },
      {
-      "name": "Terry Molloy",
+      "name": "Terry Ballantyne",
       "pos": "TE",
       "slot": "TE",
       "pts": 5,
@@ -1966,7 +1966,7 @@
       "proj": 12.9
      },
      {
-      "name": "Mark Hagen",
+      "name": "Mark Wexley",
       "pos": "WR",
       "slot": "WR",
       "pts": 14,
@@ -2006,7 +2006,7 @@
       "proj": 19.3
      },
      {
-      "name": "Simon Crane",
+      "name": "Simon Ferrand",
       "pos": "K",
       "slot": "K",
       "pts": 5,
@@ -2083,7 +2083,7 @@
       "proj": 13.4
      },
      {
-      "name": "Barry Lyons",
+      "name": "Barry Tolliver",
       "pos": "RB",
       "slot": "RB",
       "pts": 24,
@@ -2229,7 +2229,7 @@
       "proj": 14.9
      },
      {
-      "name": "Ralph Kimball",
+      "name": "Ralph Ashdown",
       "pos": "TE",
       "slot": "TE",
       "pts": 0,
@@ -2410,7 +2410,7 @@
       "proj": 13.1
      },
      {
-      "name": "Roy Kerr",
+      "name": "Roy Fennimore",
       "pos": "TE",
       "slot": null,
       "pts": 7,
@@ -2832,7 +2832,7 @@
       "proj": 12.3
      },
      {
-      "name": "Phil Hartley",
+      "name": "Phil Corwin",
       "pos": "TE",
       "slot": "TE",
       "pts": 12,
@@ -2840,7 +2840,7 @@
       "proj": 6.5
      },
      {
-      "name": "Jordan Mooney",
+      "name": "Jordan Pettibone",
       "pos": "RB",
       "slot": "FLEX",
       "pts": 22,
@@ -2962,7 +2962,7 @@
       "proj": 9.6
      },
      {
-      "name": "Ryan Yates",
+      "name": "Ryan Gatwood",
       "pos": "K",
       "slot": "K",
       "pts": 6,
@@ -3161,7 +3161,7 @@
       "proj": 12.5
      },
      {
-      "name": "Mark Hagen",
+      "name": "Mark Wexley",
       "pos": "WR",
       "slot": "WR",
       "pts": 18,
@@ -3201,7 +3201,7 @@
       "proj": 15.9
      },
      {
-      "name": "Simon Crane",
+      "name": "Simon Ferrand",
       "pos": "K",
       "slot": "K",
       "pts": 5,
@@ -3342,7 +3342,7 @@
       "proj": 16.0
      },
      {
-      "name": "Glenn Healy",
+      "name": "Glenn Brockway",
       "pos": "RB",
       "slot": null,
       "pts": 10,
@@ -3424,7 +3424,7 @@
       "proj": 14.9
      },
      {
-      "name": "Ralph Kimball",
+      "name": "Ralph Ashdown",
       "pos": "TE",
       "slot": "TE",
       "pts": 9,
@@ -3549,7 +3549,7 @@
       "proj": 12.4
      },
      {
-      "name": "Terry Molloy",
+      "name": "Terry Ballantyne",
       "pos": "TE",
       "slot": "TE",
       "pts": 2,
@@ -3756,7 +3756,7 @@
       "proj": 14.4
      },
      {
-      "name": "Barry Lyons",
+      "name": "Barry Tolliver",
       "pos": "RB",
       "slot": "RB",
       "pts": 12,
@@ -4083,7 +4083,7 @@
       "proj": 12.1
      },
      {
-      "name": "Roy Kerr",
+      "name": "Roy Fennimore",
       "pos": "TE",
       "slot": null,
       "pts": 8,
@@ -4266,7 +4266,7 @@
       "proj": 12.7
      },
      {
-      "name": "Phil Hartley",
+      "name": "Phil Corwin",
       "pos": "TE",
       "slot": "TE",
       "pts": 0,
@@ -4274,7 +4274,7 @@
       "proj": 7.6
      },
      {
-      "name": "Jordan Mooney",
+      "name": "Jordan Pettibone",
       "pos": "RB",
       "slot": "FLEX",
       "pts": 27,
@@ -4356,7 +4356,7 @@
       "proj": 14.5
      },
      {
-      "name": "Mark Hagen",
+      "name": "Mark Wexley",
       "pos": "WR",
       "slot": "WR",
       "pts": 15,
@@ -4396,7 +4396,7 @@
       "proj": 18.4
      },
      {
-      "name": "Simon Crane",
+      "name": "Simon Ferrand",
       "pos": "K",
       "slot": "K",
       "pts": 9,
@@ -4521,7 +4521,7 @@
       "proj": 10.4
      },
      {
-      "name": "Ryan Yates",
+      "name": "Ryan Gatwood",
       "pos": "K",
       "slot": "K",
       "pts": 8,
@@ -4619,7 +4619,7 @@
       "proj": 14.2
      },
      {
-      "name": "Ralph Kimball",
+      "name": "Ralph Ashdown",
       "pos": "TE",
       "slot": "TE",
       "pts": 5,
@@ -5015,7 +5015,7 @@
       "proj": 16.2
      },
      {
-      "name": "Glenn Healy",
+      "name": "Glenn Brockway",
       "pos": "RB",
       "slot": null,
       "pts": 10,
@@ -5222,7 +5222,7 @@
       "proj": 11.7
      },
      {
-      "name": "Terry Molloy",
+      "name": "Terry Ballantyne",
       "pos": "TE",
       "slot": "TE",
       "pts": 11,
@@ -5429,7 +5429,7 @@
       "proj": 13.5
      },
      {
-      "name": "Barry Lyons",
+      "name": "Barry Tolliver",
       "pos": "RB",
       "slot": "RB",
       "pts": 11,
@@ -5631,7 +5631,7 @@
       "proj": 13.1
      },
      {
-      "name": "Roy Kerr",
+      "name": "Roy Fennimore",
       "pos": "TE",
       "slot": null,
       "pts": 10,
@@ -5700,7 +5700,7 @@
       "proj": 13.1
      },
      {
-      "name": "Phil Hartley",
+      "name": "Phil Corwin",
       "pos": "TE",
       "slot": "TE",
       "pts": 9,
@@ -5708,7 +5708,7 @@
       "proj": 7.5
      },
      {
-      "name": "Jordan Mooney",
+      "name": "Jordan Pettibone",
       "pos": "RB",
       "slot": "FLEX",
       "pts": 9,
@@ -5814,7 +5814,7 @@
       "proj": 12.3
      },
      {
-      "name": "Ralph Kimball",
+      "name": "Ralph Ashdown",
       "pos": "TE",
       "slot": "TE",
       "pts": 9,
@@ -5915,7 +5915,7 @@
       "proj": 13.5
      },
      {
-      "name": "Mark Hagen",
+      "name": "Mark Wexley",
       "pos": "WR",
       "slot": "WR",
       "pts": 14,
@@ -5955,7 +5955,7 @@
       "proj": 19.7
      },
      {
-      "name": "Simon Crane",
+      "name": "Simon Ferrand",
       "pos": "K",
       "slot": "K",
       "pts": 13,
@@ -6194,7 +6194,7 @@
       "proj": 10.4
      },
      {
-      "name": "Ryan Yates",
+      "name": "Ryan Gatwood",
       "pos": "K",
       "slot": "K",
       "pts": 14,
@@ -6688,7 +6688,7 @@
       "proj": 16.5
      },
      {
-      "name": "Glenn Healy",
+      "name": "Glenn Brockway",
       "pos": "RB",
       "slot": null,
       "pts": 10,
@@ -6826,7 +6826,7 @@
       "proj": 12.7
      },
      {
-      "name": "Roy Kerr",
+      "name": "Roy Fennimore",
       "pos": "TE",
       "slot": null,
       "pts": 7,
@@ -6895,7 +6895,7 @@
       "proj": 14.0
      },
      {
-      "name": "Terry Molloy",
+      "name": "Terry Ballantyne",
       "pos": "TE",
       "slot": "TE",
       "pts": 10,
@@ -6977,7 +6977,7 @@
       "proj": 12.3
      },
      {
-      "name": "Barry Lyons",
+      "name": "Barry Tolliver",
       "pos": "RB",
       "slot": "RB",
       "pts": 25,
@@ -7134,7 +7134,7 @@
       "proj": 12.7
      },
      {
-      "name": "Phil Hartley",
+      "name": "Phil Corwin",
       "pos": "TE",
       "slot": "TE",
       "pts": 9,
@@ -7142,7 +7142,7 @@
       "proj": 6.3
      },
      {
-      "name": "Jordan Mooney",
+      "name": "Jordan Pettibone",
       "pos": "RB",
       "slot": "FLEX",
       "pts": 5,
@@ -7373,7 +7373,7 @@
       "proj": 12.5
      },
      {
-      "name": "Ralph Kimball",
+      "name": "Ralph Ashdown",
       "pos": "TE",
       "slot": "TE",
       "pts": 8,
@@ -7588,7 +7588,7 @@
       "proj": 12.4
      },
      {
-      "name": "Mark Hagen",
+      "name": "Mark Wexley",
       "pos": "WR",
       "slot": "WR",
       "pts": 13,
@@ -7628,7 +7628,7 @@
       "proj": 15.6
      },
      {
-      "name": "Simon Crane",
+      "name": "Simon Ferrand",
       "pos": "K",
       "slot": "K",
       "pts": 4,
@@ -7867,7 +7867,7 @@
       "proj": 12.1
      },
      {
-      "name": "Ryan Yates",
+      "name": "Ryan Gatwood",
       "pos": "K",
       "slot": "K",
       "pts": 10,
@@ -8021,7 +8021,7 @@
       "proj": 15.1
      },
      {
-      "name": "Roy Kerr",
+      "name": "Roy Fennimore",
       "pos": "TE",
       "slot": null,
       "pts": 11,
@@ -8172,7 +8172,7 @@
       "proj": 13.0
      },
      {
-      "name": "Barry Lyons",
+      "name": "Barry Tolliver",
       "pos": "RB",
       "slot": "RB",
       "pts": 8,
@@ -8361,7 +8361,7 @@
       "proj": 19.0
      },
      {
-      "name": "Glenn Healy",
+      "name": "Glenn Brockway",
       "pos": "RB",
       "slot": null,
       "pts": 8,
@@ -8443,7 +8443,7 @@
       "proj": 12.4
      },
      {
-      "name": "Terry Molloy",
+      "name": "Terry Ballantyne",
       "pos": "TE",
       "slot": "TE",
       "pts": 1,
@@ -8568,7 +8568,7 @@
       "proj": 13.4
      },
      {
-      "name": "Phil Hartley",
+      "name": "Phil Corwin",
       "pos": "TE",
       "slot": "TE",
       "pts": 8,
@@ -8576,7 +8576,7 @@
       "proj": 7.2
      },
      {
-      "name": "Jordan Mooney",
+      "name": "Jordan Pettibone",
       "pos": "RB",
       "slot": "FLEX",
       "pts": 20,
@@ -9046,7 +9046,7 @@
       "proj": 13.7
      },
      {
-      "name": "Ralph Kimball",
+      "name": "Ralph Ashdown",
       "pos": "TE",
       "slot": "TE",
       "pts": 5,
@@ -9216,7 +9216,7 @@
       "proj": 13.3
      },
      {
-      "name": "Roy Kerr",
+      "name": "Roy Fennimore",
       "pos": "TE",
       "slot": null,
       "pts": 9,
@@ -9261,7 +9261,7 @@
       "proj": 11.7
      },
      {
-      "name": "Mark Hagen",
+      "name": "Mark Wexley",
       "pos": "WR",
       "slot": "WR",
       "pts": 4,
@@ -9301,7 +9301,7 @@
       "proj": 19.0
      },
      {
-      "name": "Simon Crane",
+      "name": "Simon Ferrand",
       "pos": "K",
       "slot": "K",
       "pts": 10,
@@ -9367,7 +9367,7 @@
       "proj": 13.1
      },
      {
-      "name": "Barry Lyons",
+      "name": "Barry Tolliver",
       "pos": "RB",
       "slot": "RB",
       "pts": 10,
@@ -9540,7 +9540,7 @@
       "proj": 10.1
      },
      {
-      "name": "Ryan Yates",
+      "name": "Ryan Gatwood",
       "pos": "K",
       "slot": "K",
       "pts": 7,
@@ -9638,7 +9638,7 @@
       "proj": 14.5
      },
      {
-      "name": "Terry Molloy",
+      "name": "Terry Ballantyne",
       "pos": "TE",
       "slot": "TE",
       "pts": 5,
@@ -9909,7 +9909,7 @@
       "proj": 19.1
      },
      {
-      "name": "Glenn Healy",
+      "name": "Glenn Brockway",
       "pos": "RB",
       "slot": null,
       "pts": 14,
@@ -10002,7 +10002,7 @@
       "proj": 13.4
      },
      {
-      "name": "Phil Hartley",
+      "name": "Phil Corwin",
       "pos": "TE",
       "slot": "TE",
       "pts": 14,
@@ -10010,7 +10010,7 @@
       "proj": 7.5
      },
      {
-      "name": "Jordan Mooney",
+      "name": "Jordan Pettibone",
       "pos": "RB",
       "slot": "FLEX",
       "pts": 8,
@@ -10411,7 +10411,7 @@
       "proj": 13.8
      },
      {
-      "name": "Roy Kerr",
+      "name": "Roy Fennimore",
       "pos": "TE",
       "slot": null,
       "pts": 4,
@@ -10562,7 +10562,7 @@
       "proj": 12.8
      },
      {
-      "name": "Barry Lyons",
+      "name": "Barry Tolliver",
       "pos": "RB",
       "slot": "RB",
       "pts": 14,
@@ -10719,7 +10719,7 @@
       "proj": 13.0
      },
      {
-      "name": "Ralph Kimball",
+      "name": "Ralph Ashdown",
       "pos": "TE",
       "slot": "TE",
       "pts": 7,
@@ -10833,7 +10833,7 @@
       "proj": 12.1
      },
      {
-      "name": "Terry Molloy",
+      "name": "Terry Ballantyne",
       "pos": "TE",
       "slot": "TE",
       "pts": 12,
@@ -10934,7 +10934,7 @@
       "proj": 15.2
      },
      {
-      "name": "Mark Hagen",
+      "name": "Mark Wexley",
       "pos": "WR",
       "slot": "WR",
       "pts": 0,
@@ -10974,7 +10974,7 @@
       "proj": 17.6
      },
      {
-      "name": "Simon Crane",
+      "name": "Simon Ferrand",
       "pos": "K",
       "slot": "K",
       "pts": 9,
@@ -11104,7 +11104,7 @@
       "proj": 16.4
      },
      {
-      "name": "Glenn Healy",
+      "name": "Glenn Brockway",
       "pos": "RB",
       "slot": null,
       "pts": 11,
@@ -11213,7 +11213,7 @@
       "proj": 12.9
      },
      {
-      "name": "Ryan Yates",
+      "name": "Ryan Gatwood",
       "pos": "K",
       "slot": "K",
       "pts": 9,
@@ -11436,7 +11436,7 @@
       "proj": 13.3
      },
      {
-      "name": "Phil Hartley",
+      "name": "Phil Corwin",
       "pos": "TE",
       "slot": "TE",
       "pts": 9,
@@ -11444,7 +11444,7 @@
       "proj": 6.3
      },
      {
-      "name": "Jordan Mooney",
+      "name": "Jordan Pettibone",
       "pos": "RB",
       "slot": "FLEX",
       "pts": 16,
@@ -11606,7 +11606,7 @@
       "proj": 14.4
      },
      {
-      "name": "Roy Kerr",
+      "name": "Roy Fennimore",
       "pos": "TE",
       "slot": null,
       "pts": 4,
@@ -11757,7 +11757,7 @@
       "proj": 11.7
      },
      {
-      "name": "Barry Lyons",
+      "name": "Barry Tolliver",
       "pos": "RB",
       "slot": "RB",
       "pts": 30,
@@ -12028,7 +12028,7 @@
       "proj": 12.2
      },
      {
-      "name": "Terry Molloy",
+      "name": "Terry Ballantyne",
       "pos": "TE",
       "slot": "TE",
       "pts": 1,
@@ -12299,7 +12299,7 @@
       "proj": 16.5
      },
      {
-      "name": "Glenn Healy",
+      "name": "Glenn Brockway",
       "pos": "RB",
       "slot": null,
       "pts": 11,
@@ -12392,7 +12392,7 @@
       "proj": 14.7
      },
      {
-      "name": "Ralph Kimball",
+      "name": "Ralph Ashdown",
       "pos": "TE",
       "slot": "TE",
       "pts": 10,
@@ -12607,7 +12607,7 @@
       "proj": 15.6
      },
      {
-      "name": "Mark Hagen",
+      "name": "Mark Wexley",
       "pos": "WR",
       "slot": "WR",
       "pts": 25,
@@ -12647,7 +12647,7 @@
       "proj": 18.2
      },
      {
-      "name": "Simon Crane",
+      "name": "Simon Ferrand",
       "pos": "K",
       "slot": "K",
       "pts": 8,
@@ -12761,7 +12761,7 @@
       "proj": 10.5
      },
      {
-      "name": "Ryan Yates",
+      "name": "Ryan Gatwood",
       "pos": "K",
       "slot": "K",
       "pts": 12,
@@ -12870,7 +12870,7 @@
       "proj": 11.2
      },
      {
-      "name": "Phil Hartley",
+      "name": "Phil Corwin",
       "pos": "TE",
       "slot": "TE",
       "pts": 4,
@@ -12878,7 +12878,7 @@
       "proj": 7.7
      },
      {
-      "name": "Jordan Mooney",
+      "name": "Jordan Pettibone",
       "pos": "RB",
       "slot": "FLEX",
       "pts": 14,
@@ -12952,7 +12952,7 @@
       "proj": 13.0
      },
      {
-      "name": "Barry Lyons",
+      "name": "Barry Tolliver",
       "pos": "RB",
       "slot": "RB",
       "pts": 14,
@@ -13165,7 +13165,7 @@
       "proj": 15.2
      },
      {
-      "name": "Roy Kerr",
+      "name": "Roy Fennimore",
       "pos": "TE",
       "slot": null,
       "pts": 11,
@@ -13223,7 +13223,7 @@
       "proj": 11.6
      },
      {
-      "name": "Terry Molloy",
+      "name": "Terry Ballantyne",
       "pos": "TE",
       "slot": "TE",
       "pts": 11,
@@ -13494,7 +13494,7 @@
       "proj": 15.5
      },
      {
-      "name": "Glenn Healy",
+      "name": "Glenn Brockway",
       "pos": "RB",
       "slot": null,
       "pts": 0,
@@ -13956,7 +13956,7 @@
       "proj": 10.4
      },
      {
-      "name": "Ryan Yates",
+      "name": "Ryan Gatwood",
       "pos": "K",
       "slot": "K",
       "pts": 4,
@@ -14065,7 +14065,7 @@
       "proj": 12.5
      },
      {
-      "name": "Ralph Kimball",
+      "name": "Ralph Ashdown",
       "pos": "TE",
       "slot": "TE",
       "pts": 4,
@@ -14155,7 +14155,7 @@
       "proj": 13.6
      },
      {
-      "name": "Mark Hagen",
+      "name": "Mark Wexley",
       "pos": "WR",
       "slot": "WR",
       "pts": 18,
@@ -14195,7 +14195,7 @@
       "proj": 16.4
      },
      {
-      "name": "Simon Crane",
+      "name": "Simon Ferrand",
       "pos": "K",
       "slot": "K",
       "pts": 11,
@@ -14304,7 +14304,7 @@
       "proj": 14.1
      },
      {
-      "name": "Phil Hartley",
+      "name": "Phil Corwin",
       "pos": "TE",
       "slot": "TE",
       "pts": 5,
@@ -14312,7 +14312,7 @@
       "proj": 7.1
      },
      {
-      "name": "Jordan Mooney",
+      "name": "Jordan Pettibone",
       "pos": "RB",
       "slot": "FLEX",
       "pts": 10,
@@ -14418,7 +14418,7 @@
       "proj": 13.6
      },
      {
-      "name": "Terry Molloy",
+      "name": "Terry Ballantyne",
       "pos": "TE",
       "slot": "TE",
       "pts": 2,
@@ -14511,7 +14511,7 @@
       "proj": 14.4
      },
      {
-      "name": "Barry Lyons",
+      "name": "Barry Tolliver",
       "pos": "RB",
       "slot": "RB",
       "pts": 16,
@@ -14689,7 +14689,7 @@
       "proj": 15.2
      },
      {
-      "name": "Glenn Healy",
+      "name": "Glenn Brockway",
       "pos": "RB",
       "slot": null,
       "pts": 8,
@@ -14838,7 +14838,7 @@
       "proj": 14.5
      },
      {
-      "name": "Roy Kerr",
+      "name": "Roy Fennimore",
       "pos": "TE",
       "slot": null,
       "pts": 10,
@@ -15151,7 +15151,7 @@
       "proj": 12.3
      },
      {
-      "name": "Ryan Yates",
+      "name": "Ryan Gatwood",
       "pos": "K",
       "slot": "K",
       "pts": 11,
@@ -15350,7 +15350,7 @@
       "proj": 15.3
      },
      {
-      "name": "Mark Hagen",
+      "name": "Mark Wexley",
       "pos": "WR",
       "slot": "WR",
       "pts": 19,
@@ -15390,7 +15390,7 @@
       "proj": 16.5
      },
      {
-      "name": "Simon Crane",
+      "name": "Simon Ferrand",
       "pos": "K",
       "slot": "K",
       "pts": 10,
@@ -15613,7 +15613,7 @@
       "proj": 14.5
      },
      {
-      "name": "Ralph Kimball",
+      "name": "Ralph Ashdown",
       "pos": "TE",
       "slot": "TE",
       "pts": 12,
@@ -15738,7 +15738,7 @@
       "proj": 13.2
      },
      {
-      "name": "Phil Hartley",
+      "name": "Phil Corwin",
       "pos": "TE",
       "slot": "TE",
       "pts": 8,
@@ -15746,7 +15746,7 @@
       "proj": 6.6
      },
      {
-      "name": "Jordan Mooney",
+      "name": "Jordan Pettibone",
       "pos": "RB",
       "slot": "FLEX",
       "pts": 14,
@@ -15884,7 +15884,7 @@
       "proj": 17.6
      },
      {
-      "name": "Glenn Healy",
+      "name": "Glenn Brockway",
       "pos": "RB",
       "slot": null,
       "pts": 7,
@@ -15977,7 +15977,7 @@
       "proj": 12.6
      },
      {
-      "name": "Terry Molloy",
+      "name": "Terry Ballantyne",
       "pos": "TE",
       "slot": "TE",
       "pts": 8,
@@ -16184,7 +16184,7 @@
       "proj": 11.8
      },
      {
-      "name": "Barry Lyons",
+      "name": "Barry Tolliver",
       "pos": "RB",
       "slot": "RB",
       "pts": 13,
@@ -16346,7 +16346,7 @@
       "proj": 10.9
      },
      {
-      "name": "Ryan Yates",
+      "name": "Ryan Gatwood",
       "pos": "K",
       "slot": "K",
       "pts": 12,
@@ -16511,7 +16511,7 @@
       "proj": 13.0
      },
      {
-      "name": "Roy Kerr",
+      "name": "Roy Fennimore",
       "pos": "TE",
       "slot": null,
       "pts": 11,
@@ -16545,7 +16545,7 @@
       "proj": 14.0
      },
      {
-      "name": "Mark Hagen",
+      "name": "Mark Wexley",
       "pos": "WR",
       "slot": "WR",
       "pts": 11,
@@ -16585,7 +16585,7 @@
       "proj": 19.5
      },
      {
-      "name": "Simon Crane",
+      "name": "Simon Ferrand",
       "pos": "K",
       "slot": "K",
       "pts": 14,
@@ -16808,7 +16808,7 @@
       "proj": 12.3
      },
      {
-      "name": "Ralph Kimball",
+      "name": "Ralph Ashdown",
       "pos": "TE",
       "slot": "TE",
       "pts": 11,
@@ -17172,7 +17172,7 @@
       "proj": 12.5
      },
      {
-      "name": "Phil Hartley",
+      "name": "Phil Corwin",
       "pos": "TE",
       "slot": "TE",
       "pts": 10,
@@ -17180,7 +17180,7 @@
       "proj": 6.3
      },
      {
-      "name": "Jordan Mooney",
+      "name": "Jordan Pettibone",
       "pos": "RB",
       "slot": "FLEX",
       "pts": 17,
@@ -17286,7 +17286,7 @@
       "proj": 12.9
      },
      {
-      "name": "Ralph Kimball",
+      "name": "Ralph Ashdown",
       "pos": "TE",
       "slot": "TE",
       "pts": 14,
@@ -17387,7 +17387,7 @@
       "proj": 12.7
      },
      {
-      "name": "Mark Hagen",
+      "name": "Mark Wexley",
       "pos": "WR",
       "slot": "WR",
       "pts": 13,
@@ -17427,7 +17427,7 @@
       "proj": 15.8
      },
      {
-      "name": "Simon Crane",
+      "name": "Simon Ferrand",
       "pos": "K",
       "slot": "K",
       "pts": 11,
@@ -17666,7 +17666,7 @@
       "proj": 12.1
      },
      {
-      "name": "Ryan Yates",
+      "name": "Ryan Gatwood",
       "pos": "K",
       "slot": "K",
       "pts": 6,
@@ -18160,7 +18160,7 @@
       "proj": 17.8
      },
      {
-      "name": "Glenn Healy",
+      "name": "Glenn Brockway",
       "pos": "RB",
       "slot": null,
       "pts": 9,
@@ -18298,7 +18298,7 @@
       "proj": 13.6
      },
      {
-      "name": "Roy Kerr",
+      "name": "Roy Fennimore",
       "pos": "TE",
       "slot": null,
       "pts": 6,
@@ -18367,7 +18367,7 @@
       "proj": 12.3
      },
      {
-      "name": "Terry Molloy",
+      "name": "Terry Ballantyne",
       "pos": "TE",
       "slot": "TE",
       "pts": 0,
@@ -18449,7 +18449,7 @@
       "proj": 12.5
      },
      {
-      "name": "Barry Lyons",
+      "name": "Barry Tolliver",
       "pos": "RB",
       "slot": "RB",
       "pts": 19,
@@ -29098,7 +29098,7 @@
   ]
  },
  "simulated_playoffs": {
-  "note": "Simulated, for the sample first-round recap (Week 13 and Week 14) and the offer page's championship feature (Weeks 15 and 16). The other sample pages stop after Week 12.",
+  "note": "Simulated, for the sample first-round preview (Week 13 and the Week 14 projections), the first-round recap (Week 13 and Week 14) and the offer page's championship feature (Weeks 15 and 16). The other sample pages stop after Week 12.",
   "week13": [
    {
     "season": 2026,
@@ -29159,7 +29159,7 @@
        "proj": 11.4
       },
       {
-       "name": "Phil Hartley",
+       "name": "Phil Corwin",
        "pos": "TE",
        "slot": "TE",
        "pts": 12,
@@ -29167,7 +29167,7 @@
        "proj": 7.9
       },
       {
-       "name": "Jordan Mooney",
+       "name": "Jordan Pettibone",
        "pos": "RB",
        "slot": "FLEX",
        "pts": 16,
@@ -29305,7 +29305,7 @@
        "proj": 14.3
       },
       {
-       "name": "Glenn Healy",
+       "name": "Glenn Brockway",
        "pos": "RB",
        "slot": null,
        "pts": 8,
@@ -29398,7 +29398,7 @@
        "proj": 13.7
       },
       {
-       "name": "Terry Molloy",
+       "name": "Terry Ballantyne",
        "pos": "TE",
        "slot": "TE",
        "pts": 6,
@@ -29605,7 +29605,7 @@
        "proj": 13.8
       },
       {
-       "name": "Barry Lyons",
+       "name": "Barry Tolliver",
        "pos": "RB",
        "slot": "RB",
        "pts": 16,
@@ -29767,7 +29767,7 @@
        "proj": 10.1
       },
       {
-       "name": "Ryan Yates",
+       "name": "Ryan Gatwood",
        "pos": "K",
        "slot": "K",
        "pts": 5,
@@ -29932,7 +29932,7 @@
        "proj": 13.8
       },
       {
-       "name": "Roy Kerr",
+       "name": "Roy Fennimore",
        "pos": "TE",
        "slot": null,
        "pts": 13,
@@ -29966,7 +29966,7 @@
        "proj": 12.0
       },
       {
-       "name": "Mark Hagen",
+       "name": "Mark Wexley",
        "pos": "WR",
        "slot": "WR",
        "pts": 15,
@@ -30006,7 +30006,7 @@
        "proj": 16.6
       },
       {
-       "name": "Simon Crane",
+       "name": "Simon Ferrand",
        "pos": "K",
        "slot": "K",
        "pts": 13,
@@ -30229,7 +30229,7 @@
        "proj": 14.0
       },
       {
-       "name": "Ralph Kimball",
+       "name": "Ralph Ashdown",
        "pos": "TE",
        "slot": "TE",
        "pts": 2,
@@ -30693,7 +30693,7 @@
        "proj": 13.6
       },
       {
-       "name": "Mark Hagen",
+       "name": "Mark Wexley",
        "pos": "WR",
        "slot": "WR",
        "pts": 10,
@@ -30733,7 +30733,7 @@
        "proj": 19.2
       },
       {
-       "name": "Simon Crane",
+       "name": "Simon Ferrand",
        "pos": "K",
        "slot": "K",
        "pts": 2,
@@ -30898,7 +30898,7 @@
        "proj": 12.9
       },
       {
-       "name": "Roy Kerr",
+       "name": "Roy Fennimore",
        "pos": "TE",
        "slot": null,
        "pts": 5,
@@ -31171,7 +31171,7 @@
        "proj": 15.1
       },
       {
-       "name": "Mark Hagen",
+       "name": "Mark Wexley",
        "pos": "WR",
        "slot": "WR",
        "pts": 20,
@@ -31211,7 +31211,7 @@
        "proj": 16.4
       },
       {
-       "name": "Simon Crane",
+       "name": "Simon Ferrand",
        "pos": "K",
        "slot": "K",
        "pts": 8,
@@ -31535,7 +31535,7 @@
        "proj": 11.7
       },
       {
-       "name": "Mark Hagen",
+       "name": "Mark Wexley",
        "pos": "WR",
        "slot": "WR",
        "pts": 19,
@@ -31575,7 +31575,7 @@
        "proj": 15.6
       },
       {
-       "name": "Simon Crane",
+       "name": "Simon Ferrand",
        "pos": "K",
        "slot": "K",
        "pts": 6,
