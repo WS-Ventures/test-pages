@@ -36,3 +36,11 @@ td.n,th.n{text-align:right}
 .inline a{display:inline-block;min-height:44px;line-height:44px}
 footer{color:var(--muted);font-size:.95rem;padding:24px 0 40px;border-top:3px double var(--ink)}
 footer a{display:inline-block;min-height:44px;line-height:44px}
+.note{max-width:none}
+footer p{margin:0 0 8px}
+footer .links a{margin-right:16px}
+.note,.byline,footer{font-size:1rem}
+@media (max-width:480px){th,td{padding:8px 4px}}
+td.n{white-space:nowrap}
+td.r{text-align:right}
+.mast .line{max-width:none}
