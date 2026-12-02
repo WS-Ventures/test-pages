@@ -85,12 +85,12 @@
     "slot": "RB"
    },
    {
-    "name": "Tim Tuttle",
+    "name": "Tim Jensen",
     "pos": "WR",
     "slot": "WR"
    },
    {
-    "name": "Earl Jensen",
+    "name": "Earl Tuttle",
     "pos": "WR",
     "slot": "WR"
    },
@@ -135,14 +135,14 @@
     "slot": null
    },
    {
-    "name": "Drew Dennison",
+    "name": "Drew Hammond",
     "pos": "TE",
     "slot": null
    }
   ],
   [
    {
-    "name": "Jason Hammond",
+    "name": "Jason Dennison",
     "pos": "QB",
     "slot": "QB"
    },
@@ -197,12 +197,12 @@
     "slot": null
    },
    {
-    "name": "Brad Beckett",
+    "name": "Brad Mercer",
     "pos": "WR",
     "slot": null
    },
    {
-    "name": "Troy Mercer",
+    "name": "Troy Beckett",
     "pos": "WR",
     "slot": null
    },
@@ -264,12 +264,12 @@
     "slot": null
    },
    {
-    "name": "Pablo Pruitt",
+    "name": "Pablo Hale",
     "pos": "RB",
     "slot": null
    },
    {
-    "name": "Randy Hale",
+    "name": "Randy Pruitt",
     "pos": "WR",
     "slot": null
    },
@@ -286,12 +286,12 @@
   ],
   [
    {
-    "name": "Quinn Quinlan",
+    "name": "Quinn Dillard",
     "pos": "QB",
     "slot": "QB"
    },
    {
-    "name": "Chris Dillard",
+    "name": "Chris Quinlan",
     "pos": "RB",
     "slot": "RB"
    },
@@ -383,12 +383,12 @@
     "slot": "WR"
    },
    {
-    "name": "Dustin Daley",
+    "name": "Dustin Hartley",
     "pos": "WR",
     "slot": "WR"
    },
    {
-    "name": "Keith Hartley",
+    "name": "Keith Daley",
     "pos": "TE",
     "slot": "TE"
    },
@@ -542,12 +542,12 @@
     "slot": "FLEX"
    },
    {
-    "name": "Will Whalen",
+    "name": "Will Talley",
     "pos": "K",
     "slot": "K"
    },
    {
-    "name": "Hector Talley",
+    "name": "Hector Whalen",
     "pos": "QB",
     "slot": null
    },
@@ -619,22 +619,22 @@
     "slot": "K"
    },
    {
-    "name": "Seth Sadler",
+    "name": "Seth Lowell",
     "pos": "QB",
     "slot": null
    },
    {
-    "name": "Trent Lowell",
+    "name": "Trent Sadler",
     "pos": "RB",
     "slot": null
    },
    {
-    "name": "Malik Meade",
+    "name": "Malik Wickham",
     "pos": "WR",
     "slot": null
    },
    {
-    "name": "Edgar Wickham",
+    "name": "Edgar Meade",
     "pos": "WR",
     "slot": null
    },
@@ -651,12 +651,12 @@
     "slot": "QB"
    },
    {
-    "name": "Kyle Kendrick",
+    "name": "Kyle Aldridge",
     "pos": "RB",
     "slot": "RB"
    },
    {
-    "name": "Floyd Aldridge",
+    "name": "Floyd Kendrick",
     "pos": "RB",
     "slot": "RB"
    },
@@ -1385,14 +1385,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Dustin Daley",
+      "name": "Dustin Hartley",
       "pos": "WR",
       "slot": "WR",
       "pts": 15,
       "day": "Thursday"
      },
      {
-      "name": "Keith Hartley",
+      "name": "Keith Daley",
       "pos": "TE",
       "slot": "TE",
       "pts": 12,
@@ -1513,28 +1513,28 @@
       "day": "Sunday"
      },
      {
-      "name": "Seth Sadler",
+      "name": "Seth Lowell",
       "pos": "QB",
       "slot": null,
       "pts": 20,
       "day": "Monday"
      },
      {
-      "name": "Trent Lowell",
+      "name": "Trent Sadler",
       "pos": "RB",
       "slot": null,
       "pts": 3,
       "day": "Thursday"
      },
      {
-      "name": "Malik Meade",
+      "name": "Malik Wickham",
       "pos": "WR",
       "slot": null,
       "pts": 13,
       "day": "Sunday"
      },
      {
-      "name": "Edgar Wickham",
+      "name": "Edgar Meade",
       "pos": "WR",
       "slot": null,
       "pts": 14,
@@ -1561,7 +1561,7 @@
    "box": {
     "1": [
      {
-      "name": "Jason Hammond",
+      "name": "Jason Dennison",
       "pos": "QB",
       "slot": "QB",
       "pts": 25,
@@ -1638,14 +1638,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Brad Beckett",
+      "name": "Brad Mercer",
       "pos": "WR",
       "slot": null,
       "pts": 7,
       "day": "Sunday"
      },
      {
-      "name": "Troy Mercer",
+      "name": "Troy Beckett",
       "pos": "WR",
       "slot": null,
       "pts": 14,
@@ -2004,14 +2004,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Tim Tuttle",
+      "name": "Tim Jensen",
       "pos": "WR",
       "slot": "WR",
       "pts": 15,
       "day": "Sunday"
      },
      {
-      "name": "Earl Jensen",
+      "name": "Earl Tuttle",
       "pos": "WR",
       "slot": "WR",
       "pts": 4,
@@ -2074,7 +2074,7 @@
       "day": "Sunday"
      },
      {
-      "name": "Drew Dennison",
+      "name": "Drew Hammond",
       "pos": "TE",
       "slot": null,
       "pts": 6,
@@ -2083,14 +2083,14 @@
     ],
     "3": [
      {
-      "name": "Quinn Quinlan",
+      "name": "Quinn Dillard",
       "pos": "QB",
       "slot": "QB",
       "pts": 25,
       "day": "Sunday"
      },
      {
-      "name": "Chris Dillard",
+      "name": "Chris Quinlan",
       "pos": "RB",
       "slot": "RB",
       "pts": 19,
@@ -2350,14 +2350,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Will Whalen",
+      "name": "Will Talley",
       "pos": "K",
       "slot": "K",
       "pts": 8,
       "day": "Sunday"
      },
      {
-      "name": "Hector Talley",
+      "name": "Hector Whalen",
       "pos": "QB",
       "slot": null,
       "pts": 10,
@@ -2475,14 +2475,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Pablo Pruitt",
+      "name": "Pablo Hale",
       "pos": "RB",
       "slot": null,
       "pts": 6,
       "day": "Thursday"
      },
      {
-      "name": "Randy Hale",
+      "name": "Randy Pruitt",
       "pos": "WR",
       "slot": null,
       "pts": 8,
@@ -2512,14 +2512,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Kyle Kendrick",
+      "name": "Kyle Aldridge",
       "pos": "RB",
       "slot": "RB",
       "pts": 9,
       "day": "Sunday"
      },
      {
-      "name": "Floyd Aldridge",
+      "name": "Floyd Kendrick",
       "pos": "RB",
       "slot": "RB",
       "pts": 8,
@@ -2651,14 +2651,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Dustin Daley",
+      "name": "Dustin Hartley",
       "pos": "WR",
       "slot": "WR",
       "pts": 25,
       "day": "Sunday"
      },
      {
-      "name": "Keith Hartley",
+      "name": "Keith Daley",
       "pos": "TE",
       "slot": "TE",
       "pts": 12,
@@ -2890,28 +2890,28 @@
       "day": "Sunday"
      },
      {
-      "name": "Seth Sadler",
+      "name": "Seth Lowell",
       "pos": "QB",
       "slot": null,
       "pts": 18,
       "day": "Thursday"
      },
      {
-      "name": "Trent Lowell",
+      "name": "Trent Sadler",
       "pos": "RB",
       "slot": null,
       "pts": 15,
       "day": "Sunday"
      },
      {
-      "name": "Malik Meade",
+      "name": "Malik Wickham",
       "pos": "WR",
       "slot": null,
       "pts": 16,
       "day": "Sunday"
      },
      {
-      "name": "Edgar Wickham",
+      "name": "Edgar Meade",
       "pos": "WR",
       "slot": null,
       "pts": 16,
@@ -3038,7 +3038,7 @@
    "box": {
     "1": [
      {
-      "name": "Jason Hammond",
+      "name": "Jason Dennison",
       "pos": "QB",
       "slot": "QB",
       "pts": 17,
@@ -3115,14 +3115,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Brad Beckett",
+      "name": "Brad Mercer",
       "pos": "WR",
       "slot": null,
       "pts": 0,
       "day": "Sunday"
      },
      {
-      "name": "Troy Mercer",
+      "name": "Troy Beckett",
       "pos": "WR",
       "slot": null,
       "pts": 2,
@@ -3138,14 +3138,14 @@
     ],
     "3": [
      {
-      "name": "Quinn Quinlan",
+      "name": "Quinn Dillard",
       "pos": "QB",
       "slot": "QB",
       "pts": 18,
       "day": "Sunday"
      },
      {
-      "name": "Chris Dillard",
+      "name": "Chris Quinlan",
       "pos": "RB",
       "slot": "RB",
       "pts": 1,
@@ -3405,14 +3405,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Will Whalen",
+      "name": "Will Talley",
       "pos": "K",
       "slot": "K",
       "pts": 8,
       "day": "Monday"
      },
      {
-      "name": "Hector Talley",
+      "name": "Hector Whalen",
       "pos": "QB",
       "slot": null,
       "pts": 16,
@@ -3481,14 +3481,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Tim Tuttle",
+      "name": "Tim Jensen",
       "pos": "WR",
       "slot": "WR",
       "pts": 10,
       "day": "Monday"
      },
      {
-      "name": "Earl Jensen",
+      "name": "Earl Tuttle",
       "pos": "WR",
       "slot": "WR",
       "pts": 3,
@@ -3551,7 +3551,7 @@
       "day": "Thursday"
      },
      {
-      "name": "Drew Dennison",
+      "name": "Drew Hammond",
       "pos": "TE",
       "slot": null,
       "pts": 2,
@@ -3567,14 +3567,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Kyle Kendrick",
+      "name": "Kyle Aldridge",
       "pos": "RB",
       "slot": "RB",
       "pts": 23,
       "day": "Sunday"
      },
      {
-      "name": "Floyd Aldridge",
+      "name": "Floyd Kendrick",
       "pos": "RB",
       "slot": "RB",
       "pts": 16,
@@ -3841,14 +3841,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Pablo Pruitt",
+      "name": "Pablo Hale",
       "pos": "RB",
       "slot": null,
       "pts": 25,
       "day": "Sunday"
      },
      {
-      "name": "Randy Hale",
+      "name": "Randy Pruitt",
       "pos": "WR",
       "slot": null,
       "pts": 18,
@@ -3917,14 +3917,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Dustin Daley",
+      "name": "Dustin Hartley",
       "pos": "WR",
       "slot": "WR",
       "pts": 11,
       "day": "Sunday"
      },
      {
-      "name": "Keith Hartley",
+      "name": "Keith Daley",
       "pos": "TE",
       "slot": "TE",
       "pts": 0,
@@ -4193,14 +4193,14 @@
     ],
     "3": [
      {
-      "name": "Quinn Quinlan",
+      "name": "Quinn Dillard",
       "pos": "QB",
       "slot": "QB",
       "pts": 28,
       "day": "Thursday"
      },
      {
-      "name": "Chris Dillard",
+      "name": "Chris Quinlan",
       "pos": "RB",
       "slot": "RB",
       "pts": 14,
@@ -4367,28 +4367,28 @@
       "day": "Sunday"
      },
      {
-      "name": "Seth Sadler",
+      "name": "Seth Lowell",
       "pos": "QB",
       "slot": null,
       "pts": 19,
       "day": "Sunday"
      },
      {
-      "name": "Trent Lowell",
+      "name": "Trent Sadler",
       "pos": "RB",
       "slot": null,
       "pts": 5,
       "day": "Monday"
      },
      {
-      "name": "Malik Meade",
+      "name": "Malik Wickham",
       "pos": "WR",
       "slot": null,
       "pts": 8,
       "day": "Sunday"
      },
      {
-      "name": "Edgar Wickham",
+      "name": "Edgar Meade",
       "pos": "WR",
       "slot": null,
       "pts": 17,
@@ -4460,14 +4460,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Will Whalen",
+      "name": "Will Talley",
       "pos": "K",
       "slot": "K",
       "pts": 13,
       "day": "Sunday"
      },
      {
-      "name": "Hector Talley",
+      "name": "Hector Whalen",
       "pos": "QB",
       "slot": null,
       "pts": 14,
@@ -4515,7 +4515,7 @@
    "box": {
     "1": [
      {
-      "name": "Jason Hammond",
+      "name": "Jason Dennison",
       "pos": "QB",
       "slot": "QB",
       "pts": 24,
@@ -4592,14 +4592,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Brad Beckett",
+      "name": "Brad Mercer",
       "pos": "WR",
       "slot": null,
       "pts": 10,
       "day": "Sunday"
      },
      {
-      "name": "Troy Mercer",
+      "name": "Troy Beckett",
       "pos": "WR",
       "slot": null,
       "pts": 15,
@@ -4622,14 +4622,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Kyle Kendrick",
+      "name": "Kyle Aldridge",
       "pos": "RB",
       "slot": "RB",
       "pts": 15,
       "day": "Sunday"
      },
      {
-      "name": "Floyd Aldridge",
+      "name": "Floyd Kendrick",
       "pos": "RB",
       "slot": "RB",
       "pts": 15,
@@ -4896,14 +4896,14 @@
       "day": "Monday"
      },
      {
-      "name": "Pablo Pruitt",
+      "name": "Pablo Hale",
       "pos": "RB",
       "slot": null,
       "pts": 11,
       "day": "Sunday"
      },
      {
-      "name": "Randy Hale",
+      "name": "Randy Pruitt",
       "pos": "WR",
       "slot": null,
       "pts": 15,
@@ -4958,14 +4958,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Tim Tuttle",
+      "name": "Tim Jensen",
       "pos": "WR",
       "slot": "WR",
       "pts": 5,
       "day": "Sunday"
      },
      {
-      "name": "Earl Jensen",
+      "name": "Earl Tuttle",
       "pos": "WR",
       "slot": "WR",
       "pts": 10,
@@ -5028,7 +5028,7 @@
       "day": "Sunday"
      },
      {
-      "name": "Drew Dennison",
+      "name": "Drew Hammond",
       "pos": "TE",
       "slot": null,
       "pts": 10,
@@ -5183,14 +5183,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Dustin Daley",
+      "name": "Dustin Hartley",
       "pos": "WR",
       "slot": "WR",
       "pts": 24,
       "day": "Sunday"
      },
      {
-      "name": "Keith Hartley",
+      "name": "Keith Daley",
       "pos": "TE",
       "slot": "TE",
       "pts": 9,
@@ -5248,14 +5248,14 @@
     ],
     "3": [
      {
-      "name": "Quinn Quinlan",
+      "name": "Quinn Dillard",
       "pos": "QB",
       "slot": "QB",
       "pts": 13,
       "day": "Sunday"
      },
      {
-      "name": "Chris Dillard",
+      "name": "Chris Quinlan",
       "pos": "RB",
       "slot": "RB",
       "pts": 21,
@@ -5515,14 +5515,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Will Whalen",
+      "name": "Will Talley",
       "pos": "K",
       "slot": "K",
       "pts": 13,
       "day": "Sunday"
      },
      {
-      "name": "Hector Talley",
+      "name": "Hector Whalen",
       "pos": "QB",
       "slot": null,
       "pts": 19,
@@ -5677,14 +5677,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Kyle Kendrick",
+      "name": "Kyle Aldridge",
       "pos": "RB",
       "slot": "RB",
       "pts": 17,
       "day": "Thursday"
      },
      {
-      "name": "Floyd Aldridge",
+      "name": "Floyd Kendrick",
       "pos": "RB",
       "slot": "RB",
       "pts": 16,
@@ -5844,28 +5844,28 @@
       "day": "Sunday"
      },
      {
-      "name": "Seth Sadler",
+      "name": "Seth Lowell",
       "pos": "QB",
       "slot": null,
       "pts": 20,
       "day": "Sunday"
      },
      {
-      "name": "Trent Lowell",
+      "name": "Trent Sadler",
       "pos": "RB",
       "slot": null,
       "pts": 13,
       "day": "Sunday"
      },
      {
-      "name": "Malik Meade",
+      "name": "Malik Wickham",
       "pos": "WR",
       "slot": null,
       "pts": 8,
       "day": "Sunday"
      },
      {
-      "name": "Edgar Wickham",
+      "name": "Edgar Meade",
       "pos": "WR",
       "slot": null,
       "pts": 18,
@@ -5951,14 +5951,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Pablo Pruitt",
+      "name": "Pablo Hale",
       "pos": "RB",
       "slot": null,
       "pts": 8,
       "day": "Sunday"
      },
      {
-      "name": "Randy Hale",
+      "name": "Randy Pruitt",
       "pos": "WR",
       "slot": null,
       "pts": 5,
@@ -5992,7 +5992,7 @@
    "box": {
     "1": [
      {
-      "name": "Jason Hammond",
+      "name": "Jason Dennison",
       "pos": "QB",
       "slot": "QB",
       "pts": 15,
@@ -6069,14 +6069,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Brad Beckett",
+      "name": "Brad Mercer",
       "pos": "WR",
       "slot": null,
       "pts": 0,
       "day": "Monday"
      },
      {
-      "name": "Troy Mercer",
+      "name": "Troy Beckett",
       "pos": "WR",
       "slot": null,
       "pts": 6,
@@ -6324,14 +6324,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Tim Tuttle",
+      "name": "Tim Jensen",
       "pos": "WR",
       "slot": "WR",
       "pts": 11,
       "day": "Sunday"
      },
      {
-      "name": "Earl Jensen",
+      "name": "Earl Tuttle",
       "pos": "WR",
       "slot": "WR",
       "pts": 0,
@@ -6394,7 +6394,7 @@
       "day": "Sunday"
      },
      {
-      "name": "Drew Dennison",
+      "name": "Drew Hammond",
       "pos": "TE",
       "slot": null,
       "pts": 7,
@@ -6449,14 +6449,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Dustin Daley",
+      "name": "Dustin Hartley",
       "pos": "WR",
       "slot": "WR",
       "pts": 13,
       "day": "Sunday"
      },
      {
-      "name": "Keith Hartley",
+      "name": "Keith Daley",
       "pos": "TE",
       "slot": "TE",
       "pts": 9,
@@ -6570,14 +6570,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Will Whalen",
+      "name": "Will Talley",
       "pos": "K",
       "slot": "K",
       "pts": 13,
       "day": "Sunday"
      },
      {
-      "name": "Hector Talley",
+      "name": "Hector Whalen",
       "pos": "QB",
       "slot": null,
       "pts": 15,
@@ -6625,14 +6625,14 @@
    "box": {
     "3": [
      {
-      "name": "Quinn Quinlan",
+      "name": "Quinn Dillard",
       "pos": "QB",
       "slot": "QB",
       "pts": 27,
       "day": "Monday"
      },
      {
-      "name": "Chris Dillard",
+      "name": "Chris Quinlan",
       "pos": "RB",
       "slot": "RB",
       "pts": 11,
@@ -6732,14 +6732,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Kyle Kendrick",
+      "name": "Kyle Aldridge",
       "pos": "RB",
       "slot": "RB",
       "pts": 9,
       "day": "Monday"
      },
      {
-      "name": "Floyd Aldridge",
+      "name": "Floyd Kendrick",
       "pos": "RB",
       "slot": "RB",
       "pts": 12,
@@ -7006,14 +7006,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Pablo Pruitt",
+      "name": "Pablo Hale",
       "pos": "RB",
       "slot": null,
       "pts": 17,
       "day": "Sunday"
      },
      {
-      "name": "Randy Hale",
+      "name": "Randy Pruitt",
       "pos": "WR",
       "slot": null,
       "pts": 18,
@@ -7321,28 +7321,28 @@
       "day": "Monday"
      },
      {
-      "name": "Seth Sadler",
+      "name": "Seth Lowell",
       "pos": "QB",
       "slot": null,
       "pts": 22,
       "day": "Sunday"
      },
      {
-      "name": "Trent Lowell",
+      "name": "Trent Sadler",
       "pos": "RB",
       "slot": null,
       "pts": 15,
       "day": "Sunday"
      },
      {
-      "name": "Malik Meade",
+      "name": "Malik Wickham",
       "pos": "WR",
       "slot": null,
       "pts": 12,
       "day": "Monday"
      },
      {
-      "name": "Edgar Wickham",
+      "name": "Edgar Meade",
       "pos": "WR",
       "slot": null,
       "pts": 4,
@@ -7379,14 +7379,14 @@
       "day": "Monday"
      },
      {
-      "name": "Tim Tuttle",
+      "name": "Tim Jensen",
       "pos": "WR",
       "slot": "WR",
       "pts": 17,
       "day": "Thursday"
      },
      {
-      "name": "Earl Jensen",
+      "name": "Earl Tuttle",
       "pos": "WR",
       "slot": "WR",
       "pts": 8,
@@ -7449,7 +7449,7 @@
       "day": "Sunday"
      },
      {
-      "name": "Drew Dennison",
+      "name": "Drew Hammond",
       "pos": "TE",
       "slot": null,
       "pts": 3,
@@ -7469,7 +7469,7 @@
    "box": {
     "1": [
      {
-      "name": "Jason Hammond",
+      "name": "Jason Dennison",
       "pos": "QB",
       "slot": "QB",
       "pts": 20,
@@ -7546,14 +7546,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Brad Beckett",
+      "name": "Brad Mercer",
       "pos": "WR",
       "slot": null,
       "pts": 5,
       "day": "Sunday"
      },
      {
-      "name": "Troy Mercer",
+      "name": "Troy Beckett",
       "pos": "WR",
       "slot": null,
       "pts": 19,
@@ -7715,14 +7715,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Dustin Daley",
+      "name": "Dustin Hartley",
       "pos": "WR",
       "slot": "WR",
       "pts": 14,
       "day": "Monday"
      },
      {
-      "name": "Keith Hartley",
+      "name": "Keith Daley",
       "pos": "TE",
       "slot": "TE",
       "pts": 8,
@@ -7787,14 +7787,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Kyle Kendrick",
+      "name": "Kyle Aldridge",
       "pos": "RB",
       "slot": "RB",
       "pts": 23,
       "day": "Monday"
      },
      {
-      "name": "Floyd Aldridge",
+      "name": "Floyd Kendrick",
       "pos": "RB",
       "slot": "RB",
       "pts": 26,
@@ -7947,14 +7947,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Will Whalen",
+      "name": "Will Talley",
       "pos": "K",
       "slot": "K",
       "pts": 14,
       "day": "Sunday"
      },
      {
-      "name": "Hector Talley",
+      "name": "Hector Whalen",
       "pos": "QB",
       "slot": null,
       "pts": 18,
@@ -8061,14 +8061,14 @@
       "day": "Thursday"
      },
      {
-      "name": "Pablo Pruitt",
+      "name": "Pablo Hale",
       "pos": "RB",
       "slot": null,
       "pts": 17,
       "day": "Sunday"
      },
      {
-      "name": "Randy Hale",
+      "name": "Randy Pruitt",
       "pos": "WR",
       "slot": null,
       "pts": 12,
@@ -8102,14 +8102,14 @@
    "box": {
     "3": [
      {
-      "name": "Quinn Quinlan",
+      "name": "Quinn Dillard",
       "pos": "QB",
       "slot": "QB",
       "pts": 33,
       "day": "Sunday"
      },
      {
-      "name": "Chris Dillard",
+      "name": "Chris Quinlan",
       "pos": "RB",
       "slot": "RB",
       "pts": 24,
@@ -8434,14 +8434,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Tim Tuttle",
+      "name": "Tim Jensen",
       "pos": "WR",
       "slot": "WR",
       "pts": 11,
       "day": "Sunday"
      },
      {
-      "name": "Earl Jensen",
+      "name": "Earl Tuttle",
       "pos": "WR",
       "slot": "WR",
       "pts": 12,
@@ -8504,7 +8504,7 @@
       "day": "Sunday"
      },
      {
-      "name": "Drew Dennison",
+      "name": "Drew Hammond",
       "pos": "TE",
       "slot": null,
       "pts": 3,
@@ -8798,28 +8798,28 @@
       "day": "Sunday"
      },
      {
-      "name": "Seth Sadler",
+      "name": "Seth Lowell",
       "pos": "QB",
       "slot": null,
       "pts": 20,
       "day": "Sunday"
      },
      {
-      "name": "Trent Lowell",
+      "name": "Trent Sadler",
       "pos": "RB",
       "slot": null,
       "pts": 13,
       "day": "Thursday"
      },
      {
-      "name": "Malik Meade",
+      "name": "Malik Wickham",
       "pos": "WR",
       "slot": null,
       "pts": 11,
       "day": "Sunday"
      },
      {
-      "name": "Edgar Wickham",
+      "name": "Edgar Meade",
       "pos": "WR",
       "slot": null,
       "pts": 17,
@@ -8835,7 +8835,7 @@
     ],
     "1": [
      {
-      "name": "Jason Hammond",
+      "name": "Jason Dennison",
       "pos": "QB",
       "slot": "QB",
       "pts": 16,
@@ -8912,14 +8912,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Brad Beckett",
+      "name": "Brad Mercer",
       "pos": "WR",
       "slot": null,
       "pts": 15,
       "day": "Thursday"
      },
      {
-      "name": "Troy Mercer",
+      "name": "Troy Beckett",
       "pos": "WR",
       "slot": null,
       "pts": 12,
@@ -8981,14 +8981,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Dustin Daley",
+      "name": "Dustin Hartley",
       "pos": "WR",
       "slot": "WR",
       "pts": 17,
       "day": "Monday"
      },
      {
-      "name": "Keith Hartley",
+      "name": "Keith Daley",
       "pos": "TE",
       "slot": "TE",
       "pts": 14,
@@ -9116,14 +9116,14 @@
       "day": "Monday"
      },
      {
-      "name": "Pablo Pruitt",
+      "name": "Pablo Hale",
       "pos": "RB",
       "slot": null,
       "pts": 9,
       "day": "Sunday"
      },
      {
-      "name": "Randy Hale",
+      "name": "Randy Pruitt",
       "pos": "WR",
       "slot": null,
       "pts": 12,
@@ -9164,14 +9164,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Kyle Kendrick",
+      "name": "Kyle Aldridge",
       "pos": "RB",
       "slot": "RB",
       "pts": 8,
       "day": "Sunday"
      },
      {
-      "name": "Floyd Aldridge",
+      "name": "Floyd Kendrick",
       "pos": "RB",
       "slot": "RB",
       "pts": 11,
@@ -9424,14 +9424,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Will Whalen",
+      "name": "Will Talley",
       "pos": "K",
       "slot": "K",
       "pts": 2,
       "day": "Thursday"
      },
      {
-      "name": "Hector Talley",
+      "name": "Hector Whalen",
       "pos": "QB",
       "slot": null,
       "pts": 23,
@@ -9489,14 +9489,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Tim Tuttle",
+      "name": "Tim Jensen",
       "pos": "WR",
       "slot": "WR",
       "pts": 14,
       "day": "Thursday"
      },
      {
-      "name": "Earl Jensen",
+      "name": "Earl Tuttle",
       "pos": "WR",
       "slot": "WR",
       "pts": 16,
@@ -9559,7 +9559,7 @@
       "day": "Sunday"
      },
      {
-      "name": "Drew Dennison",
+      "name": "Drew Hammond",
       "pos": "TE",
       "slot": null,
       "pts": 7,
@@ -9579,14 +9579,14 @@
    "box": {
     "3": [
      {
-      "name": "Quinn Quinlan",
+      "name": "Quinn Dillard",
       "pos": "QB",
       "slot": "QB",
       "pts": 15,
       "day": "Sunday"
      },
      {
-      "name": "Chris Dillard",
+      "name": "Chris Quinlan",
       "pos": "RB",
       "slot": "RB",
       "pts": 8,
@@ -9890,7 +9890,7 @@
     ],
     "1": [
      {
-      "name": "Jason Hammond",
+      "name": "Jason Dennison",
       "pos": "QB",
       "slot": "QB",
       "pts": 20,
@@ -9967,14 +9967,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Brad Beckett",
+      "name": "Brad Mercer",
       "pos": "WR",
       "slot": null,
       "pts": 19,
       "day": "Sunday"
      },
      {
-      "name": "Troy Mercer",
+      "name": "Troy Beckett",
       "pos": "WR",
       "slot": null,
       "pts": 12,
@@ -10164,28 +10164,28 @@
       "day": "Monday"
      },
      {
-      "name": "Seth Sadler",
+      "name": "Seth Lowell",
       "pos": "QB",
       "slot": null,
       "pts": 20,
       "day": "Thursday"
      },
      {
-      "name": "Trent Lowell",
+      "name": "Trent Sadler",
       "pos": "RB",
       "slot": null,
       "pts": 18,
       "day": "Sunday"
      },
      {
-      "name": "Malik Meade",
+      "name": "Malik Wickham",
       "pos": "WR",
       "slot": null,
       "pts": 13,
       "day": "Thursday"
      },
      {
-      "name": "Edgar Wickham",
+      "name": "Edgar Meade",
       "pos": "WR",
       "slot": null,
       "pts": 15,
@@ -10247,14 +10247,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Dustin Daley",
+      "name": "Dustin Hartley",
       "pos": "WR",
       "slot": "WR",
       "pts": 7,
       "day": "Thursday"
      },
      {
-      "name": "Keith Hartley",
+      "name": "Keith Daley",
       "pos": "TE",
       "slot": "TE",
       "pts": 9,
@@ -10493,14 +10493,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Pablo Pruitt",
+      "name": "Pablo Hale",
       "pos": "RB",
       "slot": null,
       "pts": 14,
       "day": "Sunday"
      },
      {
-      "name": "Randy Hale",
+      "name": "Randy Pruitt",
       "pos": "WR",
       "slot": null,
       "pts": 0,
@@ -10544,14 +10544,14 @@
       "day": "Monday"
      },
      {
-      "name": "Tim Tuttle",
+      "name": "Tim Jensen",
       "pos": "WR",
       "slot": "WR",
       "pts": 0,
       "day": "Sunday"
      },
      {
-      "name": "Earl Jensen",
+      "name": "Earl Tuttle",
       "pos": "WR",
       "slot": "WR",
       "pts": 18,
@@ -10614,7 +10614,7 @@
       "day": "Sunday"
      },
      {
-      "name": "Drew Dennison",
+      "name": "Drew Hammond",
       "pos": "TE",
       "slot": null,
       "pts": 8,
@@ -10641,14 +10641,14 @@
       "day": "Thursday"
      },
      {
-      "name": "Kyle Kendrick",
+      "name": "Kyle Aldridge",
       "pos": "RB",
       "slot": "RB",
       "pts": 15,
       "day": "Sunday"
      },
      {
-      "name": "Floyd Aldridge",
+      "name": "Floyd Kendrick",
       "pos": "RB",
       "slot": "RB",
       "pts": 13,
@@ -10901,14 +10901,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Will Whalen",
+      "name": "Will Talley",
       "pos": "K",
       "slot": "K",
       "pts": 9,
       "day": "Sunday"
      },
      {
-      "name": "Hector Talley",
+      "name": "Hector Whalen",
       "pos": "QB",
       "slot": null,
       "pts": 24,
@@ -10945,7 +10945,7 @@
     ],
     "1": [
      {
-      "name": "Jason Hammond",
+      "name": "Jason Dennison",
       "pos": "QB",
       "slot": "QB",
       "pts": 30,
@@ -11022,14 +11022,14 @@
       "day": "Monday"
      },
      {
-      "name": "Brad Beckett",
+      "name": "Brad Mercer",
       "pos": "WR",
       "slot": null,
       "pts": 14,
       "day": "Thursday"
      },
      {
-      "name": "Troy Mercer",
+      "name": "Troy Beckett",
       "pos": "WR",
       "slot": null,
       "pts": 2,
@@ -11056,14 +11056,14 @@
    "box": {
     "3": [
      {
-      "name": "Quinn Quinlan",
+      "name": "Quinn Dillard",
       "pos": "QB",
       "slot": "QB",
       "pts": 16,
       "day": "Sunday"
      },
      {
-      "name": "Chris Dillard",
+      "name": "Chris Quinlan",
       "pos": "RB",
       "slot": "RB",
       "pts": 0,
@@ -11219,28 +11219,28 @@
       "day": "Sunday"
      },
      {
-      "name": "Seth Sadler",
+      "name": "Seth Lowell",
       "pos": "QB",
       "slot": null,
       "pts": 31,
       "day": "Sunday"
      },
      {
-      "name": "Trent Lowell",
+      "name": "Trent Sadler",
       "pos": "RB",
       "slot": null,
       "pts": 8,
       "day": "Sunday"
      },
      {
-      "name": "Malik Meade",
+      "name": "Malik Wickham",
       "pos": "WR",
       "slot": null,
       "pts": 9,
       "day": "Thursday"
      },
      {
-      "name": "Edgar Wickham",
+      "name": "Edgar Meade",
       "pos": "WR",
       "slot": null,
       "pts": 13,
@@ -11513,14 +11513,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Dustin Daley",
+      "name": "Dustin Hartley",
       "pos": "WR",
       "slot": "WR",
       "pts": 11,
       "day": "Sunday"
      },
      {
-      "name": "Keith Hartley",
+      "name": "Keith Daley",
       "pos": "TE",
       "slot": "TE",
       "pts": 4,
@@ -11599,14 +11599,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Tim Tuttle",
+      "name": "Tim Jensen",
       "pos": "WR",
       "slot": "WR",
       "pts": 9,
       "day": "Sunday"
      },
      {
-      "name": "Earl Jensen",
+      "name": "Earl Tuttle",
       "pos": "WR",
       "slot": "WR",
       "pts": 19,
@@ -11669,7 +11669,7 @@
       "day": "Sunday"
      },
      {
-      "name": "Drew Dennison",
+      "name": "Drew Hammond",
       "pos": "TE",
       "slot": null,
       "pts": 8,
@@ -11970,14 +11970,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Pablo Pruitt",
+      "name": "Pablo Hale",
       "pos": "RB",
       "slot": null,
       "pts": 12,
       "day": "Sunday"
      },
      {
-      "name": "Randy Hale",
+      "name": "Randy Pruitt",
       "pos": "WR",
       "slot": null,
       "pts": 10,
@@ -12000,7 +12000,7 @@
     ],
     "1": [
      {
-      "name": "Jason Hammond",
+      "name": "Jason Dennison",
       "pos": "QB",
       "slot": "QB",
       "pts": 24,
@@ -12077,14 +12077,14 @@
       "day": "Monday"
      },
      {
-      "name": "Brad Beckett",
+      "name": "Brad Mercer",
       "pos": "WR",
       "slot": null,
       "pts": 16,
       "day": "Sunday"
      },
      {
-      "name": "Troy Mercer",
+      "name": "Troy Beckett",
       "pos": "WR",
       "slot": null,
       "pts": 13,
@@ -12118,14 +12118,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Kyle Kendrick",
+      "name": "Kyle Aldridge",
       "pos": "RB",
       "slot": "RB",
       "pts": 1,
       "day": "Sunday"
      },
      {
-      "name": "Floyd Aldridge",
+      "name": "Floyd Kendrick",
       "pos": "RB",
       "slot": "RB",
       "pts": 16,
@@ -12274,28 +12274,28 @@
       "day": "Sunday"
      },
      {
-      "name": "Seth Sadler",
+      "name": "Seth Lowell",
       "pos": "QB",
       "slot": null,
       "pts": 17,
       "day": "Thursday"
      },
      {
-      "name": "Trent Lowell",
+      "name": "Trent Sadler",
       "pos": "RB",
       "slot": null,
       "pts": 12,
       "day": "Sunday"
      },
      {
-      "name": "Malik Meade",
+      "name": "Malik Wickham",
       "pos": "WR",
       "slot": null,
       "pts": 19,
       "day": "Thursday"
      },
      {
-      "name": "Edgar Wickham",
+      "name": "Edgar Meade",
       "pos": "WR",
       "slot": null,
       "pts": 7,
@@ -12378,14 +12378,14 @@
       "day": "Monday"
      },
      {
-      "name": "Will Whalen",
+      "name": "Will Talley",
       "pos": "K",
       "slot": "K",
       "pts": 11,
       "day": "Sunday"
      },
      {
-      "name": "Hector Talley",
+      "name": "Hector Whalen",
       "pos": "QB",
       "slot": null,
       "pts": 19,
@@ -12533,14 +12533,14 @@
    "box": {
     "3": [
      {
-      "name": "Quinn Quinlan",
+      "name": "Quinn Dillard",
       "pos": "QB",
       "slot": "QB",
       "pts": 25,
       "day": "Sunday"
      },
      {
-      "name": "Chris Dillard",
+      "name": "Chris Quinlan",
       "pos": "RB",
       "slot": "RB",
       "pts": 15,
@@ -12779,14 +12779,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Dustin Daley",
+      "name": "Dustin Hartley",
       "pos": "WR",
       "slot": "WR",
       "pts": 32,
       "day": "Sunday"
      },
      {
-      "name": "Keith Hartley",
+      "name": "Keith Daley",
       "pos": "TE",
       "slot": "TE",
       "pts": 5,
@@ -12976,14 +12976,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Tim Tuttle",
+      "name": "Tim Jensen",
       "pos": "WR",
       "slot": "WR",
       "pts": 8,
       "day": "Sunday"
      },
      {
-      "name": "Earl Jensen",
+      "name": "Earl Tuttle",
       "pos": "WR",
       "slot": "WR",
       "pts": 13,
@@ -13046,7 +13046,7 @@
       "day": "Sunday"
      },
      {
-      "name": "Drew Dennison",
+      "name": "Drew Hammond",
       "pos": "TE",
       "slot": null,
       "pts": 8,
@@ -13055,7 +13055,7 @@
     ],
     "1": [
      {
-      "name": "Jason Hammond",
+      "name": "Jason Dennison",
       "pos": "QB",
       "slot": "QB",
       "pts": 37,
@@ -13132,14 +13132,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Brad Beckett",
+      "name": "Brad Mercer",
       "pos": "WR",
       "slot": null,
       "pts": 10,
       "day": "Monday"
      },
      {
-      "name": "Troy Mercer",
+      "name": "Troy Beckett",
       "pos": "WR",
       "slot": null,
       "pts": 5,
@@ -13329,28 +13329,28 @@
       "day": "Sunday"
      },
      {
-      "name": "Seth Sadler",
+      "name": "Seth Lowell",
       "pos": "QB",
       "slot": null,
       "pts": 23,
       "day": "Sunday"
      },
      {
-      "name": "Trent Lowell",
+      "name": "Trent Sadler",
       "pos": "RB",
       "slot": null,
       "pts": 19,
       "day": "Monday"
      },
      {
-      "name": "Malik Meade",
+      "name": "Malik Wickham",
       "pos": "WR",
       "slot": null,
       "pts": 16,
       "day": "Sunday"
      },
      {
-      "name": "Edgar Wickham",
+      "name": "Edgar Meade",
       "pos": "WR",
       "slot": null,
       "pts": 9,
@@ -13447,14 +13447,14 @@
       "day": "Monday"
      },
      {
-      "name": "Pablo Pruitt",
+      "name": "Pablo Hale",
       "pos": "RB",
       "slot": null,
       "pts": 10,
       "day": "Sunday"
      },
      {
-      "name": "Randy Hale",
+      "name": "Randy Pruitt",
       "pos": "WR",
       "slot": null,
       "pts": 9,
@@ -13595,14 +13595,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Kyle Kendrick",
+      "name": "Kyle Aldridge",
       "pos": "RB",
       "slot": "RB",
       "pts": 0,
       "day": "Sunday"
      },
      {
-      "name": "Floyd Aldridge",
+      "name": "Floyd Kendrick",
       "pos": "RB",
       "slot": "RB",
       "pts": 10,
@@ -13855,14 +13855,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Will Whalen",
+      "name": "Will Talley",
       "pos": "K",
       "slot": "K",
       "pts": 15,
       "day": "Sunday"
      },
      {
-      "name": "Hector Talley",
+      "name": "Hector Whalen",
       "pos": "QB",
       "slot": null,
       "pts": 24,
@@ -13899,14 +13899,14 @@
     ],
     "3": [
      {
-      "name": "Quinn Quinlan",
+      "name": "Quinn Dillard",
       "pos": "QB",
       "slot": "QB",
       "pts": 28,
       "day": "Thursday"
      },
      {
-      "name": "Chris Dillard",
+      "name": "Chris Quinlan",
       "pos": "RB",
       "slot": "RB",
       "pts": 26,
@@ -14045,14 +14045,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Dustin Daley",
+      "name": "Dustin Hartley",
       "pos": "WR",
       "slot": "WR",
       "pts": 12,
       "day": "Sunday"
      },
      {
-      "name": "Keith Hartley",
+      "name": "Keith Daley",
       "pos": "TE",
       "slot": "TE",
       "pts": 8,
@@ -14110,7 +14110,7 @@
     ],
     "1": [
      {
-      "name": "Jason Hammond",
+      "name": "Jason Dennison",
       "pos": "QB",
       "slot": "QB",
       "pts": 23,
@@ -14187,14 +14187,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Brad Beckett",
+      "name": "Brad Mercer",
       "pos": "WR",
       "slot": null,
       "pts": 10,
       "day": "Sunday"
      },
      {
-      "name": "Troy Mercer",
+      "name": "Troy Beckett",
       "pos": "WR",
       "slot": null,
       "pts": 15,
@@ -14384,28 +14384,28 @@
       "day": "Thursday"
      },
      {
-      "name": "Seth Sadler",
+      "name": "Seth Lowell",
       "pos": "QB",
       "slot": null,
       "pts": 25,
       "day": "Thursday"
      },
      {
-      "name": "Trent Lowell",
+      "name": "Trent Sadler",
       "pos": "RB",
       "slot": null,
       "pts": 10,
       "day": "Monday"
      },
      {
-      "name": "Malik Meade",
+      "name": "Malik Wickham",
       "pos": "WR",
       "slot": null,
       "pts": 12,
       "day": "Thursday"
      },
      {
-      "name": "Edgar Wickham",
+      "name": "Edgar Meade",
       "pos": "WR",
       "slot": null,
       "pts": 12,
@@ -14453,14 +14453,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Tim Tuttle",
+      "name": "Tim Jensen",
       "pos": "WR",
       "slot": "WR",
       "pts": 7,
       "day": "Sunday"
      },
      {
-      "name": "Earl Jensen",
+      "name": "Earl Tuttle",
       "pos": "WR",
       "slot": "WR",
       "pts": 5,
@@ -14523,7 +14523,7 @@
       "day": "Sunday"
      },
      {
-      "name": "Drew Dennison",
+      "name": "Drew Hammond",
       "pos": "TE",
       "slot": null,
       "pts": 1,
@@ -14924,14 +14924,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Pablo Pruitt",
+      "name": "Pablo Hale",
       "pos": "RB",
       "slot": null,
       "pts": 10,
       "day": "Monday"
      },
      {
-      "name": "Randy Hale",
+      "name": "Randy Pruitt",
       "pos": "WR",
       "slot": null,
       "pts": 15,
@@ -14954,14 +14954,14 @@
     ],
     "3": [
      {
-      "name": "Quinn Quinlan",
+      "name": "Quinn Dillard",
       "pos": "QB",
       "slot": "QB",
       "pts": 27,
       "day": "Sunday"
      },
      {
-      "name": "Chris Dillard",
+      "name": "Chris Quinlan",
       "pos": "RB",
       "slot": "RB",
       "pts": 21,
@@ -15072,14 +15072,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Kyle Kendrick",
+      "name": "Kyle Aldridge",
       "pos": "RB",
       "slot": "RB",
       "pts": 17,
       "day": "Sunday"
      },
      {
-      "name": "Floyd Aldridge",
+      "name": "Floyd Kendrick",
       "pos": "RB",
       "slot": "RB",
       "pts": 24,
@@ -15221,14 +15221,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Will Whalen",
+      "name": "Will Talley",
       "pos": "K",
       "slot": "K",
       "pts": 15,
       "day": "Sunday"
      },
      {
-      "name": "Hector Talley",
+      "name": "Hector Whalen",
       "pos": "QB",
       "slot": null,
       "pts": 15,
@@ -15311,14 +15311,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Dustin Daley",
+      "name": "Dustin Hartley",
       "pos": "WR",
       "slot": "WR",
       "pts": 27,
       "day": "Sunday"
      },
      {
-      "name": "Keith Hartley",
+      "name": "Keith Daley",
       "pos": "TE",
       "slot": "TE",
       "pts": 10,
@@ -15376,14 +15376,14 @@
     ],
     "3": [
      {
-      "name": "Quinn Quinlan",
+      "name": "Quinn Dillard",
       "pos": "QB",
       "slot": "QB",
       "pts": 21,
       "day": "Thursday"
      },
      {
-      "name": "Chris Dillard",
+      "name": "Chris Quinlan",
       "pos": "RB",
       "slot": "RB",
       "pts": 23,
@@ -15643,14 +15643,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Will Whalen",
+      "name": "Will Talley",
       "pos": "K",
       "slot": "K",
       "pts": 5,
       "day": "Sunday"
      },
      {
-      "name": "Hector Talley",
+      "name": "Hector Whalen",
       "pos": "QB",
       "slot": null,
       "pts": 13,
@@ -15805,14 +15805,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Kyle Kendrick",
+      "name": "Kyle Aldridge",
       "pos": "RB",
       "slot": "RB",
       "pts": 5,
       "day": "Monday"
      },
      {
-      "name": "Floyd Aldridge",
+      "name": "Floyd Kendrick",
       "pos": "RB",
       "slot": "RB",
       "pts": 9,
@@ -15972,28 +15972,28 @@
       "day": "Sunday"
      },
      {
-      "name": "Seth Sadler",
+      "name": "Seth Lowell",
       "pos": "QB",
       "slot": null,
       "pts": 21,
       "day": "Sunday"
      },
      {
-      "name": "Trent Lowell",
+      "name": "Trent Sadler",
       "pos": "RB",
       "slot": null,
       "pts": 15,
       "day": "Monday"
      },
      {
-      "name": "Malik Meade",
+      "name": "Malik Wickham",
       "pos": "WR",
       "slot": null,
       "pts": 17,
       "day": "Sunday"
      },
      {
-      "name": "Edgar Wickham",
+      "name": "Edgar Meade",
       "pos": "WR",
       "slot": null,
       "pts": 15,
@@ -16079,14 +16079,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Pablo Pruitt",
+      "name": "Pablo Hale",
       "pos": "RB",
       "slot": null,
       "pts": 20,
       "day": "Thursday"
      },
      {
-      "name": "Randy Hale",
+      "name": "Randy Pruitt",
       "pos": "WR",
       "slot": null,
       "pts": 16,
@@ -16120,7 +16120,7 @@
    "box": {
     "1": [
      {
-      "name": "Jason Hammond",
+      "name": "Jason Dennison",
       "pos": "QB",
       "slot": "QB",
       "pts": 28,
@@ -16197,14 +16197,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Brad Beckett",
+      "name": "Brad Mercer",
       "pos": "WR",
       "slot": null,
       "pts": 0,
       "day": "Sunday"
      },
      {
-      "name": "Troy Mercer",
+      "name": "Troy Beckett",
       "pos": "WR",
       "slot": null,
       "pts": 0,
@@ -16452,14 +16452,14 @@
       "day": "Sunday"
      },
      {
-      "name": "Tim Tuttle",
+      "name": "Tim Jensen",
       "pos": "WR",
       "slot": "WR",
       "pts": 4,
       "day": "Sunday"
      },
      {
-      "name": "Earl Jensen",
+      "name": "Earl Tuttle",
       "pos": "WR",
       "slot": "WR",
       "pts": 13,
@@ -16522,7 +16522,7 @@
       "day": "Thursday"
      },
      {
-      "name": "Drew Dennison",
+      "name": "Drew Hammond",
       "pos": "TE",
       "slot": null,
       "pts": 8,
@@ -17069,7 +17069,7 @@
      "a": 5,
      "b": 9,
      "sa": 96,
-     "sb": 50,
+     "sb": 47,
      "type": "regular"
     },
     {
@@ -18827,7 +18827,7 @@
      "a": 3,
      "b": 2,
      "sa": 102,
-     "sb": 50,
+     "sb": 34,
      "type": "regular"
     },
     {
@@ -19043,7 +19043,7 @@
      "a": 3,
      "b": 7,
      "sa": 81,
-     "sb": 50,
+     "sb": 49,
      "type": "regular"
     },
     {
@@ -20404,7 +20404,7 @@
      "week": 6,
      "a": 5,
      "b": 11,
-     "sa": 50,
+     "sa": 45,
      "sb": 155,
      "type": "regular"
     },
@@ -24386,7 +24386,7 @@
      "a": 2,
      "b": 1,
      "sa": 91,
-     "sb": 50,
+     "sb": 43,
      "type": "regular"
     },
     {
@@ -24539,7 +24539,7 @@
      "a": 7,
      "b": 4,
      "sa": 134,
-     "sb": 50,
+     "sb": 48,
      "type": "regular"
     },
     {
@@ -25687,7 +25687,7 @@
      "week": 13,
      "a": 9,
      "b": 5,
-     "sa": 50,
+     "sa": 35,
      "sb": 151,
      "type": "regular"
     },
@@ -26395,7 +26395,7 @@
      "week": 11,
      "a": 10,
      "b": 0,
-     "sa": 50,
+     "sa": 47,
      "sb": 107,
      "type": "regular"
     },
@@ -26690,14 +26690,14 @@
        "day": "Sunday"
       },
       {
-       "name": "Dustin Daley",
+       "name": "Dustin Hartley",
        "pos": "WR",
        "slot": "WR",
        "pts": 6,
        "day": "Sunday"
       },
       {
-       "name": "Keith Hartley",
+       "name": "Keith Daley",
        "pos": "TE",
        "slot": "TE",
        "pts": 12,
@@ -26755,7 +26755,7 @@
      ],
      "1": [
       {
-       "name": "Jason Hammond",
+       "name": "Jason Dennison",
        "pos": "QB",
        "slot": "QB",
        "pts": 28,
@@ -26832,14 +26832,14 @@
        "day": "Sunday"
       },
       {
-       "name": "Brad Beckett",
+       "name": "Brad Mercer",
        "pos": "WR",
        "slot": null,
        "pts": 3,
        "day": "Sunday"
       },
       {
-       "name": "Troy Mercer",
+       "name": "Troy Beckett",
        "pos": "WR",
        "slot": null,
        "pts": 2,
@@ -27029,28 +27029,28 @@
        "day": "Sunday"
       },
       {
-       "name": "Seth Sadler",
+       "name": "Seth Lowell",
        "pos": "QB",
        "slot": null,
        "pts": 31,
        "day": "Sunday"
       },
       {
-       "name": "Trent Lowell",
+       "name": "Trent Sadler",
        "pos": "RB",
        "slot": null,
        "pts": 8,
        "day": "Monday"
       },
       {
-       "name": "Malik Meade",
+       "name": "Malik Wickham",
        "pos": "WR",
        "slot": null,
        "pts": 7,
        "day": "Thursday"
       },
       {
-       "name": "Edgar Wickham",
+       "name": "Edgar Meade",
        "pos": "WR",
        "slot": null,
        "pts": 21,
@@ -27098,14 +27098,14 @@
        "day": "Sunday"
       },
       {
-       "name": "Tim Tuttle",
+       "name": "Tim Jensen",
        "pos": "WR",
        "slot": "WR",
        "pts": 6,
        "day": "Sunday"
       },
       {
-       "name": "Earl Jensen",
+       "name": "Earl Tuttle",
        "pos": "WR",
        "slot": "WR",
        "pts": 4,
@@ -27168,7 +27168,7 @@
        "day": "Sunday"
       },
       {
-       "name": "Drew Dennison",
+       "name": "Drew Hammond",
        "pos": "TE",
        "slot": null,
        "pts": 5,
@@ -27569,14 +27569,14 @@
        "day": "Sunday"
       },
       {
-       "name": "Pablo Pruitt",
+       "name": "Pablo Hale",
        "pos": "RB",
        "slot": null,
        "pts": 15,
        "day": "Sunday"
       },
       {
-       "name": "Randy Hale",
+       "name": "Randy Pruitt",
        "pos": "WR",
        "slot": null,
        "pts": 14,
@@ -27599,14 +27599,14 @@
      ],
      "3": [
       {
-       "name": "Quinn Quinlan",
+       "name": "Quinn Dillard",
        "pos": "QB",
        "slot": "QB",
        "pts": 13,
        "day": "Monday"
       },
       {
-       "name": "Chris Dillard",
+       "name": "Chris Quinlan",
        "pos": "RB",
        "slot": "RB",
        "pts": 25,
@@ -27717,14 +27717,14 @@
        "day": "Sunday"
       },
       {
-       "name": "Kyle Kendrick",
+       "name": "Kyle Aldridge",
        "pos": "RB",
        "slot": "RB",
        "pts": 7,
        "day": "Thursday"
       },
       {
-       "name": "Floyd Aldridge",
+       "name": "Floyd Kendrick",
        "pos": "RB",
        "slot": "RB",
        "pts": 3,
@@ -27866,14 +27866,14 @@
        "day": "Monday"
       },
       {
-       "name": "Will Whalen",
+       "name": "Will Talley",
        "pos": "K",
        "slot": "K",
        "pts": 8,
        "day": "Sunday"
       },
       {
-       "name": "Hector Talley",
+       "name": "Hector Whalen",
        "pos": "QB",
        "slot": null,
        "pts": 16,
@@ -28001,14 +28001,14 @@
        "day": "Sunday"
       },
       {
-       "name": "Pablo Pruitt",
+       "name": "Pablo Hale",
        "pos": "RB",
        "slot": null,
        "pts": 11,
        "day": "Sunday"
       },
       {
-       "name": "Randy Hale",
+       "name": "Randy Pruitt",
        "pos": "WR",
        "slot": null,
        "pts": 5,
@@ -28298,14 +28298,14 @@
        "day": "Sunday"
       },
       {
-       "name": "Will Whalen",
+       "name": "Will Talley",
        "pos": "K",
        "slot": "K",
        "pts": 8,
        "day": "Sunday"
       },
       {
-       "name": "Hector Talley",
+       "name": "Hector Whalen",
        "pos": "QB",
        "slot": null,
        "pts": 6,
@@ -28416,28 +28416,28 @@
        "day": "Sunday"
       },
       {
-       "name": "Seth Sadler",
+       "name": "Seth Lowell",
        "pos": "QB",
        "slot": null,
        "pts": 20,
        "day": "Thursday"
       },
       {
-       "name": "Trent Lowell",
+       "name": "Trent Sadler",
        "pos": "RB",
        "slot": null,
        "pts": 6,
        "day": "Sunday"
       },
       {
-       "name": "Malik Meade",
+       "name": "Malik Wickham",
        "pos": "WR",
        "slot": null,
        "pts": 19,
        "day": "Monday"
       },
       {
-       "name": "Edgar Wickham",
+       "name": "Edgar Meade",
        "pos": "WR",
        "slot": null,
        "pts": 8,
@@ -28571,14 +28571,14 @@
        "day": "Sunday"
       },
       {
-       "name": "Kyle Kendrick",
+       "name": "Kyle Aldridge",
        "pos": "RB",
        "slot": "RB",
        "pts": 6,
        "day": "Sunday"
       },
       {
-       "name": "Floyd Aldridge",
+       "name": "Floyd Kendrick",
        "pos": "RB",
        "slot": "RB",
        "pts": 18,
@@ -28720,14 +28720,14 @@
        "day": "Sunday"
       },
       {
-       "name": "Will Whalen",
+       "name": "Will Talley",
        "pos": "K",
        "slot": "K",
        "pts": 15,
        "day": "Monday"
       },
       {
-       "name": "Hector Talley",
+       "name": "Hector Whalen",
        "pos": "QB",
        "slot": null,
        "pts": 24,
@@ -28931,14 +28931,14 @@
        "day": "Sunday"
       },
       {
-       "name": "Will Whalen",
+       "name": "Will Talley",
        "pos": "K",
        "slot": "K",
        "pts": 5,
        "day": "Sunday"
       },
       {
-       "name": "Hector Talley",
+       "name": "Hector Whalen",
        "pos": "QB",
        "slot": null,
        "pts": 17,

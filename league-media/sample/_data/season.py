@@ -48,6 +48,7 @@ TEAMS = [
     ("Waiver Wire Wizards", "Luis"),
 ]
 N = len(TEAMS)
+HYPHEN_TEAMS = [t for t, _ in TEAMS if "-" in t]  # printed with non-breaking hyphens
 
 # Invented player names: ordinary first names and surnames, paired at random.
 # Every player in the league gets a first name and a surname no other player has,
@@ -95,6 +96,10 @@ POS_WORD = {"QB": "quarterback", "RB": "running back", "WR": "receiver", "TE": "
 FLEX_OK = {"RB", "WR", "TE"}
 DAYS = ["Thursday", "Sunday", "Monday"]
 NB = "\u2011"  # non-breaking hyphen, used inside scores and records
+# Lowest score a past-season team can post. It was 50, which clipped six games to
+# the same 50 and left the record book with a six-way tie for the low. At 30 no
+# score is clipped, the seeded draws are unchanged, and the low is one game.
+FLOOR = 30
 
 
 # ---------------------------------------------------------------- helpers
@@ -236,6 +241,25 @@ def plural(n, one, many=None):
     return one if n == 1 else (many or one + "s")
 
 
+def alliterative(first, last):
+    """A first name and surname that start with the same letter (Quinn Quinlan) read as made up."""
+    return first[0].lower() == last[0].lower()
+
+
+def pair_names(firsts, lasts):
+    """Pair first names with surnames in order, swapping surnames where a pair would alliterate."""
+    lasts = list(lasts)
+    for i, f in enumerate(firsts):
+        if not alliterative(f, lasts[i]):
+            continue
+        j = next(j for j in list(range(i + 1, len(lasts))) + list(range(i))
+                 if not alliterative(f, lasts[j]) and not alliterative(firsts[j], lasts[i]))
+        lasts[i], lasts[j] = lasts[j], lasts[i]
+    names = [f"{f} {l}" for f, l in zip(firsts, lasts)]
+    assert not any(alliterative(*n.split()) for n in names)
+    return names
+
+
 # ---------------------------------------------------------------- build
 def simulate_past_season(rng, year):
     strength = [rng.gauss(118, 8) for _ in range(N)]
@@ -246,8 +270,8 @@ def simulate_past_season(rng, year):
     for wk, pairs in enumerate(weeks, 1):
         for a, b in pairs:
             while True:
-                sa = max(50, round(rng.gauss(strength[a], 24)))
-                sb = max(50, round(rng.gauss(strength[b], 24)))
+                sa = max(FLOOR, round(rng.gauss(strength[a], 24)))
+                sb = max(FLOOR, round(rng.gauss(strength[b], 24)))
                 if sa != sb:
                     break
             games.append({"season": year, "week": wk, "a": a, "b": b, "sa": sa, "sb": sb, "type": "regular"})
@@ -257,8 +281,8 @@ def simulate_past_season(rng, year):
 
     def play(a, b, wk, kind):
         while True:
-            sa = max(50, round(rng.gauss(strength[a], 24)))
-            sb = max(50, round(rng.gauss(strength[b], 24)))
+            sa = max(FLOOR, round(rng.gauss(strength[a], 24)))
+            sb = max(FLOOR, round(rng.gauss(strength[b], 24)))
             if sa != sb:
                 break
         g = {"season": year, "week": wk, "a": a, "b": b, "sa": sa, "sb": sb, "type": kind}
@@ -314,7 +338,7 @@ def build(seed=SEED):
     nrng = random.Random(seed + 1)
     firsts = nrng.sample(FIRST, N * len(ROSTER_SHAPE) + 1)
     lasts = nrng.sample(LAST, N * len(ROSTER_SHAPE) + 1)
-    names = [f"{f} {l}" for f, l in zip(firsts, lasts)]
+    names = pair_names(firsts, lasts)
     rosters = []
     k = 0
     for t in range(N):
@@ -568,6 +592,7 @@ def describe_set(target, universe, lits_idx, remaining):
 
 
 FIRST_ROUND = {3: 6, 6: 3, 4: 5, 5: 4}
+ROUND_NAME = {14: "First round", 15: "Semifinal", 16: "Final"}
 
 
 def winner_paths(d, a, fi):
@@ -619,6 +644,43 @@ def history_facts(d):
     no1 = sum(1 for s in hist if champ_seed[s["year"]] == 1)
     return {"titles": titles, "scores": scores, "alltime": alltime, "no1_titles": no1,
             "champ_seed": champ_seed, "all_games": allg}
+
+
+def lost_finals(d):
+    """The owner with the most lost finals, from the champions table, and how far ahead he is."""
+    counts = {t: sum(1 for s_ in d["history"] if s_["runner_up"] == t) for t in range(N)}
+    ranked = sorted(set(counts.values()), reverse=True)
+    top = [t for t in range(N) if counts[t] == ranked[0]]
+    assert len(top) == 1
+    owner = top[0]
+    wins = sum(1 for s_ in d["history"] if s_["champion"] == owner)
+    assert wins == 0
+    finals_any = {t: counts[t] + sum(1 for s_ in d["history"] if s_["champion"] == t) for t in range(N)}
+    assert all(finals_any[t] < counts[owner] for t in range(N) if t != owner)
+    return {"owner": owner, "counts": counts, "second": ranked[1], "third": ranked[2],
+            "finals": [s_ for s_ in d["history"] if s_["runner_up"] == owner]}
+
+
+def record_book(d):
+    """Highest score, lowest score and widest final, from every game the league has played:
+    every past season (regular season and playoffs) and this season so far. A record two or
+    more teams share is listed once for each of them."""
+    hf = history_facts(d)
+    sides = [{"s": s_, "who": who, "season": yr, "week": wk, "vs": vs, "o": o}
+             for s_, who, yr, wk, vs, o in hf["scores"]]
+    hi = max(x["s"] for x in sides)
+    lo = min(x["s"] for x in sides)
+    finals = [g for g in hf["all_games"] if g["type"] == "final"]
+    wide = max(abs(g["sa"] - g["sb"]) for g in finals)
+    wide_rows = []
+    for g in finals:
+        if abs(g["sa"] - g["sb"]) == wide:
+            w_, ws, l_, ls = winner_of(g)
+            wide_rows.append({"s": ws, "who": w_, "season": g["season"], "week": g["week"], "vs": l_, "o": ls})
+    key = lambda x: (x["season"], x["week"])
+    return [("Highest score", sorted([x for x in sides if x["s"] == hi], key=key)),
+            ("Lowest score", sorted([x for x in sides if x["s"] == lo], key=key)),
+            ("Widest final", sorted(wide_rows, key=key))]
 
 
 def head_to_head(d, x, y):
@@ -762,15 +824,17 @@ def week12_lines(d, a, wk12, cb, seat):
             text = (f"The comeback at the top of this page: {tn(win)} {ws}, {tn(lose)} {ls}, {tail}.")
         elif shape == "lineup":
             gain, b, s = best_swap(g, lose)
-            text = (f"{on(lose)} lost {sc(ls, ws)} to {team_owner(win)} with {b['name']} on his bench. "
-                    f"{b['name'].split()[0]} scored {b['pts']}; {s['name']}, the {POS_WORD[s['pos']]} who started "
-                    f"ahead of him, scored {s['pts']}. Swap them and {tn(lose)} wins by {gain - m}.")
-            if kind == "seat":
-                text += f" Instead {on(win)} clinched a playoff seat."
-            elif kind == "bye":
-                text += f" Instead {on(win)} clinched a first-round bye."
+            swap = (f"{b['name']} scored {b['pts']} on {on(lose)}'s bench; {s['name']}, the {POS_WORD[s['pos']]} "
+                    f"who started ahead of him, scored {s['pts']}. Swap them and {tn(lose)} wins by {gain - m}.")
+            if kind in ("seat", "bye"):
+                what = "a playoff seat" if kind == "seat" else "a first-round bye"
+                text = (f"{team_owner(win)} clinched {what} by beating {tn(lose)} {sc(ws, ls)}, and the "
+                        f"difference was sitting on {on(lose)}'s bench. " + swap.replace(f" on {on(lose)}'s bench", ""))
             elif kind == "out":
-                text += f" Instead {on(lose)} is out."
+                text = (f"{on(lose)} is out after a {sc(ls, ws)} loss to {team_owner(win)}, and the difference "
+                        f"was sitting on his bench. " + swap.replace(f" on {on(lose)}'s bench", ""))
+            else:
+                text = f"{on(lose)} lost {sc(ls, ws)} to {team_owner(win)}. " + swap
             lineup_story = {"team": lose, "winner": win, "bench": b, "starter": s, "gain": gain,
                             "margin": m, "score": (ws, ls)}
         elif shape == "duel":
@@ -784,35 +848,40 @@ def week12_lines(d, a, wk12, cb, seat):
         elif shape == "bench":
             gain_bench = bench[(g["week"], lose)]
             pw = top_scorer(g, win)
+            share = pw["pts"] / ls
             text = (f"{tn(lose)} left {gain_bench} points on the bench, the most of any team this week, "
-                    f"and lost {sc(ls, ws)} to {tn(win)}, whose {POS_WORD[pw['pos']]} {pw['name']} scored {pw['pts']}. "
-                    f"{on(lose)} still holds seat {seat[lose]}.")
+                    f"and lost {sc(ls, ws)} to {tn(win)}, whose {POS_WORD[pw['pos']]}, {pw['name']}, scored {pw['pts']}")
+            if 0.3 <= share < 0.37:
+                text += f" by himself, about a third of what {on(lose)}'s whole starting lineup managed."
+            else:
+                text += "."
         elif shape == "blowout":
             zeros = [x for x in starters(g, lose) if x["pts"] == 0]
-            if zeros:
-                zs = join_and(f"{x['name']} ({x['pos']})" for x in zeros)
-                text = (f"Two of {on(lose)}'s starters, {zs}, finished with 0, " if len(zeros) == 2 else
-                        f"{on(lose)} got 0 from {zs}, ")
-                text += f"and {team_owner(win)} won by {m}, {sc(ws, ls)}, the widest margin of the week."
+            if kind in ("seat", "bye"):
+                what = "a playoff seat" if kind == "seat" else "a first-round bye"
+                text = (f"{team_owner(win)} clinched {what} with the widest margin of the week, "
+                        f"{sc(ws, ls)} over {tn(lose)}.")
             else:
-                text = (f"{team_owner(win)} won by {m}, {sc(ws, ls)}, the widest margin of the week.")
-            if kind == "seat":
-                text += f" That puts {on(win)} in the playoffs."
-            elif kind == "bye":
-                text += f" That gives {on(win)} a first-round bye."
-            elif kind == "out":
-                text += f" {on(lose)} is out."
+                text = (f"{team_owner(win)} beat {tn(lose)} {sc(ws, ls)}, the widest margin of the week"
+                        + (f", and {on(lose)} is out." if kind == "out" else "."))
+            if len(zeros) >= 2:
+                zs = join_and(f"{x['name']} ({x['pos']})" for x in zeros)
+                text += f" {on(lose)} started {word(len(zeros))} players who scored 0 between them: {zs}."
+            elif zeros:
+                text += f" {on(lose)} got 0 from his {POS_WORD[zeros[0]['pos']]}, {zeros[0]['name']}."
+            else:
+                lp = top_scorer(g, lose)
+                text += f" {on(lose)}'s best starter was {lp['name']}, with {lp['pts']}."
         elif shape == "waiver":
             tr = d["transactions"][-1]
             since = [x for gg in d["games"] if gg["week"] >= WAIVER_WEEK and str(ww) in gg["box"]
                      for x in gg["box"][str(ww)] if x["name"] == tr["claimed"]]
+            picked_up = any(t_.get("claimed") == tr["dropped"] for t_ in d["transactions"])
             text = (f"Back in Week {WAIVER_WEEK}, {on(win)} claimed {tr['claimed']} off waivers and dropped "
                     f"{tr['dropped']}. {tr['claimed'].split()[0]} scored {wp['pts']} in the {sc(ws, ls)} win over "
-                    f"{tn(lose)} and has {sum(x['pts'] for x in since)} in {word(len(since))} starts since the claim.")
-            if kind == "out":
-                text += f" The loss knocks {on(lose)} out of the playoff race."
-            elif kind == "seat":
-                text += f" {on(win)} is in the playoffs."
+                    f"{tn(lose)}" + (f", which ends {on(lose)}'s season." if kind == "out" else ".")
+                    + f" He has {sum(x['pts'] for x in since)} points in {word(len(since))} starts since the claim")
+            text += (f", and {tr['dropped'].split()[0]} is still on the waiver wire." if not picked_up else ".")
         elif shape == "held":
             lp = top_scorer(g, lose)
             text = (f"{team_owner(win)} held off {team_owner(lose)} {sc(ws, ls)}, even with {lp['pts']} "
@@ -827,8 +896,16 @@ def week12_lines(d, a, wk12, cb, seat):
 # ---------------------------------------------------------------- html
 NAV = [("", "Offer"), ("sample/", "League"), ("sample/recap/", "Recap"),
        ("sample/preview/", "Preview"), ("sample/editor/", "Editor")]
+STATUS = "This is a test. We'll confirm by December 9 whether League Desk runs this year. Nothing is charged now."
 NOTE_SAMPLE = "Sample league. Every name, team, player and number on these pages is made up."
 NOTE_OFFER = "The sample league on this site is made up: every name, team, player and number."
+
+
+def pieces(teams):
+    """Pieces in a playoff run: a preview before every round, a recap after every round but the
+    final, and the championship feature after the final. Byes fill a bracket to the next power of two."""
+    rounds = (teams - 1).bit_length()
+    return rounds + (rounds - 1) + 1
 
 
 def esc(s):
@@ -844,7 +921,11 @@ def unbreak(body):
     parts = re.split(r"(<[^>]+>)", body)
     for i, p in enumerate(parts):
         if not p.startswith("<"):
-            parts[i] = re.sub(r"(?<=\d)-(?=\d)", NB, p).replace("W-L", f"W{NB}L")
+            p = re.sub(r"(?<=\d)-(?=\d)", NB, p).replace("W-L", f"W{NB}L")
+            for name in HYPHEN_TEAMS:
+                p = p.replace(name, name.replace("-", NB))
+            p = p.replace(" a.m.", "\u00a0a.m.")
+            parts[i] = p
     return "".join(parts)
 
 
@@ -943,8 +1024,6 @@ def render(d, a, sim):
     bench = [(sum(x["pts"] for x in g["box"][str(t)] if not x["slot"]), t) for g in wk12 for t in (g["a"], g["b"])]
     bench_top = max(bench)
 
-    allscores = hf["scores"]
-    record = allscores[0]
     cw_titles = [s_["year"] for s_ in d["history"] if s_["champion"] == cw]
     cw_finals = [s_ for s_ in d["history"] if s_["runner_up"] == cw]
     if cw_titles:
@@ -1039,10 +1118,24 @@ def render(d, a, sim):
     no1_line = (f"The No. 1 seed has won {word(no1)} of the {word(past)} titles"
                 + (f" ({', '.join(str(y) for y, s_ in hf['champ_seed'].items() if s_ == 1)})." if no1 else "."))
 
+    def bye_why(t):
+        """The head-to-head results that settle a clinched bye: every team below t that can still
+        reach t's win total, and its games against t this season."""
+        chasers = [u for u in order if u != t and status[u]["bye"] != "clinched" and row[u]["w"] + 1 >= row[t]["w"]]
+        if not chasers:
+            return ""
+        bits = []
+        for u in chasers:
+            gs = [g for g in d["games"] if {g["a"], g["b"]} == {t, u}]
+            assert gs and all(winner_of(g)[0] == t for g in gs), (on(t), on(u))
+            bits.append(f"{on(u)} ({rec(u)}) can still reach {word(row[t]['w'])} wins, but lost to {on(t)} "
+                        + join_and(f"{sc(winner_of(g)[1], winner_of(g)[3])} in Week {g['week']}" for g in gs))
+        return "; " + "; ".join(bits)
+
     def seat_line(t):
         st = status[t]
         if st["bye"] == "clinched":
-            tag = "clinched a first-round bye"
+            tag = "clinched a first-round bye" + bye_why(t)
         elif st["playoff"] == "clinched":
             tag = "clinched a playoff seat" + (", still alive for a bye" if st["bye"] == "alive" else "")
         else:
@@ -1050,6 +1143,17 @@ def render(d, a, sim):
         return f"<li>No. {seat[t]}: {esc(team_owner(t))}, {rec(t)}, {tag}.</li>"
 
     picture = "".join(seat_line(t) for t in order[:SEATS])
+    lf = lost_finals(d)
+    loser = lf["owner"]
+    assert status[loser]["playoff"] == "clinched", "the lost-finals story needs its owner in the playoffs"
+    lost_list = join_and(f"to {on(s_['champion'])} in {s_['year']}" for s_ in lf["finals"])
+    others = [t for t in range(N) if t != loser and lf["counts"][t] == lf["second"]]
+    finals_pic = (f"{on(loser)} is in again. He has played in {word(len(lf['finals']))} finals, more than anyone else "
+                  f"in the league, and lost all {word(len(lf['finals']))}: {lost_list}. "
+                  f"{join_and(on(t) for t in others)} {'has' if len(others) == 1 else 'have'} lost "
+                  f"{word(lf['second'])} {'finals each' if len(others) > 1 else 'finals'}"
+                  + f", and nobody else has lost more than {word(lf['third'])}, so {on(loser)}'s mark in this "
+                  f"column is safe for a while.")
     chasers = [t for t in alive if seat[t] > SEATS]
     chase_line = ("Still alive outside the top six: " + join_and(
         f"{team_owner(t)}, {rec(t)}" for t in chasers) + ".") if chasers else \
@@ -1059,20 +1163,21 @@ def render(d, a, sim):
     race_lead = (f"Week 12 settled {word(len(clinched))} of the six playoff seats. The last one goes to the winner of "
                  f"{tn(fa)} against {tn(fb)}: {on(fa)} is {rec(fa)} and holds seat {seat[fa]}, "
                  f"{on(fb)} is {rec(fb)} and sits {ordinal(seat[fb])}.")
-    rec_tbl = (f'<table><thead><tr><th>Record</th><th>Who</th><th class="n">Score</th><th>When</th></tr></thead><tbody>'
-               f'<tr><td>Highest score</td><td>{esc(on(record[1]))} vs {esc(on(record[4]))}</td>'
-               f'<td class="n">{record[0]}-{record[5]}</td><td>Week {record[3]}, {record[2]}</td></tr>')
-    lows = sorted(allscores, key=lambda x: (x[0], x[2], x[3]))[0]
-    rec_tbl += (f'<tr><td>Lowest score</td><td>{esc(on(lows[1]))} vs {esc(on(lows[4]))}</td>'
-                f'<td class="n">{lows[0]}-{lows[5]}</td><td>Week {lows[3]}, {lows[2]}</td></tr>')
-    big_final = max(d["history"], key=lambda s_: s_["final"]["winner_score"] - s_["final"]["loser_score"])
-    rec_tbl += (f'<tr><td>Widest final</td><td>{esc(on(big_final["champion"]))} vs {esc(on(big_final["runner_up"]))}</td>'
-                f'<td class="n">{big_final["final"]["winner_score"]}-{big_final["final"]["loser_score"]}</td>'
-                f'<td>Week 16, {big_final["year"]}</td></tr></tbody></table>')
+    rb = record_book(d)
+    rec_rows = []
+    for label, entries in rb:
+        for e in entries:
+            rec_rows.append(f'<tr><td>{label}</td><td>{esc(on(e["who"]))} vs {esc(on(e["vs"]))}</td>'
+                            f'<td class="n">{e["s"]}-{e["o"]}</td><td>Week {e["week"]}, {e["season"]}</td></tr>')
+    rec_tbl = ('<table class="records"><thead><tr><th>Record</th><th>Who</th><th class="n">Score</th><th>When</th></tr></thead><tbody>'
+               + "".join(rec_rows) + "</tbody></table>")
+    rec_note = ("Records count every game the league has played since " + str(FIRST_SEASON)
+                + ", regular season and playoffs."
+                + (" A tied record is listed once for each team that holds it." if any(len(e) > 1 for _, e in rb) else ""))
 
     body = f"""<section>
-<p class="lede">A made-up league showing League Desk, a playoff newspaper for fantasy football leagues. <a href="../">Get it for yours: $200.</a></p>
-<p class="byline">How a real league's data gets in: the commissioner sends the league ID from Sleeper or ESPN (a private ESPN league also grants read access), and League Desk reads the scores, rosters and past seasons from there.</p>
+<p class="lede">A made-up league showing what League Desk sends a commissioner: a newspaper for the league's playoffs. <a href="../">Get it for yours: $200.</a></p>
+<p class="byline">How a real league's data gets in: the commissioner sends the league ID from Sleeper or ESPN, and League Desk reads the scores, rosters and past seasons from there.</p>
 <h1>{esc(LEAGUE)}</h1>
 <p class="for">Twelve owners, the same twelve since {FIRST_SEASON}. This is season {SEASON - FIRST_SEASON + 1}, and one week of the regular season is left.</p>
 <h2>{esc(tn(fa))} and {esc(tn(fb))} Play for the Last Playoff Seat</h2>
@@ -1093,6 +1198,7 @@ def render(d, a, sim):
 <h2>The playoff picture</h2>
 <p>Six teams make the playoffs. Seeds 1 and 2 get a first-round bye. In Week 14, seed 3 plays seed 6 and seed 4 plays seed 5. The semifinals are Week 15 and the final is Week 16.</p>
 <ul class="plain">{picture}</ul>
+<p>{esc(finals_pic)}</p>
 <p>{esc(chase_line)}</p>
 <p>{esc(out_line)}</p>
 <p class="inline"><a href="preview/">Every Week 13 scenario is in the preview</a></p>
@@ -1105,6 +1211,7 @@ def render(d, a, sim):
 <p>{esc(most_line)} {esc(never_line)} {esc(no1_line)}</p>
 <h3>Record book</h3>
 {rec_tbl}
+<p class="byline">{esc(rec_note)}</p>
 </section>"""
     page("sample/index.html", f"{LEAGUE}: a League Desk sample league",
          "A made-up fantasy league printed by League Desk: standings, the playoff picture and past champions.",
@@ -1213,10 +1320,24 @@ def render(d, a, sim):
         h2h_sent = f"All time, {on(fa)} and {on(fb)} are {h2h_w[fa]}-{h2h_w[fb]} against each other."
     else:
         h2h_sent = f"All time, {on(lead_t)} leads {on(trail_t)} {h2h_w[lead_t]}-{h2h_w[trail_t]}."
+    po_all = sorted((g for s_ in d["history"] for g in s_["games"]
+                     if g["type"] != "regular" and ({g["a"], g["b"]} & {fa, fb})),
+                    key=lambda g: (-g["season"], -g["week"]))
+    assert {(g["season"], g["week"], g["a"], g["b"]) for g in po_meet} <= \
+        {(g["season"], g["week"], g["a"], g["b"]) for g in po_all}
     if po_meet:
         h2h_sent += f" That includes {word(len(po_meet))} playoff {plural(len(po_meet), 'game')}."
     else:
-        h2h_sent += f" All {word(len(h2h_all))} meetings were in the regular season; they have never met in the playoffs."
+        h2h_sent += f" All {word(len(h2h_all))} meetings were in the regular season."
+    po_owned = {t: sum(1 for g in po_all if t in (g["a"], g["b"])) for t in (fa, fb)}
+    po_sent = (f"{on(fa)} has played {word(po_owned[fa])} playoff {plural(po_owned[fa], 'game')} and "
+               f"{on(fb)} {word(po_owned[fb])}. "
+               + ("They have never met in the playoffs; every one of those games is below."
+                  if not po_meet else "Every one of those games is below."))
+    po_rows = "".join(
+        f'<tr><td>{g["season"]}</td><td>{ROUND_NAME[g["week"]]}</td><td>{esc(on(winner_of(g)[0]))}</td>'
+        f'<td>{esc(on(winner_of(g)[2]))}</td><td class="n">{winner_of(g)[1]}-{winner_of(g)[3]}</td></tr>'
+        for g in po_all)
     last = meet[-1]
     lw, lws, ll, lls = winner_of(last)
 
@@ -1313,7 +1434,7 @@ def render(d, a, sim):
             if own:
                 notes += own
             elif status[t]["bye"] == "clinched":
-                notes.append(f"{tn(t)} has clinched a first-round bye.")
+                notes.append(f"{tn(t)} has clinched a first-round bye{bye_why(t)}.")
             elif status[t]["playoff"] == "clinched":
                 notes.append(f"{tn(t)} has clinched a playoff seat.")
             else:
@@ -1372,6 +1493,11 @@ def render(d, a, sim):
 <table><thead><tr><th>Season</th><th>Game</th><th>Winner</th><th class="n">Score</th></tr></thead><tbody>
 {h2h_rows}
 </tbody></table>
+<h3>Their playoff games</h3>
+<p>{esc(po_sent)}</p>
+<table class="playoffs"><thead><tr><th>Season</th><th>Round</th><th>Winner</th><th>Loser</th><th class="n">Score</th></tr></thead><tbody>
+{po_rows}
+</tbody></table>
 </section>
 <section>
 <h2>Clinch scenarios for Week 13</h2>
@@ -1395,11 +1521,16 @@ def render(d, a, sim):
                  f"with {lu['bench']['name']} on his bench, and {lu['bench']['name'].split()[0]} outscored the "
                  f"{POS_WORD[lu['starter']['pos']]} who started ahead of him {lu['bench']['pts']} to {lu['starter']['pts']}. "
                  f"A league remembers a game like that longer than it remembers the final score, so I write it down.")
+    finals_ed = (f"I also keep the league's long memory. {on(loser)} has played in {word(len(lf['finals']))} finals, "
+                 f"more than anyone else in the {LEAGUE.replace('The ', '')}, and lost all {word(len(lf['finals']))}: "
+                 f"{lost_list}. He has clinched a playoff seat again, so the paragraph about a "
+                 f"{ORD_WORDS[len(lf['finals']) + 1]} final is half written, just in case, and I have left the score blank.")
     body = f"""<section>
 <h1>{esc(EDITOR)} edits the Harbor Twelve paper</h1>
 <p class="for">{esc(EDITOR)} is a made-up editor for a made-up league. Each league that signs up gets its own editor, with a name and a voice picked to fit that league.</p>
 <p>I write the preview before each playoff round and the recap after it. {esc(voice)}</p>
-<p>I also keep the league's long memory: who has won it, who keeps losing finals, which trade from October is still paying off in December. If a sentence of mine can't be checked against the league's own data, it does not run.</p>
+<p>{esc(finals_ed)}</p>
+<p>If a sentence of mine can't be checked against the league's own data, it does not run.</p>
 </section>
 <section>
 <h2>How I work</h2>
@@ -1422,50 +1553,52 @@ def render(d, a, sim):
 
     # ================================================================ offer
     feat = sim["feature"]
+    p4, p6 = pieces(4), pieces(6)
     body = f"""<section class="top">
 <h1>A newspaper for your fantasy league's playoffs</h1>
-<p class="for">For fantasy football commissioners on Sleeper or ESPN, for leagues whose playoffs start in Week 15 or later. Yahoo is not supported yet.</p>
+<p class="for">For fantasy football commissioners on Sleeper or ESPN. League Desk writes it from your league's own data, and the pages start with your league's next playoff round after you confirm.</p>
 <p class="price">$200 for the whole playoff run</p>
-<p class="ask">Want it? Comment, reply or message "in" on the post that sent you here.</p>
+<p class="ask">If you'd want it for your league this year, comment, reply or message "in" on the post that sent you here.</p>
+<p class="status">{STATUS}</p>
 </section>
-<section>
+<section id="feature">
 <p class="label">Sample from a made-up league: part of the championship feature League Desk wrote for the Harbor Twelve, from a simulated playoff.</p>
 <blockquote><p class="kicker">{esc(feat['head'])}</p>{''.join(f'<p>{esc(p)}</p>' for p in feat['paras'])}</blockquote>
 <p class="inline"><a href="sample/">See the sample league</a></p>
 </section>
 <section>
-<h2>Why pay when your app already recaps for free?</h2>
-<p>League Desk writes from your league's whole record as well as this week's scores: past champions, all-time records and every head-to-head, as far back as your platform keeps your league.</p>
+<h2>Why not the free recap?</h2>
+<p>League Desk writes each piece from your league's own data, this season and the seasons before it. So a playoff recap can say who has won the title before, who keeps reaching the final and losing it, and how two teams have done against each other over the years, the way the excerpt above does.</p>
 </section>
 <section>
 <h2>What your league gets</h2>
 <ul>
-<li>A preview before each playoff round, by 9 a.m. Eastern on the Thursday before it.</li>
-<li>A recap after each round before the final, by 9 a.m. Eastern on the Tuesday after it.</li>
-<li>A championship feature, by 9 a.m. Eastern on the Tuesday after the final.</li>
-<li>That is four pieces for a 4-team bracket and six for a 6-team bracket.</li>
-<li>League history in every piece, from your league's own data.</li>
-<li>An editor of your own, with a name and a voice that fit your league.</li>
-<li>Nothing about anyone's health, family, job or money, and no quotes.</li>
+<li>A recap after each playoff round, by 9 a.m. Eastern the Tuesday after.</li>
+<li>A preview of that round's biggest game, by 9 a.m. Eastern Thursday.</li>
+<li>A championship feature, by 9 a.m. Eastern the Tuesday after the final. It takes the place of the final's recap.</li>
+<li>That comes to {word(p4)} pieces for a 4-team bracket and {word(p6)} for a 6-team bracket.</li>
 </ul>
 </section>
 <section>
 <h2>How it works</h2>
 <ol>
-<li>Tell us you're in: comment, reply or message "in" on the post that sent you here.</li>
-<li>We'll tell you by December 9 whether League Desk runs this year.</li>
-<li>If it runs, you send your Sleeper or ESPN league ID. For a private ESPN league, we also ask for read access.</li>
-<li>Once you confirm your league, we ask for the $200, before the first piece. If any piece misses its time, we refund the full $200.</li>
+<li>Comment, reply or message "in" on the post that sent you here.</li>
+<li>By December 9, we tell you whether League Desk runs this year.</li>
+<li>If it runs and you confirm, you send your league ID from Sleeper or ESPN.</li>
 </ol>
 </section>
 <section>
 <h2>See the sample league</h2>
-<p>{esc(LEAGUE)} is a made-up league with a full season behind it.</p>
+<p>{esc(LEAGUE)} is made up. Its playoff piece is the championship feature above; the league home has the standings, the playoff picture and every past final.</p>
 <ul class="inline">
+<li><a href="#feature">The championship feature, above</a></li>
 <li><a href="sample/">League home: standings, playoff picture, past champions</a></li>
+<li><a href="sample/editor/">The editor</a></li>
+</ul>
+<h3>How the season led here</h3>
+<ul class="inline">
 <li><a href="sample/recap/">Week 12 recap</a></li>
 <li><a href="sample/preview/">Week 13 preview</a></li>
-<li><a href="sample/editor/">The editor</a></li>
 </ul>
 </section>"""
     jsonld = {"@context": "https://schema.org", "@type": "Service", "name": "League Desk playoff run",
@@ -1479,8 +1612,8 @@ def render(d, a, sim):
     body = """<section>
 <h1>Privacy notice</h1>
 <p>Wyatt Sparks Limited is the data holder for the League Desk test.</p>
-<p>These pages have no forms, no cookies and no tracking. Our host, GitHub Pages, keeps standard visitor logs, as it does for every site it serves.</p>
-<p>If you tell us you're in, we keep your name, how you reached us, your reply and, if we ask for it, your league ID, only to confirm whether your league is in this year's run. We do not sell or share it, and we delete it within 30 days after the test ends.</p>
+<p>These pages collect nothing: no forms, no cookies, no tracking. Our host, GitHub Pages, keeps standard visitor logs, as it does for every site it serves.</p>
+<p>If you tell us you're in, we keep your name, how you reached us, your reply and, if your league goes ahead, your league ID, only to confirm whether your league is in this year's run. That is all we keep. We do not sell or share it, and we delete it within 30 days after the test ends.</p>
 <p>To ask what we hold, or to have it deleted sooner, tell the person who sent you the link, or reply to their message.</p>
 <p class="inline"><a href="../">Back to the League Desk offer</a></p>
 </section>"""
@@ -1614,12 +1747,86 @@ def self_test(d, a):
             px = rec[x][0] / sum(rec[x]) if sum(rec[x]) else 0.5
             py = rec[y][0] / sum(rec[y]) if sum(rec[y]) else 0.5
             assert px >= py, (on(x), on(y))
+    # piece counts on the offer: previews every round, recaps all but the final, one feature
+    assert (pieces(4), pieces(6), pieces(8)) == (4, 6, 6)
+    # name pairing: alliterative pairs are swapped apart
+    paired = pair_names(["Quinn", "Ben", "Carl"], ["Quinlan", "Bain", "Cash"])
+    assert not any(alliterative(*n.split()) for n in paired)
+    assert sorted(n.split()[1] for n in paired) == ["Bain", "Cash", "Quinlan"]
+    # record book: ties are listed once per holder
+    fake = {"history": [{"year": 2000, "champion": 0, "runner_up": 1, "seeds": list(range(SEATS)),
+                         "final": {"winner_score": 100, "loser_score": 60},
+                         "games": [{"season": 2000, "week": 1, "a": 0, "b": 1, "sa": 120, "sb": 40, "type": "regular"},
+                                   {"season": 2000, "week": 2, "a": 2, "b": 3, "sa": 40, "sb": 120, "type": "regular"},
+                                   {"season": 2000, "week": 16, "a": 0, "b": 1, "sa": 100, "sb": 60, "type": "final"}]}],
+            "games": []}
+    fb = dict(record_book(fake))
+    assert len(fb["Highest score"]) == 2 and len(fb["Lowest score"]) == 2 and len(fb["Widest final"]) == 1
+    assert {e["who"] for e in fb["Lowest score"]} == {1, 2}
+    # names: no player's first name and surname start with the same letter
+    assert not any(alliterative(*p["name"].split()) for r in d["rosters"] for p in r)
     # names: every player name, first name and surname is unique in the league
     allp = [p["name"] for r in d["rosters"] for p in r] + [d["spare_name"]]
     assert len({n.split()[0] for n in allp}) == len(allp)
     assert len({n.split()[1] for n in allp}) == len(allp)
     owners = {o for _, o in TEAMS} | set(EDITOR.split())
     assert not ({n.split()[0] for n in allp} | {n.split()[1] for n in allp}) & owners
+
+
+def text_of(path):
+    return html.unescape(re.sub(r"<[^>]+>", " ", (SITE / path).read_text(encoding="utf-8"))).replace("\u00a0", " ")
+
+
+def table_cells(path):
+    """Every table cell on a page, as plain text, with the table's class."""
+    src = (SITE / path).read_text(encoding="utf-8")
+    out = []
+    for m in re.finditer(r'<table(?: class="([^"]*)")?>(.*?)</table>', src, re.S):
+        for row in re.findall(r"<tr>(.*?)</tr>", m.group(2), re.S):
+            cells = [html.unescape(re.sub(r"<[^>]+>", " ", c)).strip()
+                     for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S)]
+            out.append((m.group(1) or "", cells))
+    return out
+
+
+SAMPLE_PAGES = ("sample/index.html", "sample/recap/index.html", "sample/preview/index.html", "sample/editor/index.html")
+
+
+def record_book_checks(d):
+    """Every record-book line against every game and every table on the sample pages."""
+    rb = dict(record_book(d))
+    hf = history_facts(d)
+    sides = [x[0] for x in hf["scores"]]
+    hi, lo = max(sides), min(sides)
+    assert [e["s"] for e in rb["Highest score"]] == [hi] * sides.count(hi)
+    assert [e["s"] for e in rb["Lowest score"]] == [lo] * sides.count(lo)
+    assert lo > FLOOR, "a clipped score would be the record low"
+    finals = [g for g in hf["all_games"] if g["type"] == "final"]
+    wide = max(abs(g["sa"] - g["sb"]) for g in finals)
+    assert len(rb["Widest final"]) == sum(1 for g in finals if abs(g["sa"] - g["sb"]) == wide)
+    pairs = {frozenset((g["sa"], g["sb"])) for g in hf["all_games"]}
+    seen = 0
+    for path in SAMPLE_PAGES:
+        for cls, cells in table_cells(path):
+            for c in cells:
+                for x, y in re.findall(r"(\d{2,3})\u2011(\d{2,3})", c):
+                    x, y = int(x), int(y)
+                    if max(x, y) < 30:
+                        continue  # a won-lost record, not a score
+                    seen += 1
+                    assert frozenset((x, y)) in pairs, (path, c)
+                    assert lo <= min(x, y) and max(x, y) <= hi, (path, c)
+                    if cls == "champs":
+                        assert abs(x - y) <= wide, (path, c)
+            if cls == "records":
+                label, who, score, when = cells
+                if label == "Record":
+                    continue
+                e = next(e for e in rb[label] if f"{e['s']}\u2011{e['o']}" == score and when == f"Week {e['week']}, {e['season']}")
+                assert who == f"{on(e['who'])} vs {on(e['vs'])}"
+    assert seen > 50, seen
+    rows = [c for cls, c in table_cells("sample/index.html") if cls == "records" and c[0] != "Record"]
+    assert len(rows) == sum(len(v) for v in rb.values())
 
 
 def page_checks(info, d):
@@ -1629,12 +1836,58 @@ def page_checks(info, d):
     opens = [" ".join(t.split()[:3]) for _, t in info["lines"].values()]
     assert len(set(opens)) == len(opens), opens
     assert info["lineup"] is not None
+    # no more than two game lines end on a standings sentence
+    standings = re.compile(r"playoff|bye|seat|eliminated|is out|season\b")
+    endings = [re.split(r"(?<=[.])\s+(?=[A-Z])", t)[-1] for _, t in info["lines"].values()]
+    assert sum(1 for e in endings if standings.search(e)) <= 2, endings
+    record_book_checks(d)
+
+    offer = text_of("index.html")
+    first = re.search(r'<section class="top">(.*?)</section>', (SITE / "index.html").read_text(encoding="utf-8"), re.S).group(1)
+    assert STATUS in html.unescape(first)
+    assert offer.count("charged") == 1 and "Nothing is charged now." in offer
+    assert not re.search(r"\b(refund\w*|pay|paid|payment\w*|card|invoice|deposit|billing|access)\b", offer, re.I), \
+        re.search(r"\b(refund\w*|pay|paid|payment\w*|card|invoice|deposit|billing|access)\b", offer, re.I)
+    assert "Week 15" not in offer and "Yahoo" not in offer
+    for need in ("A recap after each playoff round, by 9 a.m. Eastern the Tuesday after.",
+                 "A preview of that round's biggest game, by 9 a.m. Eastern Thursday.",
+                 "A championship feature, by 9 a.m. Eastern the Tuesday after the final.",
+                 f"{word(pieces(4))} pieces for a 4-team bracket and {word(pieces(6))} for a 6-team bracket",
+                 "the pages start with your league's next playoff round after you confirm",
+                 "Why not the free recap?"):
+        assert need in offer, need
+    assert 'href="#feature"' in (SITE / "index.html").read_text(encoding="utf-8")
+    priv = text_of("privacy/index.html")
+    for need in ("your name", "how you reached us", "your reply", "league ID"):
+        assert need in priv, need
+    assert not re.search(r"\b(payment|card|access|password)\b", priv, re.I)
+
+    home = text_of("sample/index.html")
+    lede = re.search(r'<p class="lede">(.*?)</p>', (SITE / "sample/index.html").read_text(encoding="utf-8")).group(1)
+    assert "commissioner" in lede
+    # bye clinch notes carry the head-to-head results behind them
+    for line in re.findall(r"clinched a first-round bye;[^.]*\.", home):
+        assert re.search(r"lost to \w+ \d+\u2011\d+ in Week \d+", line), line
+    # the lost-finals story matches the champions table
+    lf = lost_finals(d)
+    runner_col = [c[4] for cls, c in table_cells("sample/index.html") if cls == "champs" and c[0] != "Year"]
+    n_lost = runner_col.count(on(lf["owner"]))
+    assert n_lost == len(lf["finals"]) and n_lost > max(runner_col.count(on(t)) for t in range(N) if t != lf["owner"])
+    for path in ("sample/index.html", "sample/editor/index.html"):
+        assert f"{on(lf['owner'])} has played in {word(n_lost)} finals" in text_of(path).replace("He has played", f"{on(lf['owner'])} has played"), path
+    prev = text_of("sample/preview/index.html")
+    if "never met in the playoffs" in prev:
+        assert "Their playoff games" in prev
+
     for path in ("index.html", "sample/index.html", "sample/recap/index.html", "sample/preview/index.html",
                  "sample/editor/index.html", "privacy/index.html"):
         txt = (SITE / path).read_text(encoding="utf-8")
         assert "\u2014" not in txt and "\u2013" not in txt, path
         assert 'name="robots" content="noindex' in txt, path
         assert "John" not in txt, path
+        for h in re.findall(r"<h[123]>(.*?)</h[123]>", txt):
+            for name in HYPHEN_TEAMS:
+                assert name not in html.unescape(h), (path, h)
         plain = re.sub(r"<[^>]+>", " ", txt)
         # no player first name or surname appears for two different players on one page
         allp = [p["name"] for r in d["rosters"] for p in r] + [d["spare_name"]]
