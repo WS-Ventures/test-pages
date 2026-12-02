@@ -4,7 +4,7 @@
  "league": "The Harbor Twelve",
  "season": 2026,
  "editor": "Marlowe Reyes",
- "tiebreak": "head-to-head winning percentage in games among all the tied teams (teams still level go through it again among themselves), then points for",
+ "tiebreak": "Tiebreak: teams level on wins are placed one at a time. Step one is head-to-head winning percentage in games among all the teams still tied. Step two, used only when step one leaves every one of them level, is points for. When a step puts one team alone at the top, that team takes the place and the rule starts again among the teams still tied. When head to head leaves two or more teams level at the top, the rule is run among just those teams to decide which one takes the place.",
  "teams": [
   {
    "id": 0,
@@ -16679,22 +16679,6 @@
   },
   {
    "seat": 10,
-   "team": 11,
-   "w": 4,
-   "l": 8,
-   "pf": 1479,
-   "pa": 1552,
-   "streak": "L1",
-   "last3": [
-    "W",
-    "W",
-    "L"
-   ],
-   "gb": 5.0,
-   "team_name": "Waiver Wire Wizards"
-  },
-  {
-   "seat": 11,
    "team": 9,
    "w": 4,
    "l": 8,
@@ -16708,6 +16692,22 @@
    ],
    "gb": 5.0,
    "team_name": "Punt Return Club"
+  },
+  {
+   "seat": 11,
+   "team": 11,
+   "w": 4,
+   "l": 8,
+   "pf": 1479,
+   "pa": 1552,
+   "streak": "L1",
+   "last3": [
+    "W",
+    "W",
+    "L"
+   ],
+   "gb": 5.0,
+   "team_name": "Waiver Wire Wizards"
   },
   {
    "seat": 12,
@@ -16728,8 +16728,8 @@
  ],
  "tiebreak_after_week_12": [
   "At 9‑3, Pete is ahead of Wes on head to head, 1‑0 (Pete beat Wes in Week 9).",
-  "At 7‑5, in games among the three, Ramon went 2‑1, Tomás went 1‑1 and Nate went 1‑2 (Ramon beat Nate in Week 4, Tomás beat Nate in Week 5, Ramon beat Tomás in Week 6 and Nate beat Ramon in Week 12).",
-  "At 4‑8, in games among the four, Marcus went 3‑1, Grady went 2‑1, Luis went 1‑2 and Arjun went 1‑3 (Grady beat Luis in Week 2, Marcus beat Arjun in Week 4, Arjun beat Luis in Week 6, Marcus beat Grady in Week 9, Grady beat Arjun in Week 10, Luis beat Marcus in Week 11 and Marcus beat Arjun in Week 12)."
+  "At 7‑5, in games among the three, Ramon went 2‑1, Tomás went 1‑1 and Nate went 1‑2 (Ramon beat Nate in Week 4, Tomás beat Nate in Week 5, Ramon beat Tomás in Week 6 and Nate beat Ramon in Week 12), so Ramon is placed; then Tomás is ahead of Nate on head to head, 1‑0 (Tomás beat Nate in Week 5).",
+  "At 4‑8, in games among the four, Marcus went 3‑1, Grady went 2‑1, Luis went 1‑2 and Arjun went 1‑3 (Grady beat Luis in Week 2, Marcus beat Arjun in Week 4, Arjun beat Luis in Week 6, Marcus beat Grady in Week 9, Grady beat Arjun in Week 10, Luis beat Marcus in Week 11 and Marcus beat Arjun in Week 12), so Marcus is placed; then in games among Grady, Arjun and Luis, Grady went 2‑0, Arjun went 1‑1 and Luis went 0‑2 (Grady beat Luis in Week 2, Arjun beat Luis in Week 6 and Grady beat Arjun in Week 10), so Grady is placed; then Arjun is ahead of Luis on head to head, 1‑0 (Arjun beat Luis in Week 6)."
  ],
  "status_after_week_12": {
   "Fourth and Forever": {
@@ -16753,7 +16753,7 @@
    "bye": "eliminated"
   },
   "Prevent Defense": {
-   "playoff": "clinched",
+   "playoff": "alive",
    "bye": "eliminated"
   },
   "Two-Minute Drill": {
@@ -16789,21 +16789,26 @@
   {
    "team": "Kickers Matter",
    "race": "a playoff seat",
-   "text": "With a win, Kickers Matter clinches a playoff seat. With a loss, Kickers Matter is out."
+   "text": "With a win, Kickers Matter clinches a playoff seat. With a loss, Kickers Matter clinches a playoff seat if The Commissioner's Nephew beat Prevent Defense. Otherwise it is out of that race."
   },
   {
    "team": "Garbage Time All-Stars",
    "race": "a playoff seat",
    "text": "With a win, Garbage Time All-Stars clinches a playoff seat. With a loss, Garbage Time All-Stars is out."
+  },
+  {
+   "team": "Prevent Defense",
+   "race": "a playoff seat",
+   "text": "With a win, Prevent Defense clinches a playoff seat. With a loss, Prevent Defense clinches a playoff seat if Kickers Matter beat Garbage Time All-Stars. Otherwise it is out of that race."
   }
  ],
  "history": [
   {
    "year": 2014,
-   "champion": "Luis",
+   "champion": "Marcus",
    "runner_up": "Elliot",
    "final": {
-    "winner_score": 111,
+    "winner_score": 109,
     "loser_score": 98
    },
    "seeds": [
@@ -16811,8 +16816,8 @@
     "Elliot",
     "Wes",
     "Arjun",
-    "Marcus",
-    "Luis"
+    "Dev",
+    "Marcus"
    ],
    "records": {
     "Marcus": [
@@ -17571,27 +17576,27 @@
      "season": 2014,
      "week": 14,
      "a": 8,
-     "b": 11,
+     "b": 0,
      "sa": 93,
-     "sb": 123,
+     "sb": 121,
      "type": "playoff"
     },
     {
      "season": 2014,
      "week": 14,
      "a": 9,
-     "b": 0,
+     "b": 1,
      "sa": 143,
-     "sb": 122,
+     "sb": 123,
      "type": "playoff"
     },
     {
      "season": 2014,
      "week": 15,
      "a": 4,
-     "b": 11,
+     "b": 0,
      "sa": 119,
-     "sb": 132,
+     "sb": 130,
      "type": "playoff"
     },
     {
@@ -17606,9 +17611,9 @@
     {
      "season": 2014,
      "week": 16,
-     "a": 11,
+     "a": 0,
      "b": 3,
-     "sa": 111,
+     "sa": 109,
      "sb": 98,
      "type": "final"
     }
