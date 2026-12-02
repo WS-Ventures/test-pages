@@ -1,0 +1,16 @@
+:root{--bg:#fbfaf7;--fg:#1d1f1c;--muted:#575b55;--accent:#1f5f4a;--line:#dcd9d2;--card:#ffffff}
+@media (prefers-color-scheme:dark){:root{--bg:#141614;--fg:#ecebe6;--muted:#b4b6af;--accent:#7fc7a9;--line:#2e322e;--card:#1b1e1b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main,header,footer{max-width:42rem;margin:0 auto;padding:0 16px}
+header{padding-top:32px}
+a{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1{font-size:2rem;line-height:1.2;margin:.5rem 0 1rem}
+h2{font-size:1.25rem;margin:2rem 0 .5rem}
+.brand{font-weight:700;letter-spacing:.01em;text-decoration:none;color:var(--fg)}
+.price{font-size:1.25rem;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin:16px 0}
+.status{border-left:4px solid var(--accent);padding:8px 16px;background:var(--card)}
+footer{color:var(--muted);font-size:.9rem;padding-top:32px;padding-bottom:48px;border-top:1px solid var(--line);margin-top:48px}
+ol,ul{padding-left:1.25rem}
