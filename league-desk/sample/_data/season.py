@@ -487,9 +487,10 @@ def analyse(d):
             "swing": swing, "tiebreak_notes": notes}
 
 
-def tiebreak_lines(games, w, l, pf, notes, order):
+def tiebreak_lines(games, w, l, pf, notes, order, with_steps=False):
     """One sentence per tied group, walking the steps of TIEBREAK in order and naming the
-    results that decide each one."""
+    results that decide each one. With with_steps, each sentence comes with the same facts as
+    table rows: (sentence, lead, [(step head, [(team, record among the tied teams, games)])])."""
     def meetings(group):
         gs = [g for g in games if g["a"] in group and g["b"] in group]
         return sorted(gs, key=lambda g: g["week"])
@@ -505,11 +506,20 @@ def tiebreak_lines(games, w, l, pf, notes, order):
     by_level = defaultdict(list)
     for step in notes:
         by_level[w[step[1][0]]].append(step)
+    def played(t, gs):
+        mine = [g for g in gs if t in (g["a"], g["b"])]
+        if not mine:
+            return "Did not play the others"
+        said = ", ".join(
+            (f"beat {TEAMS[winner_of(g)[2]][1]}" if winner_of(g)[0] == t else f"lost to {TEAMS[winner_of(g)[0]][1]}")
+            + f" in Week {g['week']}" for g in mine)
+        return said[0].upper() + said[1:]
+
     out = []
     for wins in sorted(by_level, reverse=True):
         steps = by_level[wins]
         full = steps[0][1]
-        parts = []
+        parts, rows = [], []
         for kind, group, rec, placed in steps:
             gs = meetings(group)
             results = join_and(f"{TEAMS[winner_of(g)[0]][1]} beat {TEAMS[winner_of(g)[2]][1]} in Week {g['week']}"
@@ -522,26 +532,59 @@ def tiebreak_lines(games, w, l, pf, notes, order):
                     a, b = ranked
                     parts.append(f"{TEAMS[a][1]} is ahead of {TEAMS[b][1]} on head to head, "
                                  f"{rec_s(rec[a])} ({results})")
-                    continue
-                said = f"in games among {where}, " + join_and(
-                    f"{TEAMS[t][1]} went {rec_s(rec[t])}" for t in ranked) + f" ({results})"
-                if placed is not None:
-                    parts.append(said + f", so {TEAMS[placed][1]} is placed")
+                    head = f"{TEAMS[a][1]} is ahead of {TEAMS[b][1]} on head to head"
                 else:
-                    top = [t for t in ranked if pct(t) == pct(ranked[0])]
-                    parts.append(said + f", so the rule runs among {names(top)} alone")
+                    said = f"in games among {where}, " + join_and(
+                        f"{TEAMS[t][1]} went {rec_s(rec[t])}" for t in ranked) + f" ({results})"
+                    if placed is not None:
+                        parts.append(said + f", so {TEAMS[placed][1]} is placed")
+                        head = f"Among {where}, {TEAMS[placed][1]} is placed"
+                    else:
+                        top = [t for t in ranked if pct(t) == pct(ranked[0])]
+                        parts.append(said + f", so the rule runs among {names(top)} alone")
+                        head = f"Among {where}, the rule runs among {names(top)} alone"
             else:
                 ranked = sorted(group, key=lambda t: -pf[t])
                 if gs:
-                    why = (f"{names(group)} split their games ({results})" if len(group) == 2 else
-                           f"{names(group)} each went {rec_s(rec[group[0]])} against the others ({results})")
+                    why = (f"{names(group)} split their games" if len(group) == 2 else
+                           f"{names(group)} each went {rec_s(rec[group[0]])} against the others")
+                    said = why + f" ({results})"
                 else:
-                    why = f"{names(group)} have not played each other"
-                parts.append(why + ", so points for decides: " + join_and(
-                    f"{TEAMS[t][1]} {fmt(pf[t])}" for t in ranked))
+                    said = why = f"{names(group)} have not played each other"
+                decides = ", so points for decides: " + join_and(f"{TEAMS[t][1]} {fmt(pf[t])}" for t in ranked)
+                parts.append(said + decides)
+                head = why + decides
+            rows.append(((head[0].upper() + head[1:]) + ".",
+                         [(TEAMS[t][1], rec_s(rec[t]), played(t, gs)) for t in ranked]))
         lead = f"At {wins}{NB}{l[full[0]]}"
-        out.append(lead + ", " + "; then ".join(parts) + ".")
+        line = lead + ", " + "; then ".join(parts) + "."
+        out.append((line, lead, rows) if with_steps else line)
     return out
+
+
+def tiebreak_link(up):
+    """The one short line that points a page at the full tiebreak rule on the league home."""
+    return f'Ties are broken by <a href="{up}#tiebreak">the league\'s tiebreak rule</a>, set out on the league home.'
+
+
+TIE_WORDS = 60  # a tie explanation longer than this is shown as a table, not a sentence
+
+
+def tiebreak_html(entry):
+    """One tied group on a page: its sentence when short, else a small table with the same facts
+    (team, record among the tied teams, games that decided it), one row group per step."""
+    line, lead, rows = entry
+    if len(line.split()) <= TIE_WORDS:
+        return f'<p class="byline">{esc(line)}</p>'
+    body = "".join(
+        f'<tr><th colspan="3" scope="rowgroup">{"First" if i == 0 else "Then"}, '
+        f'{esc(head[0].lower() + head[1:] if head.startswith("Among ") else head)}</th></tr>'
+        + "".join(f'<tr><td>{esc(t)}</td><td class="n">{esc(r)}</td><td>{esc(gm)}</td></tr>' for t, r, gm in teams)
+        for i, (head, teams) in enumerate(rows))
+    return (f'<table class="ties"><caption>{esc(lead)}, the tie was broken in {word(len(rows))} '
+            f'{plural(len(rows), "step")}</caption>'
+            f'<thead><tr><th>Team</th><th class="n">Record among the tied teams</th><th>Games that decided it</th></tr></thead>'
+            f"<tbody>{body}</tbody></table>")
 
 
 def scenarios(d, a):
@@ -1879,10 +1922,10 @@ STATUS = "This is a test. We'll confirm by December 9 whether League Desk runs t
 NOTE_SAMPLE = "Sample league. Every name, team, player and number on these pages is made up."
 NOTE_OFFER = "The sample league on this site is made up: every name, team, player and number."
 # The league ID is all League Desk needs for a Sleeper league or a public ESPN league. A private
-# ESPN league also needs the commissioner to share their ESPN login, as cookies, through a browser
-# extension. Both pages that say how the data gets in carry this sentence word for word.
-ESPN_PRIVATE = ("A private ESPN league needs one more step: the commissioner shares their ESPN login cookies "
-                "with League Desk through a browser extension.")
+# ESPN league needs one more access step, explained before anything is shared. Both pages that say
+# how the data gets in carry this sentence word for word.
+ESPN_PRIVATE = ("A private ESPN league needs one more access step from the commissioner. We explain it before "
+                "anything is shared, and only if your league is in.")
 
 
 def pieces(teams):
@@ -1913,7 +1956,19 @@ def unbreak(body):
     return "".join(parts)
 
 
-def page(path, title, desc, line, body, note, jsonld=None, offer_link=True, og="offer"):
+OG_TITLE_MAX = 60  # longer og:title lines are cut off in iMessage and X previews
+
+
+def short_title(*options):
+    """The first option that fits a share preview's title line (OG_TITLE_MAX characters)."""
+    for o in options:
+        if len(o) <= OG_TITLE_MAX:
+            return o
+    raise AssertionError(("no og:title fits", options))
+
+
+def page(path, title, desc, line, body, note, jsonld=None, offer_link=True, og="offer", og_title=None):
+    og_title = short_title(og_title or title)
     depth = path.count("/")
     up = "../" * depth
     cur = path.rsplit("index.html", 1)[0]
@@ -1932,7 +1987,7 @@ def page(path, title, desc, line, body, note, jsonld=None, offer_link=True, og="
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="League Desk">
-<meta property="og:title" content="{esc(title)}">
+<meta property="og:title" content="{esc(og_title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{BASE_URL}{cur}">
 <meta property="og:image" content="{BASE_URL}{og_png(og)}">
@@ -2157,6 +2212,8 @@ def render_round_one(d, a, sim):
         after = f"Swap them and {on(bt)} wins by {word(gain - margin)}, so his season ended on the bench."
     elif gain == margin:
         after = f"Swap them and the game is tied."
+    elif not bench_flips(aw1):  # the card note already says no bench player changed a result: say it once
+        after = f"{on(bt)} lost that game by {word(margin)}."
     else:
         after = f"Swap them and {on(bt)} still loses, by {word(margin - gain)}."
     carded = aw1["bench"][bp["pos"]] and aw1["bench"][bp["pos"]]["pick"]["x"] is bp
@@ -2187,8 +2244,8 @@ def render_round_one(d, a, sim):
         how = (f"he beat {on(gl)}" if gw == t else f"he lost to {on(gw)}")  # the score is in the list below
         set_line += (f" {on(t)} is in too: {how}." if t in seeds else f" {on(t)} is out: {how}.")
     top_levels = sorted({w[t] for t in seeds}, reverse=True)
-    tb = [x for x in tiebreak_lines(f["reg"], w, f["l"], pf, f["notes"], order=f["order"])
-          if any(x.startswith(f"At {lv}{NB}") for lv in top_levels)]
+    tb = [x for x in tiebreak_lines(f["reg"], w, f["l"], pf, f["notes"], order=f["order"], with_steps=True)
+          if any(x[0].startswith(f"At {lv}{NB}") for lv in top_levels)]
     seed_rows = "".join(
         f'<tr><td class="n">{seed[t]}</td><td>{esc(tn(t))}<br><span class="byline">{esc(on(t))}, '
         f'{"bye" if seed[t] <= BYES else ("won" if t in winners else "lost")}</span></td>'
@@ -2265,8 +2322,8 @@ def render_round_one(d, a, sim):
 {seed_rows}
 </tbody></table>
 <p class="byline">Seeds after Week 13, numbered by seed. Under each team, its owner and how its first round went: a bye, or won or lost in Week 14. PF is points for, PA points against and Strk the streak at the end of the regular season.</p>
-<p class="byline">{esc(TIEBREAK)}</p>
-<p class="byline">{esc(" ".join(tb))}</p>
+<p class="byline">{tiebreak_link("../../")}</p>
+{"".join(tiebreak_html(x) for x in tb)}
 </section>
 <section>
 <h2>The semifinals, Week 15</h2>
@@ -2301,7 +2358,8 @@ def render_round_one(d, a, sim):
          f"A made-up sample league.")
     page(R1_PATH, f"First-round recap: {head}",
          "The first playoff round in a made-up sample league, simulated: both games, how the bracket was set, the semifinals and the record book.",
-         f"{esc(LEAGUE)} · First round", body, NOTE_SAMPLE, og="round-1")
+         f"{esc(LEAGUE)} · First round", body, NOTE_SAMPLE, og="round-1",
+         og_title=short_title(f"First-round recap: {head}", "First-round recap"))
     return {"head": head, "r1": r1, "winners": winners, "awards": aw1, "losers": [winner_of(g)[2] for g in r1],
             "series": series_facts, "seeds": seeds, "semis": semis, "facts": f,
             "bench": {"team": bt, "game": bg, "bench": bp, "starter": sp, "gain": gain, "line": bench_line}}
@@ -2501,8 +2559,8 @@ def render_preview_one(d, a, sim):
            f"for the winners in Week 15.")
 
     top_levels = sorted({w[t] for t in seeds}, reverse=True)
-    tb = [z for z in tiebreak_lines(reg, w, l, pf, f["notes"], order=f["order"])
-          if any(z.startswith(f"At {lv}{NB}") for lv in top_levels)]
+    tb = [z for z in tiebreak_lines(reg, w, l, pf, f["notes"], order=f["order"], with_steps=True)
+          if any(z[0].startswith(f"At {lv}{NB}") for lv in top_levels)]
     vs = (f'<div class="vs"><div class="team">{mark(x, 48, label=True)}<p class="big">No. {seed[x]}</p><p>{esc(tn(x))}</p>'
           f'<p class="byline">{esc(on(x))}, {rec(x)}</p></div><p class="big">vs</p>'
           f'<div class="team">{mark(y, 48, label=True)}<p class="big">No. {seed[y]}</p><p>{esc(tn(y))}</p>'
@@ -2562,8 +2620,8 @@ def render_preview_one(d, a, sim):
 <h2>The other first-round game</h2>
 <p>{esc(o_s)}</p>
 <h3>How the seeds were set</h3>
-<p class="byline">{esc(TIEBREAK)}</p>
-<p class="byline">{esc(" ".join(tb))}</p>
+<p class="byline">{tiebreak_link("../../../")}</p>
+{"".join(tiebreak_html(x) for x in tb)}
 </section>
 <section>
 <h2>How the season led here</h2>
@@ -2581,7 +2639,9 @@ def render_preview_one(d, a, sim):
     page(P1_PATH, f"First-round preview: {head}",
          f"The biggest first-round game in a made-up sample league, {tn(x)} against {tn(y)}: who the winner plays, the "
          f"quarterbacks, tale of the tape, common opponents and head to head.",
-         f"{esc(LEAGUE)} · First-round preview", body, NOTE_SAMPLE, og="round-1-preview")
+         f"{esc(LEAGUE)} · First-round preview", body, NOTE_SAMPLE, og="round-1-preview",
+         og_title=short_title(f"First-round preview: No. {seed[x]} {on(x)} vs No. {seed[y]} {on(y)}",
+                              f"First-round preview: {on(x)} vs {on(y)}"))
     return {"head": head, "big": (x, y), "other": other, "facts": f, "path": P1_PATH}
 
 
@@ -2607,6 +2667,7 @@ def render(d, a, sim):
     assigned, glines, lineup = week12_lines(d, a, wk12, cb, seat)
     scen, ok = scenarios(d, a)
     tb_lines = tiebreak_lines(d["games"], a["w"], a["l"], a["pf"], a["tiebreak_notes"], order=a["order"])
+    tb_steps = tiebreak_lines(d["games"], a["w"], a["l"], a["pf"], a["tiebreak_notes"], order=a["order"], with_steps=True)
 
     # the app's weekly cards, every week of the season (Week 12 is printed; the others give
     # Marlowe his season context)
@@ -2853,9 +2914,10 @@ def render(d, a, sim):
 <section>
 <h2>Standings after Week 12</h2>
 {standings_table()}
-<p class="byline">PF is points for, PA points against, Strk the current streak, GB games behind first. On a phone, PA, Strk and GB are hidden. {tiebreak}</p>
+<p class="byline">PF is points for, PA points against, Strk the current streak, GB games behind first. On a phone, PA, Strk and GB are hidden.</p>
+<p class="byline" id="tiebreak">{esc(tiebreak)}</p>
 <h3>How the ties were broken</h3>
-{''.join(f'<p class="byline">{esc(x)}</p>' for x in tb_lines)}
+{''.join(tiebreak_html(x) for x in tb_steps)}
 <h3>Points for, in standings order</h3>
 <p class="byline">Points for breaks a tie only when head to head cannot, so a team high on this chart can still sit below one with fewer points.</p>
 {pf_chart}
@@ -2931,7 +2993,9 @@ def render(d, a, sim):
          f"{rc_head}. The two team marks with the final score, {tn(cw)} {cws}, {tn(cl)} {cls}. A made-up sample league.")
     page("sample/recap/index.html", f"Week 12 recap: {cb_head}",
          "Week 12 in a made-up sample league: the Monday comeback, every game, the week's best and worst in numbers, and the standings.",
-         f"{esc(LEAGUE)} · Week 12 recap", body, NOTE_SAMPLE, og="recap")
+         f"{esc(LEAGUE)} · Week 12 recap", body, NOTE_SAMPLE, og="recap",
+         og_title=short_title(f"Week 12 recap: {on(cw)} wins by {cws - cls} after trailing by {cb['deficit']}",
+                              f"Week 12 recap: {on(cw)} wins by {cws - cls}"))
 
     # ================================================================ preview
     def team_games(t):
@@ -3210,7 +3274,7 @@ def render(d, a, sim):
 </section>
 <section>
 <h2>Clinch scenarios for Week 13</h2>
-<p>{tiebreak} Week 13 scores are not known yet, so a tie that comes down to points for stays open until Monday night.</p>
+<p>{tiebreak_link("../")} Week 13 scores are not known yet, so a tie that comes down to points for stays open until Monday night.</p>
 <ul>{scen_lines}</ul>
 </section>
 <section>
@@ -3223,7 +3287,9 @@ def render(d, a, sim):
          f"{pc_head}. The two team marks with their records, {tn(fa)} {rec(fa)}, {tn(fb)} {rec(fb)}. A made-up sample league.")
     page("sample/preview/index.html", f"Week 13 preview: {pv_head}",
          f"The Week 13 game for {seat_phrase} in a made-up sample league: where the winner lands, the traded receivers, tale of the tape, common opponents, head to head and clinch scenarios.",
-         f"{esc(LEAGUE)} · Week 13 preview", body, NOTE_SAMPLE, og="preview")
+         f"{esc(LEAGUE)} · Week 13 preview", body, NOTE_SAMPLE, og="preview",
+         og_title=short_title(f"Week 13 preview: {on(fa)} and {on(fb)} play for {race_word.lower()}",
+                              f"Week 13 preview: {on(fa)} vs {on(fb)}"))
 
     # ================================================================ editor
     lu = lineup
@@ -3287,7 +3353,7 @@ def render(d, a, sim):
             for s_ in lf["finals"]))
     ed_head = f"{EDITOR}, editor: {on(loser)}'s {word(len(lf['finals']))} lost finals"
     card("editor", "Made-up sample league · The editor", ed_head,
-         card_bars([dict(label=str(s_["year"]), value=f"{s_['final']['loser_score']}-{s_['final']['winner_score']}",
+         card_bars([dict(label=str(s_["year"]), value=f"{s_['final']['winner_score']}-{s_['final']['loser_score']}",
                          frac=s_["final"]["loser_score"] / fscale, tick=s_["final"]["winner_score"] / fscale)
                     for s_ in lf["finals"]], "Red mark: the winner"),
          f"{ed_head}. A bar chart of {on(loser)}'s {word(len(lf['finals']))} lost finals, his score against the champion's. "
@@ -3327,7 +3393,7 @@ def render(d, a, sim):
 <p class="label">The Harbor Twelve is made up, and its Week 13 and playoff games are simulated from the same rosters.</p>
 <p class="lede"><a href="{R1_PATH.rsplit('index.html', 1)[0]}">A playoff recap from the sample league</a></p>
 <p>{esc(recap_desc)}</p>
-<p class="lede"><a href="{P1_PATH.rsplit('index.html', 1)[0]}">A playoff preview from the sample league</a></p>
+<p class="lede"><a href="{P1_PATH.rsplit('index.html', 1)[0]}">A playoff preview</a></p>
 <p>{esc(preview_desc)}</p>
 <p class="label" id="feature">Part of the championship feature League Desk wrote for the Harbor Twelve, from the same simulated playoff.</p>
 <blockquote><p class="kicker">{esc(feat['head'])}</p>{''.join(f'<p>{esc(p)}</p>' for p in feat['paras'])}</blockquote>
@@ -3849,9 +3915,46 @@ def tiebreak_checks(d, a, sim, info):
     # every past season's seeds
     for s_ in d["history"]:
         assert s_["seeds"] == tiebreak_from_games([g for g in s_["games"] if g["type"] == "regular"])[:SEATS], s_["year"]
-    # the rule itself, printed in full on the three pages that show standings or seeds
-    for path in ("sample/index.html", "sample/preview/index.html", R1_PATH):
-        assert " ".join(TIEBREAK.split()) in " ".join(text_of(path).split()), path
+    # the rule itself, printed in full on the league home only; the other pages that show standings
+    # or seeds link to it in one short line
+    rule = " ".join(TIEBREAK.split())
+    for path in ALL_PAGES:
+        n_rule = " ".join(text_of(path).split()).count(rule)
+        assert n_rule == (1 if path == "sample/index.html" else 0), (path, n_rule)
+    assert 'id="tiebreak"' in (SITE / "sample/index.html").read_text(encoding="utf-8")
+    for path in ("sample/preview/index.html", R1_PATH, P1_PATH):
+        src = (SITE / path).read_text(encoding="utf-8")
+        m = re.search(r'<a href="([^"]*)#tiebreak">', src)
+        assert m and (SITE / path).parent.joinpath(m.group(1) or ".").resolve() == (SITE / "sample").resolve(), path
+    # the tie explanations: a sentence of at most TIE_WORDS words, or a table; every record in a
+    # table is recomputed from the games among the tied teams, and every game it names was played
+    for path, games in (("sample/index.html", d["games"]), (R1_PATH, reg), (P1_PATH, reg)):
+        txt = " ".join(text_of(path).split())
+        for sent in re.findall(r"At \d+‑\d+, [^.]*\.", txt):
+            assert len(sent.split()) <= TIE_WORDS, (path, len(sent.split()))
+        src = (SITE / path).read_text(encoding="utf-8")
+        n_tab = 0
+        for tab in re.findall(r'<table class="ties">(.*?)</table>', src, re.S):
+            n_tab += 1
+            assert re.search(r"<caption>At \d+", tab), path
+            by_owner = {TEAMS[t][1]: t for t in range(N)}
+            group = None
+            for row in re.findall(r"<tr>(.*?)</tr>", tab, re.S)[1:]:
+                cells = [html.unescape(re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S)]
+                if len(cells) == 1:
+                    group = []
+                    continue
+                group.append(cells)
+                t = by_owner[cells[0]]
+                facts = re.findall(r"(beat|lost to) (\w+) in Week (\d+)", cells[2], re.I)
+                for verb, opp, wk in facts:
+                    g = next(g for g in games if g["week"] == int(wk) and {g["a"], g["b"]} == {t, by_owner[opp]})
+                    assert (winner_of(g)[0] == t) == (verb.lower() == "beat"), (path, cells)
+                won = sum(1 for v, _, _ in facts if v.lower() == "beat")
+                assert cells[1].replace("‑", "-") == f"{won}-{len(facts) - won}", (path, cells)
+            assert group, path
+        if path != "sample/index.html":
+            assert n_tab, (path, "the long tie explanation is a table")
     # nav: Recap is the playoff recap; the Week 12 recap is still linked from "How the season led here"
     for path in ALL_PAGES:
         src = (SITE / path).read_text(encoding="utf-8")
@@ -3868,6 +3971,11 @@ def tiebreak_checks(d, a, sim, info):
     assert b["gain"] == b["bench"]["pts"] - b["starter"]["pts"] == max(
         best_swap(g, t)[0] for g in info["round1"]["r1"] for t in (g["a"], g["b"]) if best_swap(g, t))
     assert b["line"] in text_of(R1_PATH).replace("‑", "-") or b["line"].replace("-", "‑") in text_of(R1_PATH)
+    # said once: whether a bench player would have changed a result is stated on the card note only
+    r1t = " ".join(text_of(R1_PATH).split())
+    assert r1t.count("would have changed a result") <= 1, "bench claim repeated"
+    if not bench_flips(info["round1"]["awards"]):
+        assert "still loses" not in b["line"] and "would have changed" not in b["line"], b["line"]
 
 
 def page_checks(info, d):
@@ -3887,8 +3995,10 @@ def page_checks(info, d):
     first = re.search(r'<section class="top">(.*?)</section>', (SITE / "index.html").read_text(encoding="utf-8"), re.S).group(1)
     assert STATUS in html.unescape(first)
     assert offer.count("charged") == 1 and "Nothing is charged now." in offer
-    assert not re.search(r"\b(refund\w*|pay|paid|payment\w*|card|invoice|deposit|billing|access)\b", offer, re.I), \
-        re.search(r"\b(refund\w*|pay|paid|payment\w*|card|invoice|deposit|billing|access)\b", offer, re.I)
+    # no payment terms; "access" is allowed only in the private ESPN sentence, which is about data, not money
+    terms = " ".join(offer.split()).replace(ESPN_PRIVATE, "")
+    assert not re.search(r"\b(refund\w*|pay|paid|payment\w*|card|invoice|deposit|billing|access)\b", terms, re.I), \
+        re.search(r"\b(refund\w*|pay|paid|payment\w*|card|invoice|deposit|billing|access)\b", terms, re.I)
     assert "Week 15" not in offer and "Yahoo" not in offer
     for need in ("A recap after each playoff round, by 9 a.m. Eastern the Tuesday after.",
                  "A preview of that round's biggest game, by 9 a.m. Eastern Thursday.",
@@ -4057,6 +4167,7 @@ def art_checks(d, sim, info):
                   "og:image:alt", "twitter:card"):
             assert tags.get(k), (path, k)
         assert tags["og:url"] == BASE_URL + path.rsplit("index.html", 1)[0], (path, tags["og:url"])
+        assert len(html.unescape(tags["og:title"])) <= OG_TITLE_MAX, (path, "og:title too long", tags["og:title"])
         assert tags["og:image"].startswith(BASE_URL) and tags["twitter:card"] == "summary_large_image"
         img = SITE / tags["og:image"][len(BASE_URL):]
         assert img.exists(), (path, img)
@@ -4084,6 +4195,11 @@ def art_checks(d, sim, info):
         srcc = (HERE / "art" / f"og-{key}.html").read_text(encoding="utf-8")
         assert re.search(r'href="#mk\d+"|<svg class="(chart|poster)[ "]', srcc), key
         assert "\u2014" not in srcc and "\u2013" not in srcc and "<img" not in srcc, key
+    # the editor card puts the winner's score first, as every page does
+    ed_src = (HERE / "art/og-editor.html").read_text(encoding="utf-8")
+    for s_ in lost_finals(d)["finals"]:
+        w_, l_ = s_["final"]["winner_score"], s_["final"]["loser_score"]
+        assert w_ > l_ and f"{w_}-{l_}" in ed_src and f"{l_}-{w_}" not in ed_src, (s_["year"], w_, l_)
     css = (SITE / "league.css").read_text(encoding="utf-8")
     assert not re.search(r"gradient|box-shadow|drop-shadow|blur\(", css)
     # the marks: twelve, all different, drawn only in currentColor and the paper's tokens
@@ -4382,6 +4498,9 @@ def writing_checks():
         t = " ".join(text_of(path).split())
         assert "league ID from Sleeper or ESPN" in t and ESPN_PRIVATE in t, path
         assert "Yahoo" not in t, path
+        low = t.lower()
+        for word in ("cookie", "login", "log in", "extension"):
+            assert word not in low.replace("forms, cookies or tracking", ""), (path, word)
     # the sample card's season number is the data's and the page's: past seasons plus this one
     n_season = len(data["history"]) + 1
     m = re.search(r"This is season (\d+)", home)

@@ -155,3 +155,6 @@ table.full td,table.full th{padding:8px 4px}
 .pc .pos span{color:var(--muted);font-size:1rem}
 .who-row{display:flex;align-items:center;gap:8px}
 .who-row .pn{margin:0;min-width:0}
+table.ties caption{text-align:left;font-weight:600;padding:0 0 8px}
+table.ties th[colspan]{padding:16px 8px 8px;color:var(--ink);border-bottom:0}
+table.ties td{vertical-align:top}
