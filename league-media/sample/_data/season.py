@@ -592,7 +592,8 @@ def scenarios(d, a):
                                 " if " + " or if ".join(" and ".join(lit_text(x, remaining) for x in term) for term in dn))
                 tail = ""
                 if len(ins) + len(pfs) < len(sub):
-                    tail = " Otherwise it is out of that race."
+                    tail = (f" If not, {TEAMS[t][0]} is out." if key == 0 else
+                            f" If not, {TEAMS[t][0]} cannot get a bye.")
                 parts.append(f"{head}, {TEAMS[t][0]} " + ", and ".join(bits) + "." + tail)
             lines.append({"team": t, "race": kind, "text": " ".join(parts)})
     return lines, ok
@@ -869,18 +870,19 @@ def week12_lines(d, a, wk12, cb, seat):
                     "bye": f"and {on(win)} has a first-round bye"}.get(kind, f"and {on(win)} stays alive")
             text = (f"The comeback at the top of this page: {tn(win)} {ws}, {tn(lose)} {ls}, {tail}.")
         elif shape == "lineup":
+            # The swap itself is told once, in the bench note above this list; here it gets a few words.
             gain, b, s = best_swap(g, lose)
-            swap = (f"{b['name']} scored {b['pts']} on {on(lose)}'s bench; {s['name']}, the {POS_WORD[s['pos']]} "
-                    f"who started ahead of him, scored {s['pts']}. Swap them and {tn(lose)} wins by {gain - m}.")
+            ref = "the bench note above names the players."
             if kind in ("seat", "bye"):
                 what = "a playoff seat" if kind == "seat" else "a first-round bye"
-                text = (f"{team_owner(win)} clinched {what} by beating {tn(lose)} {sc(ws, ls)}, and the "
-                        f"difference was sitting on {on(lose)}'s bench. " + swap.replace(f" on {on(lose)}'s bench", ""))
+                text = (f"{team_owner(win)} clinched {what} by beating {tn(lose)} {sc(ws, ls)}, though "
+                        f"{on(lose)}'s bench had the points to win it; " + ref)
             elif kind == "out":
-                text = (f"{on(lose)} is out after a {sc(ls, ws)} loss to {team_owner(win)}, and the difference "
-                        f"was sitting on his bench. " + swap.replace(f" on {on(lose)}'s bench", ""))
+                text = (f"{on(lose)} is out after a {sc(ls, ws)} loss to {team_owner(win)}, with the points to "
+                        f"win it on his bench; " + ref)
             else:
-                text = f"{on(lose)} lost {sc(ls, ws)} to {team_owner(win)}. " + swap
+                text = (f"{on(lose)} lost {sc(ls, ws)} to {team_owner(win)} with the points to win it on his "
+                        f"bench; " + ref)
             lineup_story = {"team": lose, "winner": win, "bench": b, "starter": s, "gain": gain,
                             "margin": m, "score": (ws, ls)}
         elif shape == "duel":
@@ -1081,11 +1083,6 @@ def proj_s(p10):
     return f"{p10 / 10:.1f}"
 
 
-def initials(name):
-    parts = name.split()
-    return (parts[0][0] + parts[1][0]) if len(parts) > 1 else name[:2].upper()
-
-
 # ---------------------------------------------------------------- art (rubric P12)
 # Original art for the made-up league, drawn as SVG in the paper's own tokens (league.css):
 # ink is currentColor, the accent and paper come from var(--accent) and var(--paper), so light
@@ -1207,6 +1204,9 @@ def bar_chart(items, title, desc):
     return svg_head(title, desc, y + 4) + "".join(body) + "</svg>"
 
 
+END_GAP = 24  # px between end labels on a line chart
+
+
 def line_chart(series, n_weeks, title, desc, lo, hi, step):
     """Weekly scores as lines. series: [(label, values, style)], style "a" (ink, circles),
     "b" (accent, dashed, squares) or "avg" (muted, dotted, no markers)."""
@@ -1231,12 +1231,21 @@ def line_chart(series, n_weeks, title, desc, lo, hi, step):
                 out.append(f'<circle cx="{X(w):.2f}%" cy="{Y(v):.1f}" r="4.5" class="pt">{tip}</circle>')
             elif style == "b":
                 out.append(f'<rect x="{X(w):.2f}%" y="{Y(v) - 4.5:.1f}" width="9" height="9" transform="translate(-4.5 0)" class="pt alt">{tip}</rect>')
-        ends.append([Y(vals[-1]), label])
+        ends.append([Y(vals[-1]), label, Y(vals[-1])])
+    # End labels never touch: each sits at least END_GAP below the one above it (a 15px label with
+    # an accent above and a descender below is about 19px tall), pushed down and then, if that runs
+    # past the plot, back up. A label moved off its line's end gets a short leader line to it.
     ends.sort()
     for i in range(1, len(ends)):
-        ends[i][0] = max(ends[i][0], ends[i - 1][0] + 18)
-    for yv, label in ends:
-        out.append(f'<text x="{xr + 2}%" y="{yv + 5:.1f}" class="cl">{esc(label)}</text>')
+        ends[i][0] = max(ends[i][0], ends[i - 1][0] + END_GAP)
+    if ends and ends[-1][0] > bot:
+        ends[-1][0] = bot
+        for i in range(len(ends) - 2, -1, -1):
+            ends[i][0] = min(ends[i][0], ends[i + 1][0] - END_GAP)
+    for yv, label, y0 in ends:
+        if abs(yv - y0) > 1:
+            out.append(f'<line x1="{xr + 0.6:.1f}%" y1="{y0:.1f}" x2="{xr + 1.6:.1f}%" y2="{yv:.1f}" class="lead"/>')
+        out.append(f'<text x="{xr + 2}%" y="{yv + 5:.1f}" class="cl end">{esc(label)}</text>')
     out.append("</svg>")
     return "".join(out)
 
@@ -1292,6 +1301,41 @@ def poster(sim, d, card=False):
             + "</svg>")
 
 
+# ---------------------------------------------------------------- the privacy graphic
+# Facts from packet field 9 only: what is kept if you say you're in, what these pages never
+# have, and the deletion within 30 days after the test ends (sooner if you ask).
+PRIV_KEPT = ["Your name", "How you reached us", "Your reply", "Your league ID"]
+PRIV_NEVER = ["Forms", "Cookies", "Tracking", "Sold or shared"]
+
+
+def privacy_graphic():
+    """Two columns, kept and never, then the 30 days after the test ends on a line. x is in percent
+    and y in pixels, as in bar_chart, so the text keeps its size at every width."""
+    col2 = 61
+    body = [f'<text x="0" y="16" class="ch">Kept if you\'re in</text>',
+            f'<text x="{col2}%" y="16" class="ch">Never</text>']
+    for i, (k, n) in enumerate(zip(PRIV_KEPT, PRIV_NEVER)):
+        y = 44 + 26 * i
+        body.append(f'<rect x="0" y="{y - 11}" width="11" height="11" rx="2" class="bar"/>'
+                    f'<text x="16" y="{y}" class="cl">{esc(k)}</text>')
+        body.append(f'<rect x="{col2}%" y="{y - 10}" width="9" height="9" rx="1" class="no"/>'
+                    f'<text x="{col2}%" dx="16" y="{y}" class="cl">{esc(n)}</text>')
+    t = 44 + 26 * 3 + 40
+    body.append(f'<text x="0" y="{t}" class="ch">After the test ends</text>'
+                f'<rect x="0" y="{t + 12}" width="100%" height="12" rx="4" class="track"/>'
+                f'<rect x="0" y="{t + 12}" width="100%" height="12" rx="4" class="bar alt"/>'
+                f'<line x1="0" x2="0" y1="{t + 6}" y2="{t + 30}" class="tick"/>'
+                f'<line x1="100%" x2="100%" y1="{t + 6}" y2="{t + 30}" class="tick"/>'
+                f'<text x="0" y="{t + 50}" class="cl">Test ends</text>'
+                f'<text x="100%" y="{t + 50}" text-anchor="end" class="cl">Deleted by day 30</text>'
+                f'<text x="0" y="{t + 74}" class="cm">Sooner if you ask.</text>')
+    desc = ("If you tell us you're in, we keep your name, how you reached us, your reply and your league ID. "
+            "These pages never have forms, cookies or tracking, and we do not sell or share what we keep. "
+            "We delete it within 30 days after the test ends, or sooner if you ask. The host, GitHub Pages, "
+            "keeps standard visitor logs, such as IP addresses, for security.")
+    return svg_head("What the League Desk test keeps, and for how long", desc, t + 82) + "".join(body) + "</svg>"
+
+
 # ---------------------------------------------------------------- the bench note
 def bench_flips(aw):
     """Every bench player who, swapped in for one starter, would have turned his team's loss into a
@@ -1318,31 +1362,37 @@ def bench_flips(aw):
 
 
 def bench_note(aw, unit):
-    """Marlowe's bench note, every claim worked out from the box scores: which of the benchwarmers
-    on the card would have changed a result, then each bench player who would have, the starter he
-    replaces, and the result before and after."""
+    """Marlowe's bench note, every claim worked out from the box scores. The bench players who
+    would have changed a result are grouped by team and by the starter they would replace: a
+    group of two or more gets one line ("Four of Ramon's bench players outscored Brett Abbott's 7,
+    and any one of them would have won it: ..."), a single swap gets its own short line. The
+    benchwarmers on the card are mentioned only when no line names them."""
     flips = bench_flips(aw)
-    carded = [p["x"]["name"] for pos in POS_ORDER if aw["bench"][pos] for p in aw["bench"][pos]["tied"]]
     if not flips:
         return f"No bench player would have changed a result {unit}."
-    flipped = {f["bench"]["name"] for f in flips}
-    on_card = [n for n in carded if n in flipped]
-    if not on_card:
-        lead_ = "None of the benchwarmers above would have changed a result."
-    elif len(on_card) == len(carded):
-        lead_ = "Every benchwarmer above would have changed a result."
-    else:
-        lead_ = f"Of the benchwarmers above, only {join_and(on_card)} would have changed a result."
-
-    def item(f):
-        b, s = f["bench"], f["starter"]
-        after = f"a win by {word(f['by'])}" if f["by"] else "a tie"
-        return (f"{b['name']} ({b['pts']}) in for {s['name']} ({s['pts']}) turns {on(f['team'])}'s loss by "
-                f"{word(f['margin'])} into {after}")
-    n = len(flips)
-    head = (f"One bench player would have changed a result {unit}, swapped in for one starter." if n == 1 else
-            f"{word(n).capitalize()} bench players would each have changed a result {unit}, swapped in for one starter.")
-    return " ".join([lead_, head] + [item(f) + "." for f in flips])
+    groups = {}
+    for f in flips:  # flips come sorted by the margin of the loss, so the closest loss leads
+        groups.setdefault((f["team"], f["starter"]["name"]), []).append(f)
+    lines = []
+    for (team, _), fs in groups.items():
+        s = fs[0]["starter"]
+        if len(fs) == 1:
+            f = fs[0]
+            b = f["bench"]
+            res = f"wins it for {on(team)} by {word(f['by'])}" if f["by"] else f"ties it for {on(team)}"
+            lines.append(f"{b['name']} ({b['pts']}) in for {s['name']} ({s['pts']}) {res}.")
+            continue
+        won = [f for f in fs if f["by"]]
+        res = "won it" if len(won) == len(fs) else ("tied it" if not won else "won or tied it")
+        lines.append(f"{word(len(fs)).capitalize()} of {on(team)}'s bench players outscored {s['name']}'s "
+                     f"{s['pts']}, and any one of them would have {res}: "
+                     + join_and(f"{f['bench']['name']} ({f['bench']['pts']})" for f in fs) + ".")
+    carded = [p["x"]["name"] for pos in POS_ORDER if aw["bench"][pos] for p in aw["bench"][pos]["tied"]]
+    named = {f["bench"]["name"] for f in flips}
+    lead_ = []
+    if carded and not named & set(carded):
+        lead_ = [BENCH_LEAD_NONE]
+    return " ".join(lead_ + lines)
 
 
 # ---------------------------------------------------------------- the cards, as the paper prints them
@@ -1457,8 +1507,9 @@ def cards_html(aw, say, label, period="week"):
         x = p["x"]
         nm = f"{x['name']} defense" if pos == "DEF" else x["name"]
         return (f'<div class="pc" data-award="player-{pos}" data-who="{esc(x["name"])}" data-value="{x["pts"]}">'
-                f'<div class="tile"><span class="ini" aria-hidden="true">{initials(x["name"])}</span>{mark(p["team"])}</div>'
-                f'<p class="pos">{pos}</p><p class="pn">{esc(nm)}</p><p class="num">{x["pts"]}</p>'
+                f'<div class="tile">{mark(p["team"], 56, label=True)}<p class="pos"><b>{pos}</b>'
+                f'<span>{POS_WORD[pos]}</span></p></div>'
+                f'<p class="pn">{esc(nm)}</p><p class="num">{x["pts"]}</p>'
                 f'<p class="sub">{esc(tn(p["team"]))} vs {esc(tn(p["opp"]))}. Projected {x["proj"]:.1f}.</p></div>')
 
     bench = []
@@ -1508,12 +1559,13 @@ def cards_html(aw, say, label, period="week"):
 # ---------------------------------------------------------------- share previews and the icon
 BASE_URL = "https://wehelpforless.com/league-media/"
 # One share card per page (rubric S1), keyed by page. Each is drawn from an HTML source in
-# _data/art/ and rendered to img/og-<key>.png at 1200 x 630. The privacy page shares the offer's.
+# _data/art/ and rendered to img/og-<key>.png at 1200 x 630, the privacy page included.
 OG_PAGES = {"offer": "index.html", "sample": "sample/index.html", "recap": "sample/recap/index.html",
             "preview": "sample/preview/index.html", "round-1": "sample/playoffs/round-1/index.html",
-            "editor": "sample/editor/index.html"}
+            "editor": "sample/editor/index.html", "privacy": "privacy/index.html"}
 CARDS = {}  # key -> {"kicker", "headline", "art", "alt"}, filled as each page is written
 CARD_MIN_PX = 28  # the smallest text on a card, at 1200 wide (7px when the card is shown 300 wide)
+KICKER_PX = 36  # the kicker ("Made-up sample league ..."), the card's honesty label: 9px at 300 wide
 
 
 def og_png(key):
@@ -1548,7 +1600,7 @@ def share_card_html(key):
 body{{width:1200px;height:630px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex}}
 .side{{width:540px;flex:none;background:var(--ink);color:var(--paper);padding:52px 48px;display:flex;flex-direction:column}}
 .name{{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:44px;line-height:1.1;padding-bottom:16px;border-bottom:6px double var(--paper)}}
-.kicker{{font-size:30px;line-height:1.25;margin-top:20px;color:var(--rule)}}
+.kicker{{font-size:{KICKER_PX}px;line-height:1.2;margin-top:20px;color:var(--rule)}}
 h1{{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:54px;line-height:1.12;margin-top:auto}}
 .art{{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 40px}}
 .marks{{display:grid;grid-template-columns:repeat(4,104px);gap:28px 40px}}
@@ -1610,7 +1662,7 @@ MEASURE_JS = """() => {
     let px = parseFloat(getComputedStyle(el).fontSize);
     if (el instanceof SVGElement) { const m = el.getScreenCTM(); px *= Math.hypot(m.a, m.b); }
     else { for (let e = el; e; e = e.parentElement) px *= parseFloat(getComputedStyle(e).zoom) || 1; }
-    out.text.push([px, n.textContent.trim().slice(0, 40)]);
+    out.text.push([px, n.textContent.trim().slice(0, 40), el.closest('.kicker') ? 'kicker' : '']);
   }
   return out;
 }"""
@@ -1649,9 +1701,54 @@ def render_cards():
             assert not m["outside"], (key, m["outside"])
             tiny = [x for x in m["text"] if x[0] < CARD_MIN_PX - 0.5]
             assert not tiny, (key, tiny)
+            # the kicker is measured like every other text, and must be found at its own size
+            kick = [x for x in m["text"] if x[2] == "kicker"]
+            assert len(kick) == CARDS[key]["kicker"].count(" · ") + 1, (key, "kicker not measured", kick)
+            assert all(x[0] >= max(CARD_MIN_PX, KICKER_PX) - 0.5 for x in kick), (key, kick)
             CARDS[key]["measured_min_px"] = round(min(x[0] for x in m["text"]), 1)
             pg.screenshot(path=str(SITE / og_png(key)))
         b.close()
+
+
+LAYOUT_JS = """() => {
+  const boxes = [...document.querySelectorAll('svg.chart text.end')].map(e => {
+    const r = e.getBoundingClientRect();
+    return {t: e.textContent, l: r.left, r: r.right, top: r.top, b: r.bottom};
+  });
+  return {sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, ends: boxes};
+}"""
+
+
+def layout_checks():
+    """In a browser, at 390 and 1280 wide: no page scrolls sideways, and no two end labels on a
+    line chart overlap (their drawn boxes, accents and descenders included)."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("layout: Playwright not installed, end labels and page widths not measured")
+        return
+    n_ends = 0
+    with sync_playwright() as p:
+        try:
+            b = p.chromium.launch()
+        except Exception:
+            b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
+        for w in (390, 1280):
+            pg = b.new_page(viewport={"width": w, "height": 900})
+            for path in ALL_PAGES:
+                pg.goto((SITE / path).as_uri())
+                m = pg.evaluate(LAYOUT_JS)
+                assert m["sw"] <= m["cw"], (path, w, "scrolls sideways", m["sw"], m["cw"])
+                e = m["ends"]
+                for i, x in enumerate(e):
+                    for y in e[i + 1:]:
+                        apart = x["r"] <= y["l"] or y["r"] <= x["l"] or x["b"] <= y["top"] or y["b"] <= x["top"]
+                        assert apart, (path, w, "end labels overlap", x, y)
+                n_ends += len(e)
+            pg.close()
+        b.close()
+    assert n_ends, "no end labels measured"
+    print(f"layout: no sideways scroll at 390 or 1280; {n_ends // 2} end labels measured, none overlap")
 
 
 # ---------------------------------------------------------------- html
@@ -2279,7 +2376,7 @@ def render(d, a, sim):
     else:
         lsc = next(x["text"] for x in scen if x["team"] == loser and x["race"] == "a playoff seat")
         m_ = re.fullmatch(rf"With a win, {re.escape(tn(loser))} clinches a playoff seat\. With a loss, "
-                          rf"{re.escape(tn(loser))} clinches a playoff seat if (.+?)\. Otherwise it is out of that race\.", lsc)
+                          rf"{re.escape(tn(loser))} clinches a playoff seat if (.+?)\. If not, {re.escape(tn(loser))} is out\.", lsc)
         assert m_, lsc
         loser_opp = next(x if y == loser else y for x, y in rem if loser in (x, y))
         loser_now = (f"{on(loser)} can get in again: a win over {on(loser_opp)} in Week 13 clinches a seat, "
@@ -2291,8 +2388,12 @@ def render(d, a, sim):
                   f"in the league, and lost all {word(len(lf['finals']))}: {lost_list}. "
                   f"{join_and(on(t) for t in others)} {'has' if len(others) == 1 else 'have'} lost "
                   f"{word(lf['second'])} {'finals each' if len(others) > 1 else 'finals'}"
-                  + f", and nobody else has lost more than {word(lf['third'])}, so {on(loser)}'s mark in this "
-                  f"column is safe for a while.")
+                  + f", and nobody else has lost more than {word(lf['third'])}. "
+                  + (f"So nobody can catch him this year: "
+                     f"{join_and(on(t) for t in others)} would each need {word(len(lf['finals']) - lf['second'])} "
+                     f"more lost finals just to tie him, and the league plays one final a year."
+                     if len(lf['finals']) - lf['second'] >= 2 else
+                     f"One more lost final would tie {join_and(on(t) for t in others)} with him."))
     chasers = [t for t in alive if seat[t] > SEATS]
     chase_line = ("Still alive outside the top six: " + join_and(
         f"{team_owner(t)}, {rec(t)}" for t in chasers) + ".") if chasers else \
@@ -2535,7 +2636,7 @@ def render(d, a, sim):
             T = re.escape(tn(t))
             m1 = re.fullmatch(rf"With a win, {T} clinches a playoff seat\. With a loss, {T} is out\.", x)
             m2 = re.fullmatch(rf"With a win, {T} clinches a playoff seat\. With a loss, {T} clinches a playoff seat "
-                              rf"if (.+?)\. Otherwise it is out of that race\.", x)
+                              rf"if (.+?)\. If not, {T} is out\.", x)
             if m1:
                 return f"{on(t)} is in with a win and out with a loss."
             if m2:
@@ -2721,9 +2822,9 @@ def render(d, a, sim):
     lu = lineup
     voice = ""
     if lu:
-        voice = (f"I read the bench before I read the score. In Week 12, {on(lu['team'])} lost by {word(lu['margin'])} "
-                 f"with {lu['bench']['name']} on his bench, and {lu['bench']['name'].split()[0]} outscored the "
-                 f"{POS_WORD[lu['starter']['pos']]} who started ahead of him {lu['bench']['pts']} to {lu['starter']['pts']}. "
+        n_won = sum(1 for f in bench_flips(aw12) if f["team"] == lu["team"])
+        voice = (f"I read the bench before I read the score. In Week 12, {on(lu['team'])} lost by "
+                 f"{word(lu['margin'])} with {word(n_won)} bench {plural(n_won, 'player')} who could have won it for him. "
                  f"A league remembers a game like that longer than it remembers the final score, so I write it down.")
     finals_ed = (f"I also keep the league's long memory. {on(loser)} has played in {word(len(lf['finals']))} finals, "
                  f"more than anyone else in the {LEAGUE.replace('The ', '')}, and lost all {word(len(lf['finals']))}: "
@@ -2815,7 +2916,6 @@ def render(d, a, sim):
 <p class="label" id="feature">Part of the championship feature League Desk wrote for the Harbor Twelve, from the same simulated playoff.</p>
 <blockquote><p class="kicker">{esc(feat['head'])}</p>{''.join(f'<p>{esc(p)}</p>' for p in feat['paras'])}</blockquote>
 <figure class="poster-fig">{poster(sim, d)}<figcaption class="byline">The poster that runs with the championship feature: the champion's mark and his road through the bracket, each bar drawn to scale.</figcaption></figure>
-<p class="inline"><a href="sample/">See the sample league</a></p>
 </section>
 <section>
 <h2>What makes it your league's paper</h2>
@@ -2843,7 +2943,6 @@ def render(d, a, sim):
 <h2>See the sample league</h2>
 <p>{esc(LEAGUE)} is made up. Its playoff pieces are the first-round recap and the championship feature above; the league home has the standings, the playoff picture and every past final.</p>
 <ul class="inline">
-<li><a href="sample/playoffs/round-1/">A playoff recap from the sample league</a></li>
 <li><a href="#feature">The championship feature, above</a></li>
 <li><a href="sample/">League home: standings, playoff picture, past champions</a></li>
 <li><a href="sample/editor/">The editor</a></li>
@@ -2869,10 +2968,18 @@ def render(d, a, sim):
     # ================================================================ privacy
     body = ("<section>\n<h1>Privacy notice</h1>\n"
             + "".join(f"<p>{esc(x)}</p>\n" for x in privacy_paragraphs())
-            + '<p class="inline"><a href="../">Back to the League Desk offer</a></p>\n</section>')
+            + '<p class="inline"><a href="../">Back to the League Desk offer</a></p>\n</section>\n'
+            + '<section>\n<h2>At a glance</h2>\n<figure class="priv-fig">' + privacy_graphic()
+            + '<figcaption class="byline">Drawn from the notice above. The site\'s host, GitHub Pages, '
+              'also keeps standard visitor logs, such as IP addresses, for security.</figcaption></figure>\n</section>')
+    pv_card = "What the League Desk test keeps, and for how long"
+    card("privacy", "The League Desk test · Privacy notice", pv_card,
+         f'<div class="zoom">{privacy_graphic()}</div>',
+         f"{pv_card}. Kept if you say you're in: your name, how you reached us, your reply and your league ID. "
+         f"Never: forms, cookies, tracking, selling or sharing. Deleted within 30 days after the test ends.")
     page("privacy/index.html", "League Desk privacy notice",
          "What the League Desk test keeps and for how long.",
-         "Privacy notice", body, NOTE_OFFER, offer_link=False, og="offer")
+         "Privacy notice", body, NOTE_OFFER, offer_link=False, og="privacy")
     return {"featured": [fa, fb], "comeback": cb, "scenarios": scen, "scenarios_ok": ok,
             "history_line": hist_line, "tiebreak_lines": tb_lines, "shapes": assigned, "lines": glines,
             "lineup": lineup, "top_player": best, "awards12": aw12, "top_tied": tied, "paths": paths, "round1": r1,
@@ -3467,8 +3574,7 @@ def art_checks(d, sim, info):
         assert re.search(r'<meta name="robots" content="noindex', src), (path, "noindex")
         assert '<link rel="icon" href="' in src and (SITE / path).parent.joinpath(
             re.search(r'<link rel="icon" href="([^"]+)"', src).group(1)).resolve() == icon.resolve()
-        if path != "privacy/index.html":
-            assert re.search(r'<svg class="(chart|poster)"', src), path
+        assert re.search(r'<svg class="(chart|poster)"', src), path
         assert not re.search(r"<img|<image|Gradient|<filter|feGaussian|drop-shadow|box-shadow", src), path
         assert not re.search(r'(fill|stroke|color)\s*[:=]\s*"?#[0-9a-fA-F]{3,8}', src), path
         for svg in re.findall(r"<svg.*?</svg>", src, re.S):
@@ -3506,21 +3612,26 @@ def fills_slots(players):
     return False
 
 
-ITEM_RE = re.compile(r"([A-Z][\w']+ [A-Z][\w']+) \((\d+)\) in for ([A-Z][\w']+ [A-Z][\w']+) \((\d+)\) turns "
-                     r"(\w+)'s loss by (\w+) into (?:a win by (\w+)|(a tie))")
+NAME_ = r"[A-Z][\w']+ [A-Z][\w']+"
+SINGLE_RE = re.compile(rf"({NAME_}) \((\d+)\) in for ({NAME_}) \((\d+)\) (?:wins it for (\w+) by (\w+)|ties it for (\w+))\.")
+GROUP_RE = re.compile(rf"(\w+) of (\w+)'s bench players outscored ({NAME_})'s (\d+), and any one of them would have "
+                      rf"(won it|tied it|won or tied it): ((?:{NAME_} \(\d+\)(?:, and |, | and )?)+)\.")
+BENCH_LEAD_NONE = "None of the benchwarmers above would have changed a result."
 
 
-def bench_note_checks():
+def bench_note_checks(text_of=text_of):
     """Each claim in Marlowe's bench note, read back off the page and recomputed from season.json:
-    which bench players could have changed a result, the starter each replaces, both scores, the
-    margin before and after, and which of the carded benchwarmers are among them."""
+    which bench players could have changed a result, which team each plays for, the starter each
+    replaces, both scores, the margin after the swap, how many in each group, and whether the
+    carded benchwarmers are mentioned only when no line names them. text_of can be swapped for a
+    planted copy of the page, to show the check catches a wrong claim."""
     data = json.loads((HERE / "season.json").read_text(encoding="utf-8"))
     owner = {t["id"]: t["owner"] for t in data["teams"]}
     num = {v: k for k, v in WORDS.items()}
     weeks = ((("sample/recap/index.html", [g for g in data["games"] if g["week"] == PLAYED_WEEKS], "this week")),
              (R1_PATH, [g for g in data["simulated_playoffs"]["games"] if g["week"] == 14], "this round"))
     for path, games, unit in weeks:
-        t_ = text_of(path).replace("\u2011", "-")
+        t_ = text_of(path).replace("‑", "-")
         part = t_[t_.index("Benchwarmers of the"):t_.index("Team performance", t_.index("Benchwarmers of the"))]
         note = " ".join(part[part.index("Marlowe:") + len("Marlowe:"):].split())
         # the recompute: every losing side, every bench player, every starter he could replace
@@ -3542,38 +3653,66 @@ def bench_note_checks():
                             if best is None or new > best[0]:
                                 best = (new, s)
                     if best and best[0] >= opp:
-                        want[b["name"]] = (b["pts"], best[0], opp, score, owner[t], best[1])
+                        want[b["name"]] = {"pts": b["pts"], "new": best[0], "opp": opp, "score": score,
+                                           "owner": owner[t], "box": box}
         carded = {n for pts in top.values() for p, n in pts if p == max(q for q, _ in pts)}
-        got = ITEM_RE.findall(note)
-        assert len(got) == len(want), (path, note, sorted(want))
         if not want:
             assert note == f"No bench player would have changed a result {unit}.", (path, note)
             continue
-        n_word = word(len(want))
-        assert (f"{n_word.capitalize()} bench players would each have changed a result {unit}" in note
-                if len(want) > 1 else f"One bench player would have changed a result {unit}" in note), (path, note)
-        for bn, bp, sn, sp, own, m, by, tie in got:
-            assert bn in want, (path, bn)
-            pts, new, opp, score, own_, s = want[bn]
-            assert int(bp) == pts and own == own_ and num[m] == opp - score, (path, bn)
-            # the named starter is one he could replace, at the score printed, and the swap gives the result printed
-            box = next(g["box"][str(t)] for g in games for t in (g["a"], g["b"]) if owner[t] == own)
-            sx = next(x for x in box if x["name"] == sn)
-            assert sx["slot"] and sx["pts"] == int(sp), (path, sn)
-            st = [x for x in box if x["slot"]]
-            bx = next(x for x in box if x["name"] == bn)
-            assert fills_slots([x for x in st if x is not sx] + [bx]), (path, bn, sn)
-            after = score - sx["pts"] + bx["pts"]
-            assert after == new, (path, bn, "not the best swap")
-            assert (tie and after == opp) or (not tie and after > opp and num[by] == after - opp), (path, bn)
-        on_card = carded & set(want)
-        if not on_card:
-            assert note.startswith("None of the benchwarmers above would have changed a result."), (path, note)
-        elif on_card == carded:
-            assert note.startswith("Every benchwarmer above would have changed a result."), (path, note)
+
+        def swap_ok(bn, bp, sn, sp, own):
+            """bn really is own's bench player at bp, sn a starter at sp he can legally replace, and the
+            swap is the best one he has. Returns the new score and the opponent's."""
+            assert bn in want, (path, "no such swap", bn)
+            w = want[bn]
+            assert int(bp) == w["pts"], (path, bn, "bench score", bp, w["pts"])
+            assert own == w["owner"], (path, bn, "team", own, w["owner"])
+            sx = next((x for x in w["box"] if x["name"] == sn), None)
+            assert sx and sx["slot"] and sx["pts"] == int(sp), (path, sn, "starter or his score")
+            st = [x for x in w["box"] if x["slot"]]
+            bx = next(x for x in w["box"] if x["name"] == bn)
+            assert fills_slots([x for x in st if x is not sx] + [bx]), (path, bn, sn, "not a legal swap")
+            after = w["score"] - sx["pts"] + bx["pts"]
+            assert after == w["new"], (path, bn, "not the best swap")
+            return after, w["opp"]
+
+        rest, named = note, []
+        for m in GROUP_RE.finditer(note):
+            cnt, own, sn, sp, res, lst = m.groups()
+            items = re.findall(rf"({NAME_}) \((\d+)\)", lst)
+            assert num[cnt.lower()] == len(items) >= 2, (path, "group count", cnt, items)
+            results = set()
+            for bn, bp in items:
+                after, opp = swap_ok(bn, bp, sn, sp, own)
+                assert int(bp) > int(sp), (path, bn, "did not outscore", sn)
+                assert after >= opp, (path, bn, "would not have changed the result")
+                results.add("won" if after > opp else "tied")
+                named.append(bn)
+            assert res == {frozenset({"won"}): "won it", frozenset({"tied"}): "tied it"}.get(
+                frozenset(results), "won or tied it"), (path, "group result", res, results)
+            # the group is every bench player of that team whose best swap is for that starter
+            same = [n for n, w in want.items() if w["owner"] == own
+                    and next(x for x in w["box"] if x["name"] == sn)["pts"] == int(sp)
+                    and w["new"] - w["score"] == w["pts"] - int(sp)]
+            assert sorted(same) == sorted(bn for bn, _ in items), (path, "group members", same, items)
+            rest = rest.replace(m.group(0), "", 1)
+        for m in SINGLE_RE.finditer(note):
+            bn, bp, sn, sp, own_w, by, own_t = m.groups()
+            own = own_w or own_t
+            after, opp = swap_ok(bn, bp, sn, sp, own)
+            if by:
+                assert after > opp and num[by] == after - opp, (path, bn, "margin", by, after - opp)
+            else:
+                assert after == opp, (path, bn, "not a tie")
+            named.append(bn)
+            rest = rest.replace(m.group(0), "", 1)
+        # every bench player who would have changed a result is named, once, and nothing else is claimed
+        assert sorted(named) == sorted(want), (path, "names", sorted(named), sorted(want))
+        rest = " ".join(rest.split())
+        if not carded or carded & set(named):
+            assert rest == "", (path, "left over", rest)
         else:
-            m_ = re.match(r"Of the benchwarmers above, only (.+?) would have changed a result\.", note)
-            assert m_ and set(re.split(r", and |, | and ", m_.group(1))) == on_card, (path, note, on_card)
+            assert rest == BENCH_LEAD_NONE and note.startswith(BENCH_LEAD_NONE), (path, "lead", rest)
         assert "smaller" not in note
     return True
 
@@ -3588,6 +3727,7 @@ def main():
     sim = simulate_playoffs(d)
     info = render(d, a, sim)
     render_cards()
+    layout_checks()
     page_checks(info, d)
     round_one_checks(d, a, sim, info)
     tiebreak_checks(d, a, sim, info)

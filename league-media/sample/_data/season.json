@@ -18805,7 +18805,7 @@
   {
    "team": "Kickers Matter",
    "race": "a playoff seat",
-   "text": "With a win, Kickers Matter clinches a playoff seat. With a loss, Kickers Matter clinches a playoff seat if The Commissioner's Nephew beat Prevent Defense. Otherwise it is out of that race."
+   "text": "With a win, Kickers Matter clinches a playoff seat. With a loss, Kickers Matter clinches a playoff seat if The Commissioner's Nephew beat Prevent Defense. If not, Kickers Matter is out."
   },
   {
    "team": "Garbage Time All-Stars",
@@ -18815,7 +18815,7 @@
   {
    "team": "Prevent Defense",
    "race": "a playoff seat",
-   "text": "With a win, Prevent Defense clinches a playoff seat. With a loss, Prevent Defense clinches a playoff seat if Kickers Matter beat Garbage Time All-Stars. Otherwise it is out of that race."
+   "text": "With a win, Prevent Defense clinches a playoff seat. With a loss, Prevent Defense clinches a playoff seat if Kickers Matter beat Garbage Time All-Stars. If not, Prevent Defense is out."
   }
  ],
  "history": [
