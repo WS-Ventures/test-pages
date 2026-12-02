@@ -37,16 +37,16 @@ TRADE_WEEK = 6
 WAIVER_WEEK = 7
 
 TEAMS = [
-    ("Fourth and Forever", "Marcus"),
+    ("Still Talking About 2014", "Marcus"),
     ("Lake Effect", "Dev"),
     ("Kickers Matter", "Tomás"),
     ("Garbage Time All-Stars", "Elliot"),
-    ("The Handoff", "Grady"),
+    ("Ground and Pound", "Grady"),
     ("Prevent Defense", "Nate"),
     ("Two-Minute Drill", "Ramon"),
     ("Practice Squad Heroes", "Pete"),
-    ("Bye Week Bandits", "Wes"),
-    ("Punt Return Club", "Arjun"),
+    ("Regular Season Royalty", "Wes"),
+    ("Small Sample Size", "Arjun"),
     ("The Commissioner's Nephew", "Colby"),
     ("Waiver Wire Wizards", "Luis"),
 ]
@@ -1128,84 +1128,74 @@ def proj_s(p10):
 
 
 # ---------------------------------------------------------------- art (rubric P12)
-# Original art for the made-up league, drawn as SVG in the paper's own tokens (league.css):
-# ink is currentColor, the accent and paper come from var(--accent) and var(--paper), so light
-# and dark mode follow the page. No typed colors, no gradients, no glows, no photos.
-def star_points(cx, cy, r_out, r_in, n=5):
-    pts = []
-    for i in range(2 * n):
-        r = r_out if i % 2 == 0 else r_in
-        ang = math.radians(-90 + i * 180 / n)
-        pts.append((round(cx + r * math.cos(ang), 2), round(cy + r * math.sin(ang), 2)))
-    return pts
+# The cast: one character per owner, generated in round 1 of the art plan John approved (see
+# img/cast/SOURCES.md): a 1950s sports-paper mascot in ink and one red on white, no people.
+# Big slots (56 px and up) show the whole figure; small slots show a head crop cut from the same
+# file by write_cast(), because a whole figure turns to mush at 32 px. The art is on white, so in
+# dark mode it sits on a white rounded tile (.mk in league.css); it is never inverted.
+CAST = ["marcus-rocking-chair", "dev-windsock", "tomas-goalpost", "elliot-mop", "grady-anvil", "nate-umbrella",
+        "ramon-stopwatch", "pete-cape", "wes-crown", "arjun-clipboard", "colby-stamp", "luis-top-hat"]
+MARK_IDEA = ["a grumpy rocking chair with a mustache", "a grinning windsock in the breeze",
+             "goalposts cheering a ball through the middle", "a mop with a dustpan, mopping up",
+             "a tough anvil with its arms folded", "an umbrella opened under a clear sun",
+             "a stopwatch sprinting against the clock", "a caped hero", "a crown with one point missing",
+             "a clipboard in glasses with a bell curve", "a rubber stamp, approving", "a top hat with a rabbit in it"]
+# head crops: (x, y, size) in the 512 px source, each the character's face plus its tell
+HEAD = {"marcus-rocking-chair": (160, 70, 200), "dev-windsock": (150, 80, 190), "tomas-goalpost": (160, 90, 200),
+        "elliot-mop": (120, 40, 210), "grady-anvil": (160, 110, 190), "nate-umbrella": (170, 90, 250),
+        "ramon-stopwatch": (150, 80, 240), "pete-cape": (100, 50, 220), "wes-crown": (150, 70, 210),
+        "arjun-clipboard": (150, 90, 200), "colby-stamp": (130, 40, 230), "luis-top-hat": (100, 40, 260)}
+HEAD_PX = 96  # head crops are saved at 96 px: sharp at 48 px on a 2x screen
+FULL_MIN = 56  # the smallest slot that shows the whole figure
+UP = "@@UP@@"  # replaced with the page's path back to league-desk/ when the page is written
 
 
-def poly_d(pts):
-    return "M" + " L".join(f"{x} {y}" for x, y in pts) + " Z"
+FULL_PX = 384  # whole figures, trimmed to the drawing with a small margin
 
 
-INK = 'fill="currentColor"'
-ACC = 'style="fill:var(--accent)"'
-ACC_S = 'style="stroke:var(--accent)"'
-_STAR = poly_d(star_points(16, 20.5, 5.5, 2.3))
-_STAR_SMALL = poly_d(star_points(25, 6.5, 4.2, 1.8))
-# One mark per team, each on a 32 x 32 grid, told apart by shape first and color second.
-MARKS = {
-    # Fourth and Forever: four tally marks in a frame
-    0: '<rect x="3.5" y="3.5" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>'
-       + "".join(f'<rect x="{x}" y="9" width="3" height="14" rx="1" {ACC}/>' for x in (8.5, 13, 17.5, 22)),
-    # Lake Effect: three waves, the lowest in the accent
-    1: "".join(f'<path d="M3 {y} q3.25 -4.5 6.5 0 t6.5 0 t6.5 0 t6.5 0" fill="none" stroke-width="3" '
-               f'stroke-linecap="round" ' + ('stroke="currentColor"' if i < 2 else ACC_S) + "/>"
-               for i, y in enumerate((9, 16.5, 24))),
-    # Kickers Matter: a ball on a tee
-    2: f'<path d="M9 29.5 L16 20.5 L23 29.5 Z" {ACC}/>'
-       '<ellipse cx="16" cy="11" rx="10.5" ry="6" transform="rotate(-30 16 11)" fill="currentColor"/>',
-    # Garbage Time All-Stars: a can with a star cut out of it
-    3: f'<rect x="5" y="6.5" width="22" height="3.5" rx="1" {INK}/>'
-       '<rect x="12.5" y="2.5" width="7" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="2"/>'
-       f'<path fill-rule="evenodd" {INK} d="M7.5 12 H24.5 L22.5 29.5 H9.5 Z {_STAR}"/>',
-    # The Handoff: two arrows passing
-    4: f'<path d="M3 7 H19 V3 L27.5 9 L19 15 V11 H3 Z" {INK}/>'
-       f'<path d="M29 21 H13 V17 L4.5 23 L13 29 V25 H29 Z" {ACC}/>',
-    # Prevent Defense: a shield with two bars cut out
-    5: f'<path fill-rule="evenodd" {INK} d="M16 2.5 L28 6.5 V15 C28 22 22.5 27 16 30 C9.5 27 4 22 4 15 V6.5 Z '
-       'M9 11 H23 V14 H9 Z M9 17.5 H23 V20.5 H9 Z"/>',
-    # Two-Minute Drill: a stopwatch, its first sixth in the accent
-    6: '<circle cx="16" cy="18.5" r="11" fill="none" stroke="currentColor" stroke-width="3"/>'
-       f'<rect x="12.5" y="1.5" width="7" height="3.5" rx="1" {INK}/><rect x="15" y="4" width="2" height="4" {INK}/>'
-       f'<path d="M16 18.5 L16 10 A8.5 8.5 0 0 1 23.36 14.25 Z" {ACC}/>',
-    # Practice Squad Heroes: a training cone on its base
-    7: f'<path d="M12 3 H20 L21.9 10.5 H10.1 Z" {ACC}/><path d="M9.4 13.5 H22.6 L24 19 H8 Z" {ACC}/>'
-       f'<path d="M7.3 21.5 H24.7 L25.8 25.5 H6.2 Z" {ACC}/><rect x="3" y="26.5" width="26" height="3" rx="1" {INK}/>',
-    # Bye Week Bandits: a mask with eye holes
-    8: f'<path fill-rule="evenodd" {INK} d="M1.5 10 Q16 3 30.5 10 V21 Q23 25 16 20.5 Q9 25 1.5 21 Z '
-       'M5 14.8 a5 3.6 0 1 0 10 0 a5 3.6 0 1 0 -10 0 Z M17 14.8 a5 3.6 0 1 0 10 0 a5 3.6 0 1 0 -10 0 Z"/>'
-       f'<path d="M16 24 V30" fill="none" stroke-width="3" stroke-linecap="round" {ACC_S}/>',
-    # Punt Return Club: a U-turn arrow
-    9: '<path d="M8 29 V14 A8 8 0 0 1 24 14 V20" fill="none" stroke="currentColor" stroke-width="3.5"/>'
-       f'<path d="M18 19 L24 28.5 L30 19 Z" {ACC}/>',
-    # The Commissioner's Nephew: a gavel over its block
-    10: f'<g transform="rotate(-40 17 13)"><rect x="7" y="2.5" width="20" height="9" rx="1.5" {INK}/>'
-        f'<rect x="15" y="11" width="4" height="16" rx="1" {INK}/></g>'
-        f'<rect x="2" y="25" width="17" height="4.5" rx="1" {ACC}/>',
-    # Waiver Wire Wizards: a wizard's hat and a star
-    11: f'<path d="M14 3 L23.5 25 H6 Z" {INK}/><rect x="2.5" y="24" width="25" height="4.5" rx="2" {INK}/>'
-        f'<path d="{_STAR_SMALL}" {ACC}/>',
-}
-MARK_IDEA = ["four tally marks in a frame", "three waves", "a ball on a tee", "a can with a star cut out",
-             "two arrows passing", "a shield with two bars", "a stopwatch", "a training cone",
-             "a mask", "a U-turn arrow", "a gavel over its block", "a wizard's hat and a star"]
+def cast_src(t, head):
+    return f"{UP}img/cast/{'head' if head else 'full'}/{CAST[t]}.webp"
 
 
-def marks_sprite():
-    return ('<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">'
-            + "".join(f'<symbol id="mk{t}" viewBox="0 0 32 32">{MARKS[t]}</symbol>' for t in range(N)) + "</svg>")
+def write_cast():
+    """Cut each head crop from its character file. Without Pillow, the crops already in
+    img/cast/head/ stay (the self-test checks they exist)."""
+    try:
+        from PIL import Image
+    except ImportError:
+        print("cast: Pillow not installed, head crops not re-cut")
+        return
+    for sub in ("head", "full"):
+        (SITE / "img/cast" / sub).mkdir(exist_ok=True)
+    for slug in CAST:
+        src = Image.open(SITE / f"img/cast/{slug}.webp").convert("RGB")
+        x, y, sz = HEAD[slug]
+        src.crop((x, y, x + sz, y + sz)).resize((HEAD_PX, HEAD_PX), Image.LANCZOS).save(
+            SITE / f"img/cast/head/{slug}.webp", quality=88, method=6)
+        # the whole figure: the square around everything drawn, plus a 4 percent margin, on white
+        l_, t_, r_, b_ = src.convert("L").point(lambda v: 255 if v < 240 else 0).getbbox()
+        side = int(max(r_ - l_, b_ - t_) * 1.08)
+        sq = Image.new("RGB", (side, side), "white")
+        sq.paste(src.crop((l_, t_, r_, b_)), ((side - (r_ - l_)) // 2, (side - (b_ - t_)) // 2))
+        sq.resize((FULL_PX, FULL_PX), Image.LANCZOS).save(SITE / f"img/cast/full/{slug}.webp", quality=86, method=6)
 
 
-def mark(t, size=32, label=False):
-    a11y = (f'role="img" aria-label="{esc(tn(t))} team mark: {MARK_IDEA[t]}"' if label else 'aria-hidden="true"')
-    return f'<svg class="mk" width="{size}" height="{size}" viewBox="0 0 32 32" {a11y}><use href="#mk{t}"/></svg>'
+def mark(t, size=32, label=False, grow=None):
+    """A team's character at size px: the whole figure at FULL_MIN and up, the head crop below.
+    grow: a size for wide screens (700 px and up), where the slot shows the whole figure."""
+    alt = f"{esc(tn(t))}, {esc(on(t))}'s team: {MARK_IDEA[t]}" if label else ""
+    head = size < FULL_MIN
+    img = (f'<img class="mk" src="{cast_src(t, head)}" width="{size}" height="{size}" alt="{alt}" '
+           f'loading="lazy" decoding="async"' + (f' style="--grow:{grow}px"' if grow else "") + ">")
+    if grow and head:
+        return f'<picture><source media="(min-width:700px)" srcset="{cast_src(t, False)}">{img}</picture>'
+    return img
+
+
+def poster_mark(t, x, y, size, cid):
+    """The champion's whole figure inside the poster's SVG, on a rounded white tile."""
+    return (f'<clipPath id="{cid}"><rect x="{x}" y="{y}" width="{size}" height="{size}" rx="12"/></clipPath>'
+            f'<image x="{x}" y="{y}" width="{size}" height="{size}" href="{cast_src(t, False)}" clip-path="url(#{cid})"/>')
 
 
 _chart_ids = itertools.count(1)
@@ -1315,8 +1305,8 @@ def poster_card(sim):
             f'<rect x="4" y="4" width="{W - 8}" height="{h - 8}" rx="4" class="pf"/>'
             f'<rect x="14" y="14" width="{W - 28}" height="{h - 28}" rx="2" class="pl"/>'
             f'<text x="{W / 2}" y="84" text-anchor="middle" class="pt1"{big(54)}>{SEASON} Champion</text>'
-            f'<svg x="{W / 2 - 85}" y="104" width="170" height="170" viewBox="0 0 32 32" class="pmk"><use href="#mk{champ}"/></svg>'
-            f'<text x="{W / 2}" y="340" text-anchor="middle" class="pt2"{big(54)}>{esc(name)}</text>'
+            + poster_mark(champ, W / 2 - 85, 104, 170, "pcc")
+            + f'<text x="{W / 2}" y="340" text-anchor="middle" class="pt2"{big(54)}>{esc(name)}</text>'
             + (f'<text x="{W / 2}" y="396" text-anchor="middle" class="ps"{big(CARD_MIN_PX)}>{esc(on(champ))}\'s team</text>'
                if name == tn(champ) else "")
             + f'<text x="{W / 2}" y="462" text-anchor="middle" class="pt3"{big(56)}>{cs}{NB}{rs}</text>'
@@ -1364,8 +1354,8 @@ def poster(sim, d, card=False):
             f'<rect x="16" y="16" width="568" height="{h - 32}" rx="2" class="pl"/>'
             f'<text x="300" y="72" text-anchor="middle" class="pk">{esc(LEAGUE.upper())}</text>'
             f'<text x="300" y="128" text-anchor="middle" class="pt1">{SEASON} Champion</text>'
-            f'<svg x="210" y="152" width="180" height="180" viewBox="0 0 32 32" class="pmk"><use href="#mk{champ}"/></svg>'
-            f'<text x="300" y="392" text-anchor="middle" class="pt2" style="font-size:{fs}px">{esc(name)}</text>'
+            + poster_mark(champ, 210, 152, 180, "psc")
+            + f'<text x="300" y="392" text-anchor="middle" class="pt2" style="font-size:{fs}px">{esc(name)}</text>'
             f'<text x="300" y="430" text-anchor="middle" class="ps">{esc(on(champ))}\'s team</text>'
             f'<text x="300" y="490" text-anchor="middle" class="pt3">{cs}{NB}{rs}</text>'
             + (f'<text x="300" y="540" text-anchor="middle" class="ps">over {esc(tn(runner))} in the final</text>' if card else
@@ -1586,7 +1576,7 @@ def cards_html(aw, say, label, period="week"):
     def block(award, tag, lst, value, num, sub):
         who = "|".join(tn(r["team"]) for r in lst)
         rows = "".join(
-            f'<div class="row">{mark(r["team"])}<p class="who"><span class="tag">{tag}</span><br>{esc(tn(r["team"]))}'
+            f'<div class="row">{mark(r["team"], 32, grow=64)}<p class="who"><span class="tag">{tag}</span><br>{esc(tn(r["team"]))}'
             f'<br><span class="byline">{esc(on(r["team"]))}</span></p><p class="num">{num(r)}</p></div>'
             f'<p class="sub">{esc(sub(r))}</p>' for r in lst)
         return f'<div class="aw" data-award="{award}" data-who="{esc(who)}" data-value="{value(lst[0])}">{rows}</div>'
@@ -1618,7 +1608,7 @@ def cards_html(aw, say, label, period="week"):
         # so it reads as his team, never as a position icon
         return (f'<div class="pc" data-award="player-{pos}" data-who="{esc(x["name"])}" data-value="{x["pts"]}">'
                 f'<p class="pos"><b>{pos}</b> <span>{POS_WORD[pos]}</span></p>'
-                f'<div class="who-row">{mark(p["team"], 40, label=True)}<p class="pn">{esc(nm)}'
+                f'<div class="who-row">{mark(p["team"], 40, label=True, grow=72)}<p class="pn">{esc(nm)}'
                 f'<br><span class="byline">{esc(on(p["team"]))}</span></p></div><p class="num">{x["pts"]}</p>'
                 f'<p class="sub">{esc(tn(p["team"]))} vs {esc(tn(p["opp"]))}. Projected {x["proj"]:.1f}.</p></div>')
 
@@ -1725,7 +1715,6 @@ def art_css():
 def share_card_html(key):
     c = CARDS[key]
     light, _ = tokens_css()
-    sprite = marks_sprite() if "#mk" in c["art"] else ""
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{esc(c['headline'])}</title><style>
 {light}
 {art_css()}
@@ -1751,8 +1740,8 @@ h1{{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:52px;l
 .cardchart .tickh{{stroke-width:20}}
 .posterbox .poster{{height:550px;width:{CARD_ART_W}px;max-width:none;margin:0}}
 .cardchart .no{{stroke-width:5}}
-</style></head><body>{sprite}<div class="side"><p class="name">League Desk</p><p class="kicker">{esc(c['kicker']).replace(" · ", "<br>")}</p>
-<h1>{esc(c['headline']).replace("-", NB)}</h1></div><div class="art">{c['art']}</div></body></html>"""
+</style></head><body><div class="side"><p class="name">League Desk</p><p class="kicker">{esc(c['kicker']).replace(" · ", "<br>")}</p>
+<h1>{esc(c['headline']).replace("-", NB)}</h1></div><div class="art">{c['art'].replace(UP, "../../../").replace(' loading="lazy"', "")}</div></body></html>"""
 
 
 def icon_svg():
@@ -1842,6 +1831,15 @@ def render_cards():
             CARDS[key]["measured_min_px"] = round(min(x[0] for x in m["text"]), 1)
             pg.screenshot(path=str(SITE / og_png(key)))
         b.close()
+    # the cards are ink, one red and white: a 128-color palette PNG keeps them sharp and well under 150 KB
+    try:
+        from PIL import Image
+    except ImportError:
+        return
+    for key in CARDS:
+        f_ = SITE / og_png(key)
+        Image.open(f_).convert("RGB").quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(
+            f_, optimize=True)
     print(f"cards: {len(CARDS)} share cards, every text on each at least {CARD_MIN_PX}px at 1200 wide (smallest "
           f"{min(c['measured_min_px'] for c in CARDS.values())}px), none outside the frame")
 
@@ -2001,7 +1999,6 @@ def page(path, title, desc, line, body, note, jsonld=None, offer_link=True, og="
 <link rel="stylesheet" href="{up}league.css">{ld}
 </head>
 <body>
-{marks_sprite() if "#mk" in body else ""}
 <header>
 <div class="mast wrap"><a class="name" href="{up}">League Desk</a><p class="line">{line}</p></div>
 <nav class="wrap" aria-label="League Desk pages">{nav}</nav>
@@ -2018,6 +2015,7 @@ def page(path, title, desc, line, body, note, jsonld=None, offer_link=True, og="
 </html>
 """
     assert "\u2014" not in out and "\u2013" not in out, path
+    out = out.replace(UP, up)
     target = SITE / path
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(out, encoding="utf-8")
@@ -2924,8 +2922,8 @@ def render(d, a, sim):
 </section>
 <section id="teams">
 <h2>The twelve teams</h2>
-<p>Each team has its own mark, drawn for this league, and every player card in the paper carries it.</p>
-<ul class="teams">{''.join(f'<li>{mark(t, 40, label=True)}<p>{nw(tn(t))}<br><span class="byline">{esc(on(t))}, {rec(t)}, ' + (f'{word(len(titles[t]))} {plural(len(titles[t]), "title")}' if titles[t] else 'no titles yet') + '</span></p></li>' for t in order)}</ul>
+<p>Each team has its own character, made for this league, and every player card in the paper carries it.</p>
+<ul class="teams">{''.join(f'<li>{mark(t, 40, label=True, grow=72)}<p>{nw(tn(t))}<br><span class="byline">{esc(on(t))}, {rec(t)}, ' + (f'{word(len(titles[t]))} {plural(len(titles[t]), "title")}' if titles[t] else 'no titles yet') + '</span></p></li>' for t in order)}</ul>
 </section>
 <section>
 <h2>The playoff picture</h2>
@@ -4181,7 +4179,19 @@ def art_checks(d, sim, info):
         assert '<link rel="icon" href="' in src and (SITE / path).parent.joinpath(
             re.search(r'<link rel="icon" href="([^"]+)"', src).group(1)).resolve() == icon.resolve()
         assert re.search(r'<svg class="(chart|poster)"', src), path
-        assert not re.search(r"<img|<image|Gradient|<filter|feGaussian|drop-shadow|box-shadow", src), path
+        assert not re.search(r"Gradient|<filter|feGaussian|drop-shadow|box-shadow", src), path
+        # raster art is only the cast, each file present, sized, labeled or marked decorative, lazy
+        cast_bytes = 0
+        for tag_ in re.findall(r"<img [^>]*>", src):
+            src_ = re.search(r'src="([^"]+)"', tag_).group(1)
+            f_ = ((SITE / path).parent / src_).resolve()
+            assert "/img/cast/" in f_.as_posix() and f_.exists(), (path, src_)
+            assert re.search(r'width="\d+" height="\d+"', tag_) and ' alt="' in tag_ and 'loading="lazy"' in tag_, (path, tag_)
+        for src_ in set(re.findall(r'(?:src|srcset|href)="([^"]*img/cast/[^"]+)"', src)):
+            f_ = ((SITE / path).parent / src_).resolve()
+            assert f_.exists(), (path, src_)
+            cast_bytes += f_.stat().st_size
+        assert cast_bytes < 400_000, (path, cast_bytes)
         assert not re.search(r'(fill|stroke|color)\s*[:=]\s*"?#[0-9a-fA-F]{3,8}', src), path
         for svg in re.findall(r"<svg.*?</svg>", src, re.S):
             assert "<title" in svg or 'aria-hidden="true"' in svg or 'aria-label="' in svg, (path, svg[:80])
@@ -4193,8 +4203,8 @@ def art_checks(d, sim, info):
     assert len(imgs) == len(OG_PAGES) == len(CARDS), imgs
     for key, c in CARDS.items():
         srcc = (HERE / "art" / f"og-{key}.html").read_text(encoding="utf-8")
-        assert re.search(r'href="#mk\d+"|<svg class="(chart|poster)[ "]', srcc), key
-        assert "\u2014" not in srcc and "\u2013" not in srcc and "<img" not in srcc, key
+        assert re.search(r'img/cast/|<svg class="(chart|poster)[ "]', srcc), key
+        assert "\u2014" not in srcc and "\u2013" not in srcc and 'loading="lazy"' not in srcc, key
     # the editor card puts the winner's score first, as every page does
     ed_src = (HERE / "art/og-editor.html").read_text(encoding="utf-8")
     for s_ in lost_finals(d)["finals"]:
@@ -4202,12 +4212,13 @@ def art_checks(d, sim, info):
         assert w_ > l_ and f"{w_}-{l_}" in ed_src and f"{l_}-{w_}" not in ed_src, (s_["year"], w_, l_)
     css = (SITE / "league.css").read_text(encoding="utf-8")
     assert not re.search(r"gradient|box-shadow|drop-shadow|blur\(", css)
-    # the marks: twelve, all different, drawn only in currentColor and the paper's tokens
-    assert len(MARKS) == N and len(set(MARKS.values())) == N
-    for m_ in MARKS.values():
-        assert "#" not in m_ and not re.search(r"rgb|hsl", m_)
+    # the cast: twelve characters, all different files, each with its head crop, all on the league page
+    assert len(CAST) == len(set(CAST)) == len(MARK_IDEA) == len(HEAD) == N
+    for slug in CAST:
+        for f_ in (SITE / f"img/cast/{slug}.webp", SITE / f"img/cast/head/{slug}.webp", SITE / f"img/cast/full/{slug}.webp"):
+            assert f_.exists() and f_.stat().st_size < 40_000, f_
     home = (SITE / "sample/index.html").read_text(encoding="utf-8")
-    assert all(f'href="#mk{t}"' in home for t in range(N))
+    assert all(f"img/cast/head/{slug}.webp" in home for slug in CAST)
     # the poster runs only with the championship feature, never on the round-one page
     assert 'class="poster"' in (SITE / "index.html").read_text(encoding="utf-8")
     assert 'class="poster"' not in (SITE / R1_PATH).read_text(encoding="utf-8")
@@ -4452,7 +4463,7 @@ def writing_checks():
     # tie at quarterback), then on every page
     names = {"Noah Stanton", "Duane Hurley"}
     assert repeated(["Noah Stanton and Duane Hurley each scored 40 at quarterback.",
-                     "Top player: Noah Stanton (QB, Bye Week Bandits), 40."], names), "planted repeat not caught"
+                     "Top player: Noah Stanton (QB, Regular Season Royalty), 40."], names), "planted repeat not caught"
     assert not repeated(["Noah Stanton scored 40.", "Duane Hurley tied him at quarterback."], names)
     bad = dup_fact_checks(data)
     assert not bad, bad
@@ -4518,6 +4529,7 @@ def num_of(w):
 
 # ---------------------------------------------------------------- main
 def main():
+    write_cast()
     render_art()
     d = build(SEED)
     a = analyse(d)

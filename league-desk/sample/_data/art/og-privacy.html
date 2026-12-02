@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>What the League Desk test keeps, and for how long</title><style>
-:root{--paper:#ffffff;--ink:#16161a;--muted:#55555f;--rule:#d6d6dc;--accent:#b3261e;--panel:#f3f3f5;--r:4px;--gut:16px}
-.mk{display:block;flex:none;color:var(--ink)}
+:root{--paper:#ffffff;--ink:#16161a;--muted:#55555f;--rule:#d6d6dc;--accent:#b3261e;--panel:#f3f3f5;--r:4px;--gut:16px;--tile:#ffffff}
+.mk{display:block;flex:none;background:var(--tile);border-radius:var(--r);object-fit:contain}
 .chart{display:block;margin:0 0 16px;overflow:visible}
 .chart text{font:16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}
 .chart .cv{font-variant-numeric:tabular-nums;font-weight:600}
@@ -35,8 +35,6 @@
 .poster .pm{font-size:27px;fill:var(--muted)}
 .poster .pbar{fill:var(--ink)}
 .poster .pbar.o{fill:var(--muted)}
-.poster .pmk{color:var(--ink)}
-.poster .pmk use{color:var(--ink)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1200px;height:630px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex}
 .side{width:600px;flex:none;background:var(--ink);color:var(--paper);padding:44px;display:flex;flex-direction:column}

@@ -1,5 +1,5 @@
-:root{--paper:#ffffff;--ink:#16161a;--muted:#55555f;--rule:#d6d6dc;--accent:#b3261e;--panel:#f3f3f5;--r:4px;--gut:16px}
-@media (prefers-color-scheme:dark){:root{--paper:#111114;--ink:#ededf0;--muted:#b4b4bd;--rule:#33333b;--accent:#ff8a80;--panel:#1b1b20}}
+:root{--paper:#ffffff;--ink:#16161a;--muted:#55555f;--rule:#d6d6dc;--accent:#b3261e;--panel:#f3f3f5;--r:4px;--gut:16px;--tile:#ffffff}
+@media (prefers-color-scheme:dark){:root{--paper:#111114;--ink:#ededf0;--muted:#b4b4bd;--rule:#33333b;--accent:#ff8a80;--panel:#1b1b20;--tile:#ffffff}}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-wrap:pretty}
 a{color:var(--accent)}
@@ -76,7 +76,8 @@ table.common td{vertical-align:top}
 .status{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:8px 16px;margin:0}
 /* round 7: cards, marks and charts. Every color is a token above; ink marks use currentColor. */
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
-.mk{display:block;flex:none;color:var(--ink)}
+.mk{display:block;flex:none;background:var(--tile);border-radius:var(--r);object-fit:contain}
+@media (min-width:700px){.mk[style*="--grow"]{width:var(--grow);height:var(--grow)}}
 .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0 0 24px}
 @media (min-width:700px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .card{border:1px solid var(--rule);border-radius:var(--r);padding:16px}
@@ -146,8 +147,6 @@ ul.teams p{margin:0;line-height:1.3}
 .poster .pm{font-size:27px;fill:var(--muted)}
 .poster .pbar{fill:var(--ink)}
 .poster .pbar.o{fill:var(--muted)}
-.poster .pmk{color:var(--ink)}
-.poster .pmk use{color:var(--ink)}
 table.full td,table.full th{padding:8px 4px}
 @media (max-width:480px){table.seeds td,table.seeds th{padding:8px 4px}}
 .pc .pos{display:flex;align-items:baseline;gap:8px;margin:0 0 8px}

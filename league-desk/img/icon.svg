@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><style>
-:root{--paper:#ffffff;--ink:#16161a;--muted:#55555f;--rule:#d6d6dc;--accent:#b3261e;--panel:#f3f3f5;--r:4px;--gut:16px}
-@media (prefers-color-scheme:dark){:root{--paper:#111114;--ink:#ededf0;--muted:#b4b4bd;--rule:#33333b;--accent:#ff8a80;--panel:#1b1b20}}
+:root{--paper:#ffffff;--ink:#16161a;--muted:#55555f;--rule:#d6d6dc;--accent:#b3261e;--panel:#f3f3f5;--r:4px;--gut:16px;--tile:#ffffff}
+@media (prefers-color-scheme:dark){:root{--paper:#111114;--ink:#ededf0;--muted:#b4b4bd;--rule:#33333b;--accent:#ff8a80;--panel:#1b1b20;--tile:#ffffff}}
 .g{fill:var(--paper);stroke:var(--ink);stroke-width:2} .i{fill:var(--ink)} .a{fill:var(--accent)}
 </style><rect class="g" x="2" y="2" width="28" height="28" rx="3"/><rect class="i" x="7" y="7" width="18" height="5"/>
 <rect class="i" x="7" y="14" width="18" height="1.5"/><rect class="i" x="7" y="17" width="18" height="1.5"/>

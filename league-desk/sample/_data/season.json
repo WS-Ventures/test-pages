@@ -8,7 +8,7 @@
  "teams": [
   {
    "id": 0,
-   "name": "Fourth and Forever",
+   "name": "Still Talking About 2014",
    "owner": "Marcus"
   },
   {
@@ -28,7 +28,7 @@
   },
   {
    "id": 4,
-   "name": "The Handoff",
+   "name": "Ground and Pound",
    "owner": "Grady"
   },
   {
@@ -48,12 +48,12 @@
   },
   {
    "id": 8,
-   "name": "Bye Week Bandits",
+   "name": "Regular Season Royalty",
    "owner": "Wes"
   },
   {
    "id": 9,
-   "name": "Punt Return Club",
+   "name": "Small Sample Size",
    "owner": "Arjun"
   },
   {
@@ -18579,7 +18579,7 @@
     "W"
    ],
    "gb": 0.0,
-   "team_name": "Bye Week Bandits"
+   "team_name": "Regular Season Royalty"
   },
   {
    "seat": 3,
@@ -18675,7 +18675,7 @@
     "W"
    ],
    "gb": 5.0,
-   "team_name": "Fourth and Forever"
+   "team_name": "Still Talking About 2014"
   },
   {
    "seat": 9,
@@ -18691,7 +18691,7 @@
     "L"
    ],
    "gb": 5.0,
-   "team_name": "The Handoff"
+   "team_name": "Ground and Pound"
   },
   {
    "seat": 10,
@@ -18707,7 +18707,7 @@
     "L"
    ],
    "gb": 5.0,
-   "team_name": "Punt Return Club"
+   "team_name": "Small Sample Size"
   },
   {
    "seat": 11,
@@ -18748,7 +18748,7 @@
   "At 4‑8, in games among the four, Marcus went 3‑1, Grady went 2‑1, Luis went 1‑2 and Arjun went 1‑3 (Grady beat Luis in Week 2, Marcus beat Arjun in Week 4, Arjun beat Luis in Week 6, Marcus beat Grady in Week 9, Grady beat Arjun in Week 10, Luis beat Marcus in Week 11 and Marcus beat Arjun in Week 12), so Marcus is placed; then in games among Grady, Arjun and Luis, Grady went 2‑0, Arjun went 1‑1 and Luis went 0‑2 (Grady beat Luis in Week 2, Arjun beat Luis in Week 6 and Grady beat Arjun in Week 10), so Grady is placed; then Arjun is ahead of Luis on head to head, 1‑0 (Arjun beat Luis in Week 6)."
  ],
  "status_after_week_12": {
-  "Fourth and Forever": {
+  "Still Talking About 2014": {
    "playoff": "eliminated",
    "bye": "eliminated"
   },
@@ -18764,7 +18764,7 @@
    "playoff": "alive",
    "bye": "eliminated"
   },
-  "The Handoff": {
+  "Ground and Pound": {
    "playoff": "eliminated",
    "bye": "eliminated"
   },
@@ -18780,11 +18780,11 @@
    "playoff": "clinched",
    "bye": "clinched"
   },
-  "Bye Week Bandits": {
+  "Regular Season Royalty": {
    "playoff": "clinched",
    "bye": "clinched"
   },
-  "Punt Return Club": {
+  "Small Sample Size": {
    "playoff": "eliminated",
    "bye": "eliminated"
   },
@@ -28670,7 +28670,7 @@
   ],
   "high_loss": [
    {
-    "team": "The Handoff",
+    "team": "Ground and Pound",
     "score": 144,
     "proj": 114.5,
     "max": 149,
@@ -28727,7 +28727,7 @@
     "pct": 97.2
    },
    {
-    "team": "The Handoff",
+    "team": "Ground and Pound",
     "score": 144,
     "proj": 114.5,
     "max": 149,
@@ -28755,14 +28755,14 @@
     "pct": 93.2
    },
    {
-    "team": "Fourth and Forever",
+    "team": "Still Talking About 2014",
     "score": 132,
     "proj": 113.6,
     "max": 142,
     "pct": 93.0
    },
    {
-    "team": "Bye Week Bandits",
+    "team": "Regular Season Royalty",
     "score": 143,
     "proj": 130.2,
     "max": 157,
@@ -28776,7 +28776,7 @@
     "pct": 89.4
    },
    {
-    "team": "Punt Return Club",
+    "team": "Small Sample Size",
     "score": 118,
     "proj": 118.5,
     "max": 138,
@@ -28793,7 +28793,7 @@
   "players": {
    "QB": {
     "name": "Noah Stanton",
-    "team": "Bye Week Bandits",
+    "team": "Regular Season Royalty",
     "opp": "Waiver Wire Wizards",
     "pts": 40,
     "proj": 21.2
@@ -28822,13 +28822,13 @@
    "K": {
     "name": "Theo Rand",
     "team": "Garbage Time All-Stars",
-    "opp": "The Handoff",
+    "opp": "Ground and Pound",
     "pts": 14,
     "proj": 9.9
    },
    "DEF": {
     "name": "Esterwick",
-    "team": "The Handoff",
+    "team": "Ground and Pound",
     "opp": "Garbage Time All-Stars",
     "pts": 27,
     "proj": 12.5
@@ -28837,7 +28837,7 @@
   "bench": {
    "QB": {
     "name": "Gabe Thayer",
-    "team": "Bye Week Bandits",
+    "team": "Regular Season Royalty",
     "opp": "Waiver Wire Wizards",
     "pts": 23,
     "proj": 24.1
@@ -28851,7 +28851,7 @@
    },
    "WR": {
     "name": "Ted Woodard",
-    "team": "Bye Week Bandits",
+    "team": "Regular Season Royalty",
     "opp": "Waiver Wire Wizards",
     "pts": 17,
     "proj": 10.6
