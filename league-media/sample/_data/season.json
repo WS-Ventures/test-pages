@@ -26642,7 +26642,7 @@
   ]
  },
  "simulated_playoffs": {
-  "note": "Simulated, for the offer page's sample championship feature only. Not shown as played on the sample pages, which stop after Week 12.",
+  "note": "Simulated, for the sample first-round recap (Week 13 and Week 14) and the offer page's championship feature (Weeks 15 and 16). The other sample pages stop after Week 12.",
   "week13": [
    {
     "season": 2026,
@@ -28981,7 +28981,7 @@
   "feature": {
    "head": "Nate Wins the Harbor Twelve",
    "paras": [
-    "Prevent Defense beat Two-Minute Drill 117-96 in the Week 16 final, and Nate has his first title. Toby Hagen led the way with 23 at running back; Ramon's best was Dominic Barrow, with 19.",
+    "Prevent Defense (Nate) beat Two-Minute Drill (Ramon) 117-96 in the Week 16 final, and Nate has his first title. Toby Hagen led the way with 23 at running back; Ramon's best was Dominic Barrow, with 19.",
     "Nate had been to the final four times and lost them all (2016, 2019, 2024, 2025). He came in as the No. 6 seed; a No. 6 seed has now won four of the league's thirteen titles.",
     "It is the first final Ramon has lost. He won his only other one, in 2020."
    ]

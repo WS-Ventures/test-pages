@@ -455,8 +455,10 @@ def analyse(d):
             "swing": swing, "tiebreak_notes": notes}
 
 
-def tiebreak_lines(games, w, l, pf, notes):
-    """One sentence per tied group, naming the results that decide it."""
+def tiebreak_lines(games, w, l, pf, notes, order=None):
+    """One sentence per tied group, naming the results that decide it. With order (the final
+    standings), teams level on percentage are listed in the order the tiebreak puts them."""
+    rank = (lambda t: order.index(t)) if order else (lambda t: t)
     def meetings(group):
         gs = [g for g in games if g["a"] in group and g["b"] in group]
         return sorted(gs, key=lambda g: g["week"])
@@ -482,7 +484,7 @@ def tiebreak_lines(games, w, l, pf, notes):
             results = join_and(f"{TEAMS[winner_of(g)[0]][1]} beat {TEAMS[winner_of(g)[2]][1]} in Week {g['week']}"
                                for g in gs)
             if kind == "h2h":
-                ranked = sorted(group, key=lambda t: (-(rec[t][0] / max(1, sum(rec[t]))), t))
+                ranked = sorted(group, key=lambda t: (-(rec[t][0] / max(1, sum(rec[t]))), rank(t)))
                 if len(group) == 2:
                     a, b = ranked
                     parts.append(f"{TEAMS[a][1]} is ahead of {TEAMS[b][1]} on head to head, "
@@ -971,6 +973,241 @@ def page(path, title, desc, line, body, note, jsonld=None, offer_link=True):
     return out
 
 
+# ---------------------------------------------------------------- playoff round one (simulated)
+R1_PATH = "sample/playoffs/round-1/index.html"
+ROUND_WORD = {14: "first round", 15: "semifinals", 16: "final"}
+
+
+def round_one_facts(d, sim):
+    """Everything the first-round recap prints, from the regular season, the simulated Week 13
+    and the simulated Week 14. Week 15 and 16 results are never read here."""
+    hist_games = [g for s_ in d["history"] for g in s_["games"]]
+    reg = d["games"] + sim["week13"]
+    w, l, pf, pa, h2h = tally(reg)
+    notes = []
+    order = standings_orders(w, h2h, pf, notes=notes)[0]
+    seeds = order[:SEATS]
+    r1 = [g for g in sim["games"] if g["week"] == 14]
+    played = hist_games + reg + r1
+
+    def meetings(x, y):
+        return sorted((g for g in played if {g["a"], g["b"]} == {x, y}), key=lambda g: (g["season"], g["week"]))
+
+    def series(x, y):
+        m = meetings(x, y)
+        wx = sum(1 for g in m if winner_of(g)[0] == x)
+        return m, wx, len(m) - wx
+
+    titles = {t: [s_["year"] for s_ in d["history"] if s_["champion"] == t] for t in range(N)}
+    lost = {t: [s_["year"] for s_ in d["history"] if s_["runner_up"] == t] for t in range(N)}
+    champ_of = {s_["year"]: s_["champion"] for s_ in d["history"]}
+
+    def po_record(t, games):
+        gs = [g for g in games if g["type"] != "regular" and t in (g["a"], g["b"])]
+        won = sum(1 for g in gs if winner_of(g)[0] == t)
+        return won, len(gs) - won
+
+    seed_titles = defaultdict(int)
+    for s_ in d["history"]:
+        seed_titles[s_["seeds"].index(s_["champion"]) + 1] += 1
+    return {"reg": reg, "w": w, "l": l, "pf": pf, "order": order, "seeds": seeds, "notes": notes,
+            "r1": r1, "played": played, "hist_games": hist_games, "meetings": meetings, "series": series,
+            "titles": titles, "lost": lost, "champ_of": champ_of, "po_record": po_record,
+            "seed_titles": seed_titles}
+
+
+def render_round_one(d, a, sim):
+    f = round_one_facts(d, sim)
+    seeds, w, l, pf = f["seeds"], f["w"], f["l"], f["pf"]
+    seed = {t: i + 1 for i, t in enumerate(seeds)}
+    rec = lambda t: f"{w[t]}-{l[t]}"
+    # the bigger seed gap first: the lower seed beating the higher one leads the page
+    r1 = sorted(f["r1"], key=lambda g: (-abs(seed[g["a"]] - seed[g["b"]]), seed[min(g["a"], g["b"], key=seed.get)]))
+    rb_now = record_book({"history": d["history"], "games": f["reg"] + f["r1"]})
+    rb_then = record_book(d)
+    assert rb_now == rb_then, "Week 13 or Week 14 changed the record book"
+    wide = rb_now[2][1][0]
+
+    def owner_line(t):
+        ti, lo = f["titles"][t], f["lost"][t]
+        po_w, po_l = f["po_record"](t, f["played"])
+        bits = []
+        if ti:
+            times = {1: "once", 2: "twice"}.get(len(ti), f"{word(len(ti))} times")
+            bits.append(f"{on(t)} has won the title {times} ({', '.join(map(str, ti))})")
+        if lo and not ti:
+            most = all(len(lo) > len(f["lost"][u]) for u in range(N) if u != t)
+            bits.append(f"{on(t)} has never won the title and has lost {word(len(lo))} {plural(len(lo), 'final')} "
+                        f"({', '.join(map(str, lo))}){', more than anyone in the league' if most else ''}")
+        elif lo:
+            bits.append(f"lost {word(len(lo))} {plural(len(lo), 'final')} ({', '.join(map(str, lo))})")
+        if not ti and not lo:
+            bits.append(f"{on(t)} has never reached a final")
+        return join_and(bits) + f", and his playoff record is now {po_w}-{po_l}."
+
+    def meeting_text(g):
+        wn, ws, ls_, lsc = winner_of(g)
+        what = "final" if g["type"] == "final" else ROUND_WORD[g["week"]]
+        extra = ""
+        if g["type"] == "playoff" and f["champ_of"].get(g["season"]) == wn:
+            extra = f" on the way to his {g['season']} title"
+        return f"the {g['season']} {what}, a {sc(ws, lsc)} win for {on(wn)}{extra}"
+
+    def history_text(x, y, this_game):
+        m, wx, wy = f["series"](x, y)
+        prior_po = [g for g in m if g["type"] != "regular" and g is not this_game]
+        this_season = [g for g in m if g["season"] == SEASON and g["type"] == "regular"]
+        if not prior_po:
+            s1 = "They had never met in the playoffs."
+        elif len(prior_po) == 1:
+            s1 = f"They had met once before in the playoffs, in {meeting_text(prior_po[0])}."
+        else:
+            s1 = (f"They had met {word(len(prior_po))} times before in the playoffs: "
+                  + join_and(meeting_text(g) for g in prior_po) + ".")
+        lead, trail, lw, lt = (x, y, wx, wy) if wx >= wy else (y, x, wy, wx)
+        since = min(g["season"] for g in m)
+        if lw == lt:
+            s2 = f"Since {since}, {on(x)} and {on(y)} are {lw}-{lt} against each other"
+        else:
+            s2 = f"Since {since}, {on(lead)} leads {on(trail)} {lw}-{lt}"
+        if this_season:
+            g = this_season[-1]
+            gw, gws, _, gls = winner_of(g)
+            s2 += f"; {on(gw)} won this season's meeting, {sc(gws, gls)} in Week {g['week']}"
+        return s1 + " " + s2 + ".", (lead, trail, lw, lt)
+
+    games_html = []
+    series_facts = []
+    winners = []
+    for g in r1:
+        wn, ws, ls_, lsc = winner_of(g)
+        winners.append(wn)
+        tw, tl = top_scorer(g, wn), top_scorer(g, ls_)
+        upset = seed[wn] > seed[ls_]
+        seed_note = ""
+        if upset:
+            n_ = f["seed_titles"][seed[wn]]
+            yrs = [s_["year"] for s_ in d["history"] if s_["seeds"].index(s_["champion"]) + 1 == seed[wn]]
+            seed_note = (f" A No. {seed[wn]} seed has won {word(n_)} of the league's {word(len(d['history']))} titles"
+                         + ("." if not n_ else f", in {yrs[0]}." if n_ == 1 else f", the last in {yrs[-1]}."))
+        p1 = (f"{team_owner(wn)}, the No. {seed[wn]} seed, beat {team_owner(ls_)}, the No. {seed[ls_]} seed, "
+              f"{sc(ws, lsc)}.{seed_note} {tw['name']} scored {tw['pts']} at {POS_WORD[tw['pos']]}; {on(ls_)}'s best was "
+              f"{tl['name']}, with {tl['pts']}.")
+        hx, sf = history_text(wn, ls_, g)
+        series_facts.append(sf)
+        p2 = hx
+        p3 = owner_line(wn) + " " + owner_line(ls_)
+        games_html.append(
+            f"<h2>{esc(on(wn))} Beats {esc(on(ls_))}, {sc(ws, lsc)}</h2>"
+            f"<p>{esc(p1)}</p><p>{esc(p2)}</p><p>{esc(p3)}</p>")
+
+    # how the bracket was set
+    wk13 = sorted(sim["week13"], key=lambda g: min(f["order"].index(g["a"]), f["order"].index(g["b"])))
+    rem = d["remaining"]
+    fi = a["featured_index"]
+    feat = next(g for g in sim["week13"] if {g["a"], g["b"]} == set(rem[fi]))
+    fw, fws, fl, fls = winner_of(feat)
+    set_line = (f"Week 13 settled the last seat. {team_owner(fw)} beat {team_owner(fl)} {sc(fws, fls)} in the game "
+                f"the Week 13 preview was about, so {on(fw)} is in and {on(fl)} is out.")
+    top_levels = sorted({w[t] for t in seeds}, reverse=True)
+    tb = [x for x in tiebreak_lines(f["reg"], w, f["l"], pf, f["notes"], order=f["order"])
+          if any(x.startswith(f"At {lv}{NB}") for lv in top_levels)]
+    seed_rows = "".join(
+        f'<tr><td class="n">{seed[t]}</td><td>{nw(tn(t))}<br><span class="byline">{esc(on(t))}</span></td>'
+        f'<td class="n">{rec(t)}</td><td class="n wide">{fmt(pf[t])}</td>'
+        f'<td>{"Bye" if seed[t] <= BYES else ("Won" if t in winners else "Lost")}</td></tr>'
+        for t in seeds)
+    wk13_rows = "".join(
+        f"<li>{esc(team_owner(winner_of(g)[0]))} beat {esc(team_owner(winner_of(g)[2]))} "
+        f"{sc(winner_of(g)[1], winner_of(g)[3])}.</li>" for g in wk13)
+
+    # the semifinals: No. 1 plays the lowest seed left
+    low, high = sorted(winners, key=lambda t: -seed[t])
+    semis = [(seeds[0], low), (seeds[1], high)]
+    semi_html = []
+    for x, y in semis:
+        m, wx, wy = f["series"](x, y)
+        prior_po = [g for g in m if g["type"] != "regular"]
+        lead, trail, lw, lt = (x, y, wx, wy) if wx >= wy else (y, x, wy, wx)
+        s_ = (f"{on(x)}, the No. {seed[x]} seed at {rec(x)}, plays {on(y)}, the No. {seed[y]} seed. "
+              + (f"Since {min(g['season'] for g in m)}, {on(lead)} leads {on(trail)} {lw}-{lt}." if lw != lt else
+                 f"Since {min(g['season'] for g in m)}, {on(x)} and {on(y)} are {lw}-{lt} against each other."))
+        if prior_po:
+            bits = []
+            for g in prior_po:
+                t_ = meeting_text(g)
+                if g["type"] == "final" and abs(g["sa"] - g["sb"]) == wide["s"] - wide["o"] and g["season"] == wide["season"]:
+                    t_ += ", still the widest final in the league's record book"
+                bits.append(t_)
+            s_ += (" In the playoffs they have met " + ("once, in " if len(prior_po) == 1 else f"{word(len(prior_po))} times: ")
+                   + ("; ".join(bits[:-1]) + "; and " + bits[-1] if len(bits) > 1 else bits[0]) + ".")
+        else:
+            s_ += " They have never met in the playoffs."
+        semi_html.append(f"<li>{esc(s_)}</li>")
+
+    rb_rows = "".join(
+        f'<tr><td>{label}</td><td>{esc(on(e["who"]))} vs {esc(on(e["vs"]))}</td>'
+        f'<td class="n">{e["s"]}-{e["o"]}</td><td>Week {e["week"]}, {e["season"]}</td></tr>'
+        for label, entries in rb_now for e in entries)
+    po_games = [g for g in f["played"] if g["type"] != "regular"]
+    po_sides = sorted([(g["sa"], g["a"], g["season"], g["week"], g["b"], g["sb"]) for g in po_games] +
+                      [(g["sb"], g["b"], g["season"], g["week"], g["a"], g["sa"]) for g in po_games],
+                      key=lambda x: (-x[0], x[2], x[3]))
+    ph = po_sides[0]
+    assert ph[0] > po_sides[1][0]
+    r1_best = max((winner_of(g)[1], winner_of(g)[0]) for g in r1)
+    po_line = (f"The most in a playoff game is {on(ph[1])}'s {ph[0]}, against {on(ph[4])} in the "
+               f"{ph[2]} {ROUND_WORD[ph[3]]}. The best score of this round was {on(r1_best[1])}'s {r1_best[0]}.")
+
+    head = f"{on(winners[0])} and {on(winners[1])} Reach the Semifinals"
+    body = f"""<section>
+<h1>{esc(head)}</h1>
+<p class="byline">By {esc(EDITOR)}, editor. First-round recap, written from the league's own data.</p>
+<p class="label">In this made-up league, Week 13 and the playoffs are simulated from the same rosters as the rest of the season.</p>
+{games_html[0]}
+</section>
+<section>
+{games_html[1]}
+</section>
+<section>
+<h2>How the bracket was set</h2>
+<p>{esc(set_line)}</p>
+<ul>{wk13_rows}</ul>
+<table class="seeds"><thead><tr><th class="n">Seed</th><th>Team</th><th class="n">W-L</th><th class="n wide">PF</th><th>Week 14</th></tr></thead><tbody>
+{seed_rows}
+</tbody></table>
+<p class="byline">Seeds after Week 13. PF is points for; on a phone it is hidden.</p>
+<p class="byline">{esc(" ".join(tb))}</p>
+</section>
+<section>
+<h2>The semifinals, Week 15</h2>
+<p>The No. 1 seed plays the lowest seed left, and the No. 2 seed plays the other winner.</p>
+<ul>{''.join(semi_html)}</ul>
+</section>
+<section>
+<h2>The record book after Week 14</h2>
+<p>Nothing in Week 13 or the first round changed the league's record book.</p>
+<table class="records"><thead><tr><th>Record</th><th>Who</th><th class="n">Score</th><th>When</th></tr></thead><tbody>
+{rb_rows}
+</tbody></table>
+<p>{esc(po_line)}</p>
+</section>
+<section>
+<h2>How the season led here</h2>
+<ul class="inline">
+<li><a href="../../recap/">Week 12 recap</a></li>
+<li><a href="../../preview/">Week 13 preview</a></li>
+<li><a href="../../#champions">Every past champion and final</a></li>
+<li><a href="../../../#feature">The championship feature, on the offer page</a></li>
+</ul>
+</section>"""
+    page(R1_PATH, f"First-round recap: {head}",
+         "The first playoff round in a made-up sample league, simulated: both games, how the bracket was set, the semifinals and the record book.",
+         f"{esc(LEAGUE)} · First round", body, NOTE_SAMPLE)
+    return {"head": head, "r1": r1, "winners": winners, "losers": [winner_of(g)[2] for g in r1],
+            "series": series_facts, "seeds": seeds, "semis": semis, "facts": f}
+
+
 def render(d, a, sim):
     rem = d["remaining"]
     fi = a["featured_index"]
@@ -1186,6 +1423,7 @@ def render(d, a, sim):
 <h2>{esc(cb_head)}</h2>
 <p>{esc(cb_home)}</p>
 <p class="inline"><a href="recap/">Read the Week 12 recap</a></p>
+<p class="inline"><a href="playoffs/round-1/">Skip ahead: the first-round playoff recap, from a simulated finish</a></p>
 </section>
 <section>
 <h2>Standings after Week 12</h2>
@@ -1535,7 +1773,7 @@ def render(d, a, sim):
 <section>
 <h2>How I work</h2>
 <ul>
-<li>Every score, record and player total comes from the league's own data. In this sample, all four pages are printed from one season file, so the standings, the scores and the records agree everywhere.</li>
+<li>Every score, record and player total comes from the league's own data. In this sample, every page is printed from one season file, so the standings, the scores and the records agree everywhere.</li>
 <li>I write about lineups, scores, trades, waiver claims and team names.</li>
 <li>Nothing about anyone's health, family, job or money.</li>
 <li>No quotes. I write about what the teams did on the field.</li>
@@ -1554,6 +1792,17 @@ def render(d, a, sim):
     # ================================================================ offer
     feat = sim["feature"]
     p4, p6 = pieces(4), pieces(6)
+    r1 = render_round_one(d, a, sim)
+    pairs = [f"{on(w_)} over {on(l_)}" for w_, l_ in zip(r1["winners"], r1["losers"])]
+    recap_desc = (f"The recap of the first playoff round, {join_and(pairs)}, with each game's all-time head to head, "
+                  f"each owner's past finals and the league's record book after Week 14.")
+
+    def series_s(sf):
+        lead_, trail_, lw_, lt_ = sf
+        return (f"{on(lead_)} and {on(trail_)} are {lw_}-{lt_}" if lw_ == lt_ else
+                f"{on(lead_)} leads {on(trail_)} {lw_}-{lt_}")
+    paper_line = ("The sample recap shows all three: the four owners' past titles and finals, the league's record "
+                  f"book after Week 14, and the all-time series in each game ({'; '.join(series_s(x) for x in r1['series'])}).")
     body = f"""<section class="top">
 <h1>A newspaper for your fantasy league's playoffs</h1>
 <p class="for">For fantasy football commissioners on Sleeper or ESPN. League Desk writes it from your league's own data, and the pages start with your league's next playoff round after you confirm.</p>
@@ -1561,14 +1810,19 @@ def render(d, a, sim):
 <p class="ask">If you'd want it for your league this year, comment, reply or message "in" on the post that sent you here.</p>
 <p class="status">{STATUS}</p>
 </section>
-<section id="feature">
-<p class="label">Sample from a made-up league: part of the championship feature League Desk wrote for the Harbor Twelve, from a simulated playoff.</p>
+<section id="sample">
+<h2>Sample pieces from a made-up league</h2>
+<p class="label">The Harbor Twelve is made up, and its Week 13 and playoff games are simulated from the same rosters.</p>
+<p class="lede"><a href="{R1_PATH.rsplit('index.html', 1)[0]}">A playoff recap from the sample league</a></p>
+<p>{esc(recap_desc)}</p>
+<p class="label" id="feature">Part of the championship feature League Desk wrote for the Harbor Twelve, from the same simulated playoff.</p>
 <blockquote><p class="kicker">{esc(feat['head'])}</p>{''.join(f'<p>{esc(p)}</p>' for p in feat['paras'])}</blockquote>
 <p class="inline"><a href="sample/">See the sample league</a></p>
 </section>
 <section>
-<h2>Why not the free recap?</h2>
-<p>League Desk writes each piece from your league's own data, this season and the seasons before it. So a playoff recap can say who has won the title before, who keeps reaching the final and losing it, and how two teams have done against each other over the years, the way the excerpt above does.</p>
+<h2>What makes it your league's paper</h2>
+<p>Every piece League Desk writes carries your league's own history: past champions, records, and the head-to-head record between the teams playing.</p>
+<p>{esc(paper_line)}</p>
 </section>
 <section>
 <h2>What your league gets</h2>
@@ -1589,8 +1843,9 @@ def render(d, a, sim):
 </section>
 <section>
 <h2>See the sample league</h2>
-<p>{esc(LEAGUE)} is made up. Its playoff piece is the championship feature above; the league home has the standings, the playoff picture and every past final.</p>
+<p>{esc(LEAGUE)} is made up. Its playoff pieces are the first-round recap and the championship feature above; the league home has the standings, the playoff picture and every past final.</p>
 <ul class="inline">
+<li><a href="sample/playoffs/round-1/">A playoff recap from the sample league</a></li>
 <li><a href="#feature">The championship feature, above</a></li>
 <li><a href="sample/">League home: standings, playoff picture, past champions</a></li>
 <li><a href="sample/editor/">The editor</a></li>
@@ -1622,7 +1877,8 @@ def render(d, a, sim):
          "Privacy notice", body, NOTE_OFFER, offer_link=False)
     return {"featured": [fa, fb], "comeback": cb, "scenarios": scen, "scenarios_ok": ok,
             "history_line": hist_line, "tiebreak_lines": tb_lines, "shapes": assigned, "lines": glines,
-            "lineup": lineup, "top_player": best, "top_tied": tied, "paths": paths}
+            "lineup": lineup, "top_player": best, "top_tied": tied, "paths": paths, "round1": r1,
+            "paper_line": paper_line}
 
 
 # ---------------------------------------------------------------- simulated playoffs (offer excerpt)
@@ -1661,7 +1917,7 @@ def simulate_playoffs(d, seed=SEED):
     top = top_scorer(final, champ)
     rtop = top_scorer(final, runner)
     head = f"{on(champ)} Wins the Harbor Twelve"
-    p1 = (f"{tn(champ)} beat {tn(runner)} {sc(cs, rs)} in the Week 16 final, and {on(champ)} has "
+    p1 = (f"{team_owner(champ)} beat {team_owner(runner)} {sc(cs, rs)} in the Week 16 final, and {on(champ)} has "
           + ("his first title. " if not prior else f"his {ORD_WORDS.get(len(prior) + 1, ordinal(len(prior) + 1))} title. ")
           + f"{top['name']} led the way with {top['pts']} at {POS_WORD[top['pos']]}; {on(runner)}'s best was "
           f"{rtop['name']}, with {rtop['pts']}.")
@@ -1789,7 +2045,8 @@ def table_cells(path):
     return out
 
 
-SAMPLE_PAGES = ("sample/index.html", "sample/recap/index.html", "sample/preview/index.html", "sample/editor/index.html")
+SAMPLE_PAGES = ("sample/index.html", "sample/recap/index.html", "sample/preview/index.html", "sample/editor/index.html",
+                R1_PATH)
 
 
 def record_book_checks(d):
@@ -1829,6 +2086,103 @@ def record_book_checks(d):
     assert len(rows) == sum(len(v) for v in rb.values())
 
 
+def round_one_checks(d, a, sim, info):
+    """The simulated first round against everything the other pages say."""
+    r1 = info["round1"]
+    f = r1["facts"]
+    rem = d["remaining"]
+    # Week 13: six games, the twelve teams once each, the same pairs the preview lists
+    assert [tuple(sorted((g["a"], g["b"]))) for g in sim["week13"]] == [tuple(sorted(p)) for p in rem]
+    w, l = f["w"], f["l"]
+    assert sum(w) == sum(l) == N // 2 * REG_WEEKS == 78
+    # standings and seeds: one order, the same one the championship simulation used
+    assert f["order"] == sim["order"] and r1["seeds"] == sim["seeds"] == f["order"][:SEATS]
+    # the Week 13 results are one of the outcomes the Week 12 enumeration covered, and the
+    # final order is one of the orders it allowed for that outcome
+    res = tuple(0 if winner_of(g)[0] == p[0] else 1
+                for p in rem for g in sim["week13"] if {g["a"], g["b"]} == set(p))
+    row = next(r for r in a["rows12"] if r[0] == res)
+    assert f["order"] in row[2]
+    for t in range(N):
+        st = a["status12"][t]
+        if st["playoff"] == "clinched":
+            assert t in r1["seeds"], on(t)
+        if st["playoff"] == "eliminated":
+            assert t not in r1["seeds"], on(t)
+        if st["bye"] == "clinched":
+            assert r1["seeds"].index(t) < BYES, on(t)
+        if st["bye"] == "eliminated" and t in r1["seeds"]:
+            assert r1["seeds"].index(t) >= BYES, on(t)
+    # the preview's "who the winner plays" table has the row that happened
+    fi = a["featured_index"]
+    win13 = next(winner_of(g)[0] for g in sim["week13"] if {g["a"], g["b"]} == set(rem[fi]))
+    seed_w = r1["seeds"].index(win13) + 1
+    opp = r1["seeds"][FIRST_ROUND[seed_w] - 1] if seed_w in FIRST_ROUND else None
+    relevant, paths = winner_paths(d, a, fi)
+    assert paths == info["paths"]
+    key = (win13, tuple((i, res[i]) for i in relevant))
+    assert (seed_w, opp) in paths[key], (seed_w, opp)
+    # round one is seed 3 against 6 and seed 4 against 5, the semifinals reseed
+    seeds = r1["seeds"]
+    assert {frozenset((g["a"], g["b"])) for g in r1["r1"]} == {frozenset((seeds[2], seeds[5])), frozenset((seeds[3], seeds[4]))}
+    assert [frozenset(p) for p in r1["semis"]] == [frozenset((g["a"], g["b"])) for g in sim["games"] if g["week"] == 15]
+    # no new score breaks a record-book line, through the simulated final
+    for g in sim["week13"] + sim["games"]:
+        assert g["sa"] != g["sb"]
+        for t, sc_ in ((g["a"], g["sa"]), (g["b"], g["sb"])):
+            assert sc_ == sum(x["pts"] for x in g["box"][str(t)] if x["slot"])
+    rb = record_book(d)
+    assert record_book({"history": d["history"], "games": d["games"] + sim["week13"] + sim["games"]}) == rb
+    # the page against its own data and the other pages
+    txt = text_of(R1_PATH)
+    home = text_of("sample/index.html")
+    for t in seeds:
+        assert f"{w[t]}‑{l[t]}" in txt
+    seed_cells = [c for cls, c in table_cells(R1_PATH) if cls == "seeds" and c[0] != "Seed"]
+    assert [int(c[0]) for c in seed_cells] == list(range(1, SEATS + 1))
+    assert [c[1].split("  ")[0].replace("‑", "-").strip() for c in seed_cells] == [tn(t) for t in seeds]
+    rec_cells = [c for cls, c in table_cells(R1_PATH) if cls == "records" and c[0] != "Record"]
+    home_rec = [c for cls, c in table_cells("sample/index.html") if cls == "records" and c[0] != "Record"]
+    assert rec_cells == home_rec
+    # head to head, counted again from the raw games
+    raw = [g for s_ in d["history"] for g in s_["games"]] + d["games"] + sim["week13"] + r1["r1"]
+    for g in r1["r1"]:
+        x, y = g["a"], g["b"]
+        m = [h for h in raw if {h["a"], h["b"]} == {x, y}]
+        wx = sum(1 for h in m if (h["sa"] > h["sb"]) == (h["a"] == x))
+        wy = len(m) - wx
+        hi_, lo_ = max(wx, wy), min(wx, wy)
+        assert re.search(rf"Since {FIRST_SEASON}, (\w+ leads \w+|\w+ and \w+ are) {hi_}\u2011{lo_}\b", txt), (on(x), on(y), hi_, lo_)
+    # titles and lost finals agree with the champions table on the home page
+    champs = [c for cls, c in table_cells("sample/index.html") if cls == "champs" and c[0] != "Year"]
+    for g in r1["r1"]:
+        for t in (g["a"], g["b"]):
+            won = sorted(int(c[0]) for c in champs if c[1] == on(t))
+            lost = sorted(int(c[0]) for c in champs if c[4] == on(t))
+            if won:
+                assert f"{on(t)} has won the title" in txt and f"({', '.join(map(str, won))})" in txt, on(t)
+            if lost:
+                assert f"({', '.join(map(str, lost))})" in txt, on(t)
+            if not won and not lost:
+                assert f"{on(t)} has never reached a final" in txt
+    # the championship excerpt's lost finals for the champion match
+    champ = sim["champion"]
+    lost_c = [s_["year"] for s_ in d["history"] if s_["runner_up"] == champ]
+    if lost_c and champ in r1["winners"] + r1["losers"]:
+        assert f"({', '.join(map(str, lost_c))})" in txt
+    # the round-one page never gives away Week 15 or 16
+    for g in sim["games"]:
+        if g["week"] >= 15:
+            assert f"{max(g['sa'], g['sb'])}‑{min(g['sa'], g['sb'])}" not in txt.replace(" ", "")
+    assert f"Week 15, {SEASON}" not in txt and f"Week 16, {SEASON}" not in txt and "champion" not in txt.split("How the season led here")[0].lower().replace("every past champion", "")
+    # every fact the offer's history paragraph names is on the round-one page
+    for lead_, trail_, lw_, lt_ in r1["series"]:
+        assert f"{lw_}‑{lt_}" in txt
+    assert "record book" in txt and "Nothing in Week 13 or the first round changed" in txt
+    # sample label on the page
+    assert "simulated" in txt and NOTE_SAMPLE in txt
+
+
 def page_checks(info, d):
     # six game lines, six shapes, no shared opening
     shapes = [s for s, _ in info["lines"].values()]
@@ -1854,9 +2208,21 @@ def page_checks(info, d):
                  "A championship feature, by 9 a.m. Eastern the Tuesday after the final.",
                  f"{word(pieces(4))} pieces for a 4-team bracket and {word(pieces(6))} for a 6-team bracket",
                  "the pages start with your league's next playoff round after you confirm",
-                 "Why not the free recap?"):
+                 "What makes it your league's paper"):
         assert need in offer, need
     assert 'href="#feature"' in (SITE / "index.html").read_text(encoding="utf-8")
+    # the history section talks only about League Desk: no other product, no free version
+    paper = html.unescape(re.search(r"<h2>What makes it your league's paper</h2>(.*?)</section>",
+                                    (SITE / "index.html").read_text(encoding="utf-8"), re.S).group(1))
+    assert not re.search(r"\b(free|apps?|other|instead|unlike|than)\b", paper, re.I), paper
+    assert not re.search(r"\b(free|apps?)\b", offer, re.I)
+    for need in ("past champions", "records", "head-to-head record between the teams playing"):
+        assert need in paper, need
+    # the main sample comes before the championship excerpt, and the season links stay
+    src = (SITE / "index.html").read_text(encoding="utf-8")
+    assert src.index('href="sample/playoffs/round-1/">A playoff recap from the sample league<') < src.index('id="feature"')
+    assert "How the season led here" in offer and 'href="sample/recap/"' in src and 'href="sample/preview/"' in src
+    assert 'href="playoffs/round-1/"' in (SITE / "sample/index.html").read_text(encoding="utf-8")
     priv = text_of("privacy/index.html")
     for need in ("your name", "how you reached us", "your reply", "league ID"):
         assert need in priv, need
@@ -1879,7 +2245,7 @@ def page_checks(info, d):
     if "never met in the playoffs" in prev:
         assert "Their playoff games" in prev
 
-    for path in ("index.html", "sample/index.html", "sample/recap/index.html", "sample/preview/index.html",
+    for path in ("index.html", R1_PATH, "sample/index.html", "sample/recap/index.html", "sample/preview/index.html",
                  "sample/editor/index.html", "privacy/index.html"):
         txt = (SITE / path).read_text(encoding="utf-8")
         assert "\u2014" not in txt and "\u2013" not in txt, path
@@ -1906,6 +2272,7 @@ def main():
     sim = simulate_playoffs(d)
     info = render(d, a, sim)
     page_checks(info, d)
+    round_one_checks(d, a, sim, info)
     hf = history_facts(d)
     data = {
         "note": "Made up. Every name, team, player and number in this file is invented for the League Desk sample.",
@@ -1927,7 +2294,7 @@ def main():
                     for s in d["history"]],
         "all_time_regular_season": {TEAMS[t][1]: v for t, v in hf["alltime"].items()},
         "simulated_playoffs": {
-            "note": "Simulated, for the offer page's sample championship feature only. Not shown as played on the sample pages, which stop after Week 12.",
+            "note": "Simulated, for the sample first-round recap (Week 13 and Week 14) and the offer page's championship feature (Weeks 15 and 16). The other sample pages stop after Week 12.",
             "week13": sim["week13"], "seeds": [TEAMS[t][1] for t in sim["seeds"]], "games": sim["games"],
             "champion": TEAMS[sim["champion"]][1], "runner_up": TEAMS[sim["runner_up"]][1],
             "feature": sim["feature"]},
