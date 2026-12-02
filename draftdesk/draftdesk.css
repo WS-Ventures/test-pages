@@ -6,7 +6,7 @@ header,main,footer{max-width:40rem;margin:0 auto;padding:0 16px}
 header{padding-top:16px}
 a{color:var(--accent)}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.brand,footer a{display:inline-flex;align-items:center;min-height:44px}
+.brand,footer a,main a{display:inline-flex;align-items:center;min-height:44px}
 .brand{font-weight:700;color:var(--fg);text-decoration:none;font-size:1.1rem}
 h1{font-size:1.9rem;line-height:1.2;margin:8px 0 16px;text-wrap:balance}
 h2{font-size:1.2rem;margin:0 0 8px}
