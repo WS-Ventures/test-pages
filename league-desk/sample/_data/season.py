@@ -1134,44 +1134,32 @@ def proj_s(p10):
 # file by write_cast(), because a whole figure turns to mush at 32 px. The art is on white, so in
 # dark mode it sits on a white rounded tile (.mk in league.css); it is never inverted.
 CAST = ["marcus-rocking-chair", "dev-windsock", "tomas-goalpost", "elliot-mop", "grady-anvil", "nate-umbrella",
-        "ramon-stopwatch", "pete-cape", "wes-crown", "arjun-clipboard", "colby-stamp", "luis-top-hat"]
+        "ramon-stopwatch", "pete-cape-v2", "wes-crown", "arjun-clipboard", "colby-stamp", "luis-top-hat"]
 MARK_IDEA = ["a grumpy rocking chair with a mustache", "a grinning windsock in the breeze",
              "goalposts cheering a ball through the middle", "a mop with a dustpan, mopping up",
              "a tough anvil with its arms folded", "an umbrella opened under a clear sun",
-             "a stopwatch sprinting against the clock", "a caped hero", "a crown with one point missing",
+             "a stopwatch sprinting against the clock", "a hero's cape, flying", "a crown with one point missing",
              "a clipboard in glasses with a bell curve", "a rubber stamp, approving", "a top hat with a rabbit in it"]
-# head crops: (x, y, size) in the 512 px source, each the character's face plus its tell
-HEAD = {"marcus-rocking-chair": (160, 70, 200), "dev-windsock": (150, 80, 190), "tomas-goalpost": (160, 90, 200),
-        "elliot-mop": (120, 40, 210), "grady-anvil": (160, 110, 190), "nate-umbrella": (170, 90, 250),
-        "ramon-stopwatch": (150, 80, 240), "pete-cape": (100, 50, 220), "wes-crown": (150, 70, 210),
-        "arjun-clipboard": (150, 90, 200), "colby-stamp": (130, 40, 230), "luis-top-hat": (100, 40, 260)}
-HEAD_PX = 96  # head crops are saved at 96 px: sharp at 48 px on a 2x screen
-FULL_MIN = 56  # the smallest slot that shows the whole figure
+FULL_MIN = 48  # the smallest slot anywhere: below this a whole figure cannot be named (judge, G3.3)
 UP = "@@UP@@"  # replaced with the page's path back to league-desk/ when the page is written
-
-
 FULL_PX = 384  # whole figures, trimmed to the drawing with a small margin
 
 
-def cast_src(t, head):
-    return f"{UP}img/cast/{'head' if head else 'full'}/{CAST[t]}.webp"
+def cast_src(t):
+    return f"{UP}img/cast/full/{CAST[t]}.webp"
 
 
 def write_cast():
-    """Cut each head crop from its character file. Without Pillow, the crops already in
-    img/cast/head/ stay (the self-test checks they exist)."""
+    """Trim each character to the square around what is drawn. Without Pillow, the files already
+    in img/cast/full/ stay (the self-test checks they exist)."""
     try:
         from PIL import Image
     except ImportError:
-        print("cast: Pillow not installed, head crops not re-cut")
+        print("cast: Pillow not installed, figures not re-trimmed")
         return
-    for sub in ("head", "full"):
-        (SITE / "img/cast" / sub).mkdir(exist_ok=True)
+    (SITE / "img/cast/full").mkdir(exist_ok=True)
     for slug in CAST:
         src = Image.open(SITE / f"img/cast/{slug}.webp").convert("RGB")
-        x, y, sz = HEAD[slug]
-        src.crop((x, y, x + sz, y + sz)).resize((HEAD_PX, HEAD_PX), Image.LANCZOS).save(
-            SITE / f"img/cast/head/{slug}.webp", quality=88, method=6)
         # the whole figure: the square around everything drawn, plus a 4 percent margin, on white
         l_, t_, r_, b_ = src.convert("L").point(lambda v: 255 if v < 240 else 0).getbbox()
         side = int(max(r_ - l_, b_ - t_) * 1.08)
@@ -1180,22 +1168,20 @@ def write_cast():
         sq.resize((FULL_PX, FULL_PX), Image.LANCZOS).save(SITE / f"img/cast/full/{slug}.webp", quality=86, method=6)
 
 
-def mark(t, size=32, label=False, grow=None):
-    """A team's character at size px: the whole figure at FULL_MIN and up, the head crop below.
-    grow: a size for wide screens (700 px and up), where the slot shows the whole figure."""
+def mark(t, size=56, label=False, grow=None):
+    """A team's character at size px (never below FULL_MIN). label: an alt text for a slot with no
+    team name beside it; beside a visible name the image is decorative (G3.13).
+    grow: a size for wide screens (700 px and up)."""
+    assert size >= FULL_MIN, size
     alt = f"{esc(tn(t))}, {esc(on(t))}'s team: {MARK_IDEA[t]}" if label else ""
-    head = size < FULL_MIN
-    img = (f'<img class="mk" src="{cast_src(t, head)}" width="{size}" height="{size}" alt="{alt}" '
-           f'loading="lazy" decoding="async"' + (f' style="--grow:{grow}px"' if grow else "") + ">")
-    if grow and head:
-        return f'<picture><source media="(min-width:700px)" srcset="{cast_src(t, False)}">{img}</picture>'
-    return img
+    return (f'<img class="mk" src="{cast_src(t)}" width="{size}" height="{size}" alt="{alt}" '
+            f'loading="lazy" decoding="async"' + (f' style="--grow:{grow}px"' if grow else "") + ">")
 
 
 def poster_mark(t, x, y, size, cid):
     """The champion's whole figure inside the poster's SVG, on a rounded white tile."""
     return (f'<clipPath id="{cid}"><rect x="{x}" y="{y}" width="{size}" height="{size}" rx="12"/></clipPath>'
-            f'<image x="{x}" y="{y}" width="{size}" height="{size}" href="{cast_src(t, False)}" clip-path="url(#{cid})"/>')
+            f'<image x="{x}" y="{y}" width="{size}" height="{size}" href="{cast_src(t)}" clip-path="url(#{cid})"/>')
 
 
 _chart_ids = itertools.count(1)
@@ -1305,12 +1291,12 @@ def poster_card(sim):
             f'<rect x="4" y="4" width="{W - 8}" height="{h - 8}" rx="4" class="pf"/>'
             f'<rect x="14" y="14" width="{W - 28}" height="{h - 28}" rx="2" class="pl"/>'
             f'<text x="{W / 2}" y="84" text-anchor="middle" class="pt1"{big(54)}>{SEASON} Champion</text>'
-            + poster_mark(champ, W / 2 - 85, 104, 170, "pcc")
-            + f'<text x="{W / 2}" y="340" text-anchor="middle" class="pt2"{big(54)}>{esc(name)}</text>'
-            + (f'<text x="{W / 2}" y="396" text-anchor="middle" class="ps"{big(CARD_MIN_PX)}>{esc(on(champ))}\'s team</text>'
+            + poster_mark(champ, W / 2 - 110, 98, 220, "pcc")
+            + f'<text x="{W / 2}" y="372" text-anchor="middle" class="pt2"{big(52)}>{esc(name)}</text>'
+            + (f'<text x="{W / 2}" y="422" text-anchor="middle" class="ps"{big(CARD_MIN_PX)}>{esc(on(champ))}\'s team</text>'
                if name == tn(champ) else "")
-            + f'<text x="{W / 2}" y="462" text-anchor="middle" class="pt3"{big(56)}>{cs}{NB}{rs}</text>'
-            f'<text x="{W / 2}" y="522" text-anchor="middle" class="ps"{big(CARD_MIN_PX)}>over {esc(on(runner))}</text>'
+            + f'<text x="{W / 2}" y="480" text-anchor="middle" class="pt3"{big(52)}>{cs}{NB}{rs}</text>'
+            f'<text x="{W / 2}" y="530" text-anchor="middle" class="ps"{big(CARD_MIN_PX)}>over {esc(on(runner))}</text>'
             "</svg>")
 
 
@@ -1576,7 +1562,7 @@ def cards_html(aw, say, label, period="week"):
     def block(award, tag, lst, value, num, sub):
         who = "|".join(tn(r["team"]) for r in lst)
         rows = "".join(
-            f'<div class="row">{mark(r["team"], 32, grow=64)}<p class="who"><span class="tag">{tag}</span><br>{esc(tn(r["team"]))}'
+            f'<div class="row">{mark(r["team"], 56, grow=72)}<p class="who"><span class="tag">{tag}</span><br>{esc(tn(r["team"]))}'
             f'<br><span class="byline">{esc(on(r["team"]))}</span></p><p class="num">{num(r)}</p></div>'
             f'<p class="sub">{esc(sub(r))}</p>' for r in lst)
         return f'<div class="aw" data-award="{award}" data-who="{esc(who)}" data-value="{value(lst[0])}">{rows}</div>'
@@ -1608,7 +1594,7 @@ def cards_html(aw, say, label, period="week"):
         # so it reads as his team, never as a position icon
         return (f'<div class="pc" data-award="player-{pos}" data-who="{esc(x["name"])}" data-value="{x["pts"]}">'
                 f'<p class="pos"><b>{pos}</b> <span>{POS_WORD[pos]}</span></p>'
-                f'<div class="who-row">{mark(p["team"], 40, label=True, grow=72)}<p class="pn">{esc(nm)}'
+                f'<div class="who-row">{mark(p["team"], 56, grow=72)}<p class="pn">{esc(nm)}'
                 f'<br><span class="byline">{esc(on(p["team"]))}</span></p></div><p class="num">{x["pts"]}</p>'
                 f'<p class="sub">{esc(tn(p["team"]))} vs {esc(tn(p["opp"]))}. Projected {x["proj"]:.1f}.</p></div>')
 
@@ -1726,11 +1712,13 @@ body{{width:1200px;height:630px;overflow:hidden;background:var(--paper);color:va
 h1{{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:52px;line-height:1.1;margin-top:auto;text-wrap:balance}}
 .kicker{{text-wrap:balance}}
 .art{{width:{CARD_ART_W + 80}px;flex:none;display:flex;align-items:center;justify-content:center;padding:28px 40px}}
-.marks{{display:grid;grid-template-columns:repeat(4,96px);gap:32px}}
-.marks .mk{{width:96px;height:96px}}
+.marks{{display:grid;grid-template-columns:repeat(2,200px);gap:24px}}
+.marks .mk{{width:200px;height:200px}}
+.stack{{width:100%}}
+.pair{{display:flex;gap:32px;justify-content:center;margin-bottom:12px}}
 .duo{{display:flex;align-items:flex-start;gap:16px;width:100%;justify-content:center}}
 .duo .t{{width:220px;text-align:center}}
-.duo .mk{{width:180px;height:180px;margin:0 auto}}
+.duo .mk{{width:220px;height:220px;margin:0 auto}}
 .duo .big{{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:72px;line-height:1.1;margin-top:18px}}
 .duo .who{{font-size:{CARD_MIN_PX}px;line-height:1.2;margin-top:6px;color:var(--muted)}}
 .duo .vs{{font-family:Georgia,"Times New Roman",serif;font-size:{CARD_MIN_PX}px;font-weight:700;align-self:center;color:var(--accent)}}
@@ -1967,6 +1955,7 @@ def short_title(*options):
 
 def page(path, title, desc, line, body, note, jsonld=None, offer_link=True, og="offer", og_title=None):
     og_title = short_title(og_title or title)
+    assert 110 <= len(desc) <= 160, (path, len(desc), desc)  # G7.5: previews cut longer ones, shorter look unfinished
     depth = path.count("/")
     up = "../" * depth
     cur = path.rsplit("index.html", 1)[0]
@@ -1988,6 +1977,7 @@ def page(path, title, desc, line, body, note, jsonld=None, offer_link=True, og="
 <meta property="og:title" content="{esc(og_title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{BASE_URL}{cur}">
+<link rel="canonical" href="{BASE_URL}{cur}">
 <meta property="og:image" content="{BASE_URL}{og_png(og)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -2349,8 +2339,10 @@ def render_round_one(d, a, sim):
     card_rows = [dict(label=f"{on(t)}, won" if winner_of(g)[0] == t else on(t), value=str(team_score(g, t)),
                       frac=team_score(g, t) / rscale, tick=team_proj10(g, t) / 10 / rscale, gap=24 if i and not k else 0)
                  for i, g in enumerate(r1) for k, t in enumerate(sorted((g["a"], g["b"]), key=lambda t: -team_score(g, t)))]
+    r1_win = [winner_of(g)[0] for g in r1]
     card("round-1", "Made-up sample league · First-round recap", head,
-         card_bars(card_rows, "Red mark: projected"),
+         '<div class="stack"><div class="pair">' + "".join(mark(t, 104) for t in r1_win) + "</div>"
+         + card_bars(card_rows, "Red mark: projected") + "</div>",
          f"{head}: a bar chart of both first-round games, each team's score against its projection: "
          + "; ".join(f"{r['label']} {r['value']}" for r in card_rows) + ". "
          f"A made-up sample league.")
@@ -2559,9 +2551,9 @@ def render_preview_one(d, a, sim):
     top_levels = sorted({w[t] for t in seeds}, reverse=True)
     tb = [z for z in tiebreak_lines(reg, w, l, pf, f["notes"], order=f["order"], with_steps=True)
           if any(z[0].startswith(f"At {lv}{NB}") for lv in top_levels)]
-    vs = (f'<div class="vs"><div class="team">{mark(x, 48, label=True)}<p class="big">No. {seed[x]}</p><p>{esc(tn(x))}</p>'
+    vs = (f'<div class="vs"><div class="team">{mark(x, 72)}<p class="big">No. {seed[x]}</p><p>{esc(tn(x))}</p>'
           f'<p class="byline">{esc(on(x))}, {rec(x)}</p></div><p class="big">vs</p>'
-          f'<div class="team">{mark(y, 48, label=True)}<p class="big">No. {seed[y]}</p><p>{esc(tn(y))}</p>'
+          f'<div class="team">{mark(y, 72)}<p class="big">No. {seed[y]}</p><p>{esc(tn(y))}</p>'
           f'<p class="byline">{esc(on(y))}, {rec(y)}</p></div></div>')
     head = f"{tn(x)} and {tn(y)} Play for a Semifinal Seat"
     body = f"""<section>
@@ -2629,14 +2621,14 @@ def render_preview_one(d, a, sim):
 <li><a href="../">After the round: the first-round recap</a></li>
 </ul>
 </section>"""
-    duo = (f'<div class="duo"><div class="t">{mark(x, 200)}<p class="big">No. {seed[x]}</p><p class="who">{esc(on(x))}</p></div>'
-           f'<p class="vs">vs</p><div class="t">{mark(y, 200)}<p class="big">No. {seed[y]}</p><p class="who">{esc(on(y))}</p></div></div>')
+    duo = (f'<div class="duo"><div class="t">{mark(x, 220)}<p class="big">No. {seed[x]}</p><p class="who">{esc(on(x))}</p></div>'
+           f'<p class="vs">vs</p><div class="t">{mark(y, 220)}<p class="big">No. {seed[y]}</p><p class="who">{esc(on(y))}</p></div></div>')
     card_head = f"First round: No. {seed[x]} {on(x)} against No. {seed[y]} {on(y)}"
     card("round-1-preview", "Made-up sample league · First-round preview", card_head, duo,
-         f"{card_head}. The two team marks, {tn(x)} and {tn(y)}, with their seeds. A made-up sample league.")
+         f"{card_head}. {cap(MARK_IDEA[x])} for {tn(x)} and {MARK_IDEA[y]} for {tn(y)}, with their seeds. A made-up sample league.")
     page(P1_PATH, f"First-round preview: {head}",
-         f"The biggest first-round game in a made-up sample league, {tn(x)} against {tn(y)}: who the winner plays, the "
-         f"quarterbacks, tale of the tape, common opponents and head to head.",
+         f"The biggest first-round game in a made-up sample league, {on(x)} against {on(y)}: who the winner plays, "
+         f"tale of the tape, common opponents and head to head.",
          f"{esc(LEAGUE)} · First-round preview", body, NOTE_SAMPLE, og="round-1-preview",
          og_title=short_title(f"First-round preview: No. {seed[x]} {on(x)} vs No. {seed[y]} {on(y)}",
                               f"First-round preview: {on(x)} vs {on(y)}"))
@@ -2923,7 +2915,7 @@ def render(d, a, sim):
 <section id="teams">
 <h2>The twelve teams</h2>
 <p>Each team has its own character, made for this league, and every player card in the paper carries it.</p>
-<ul class="teams">{''.join(f'<li>{mark(t, 40, label=True, grow=72)}<p>{nw(tn(t))}<br><span class="byline">{esc(on(t))}, {rec(t)}, ' + (f'{word(len(titles[t]))} {plural(len(titles[t]), "title")}' if titles[t] else 'no titles yet') + '</span></p></li>' for t in order)}</ul>
+<ul class="teams">{''.join(f'<li>{mark(t, 56, grow=80)}<p>{nw(tn(t))}<br><span class="byline">{esc(on(t))}, {rec(t)}, ' + (f'{word(len(titles[t]))} {plural(len(titles[t]), "title")}' if titles[t] else 'no titles yet') + '</span></p></li>' for t in order)}</ul>
 </section>
 <section>
 <h2>The playoff picture</h2>
@@ -2948,10 +2940,12 @@ def render(d, a, sim):
     home_head = f"{LEAGUE}: {word(N)} teams, season {len(d['history']) + 1}"
     assert len(d["history"]) + 1 == SEASON - FIRST_SEASON + 1
     card("sample", "Made-up sample league · Week 12", home_head,
-         '<div class="marks">' + "".join(mark(r["team"], 96) for r in a["table"]) + "</div>",
-         f"{home_head}. The twelve team marks, in standings order after Week 12. A made-up sample league.")
+         '<div class="marks">' + "".join(mark(r["team"], 200) for r in a["table"][:4]) + "</div>",
+         f"{home_head}. The top four after Week 12: " + "; ".join(
+             f"{MARK_IDEA[r['team']]} for {tn(r['team'])}" for r in a["table"][:4]) + ". A made-up sample league.")
     page("sample/index.html", f"{LEAGUE}: a League Desk sample league",
-         "A made-up fantasy league printed by League Desk: standings, the playoff picture and past champions.",
+         "A made-up fantasy league printed by League Desk: the twelve teams and their characters, the standings, "
+         "the playoff picture and every past champion.",
          f"{esc(LEAGUE)} · Week 12", body, NOTE_SAMPLE, og="sample")
 
     # ================================================================ recap
@@ -2984,11 +2978,11 @@ def render(d, a, sim):
 <p class="inline"><a href="../">How the ties were broken, on the league home</a></p>
 <p class="inline"><a href="../preview/">Next: the Week 13 preview</a></p>
 </section>"""
-    duo = lambda x, y, bx, by: (f'<div class="duo"><div class="t">{mark(x, 180)}<p class="big">{bx}</p><p class="who">{esc(on(x))}</p></div>'
-                                f'<p class="vs">vs</p><div class="t">{mark(y, 180)}<p class="big">{by}</p><p class="who">{esc(on(y))}</p></div></div>')
+    duo = lambda x, y, bx, by: (f'<div class="duo"><div class="t">{mark(x, 220)}<p class="big">{bx}</p><p class="who">{esc(on(x))}</p></div>'
+                                f'<p class="vs">vs</p><div class="t">{mark(y, 220)}<p class="big">{by}</p><p class="who">{esc(on(y))}</p></div></div>')
     rc_head = f"Down {cb['deficit']} going into Monday, {on(cw)} won by {cws - cls}"
     card("recap", "Made-up sample league · Week 12 recap", rc_head, duo(cw, cl, cws, cls),
-         f"{rc_head}. The two team marks with the final score, {tn(cw)} {cws}, {tn(cl)} {cls}. A made-up sample league.")
+         f"{rc_head}. {cap(MARK_IDEA[cw])} for {tn(cw)}, {cws}, and {MARK_IDEA[cl]} for {tn(cl)}, {cls}. A made-up sample league.")
     page("sample/recap/index.html", f"Week 12 recap: {cb_head}",
          "Week 12 in a made-up sample league: the Monday comeback, every game, the week's best and worst in numbers, and the standings.",
          f"{esc(LEAGUE)} · Week 12 recap", body, NOTE_SAMPLE, og="recap",
@@ -3205,9 +3199,9 @@ def render(d, a, sim):
                      f"<strong>{esc(tn(y))}</strong> ({rec(y)}, seat {seat[y]}). "
                      f"{esc(' '.join(notes))}</li>")
     scen_lines = "".join(f"<li>{esc(s['text'])}</li>" for s in scen)
-    vs = (f'<div class="vs"><div class="team">{mark(fa, 48, label=True)}<p class="big">{rec(fa)}</p><p>{esc(tn(fa))}</p>'
+    vs = (f'<div class="vs"><div class="team">{mark(fa, 72)}<p class="big">{rec(fa)}</p><p>{esc(tn(fa))}</p>'
           f'<p class="byline">{esc(on(fa))}, seat {seat[fa]}</p></div><p class="big">vs</p>'
-          f'<div class="team">{mark(fb, 48, label=True)}<p class="big">{rec(fb)}</p><p>{esc(tn(fb))}</p>'
+          f'<div class="team">{mark(fb, 72)}<p class="big">{rec(fb)}</p><p>{esc(tn(fb))}</p>'
           f'<p class="byline">{esc(on(fb))}, seat {seat[fb]}</p></div></div>')
     pv_head = f"{tn(fa)} and {tn(fb)} Play for {race_word}"
     avg = [sum(g["sa"] + g["sb"] for g in d["games"] if g["week"] == wk) / N for wk in range(1, PLAYED_WEEKS + 1)]
@@ -3282,9 +3276,9 @@ def render(d, a, sim):
 </section>"""
     pc_head = f"{on(fa)} and {on(fb)} play for {race_word.lower()}"
     card("preview", "Made-up sample league · Week 13 preview", pc_head, duo(fa, fb, rec(fa), rec(fb)),
-         f"{pc_head}. The two team marks with their records, {tn(fa)} {rec(fa)}, {tn(fb)} {rec(fb)}. A made-up sample league.")
+         f"{pc_head}. {cap(MARK_IDEA[fa])} for {tn(fa)}, {rec(fa)}, and {MARK_IDEA[fb]} for {tn(fb)}, {rec(fb)}. A made-up sample league.")
     page("sample/preview/index.html", f"Week 13 preview: {pv_head}",
-         f"The Week 13 game for {seat_phrase} in a made-up sample league: where the winner lands, the traded receivers, tale of the tape, common opponents, head to head and clinch scenarios.",
+         f"The Week 13 game for {seat_phrase} in a made-up sample league: where the winner lands, tale of the tape, common opponents, head to head and clinch scenarios.",
          f"{esc(LEAGUE)} · Week 13 preview", body, NOTE_SAMPLE, og="preview",
          og_title=short_title(f"Week 13 preview: {on(fa)} and {on(fb)} play for {race_word.lower()}",
                               f"Week 13 preview: {on(fa)} vs {on(fb)}"))
@@ -3351,13 +3345,14 @@ def render(d, a, sim):
             for s_ in lf["finals"]))
     ed_head = f"{EDITOR}, editor: {on(loser)}'s {word(len(lf['finals']))} lost finals"
     card("editor", "Made-up sample league · The editor", ed_head,
-         card_bars([dict(label=str(s_["year"]), value=f"{s_['final']['winner_score']}-{s_['final']['loser_score']}",
+         f'<div class="stack"><div class="pair">{mark(loser, 104)}</div>' + card_bars([dict(label=str(s_["year"]), value=f"{s_['final']['winner_score']}-{s_['final']['loser_score']}",
                          frac=s_["final"]["loser_score"] / fscale, tick=s_["final"]["winner_score"] / fscale)
-                    for s_ in lf["finals"]], "Red mark: the winner"),
+                    for s_ in lf["finals"]], "Red mark: the winner") + "</div>",
          f"{ed_head}. A bar chart of {on(loser)}'s {word(len(lf['finals']))} lost finals, his score against the champion's. "
          f"A made-up editor for a made-up sample league.")
     page("sample/editor/index.html", f"The editor: {EDITOR}",
-         "How the made-up editor of the League Desk sample league works.",
+         f"How {EDITOR}, the made-up editor of the League Desk sample league, works, and the story the editor keeps "
+         f"coming back to: {on(loser)}'s {word(len(lf['finals']))} lost finals.",
          f"{esc(LEAGUE)} · The editor", body, NOTE_SAMPLE, og="editor")
 
     # ================================================================ offer
@@ -3457,7 +3452,8 @@ def render(d, a, sim):
          f"{pv_card}. Kept if you say you're in: your name, how you reached us, your reply and your league ID. "
          f"Never: forms, cookies, tracking, selling or sharing. Deleted within 30 days after the test ends.")
     page("privacy/index.html", "League Desk privacy notice",
-         "What the League Desk test keeps and for how long.",
+         "What the League Desk test keeps if you tell us you're in, why it keeps it and when it is deleted. "
+         "These pages have no forms, cookies or tracking.",
          "Privacy notice", body, NOTE_OFFER, offer_link=False, og="privacy")
     return {"featured": [fa, fb], "comeback": cb, "scenarios": scen, "scenarios_ok": ok,
             "history_line": hist_line, "tiebreak_lines": tb_lines, "shapes": assigned, "lines": glines,
@@ -4165,6 +4161,7 @@ def art_checks(d, sim, info):
                   "og:image:alt", "twitter:card"):
             assert tags.get(k), (path, k)
         assert tags["og:url"] == BASE_URL + path.rsplit("index.html", 1)[0], (path, tags["og:url"])
+        assert f'<link rel="canonical" href="{tags["og:url"]}">' in src, (path, "canonical")  # G7.6
         assert len(html.unescape(tags["og:title"])) <= OG_TITLE_MAX, (path, "og:title too long", tags["og:title"])
         assert tags["og:image"].startswith(BASE_URL) and tags["twitter:card"] == "summary_large_image"
         img = SITE / tags["og:image"][len(BASE_URL):]
@@ -4213,12 +4210,16 @@ def art_checks(d, sim, info):
     css = (SITE / "league.css").read_text(encoding="utf-8")
     assert not re.search(r"gradient|box-shadow|drop-shadow|blur\(", css)
     # the cast: twelve characters, all different files, each with its head crop, all on the league page
-    assert len(CAST) == len(set(CAST)) == len(MARK_IDEA) == len(HEAD) == N
+    assert len(CAST) == len(set(CAST)) == len(MARK_IDEA) == N
     for slug in CAST:
-        for f_ in (SITE / f"img/cast/{slug}.webp", SITE / f"img/cast/head/{slug}.webp", SITE / f"img/cast/full/{slug}.webp"):
+        for f_ in (SITE / f"img/cast/{slug}.webp", SITE / f"img/cast/full/{slug}.webp"):
             assert f_.exists() and f_.stat().st_size < 40_000, f_
     home = (SITE / "sample/index.html").read_text(encoding="utf-8")
-    assert all(f"img/cast/head/{slug}.webp" in home for slug in CAST)
+    assert all(f"img/cast/full/{slug}.webp" in home for slug in CAST)
+    # no cast image is drawn smaller than FULL_MIN, on any page
+    for f_ in SITE.rglob("*.html"):
+        for w_ in re.findall(r'<img class="mk"[^>]* width="(\d+)"', f_.read_text(encoding="utf-8")):
+            assert int(w_) >= FULL_MIN, (f_, w_)
     # the poster runs only with the championship feature, never on the round-one page
     assert 'class="poster"' in (SITE / "index.html").read_text(encoding="utf-8")
     assert 'class="poster"' not in (SITE / R1_PATH).read_text(encoding="utf-8")
