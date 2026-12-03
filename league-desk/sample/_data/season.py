@@ -1615,11 +1615,13 @@ def cards_html(aw, say, label, period="week"):
         bench.append(f'<li><b>{" and ".join(missing)}</b> No team carries a bench '
                      f'{join_and([POS_WORD[p_] for p_ in missing], "or")}.</li>')
     perf = aw["performance"]
+    perf_title = (f"{on(perf[0]['team'])} got {pct_s(perf[0]['pct'])}% of his best lineup, "
+                  f"{on(perf[-1]['team'])} {pct_s(perf[-1]['pct'])}%")
     chart = bar_chart(
         [{"label": f"{i}. {tn(r['team'])}", "value": pct_s(r["pct"]) + "%", "frac": float(r["pct"]),
           "tip": f"{tn(r['team'])}: {r['score']} of a possible {r['max']}",
           "data": {"team": tn(r["team"]), "value": pct_s(r["pct"])}} for i, r in enumerate(perf, 1)],
-        f"Team performance, {label}", f"Each team's points as a share of the most its roster could have started, "
+        f"{perf_title}, {label}", f"Each team's points as a share of the most its roster could have started, "
         f"highest first. Bar length is the share; the full width is 100 percent. " + " ".join(
             f"{tn(r['team'])} {pct_s(r['pct'])} percent, {r['score']} of {r['max']}." for r in perf))
     return f"""<div class="cards">
@@ -1636,7 +1638,7 @@ def cards_html(aw, say, label, period="week"):
 <p class="byline">The most points left on a bench at each position.</p>
 <ul class="bench">{''.join(bench)}</ul>
 {say_p(say["bench"])}
-<h3>Team performance</h3>
+<h3 id="performance">{esc(perf_title)}</h3>
 <p class="byline">Each team's points as a share of its best possible lineup. The full bar is 100 percent.</p>
 {chart}
 {say_p(say["perf"])}"""
@@ -1656,20 +1658,21 @@ KICKER_PX = 48  # the kicker ("Made-up sample league ..."), the card's honesty l
 CARD_ART_W = 520  # the art column's width on a card, in px at 1200 wide
 
 
-def card_bars(rows, caption=None):
+def card_bars(rows, caption=None, compact=False):
     """A bar chart drawn for a share card at its real size: every label and value 48px (CARD_MIN_PX),
     bars 28px tall. A row is {label, value, frac, tick (optional), alt (optional), gap (optional)}.
     No axis, no small print: what a 300px preview cannot show is cut, not shrunk."""
     W, y, body = CARD_ART_W, 0, []
+    bh, step = (18, 80) if compact else (28, 104)
     for r in rows:
         y += r.get("gap", 0)
         body.append(f'<text x="0" y="{y + 44}" class="cl">{esc(r["label"])}</text>'
                     f'<text x="{W}" y="{y + 44}" class="cv" text-anchor="end">{esc(r["value"])}</text>'
-                    f'<rect x="0" y="{y + 60}" width="{W}" height="28" rx="6" class="track"/>'
-                    f'<rect x="0" y="{y + 60}" width="{W * r["frac"]:.1f}" height="28" rx="6" class="bar{" alt" if r.get("alt") else ""}"/>')
+                    f'<rect x="0" y="{y + 54}" width="{W}" height="{bh}" rx="6" class="track"/>'
+                    f'<rect x="0" y="{y + 54}" width="{W * r["frac"]:.1f}" height="{bh}" rx="6" class="bar{" alt" if r.get("alt") else ""}"/>')
         if r.get("tick") is not None:
-            body.append(tick_line(f"{W * r['tick']:.1f}", y + 54, y + 94))
-        y += 104
+            body.append(tick_line(f"{W * r['tick']:.1f}", y + 48, y + 54 + bh + 6))
+        y += step
     if caption:
         body.append(f'<text x="0" y="{y + 52}" class="cm">{esc(caption)}</text>')
         y += 64
@@ -1715,6 +1718,10 @@ h1{{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:52px;l
 .marks{{display:grid;grid-template-columns:repeat(2,200px);gap:24px}}
 .marks .mk{{width:200px;height:200px}}
 .stack{{width:100%}}
+.grid4{{display:grid;grid-template-columns:repeat(2,260px);gap:6px 0;justify-items:center}}
+.grid4 .mk{{width:200px;height:200px}}
+.grid4 p{{font-size:{CARD_MIN_PX}px;line-height:1;margin-top:0;color:var(--muted);white-space:nowrap}}
+.grid4 .won p{{color:var(--ink);font-weight:700}}
 .pair{{display:flex;gap:32px;justify-content:center;margin-bottom:12px}}
 .duo{{display:flex;align-items:flex-start;gap:16px;width:100%;justify-content:center}}
 .duo .t{{width:220px;text-align:center}}
@@ -1738,10 +1745,10 @@ def icon_svg():
 {light}
 {dark}
 .g{{fill:var(--paper);stroke:var(--ink);stroke-width:2}} .i{{fill:var(--ink)}} .a{{fill:var(--accent)}}
-</style><rect class="g" x="2" y="2" width="28" height="28" rx="3"/><rect class="i" x="7" y="7" width="18" height="5"/>
-<rect class="i" x="7" y="14" width="18" height="1.5"/><rect class="i" x="7" y="17" width="18" height="1.5"/>
-<rect class="a" x="7" y="21" width="8" height="4"/><rect class="i" x="17" y="21" width="8" height="1.5"/>
-<rect class="i" x="17" y="23.5" width="8" height="1.5"/></svg>
+.t{{fill:var(--ink);font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:15.5px}}
+</style><rect class="g" x="2" y="2" width="28" height="28" rx="3"/>
+<text class="t" x="16" y="19" text-anchor="middle">LD</text>
+<rect class="i" x="6" y="22" width="20" height="1.5"/><rect class="a" x="6" y="25" width="20" height="1.5"/></svg>
 """
 
 
@@ -1964,6 +1971,12 @@ def page(path, title, desc, line, body, note, jsonld=None, offer_link=True, og="
         for href, label in NAV)
     ld = f'\n<script type="application/ld+json">{json.dumps(jsonld)}</script>' if jsonld else ""
     foot_offer = f'<a href="{up}">Get League Desk for your league, $200</a>' if offer_link else ""
+    if path.startswith("sample/"):  # G5.3: the league is the star, League Desk is the printer's line
+        rest = line.split(" · ", 1)[1] if line.startswith(esc(LEAGUE) + " · ") else line
+        mast = (f'<div class="mast wrap league"><a class="name" href="{up}sample/">{esc(LEAGUE)}</a>'
+                f'<p class="line">Since {FIRST_SEASON} · {rest}<br>Printed by League Desk</p></div>')
+    else:
+        mast = f'<div class="mast wrap"><a class="name" href="{up}">League Desk</a><p class="line">{line}</p></div>'
     out = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -1990,7 +2003,7 @@ def page(path, title, desc, line, body, note, jsonld=None, offer_link=True, og="
 </head>
 <body>
 <header>
-<div class="mast wrap"><a class="name" href="{up}">League Desk</a><p class="line">{line}</p></div>
+{mast}
 <nav class="wrap" aria-label="League Desk pages">{nav}</nav>
 <p class="note">{esc(note)}</p>
 </header>
@@ -2167,6 +2180,8 @@ def render_round_one(d, a, sim):
     say1 = card_says(aw1, po_pool, {"in_one": "in a playoff game", "span": f"since {FIRST_SEASON}", "unit": "this round", "kind": "playoff "})
     rscale = max(max(team_score(g, t), team_proj10(g, t) / 10) for g in r1 for t in (g["a"], g["b"]))
     rscale = -(-rscale // 20) * 20
+    r1_beat = sum(1 for g in r1 for t in (g["a"], g["b"]) if team_score(g, t) * 10 > team_proj10(g, t))
+    r1_title = f"{cap(word(r1_beat))} of the four first-round teams beat their projection"
     score_chart = bar_chart(
         [it for g in r1 for it in (
             [{"head": f"No. {seed[g['a']]} against No. {seed[g['b']]}"}]
@@ -2175,7 +2190,7 @@ def render_round_one(d, a, sim):
                 "tip": f"{tn(t)}: {team_score(g, t)}, projected {proj_s(team_proj10(g, t))}",
                 "data": {"team": tn(t), "value": team_score(g, t)}}
                for t in sorted((g["a"], g["b"]), key=lambda t: -team_score(g, t))])],
-        "First-round scores against projection",
+        r1_title,
         f"Each first-round game, the winner first. The bar is the team's score on a scale to {int(rscale)}; the short "
         f"mark across it is its starters' projection. " + " ".join(
             f"{tn(t)} scored {team_score(g, t)}, projected {proj_s(team_proj10(g, t))}." for g in r1 for t in (g["a"], g["b"])))
@@ -2294,6 +2309,7 @@ def render_round_one(d, a, sim):
 <section id="cards">
 <h2>The first round by the numbers</h2>
 <p>The best and worst of the round, from the two box scores, measured against every playoff game since {FIRST_SEASON}.</p>
+<h3>{esc(r1_title)}</h3>
 {score_chart}
 <p class="byline">The bar is each team's score; the short mark across it is what its starters were projected to score.</p>
 {cards_html(aw1, say1, "first round", period="round")}
@@ -2339,13 +2355,14 @@ def render_round_one(d, a, sim):
     card_rows = [dict(label=f"{on(t)}, won" if winner_of(g)[0] == t else on(t), value=str(team_score(g, t)),
                       frac=team_score(g, t) / rscale, tick=team_proj10(g, t) / 10 / rscale, gap=24 if i and not k else 0)
                  for i, g in enumerate(r1) for k, t in enumerate(sorted((g["a"], g["b"]), key=lambda t: -team_score(g, t)))]
-    r1_win = [winner_of(g)[0] for g in r1]
+    r1_sides = [sorted((g["a"], g["b"]), key=lambda t: -team_score(g, t)) + [g] for g in r1]
     card("round-1", "Made-up sample league · First-round recap", head,
-         '<div class="stack"><div class="pair">' + "".join(mark(t, 104) for t in r1_win) + "</div>"
-         + card_bars(card_rows, "Red mark: projected") + "</div>",
-         f"{head}: a bar chart of both first-round games, each team's score against its projection: "
-         + "; ".join(f"{r['label']} {r['value']}" for r in card_rows) + ". "
-         f"A made-up sample league.")
+         '<div class="grid4">' + "".join(
+             f'<div class="cell{" won" if k == 0 else ""}">{mark(t, 200)}<p>{esc(on(t))} {team_score(g, t)}</p></div>'
+             for w_, l_, g in r1_sides for k, t in enumerate((w_, l_))) + "</div>",
+         f"{head}. " + " ".join(
+             f"{cap(MARK_IDEA[w_])} for {on(w_)}, {team_score(g, w_)}, beat {MARK_IDEA[l_]} for {on(l_)}, {team_score(g, l_)}."
+             for w_, l_, g in r1_sides) + " A made-up sample league.")
     page(R1_PATH, f"First-round recap: {head}",
          "The first playoff round in a made-up sample league, simulated: both games, how the bracket was set, the semifinals and the record book.",
          f"{esc(LEAGUE)} · First round", body, NOTE_SAMPLE, og="round-1",
@@ -2438,9 +2455,11 @@ def render_preview_one(d, a, sim):
     avg = [sum(g["sa"] + g["sb"] for g in reg if g["week"] == wk) / N for wk in range(1, REG_WEEKS + 1)]
     allv = scores_of(x) + scores_of(y) + avg
     lo_, hi_ = int(min(allv) // 20 * 20), int(-(-max(allv) // 20) * 20)
+    above = lambda t: sum(1 for v, a_ in zip(scores_of(t), avg) if v > a_)
+    seas_title = f"{on(x)} beat the league average in {above(x)} of {REG_WEEKS} weeks, {on(y)} in {above(y)}"
     chart = line_chart(
         [(on(x), scores_of(x), "a"), (on(y), scores_of(y), "b"), ("League", [round(v, 1) for v in avg], "avg")],
-        REG_WEEKS, f"{tn(x)} and {tn(y)}, every week of the regular season",
+        REG_WEEKS, seas_title,
         f"Weekly scores, Weeks 1 to {REG_WEEKS}. {tn(x)} ({on(x)}) is the solid line with circles, {tn(y)} ({on(y)}) "
         f"the dashed line with squares, and the league average the dotted line. " + " ".join(
             f"Week {wk}: {on(x)} {p_}, {on(y)} {q_}, league {v:.1f}." for wk, (p_, q_, v) in
@@ -2563,7 +2582,7 @@ def render_preview_one(d, a, sim):
 {vs}
 <p>{esc(s1)} {esc(s2)}</p>
 <p>{esc(s3)} {esc(s4)}</p>
-<h3>Their seasons, week by week</h3>
+<h3>{esc(seas_title)}</h3>
 <p class="legend"><span class="li"><span class="k ka" aria-hidden="true"></span>{esc(on(x))}, {esc(tn(x))}, solid</span> <span class="li"><span class="k kb" aria-hidden="true"></span>{esc(on(y))}, {esc(tn(y))}, dashed</span> <span class="li"><span class="k kv" aria-hidden="true"></span>League average, dotted</span></p>
 {chart}
 </section>
@@ -2777,13 +2796,16 @@ def render(d, a, sim):
         return ('<table class="standings full"><thead><tr><th class="n">#</th><th>Team</th><th class="n">W-L</th>'
                 '<th class="n">PF</th><th class="n">PA</th><th class="n">Strk</th></tr></thead><tbody>' + rows + "</tbody></table>")
 
+    pf_top = max(t13, key=lambda r: r["pf"])
+    pf_title = (f"{on(pf_top['team'])} has scored the most points and "
+                + ("leads the standings" if pf_top["seat"] == 1 else f"sits {ordinal(pf_top['seat'])}"))
     pf_chart = bar_chart(
         [it for r in t13 for it in (
             [{"label": f"{r['seat']}. {tn(r['team'])}, {r['w']}-{r['l']}", "value": fmt(r["pf"]),
               "frac": r["pf"] / max(x["pf"] for x in t13), "tip": f"{tn(r['team'])}: {fmt(r['pf'])} points for, {r['w']}-{r['l']}",
               "data": {"team": tn(r["team"]), "value": r["pf"]}}]
             + ([{"rule": "The top six make the playoffs"}] if r["seat"] == SEATS else []))],
-        "Points for after Week 12, in standings order",
+        pf_title,
         "One bar per team in standings order, its length the team's points for this season; a line marks the "
         "six playoff seats. " + " ".join(f"{r['seat']}. {tn(r['team'])}, {r['w']}-{r['l']}, {fmt(r['pf'])} points." for r in t13))
 
@@ -2908,7 +2930,7 @@ def render(d, a, sim):
 <p class="byline" id="tiebreak">{esc(tiebreak)}</p>
 <h3>How the ties were broken</h3>
 {''.join(tiebreak_html(x) for x in tb_steps)}
-<h3>Points for, in standings order</h3>
+<h3>{esc(pf_title)}</h3>
 <p class="byline">Points for breaks a tie only when head to head cannot, so a team high on this chart can still sit below one with fewer points.</p>
 {pf_chart}
 </section>
@@ -3207,9 +3229,11 @@ def render(d, a, sim):
     avg = [sum(g["sa"] + g["sb"] for g in d["games"] if g["week"] == wk) / N for wk in range(1, PLAYED_WEEKS + 1)]
     allv = scores_of(fa) + scores_of(fb) + avg
     lo_, hi_ = int(min(allv) // 20 * 20), int(-(-max(allv) // 20) * 20)
+    above = lambda t: sum(1 for v, a_ in zip(scores_of(t), avg) if v > a_)
+    seas_title = f"{on(fa)} beat the league average in {above(fa)} of {PLAYED_WEEKS} weeks, {on(fb)} in {above(fb)}"
     season_chart = line_chart(
         [(on(fa), scores_of(fa), "a"), (on(fb), scores_of(fb), "b"), ("League", [round(v, 1) for v in avg], "avg")],
-        PLAYED_WEEKS, f"{tn(fa)} and {tn(fb)}, every week of the season",
+        PLAYED_WEEKS, seas_title,
         f"Weekly scores, Weeks 1 to {PLAYED_WEEKS}. {tn(fa)} ({on(fa)}) is the solid line with circles, {tn(fb)} ({on(fb)}) "
         f"the dashed line with squares, and the league average the dotted line. " + " ".join(
             f"Week {wk}: {on(fa)} {x}, {on(fb)} {y}, league {v:.1f}." for wk, (x, y, v) in
@@ -3223,7 +3247,7 @@ def render(d, a, sim):
 <p>{esc(story1)}</p>
 <p>{esc(story2)} {esc(story_opp)}</p>
 <p>{esc(story3)}</p>
-<h3>Their seasons, week by week</h3>
+<h3>{esc(seas_title)}</h3>
 <p class="legend"><span class="li"><span class="k ka" aria-hidden="true"></span>{esc(on(fa))}, {esc(tn(fa))}, solid</span> <span class="li"><span class="k kb" aria-hidden="true"></span>{esc(on(fb))}, {esc(tn(fb))}, dashed</span> <span class="li"><span class="k kv" aria-hidden="true"></span>League average, dotted</span></p>
 {season_chart}
 </section>
@@ -3296,6 +3320,8 @@ def render(d, a, sim):
                  f"{lost_list}. {loser_ed}, so the paragraph about a "
                  f"{ORD_WORDS[len(lf['finals']) + 1]} final is half written, just in case, and I have left the score blank.")
     fscale = max(s_["final"]["winner_score"] for s_ in lf["finals"])
+    lf_close = min(s_["final"]["winner_score"] - s_["final"]["loser_score"] for s_ in lf["finals"])
+    lf_title = f"{on(loser)} lost {word(len(lf['finals']))} finals, the closest by {lf_close} {plural(lf_close, 'point')}"
     finals_chart = bar_chart(
         [it for s_ in lf["finals"] for it in (
             {"head": f"{s_['year']} final"},
@@ -3303,7 +3329,7 @@ def render(d, a, sim):
              "tip": f"{s_['year']}: {tn(s_['champion'])} {s_['final']['winner_score']}", "alt": True},
             {"label": tn(loser), "value": str(s_["final"]["loser_score"]), "frac": s_["final"]["loser_score"] / fscale,
              "tip": f"{s_['year']}: {tn(loser)} {s_['final']['loser_score']}"})],
-        f"{on(loser)}'s {word(len(lf['finals']))} lost finals",
+        lf_title,
         f"For each final {on(loser)} lost, two bars: the champion's score, then his. " + " ".join(
             f"{s_['year']}: {tn(s_['champion'])} {s_['final']['winner_score']}, {tn(loser)} {s_['final']['loser_score']}."
             for s_ in lf["finals"]))
@@ -3313,7 +3339,7 @@ def render(d, a, sim):
 <p class="for">{esc(EDITOR)} is a made-up editor for a made-up league. Each league that signs up gets its own editor, with a name and a voice picked to fit that league.</p>
 <p>I write the preview before each playoff round and the recap after it. {esc(voice)}</p>
 <p>{esc(finals_ed)}</p>
-<h3>{esc(on(loser))}'s lost finals</h3>
+<h3>{esc(lf_title)}</h3>
 <p class="byline">In each pair the champion's score is the top bar, drawn in the accent color, and {esc(on(loser))}'s is the bottom bar.</p>
 {finals_chart}
 <p>If a sentence of mine can't be checked against the league's own data, it does not run.</p>
@@ -3345,10 +3371,12 @@ def render(d, a, sim):
             for s_ in lf["finals"]))
     ed_head = f"{EDITOR}, editor: {on(loser)}'s {word(len(lf['finals']))} lost finals"
     card("editor", "Made-up sample league · The editor", ed_head,
-         f'<div class="stack"><div class="pair">{mark(loser, 104)}</div>' + card_bars([dict(label=str(s_["year"]), value=f"{s_['final']['winner_score']}-{s_['final']['loser_score']}",
+         f'<div class="stack"><div class="pair">{mark(loser, 200)}</div>' + card_bars([dict(label=str(s_["year"]), value=f"{s_['final']['winner_score']}-{s_['final']['loser_score']}",
                          frac=s_["final"]["loser_score"] / fscale, tick=s_["final"]["winner_score"] / fscale)
-                    for s_ in lf["finals"]], "Red mark: the winner") + "</div>",
-         f"{ed_head}. A bar chart of {on(loser)}'s {word(len(lf['finals']))} lost finals, his score against the champion's. "
+                    for s_ in lf["finals"]], compact=True) + "</div>",
+         f"{ed_head}. {cap(MARK_IDEA[loser])} for {on(loser)} over a bar chart of his {word(len(lf['finals']))} lost finals, "
+         f"each winner's score first: " + ", ".join(f"{s_['year']} {s_['final']['winner_score']}-{s_['final']['loser_score']}"
+                                                   for s_ in lf["finals"]) + ". "
          f"A made-up editor for a made-up sample league.")
     page("sample/editor/index.html", f"The editor: {EDITOR}",
          f"How {EDITOR}, the made-up editor of the League Desk sample league, works, and the story the editor keeps "
@@ -3435,7 +3463,7 @@ def render(d, a, sim):
     card("offer", "Playoff edition · Made-up sample league", of_head,
          f'<div class="posterbox">{poster_card(sim)}</div>',
          f"{of_head} for the whole playoff run. The championship poster from the made-up sample league: "
-         f"{tn(sim['champion'])}, {SEASON} champion.")
+         f"{tn(sim['champion'])}, {SEASON} champion, shown as {MARK_IDEA[sim['champion']]}.")
     page("index.html", "League Desk: a newspaper for your league's playoffs",
          "League Desk writes up your fantasy football league's playoff run from your Sleeper or ESPN league's own data. $200 for the whole playoff run.",
          "Playoff edition", body, NOTE_OFFER, jsonld=jsonld, offer_link=False, og="offer")
@@ -4077,7 +4105,7 @@ def page_awards(path, start, end=None):
     out = {}
     for m in re.finditer(r'data-award="([^"]+)" data-who="([^"]*)" data-value="([^"]*)"', src):
         out[m.group(1)] = (html.unescape(m.group(2)).split("|"), m.group(3))
-    perf = src[src.index("<h3>Team performance</h3>"):]
+    perf = src[src.index('<h3 id="performance">'):]
     perf = perf[:perf.index("</svg>")]
     out["performance"] = [html.unescape(x) for x in re.findall(r'<g data-team="([^"]+)"', perf)]
     return out, src
@@ -4201,6 +4229,8 @@ def art_checks(d, sim, info):
     for key, c in CARDS.items():
         srcc = (HERE / "art" / f"og-{key}.html").read_text(encoding="utf-8")
         assert re.search(r'img/cast/|<svg class="(chart|poster)[ "]', srcc), key
+        for w_ in re.findall(r'<img class="mk"[^>]* width="(\d+)"|<image [^>]*width="(\d+)"', srcc):
+            assert int(w_[0] or w_[1]) >= 200, (key, w_)  # 50 px or more when the card shows 300 wide
         assert "\u2014" not in srcc and "\u2013" not in srcc and 'loading="lazy"' not in srcc, key
     # the editor card puts the winner's score first, as every page does
     ed_src = (HERE / "art/og-editor.html").read_text(encoding="utf-8")
@@ -4260,7 +4290,9 @@ def bench_note_checks(text_of=text_of):
     for path, games, unit, cards in weeks:
         picked = {c["name"] for c in cards["bench"].values() if c}
         t_ = text_of(path).replace("‑", "-")
-        part = t_[t_.index("Benchwarmers of the"):t_.index("Team performance", t_.index("Benchwarmers of the"))]
+        b0 = t_.index("Benchwarmers of the")
+        e0 = t_.index("% of his best lineup", b0)  # the performance chart's heading, which states its answer
+        part = t_[b0:t_.rindex(". ", b0, e0) + 1]
         note = " ".join(part[part.index("Marlowe:") + len("Marlowe:"):].split())
         # the recompute: every losing side, every bench player, every starter he could replace
         want, top = {}, {}

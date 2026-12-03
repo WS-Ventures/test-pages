@@ -63,6 +63,8 @@ table.common td{vertical-align:top}
  .mast{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:0 var(--gut) 8px}
  .mast .name{font-size:1.4rem;white-space:nowrap}
  .mast .line{border:0;margin:0;padding:0;text-align:right;font-size:1rem;line-height:1.25}
+ .mast.league{display:block;text-align:center;padding:8px var(--gut)}
+ .mast.league .line{text-align:center;border-top:1px solid var(--rule);margin-top:4px;padding-top:8px}
  nav{justify-content:center;gap:8px;padding:0 var(--gut)}
  nav a{padding:0 4px;font-size:1rem}
  .note{padding:8px var(--gut);line-height:1.5}
