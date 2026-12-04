@@ -5,3 +5,5 @@ Disallow: /league-desk/sample/_data/
 # Every page carries <meta name="robots" content="noindex, nofollow">.
 # Crawling stays open so search engines can read that tag (Google: robots.txt
 # blocking hides noindex). Link-preview bots can fetch share cards.
+
+Sitemap: https://wehelpforless.com/sitemap.xml
