@@ -1911,7 +1911,7 @@ def layout_checks():
 # ---------------------------------------------------------------- html
 NAV = [("", "Offer"), ("sample/", "League"), ("sample/playoffs/round-1/preview/", "Preview"),
        ("sample/playoffs/round-1/", "Recap"), ("sample/editor/", "Editor")]
-STATUS = "This is a test. We'll confirm by December 9 whether League Desk runs this year. Nothing is charged now."
+STATUS = "Nothing is charged now."
 NOTE_SAMPLE = "Sample league. Every name, team, player and number on these pages is made up."
 NOTE_OFFER = "The sample league on this site is made up: every name, team, player and number."
 # The league ID is all League Desk needs for a Sleeper league or a public ESPN league. A private
@@ -2910,7 +2910,7 @@ def render(d, a, sim):
                 + (" A tied record is listed once for each team that holds it." if any(len(e) > 1 for _, e in rb) else ""))
 
     body = f"""<section>
-<p class="lede">A made-up league showing what League Desk sends a commissioner: a newspaper for the league's playoffs. League Desk is a test; nothing is charged now. <a href="../">Get it for yours: $200.</a></p>
+<p class="lede">A made-up league showing what League Desk sends a commissioner: a newspaper for the league's playoffs. Nothing is charged now. <a href="../">Get it for yours: $200.</a></p>
 <p class="byline">How a real league's data gets in: the commissioner sends the league ID from Sleeper or ESPN, and League Desk reads the scores, rosters and past seasons from there. {ESPN_PRIVATE}</p>
 <h1>{esc(LEAGUE)}</h1>
 <p class="for">Twelve owners, the same twelve since {FIRST_SEASON}. This is season {SEASON - FIRST_SEASON + 1}, and one week of the regular season is left.</p>
@@ -3406,7 +3406,6 @@ def render(d, a, sim):
 <h1>A newspaper for your fantasy league's playoffs</h1>
 <p class="for">For fantasy football commissioners on Sleeper or ESPN. League Desk writes it from your league's own data, and the pages start with your league's next playoff round after you confirm.</p>
 <p class="price">$200 for the whole playoff run</p>
-<p class="ask">If you'd want it for your league this year, comment, reply or message "in" on the post that sent you here.</p>
 <p class="status">{STATUS}</p>
 </section>
 <section id="sample">
@@ -3436,11 +3435,7 @@ def render(d, a, sim):
 </section>
 <section>
 <h2>How it works</h2>
-<ol>
-<li>Comment, reply or message "in" on the post that sent you here.</li>
-<li>By December 9, we tell you whether League Desk runs this year.</li>
-<li>If it runs and you confirm, you send your league ID from Sleeper or ESPN. {ESPN_PRIVATE}</li>
-</ol>
+<p>You send your league ID from Sleeper or ESPN. {ESPN_PRIVATE}</p>
 </section>
 <section>
 <h2>See the sample league</h2>
