@@ -1911,7 +1911,7 @@ def layout_checks():
 # ---------------------------------------------------------------- html
 NAV = [("", "Offer"), ("sample/", "League"), ("sample/playoffs/round-1/preview/", "Preview"),
        ("sample/playoffs/round-1/", "Recap"), ("sample/editor/", "Editor")]
-STATUS = "This is a test. We'll confirm by December 9 whether League Desk runs this year. Nothing is charged now."
+STATUS = "This test has ended. League Desk isn't running for this year's playoffs. Nobody was or will be charged."
 NOTE_SAMPLE = "Sample league. Every name, team, player and number on these pages is made up."
 NOTE_OFFER = "The sample league on this site is made up: every name, team, player and number."
 # The league ID is all League Desk needs for a Sleeper league or a public ESPN league. A private
@@ -1970,7 +1970,7 @@ def page(path, title, desc, line, body, note, jsonld=None, offer_link=True, og="
         f'<a href="{up}{href}"' + (' aria-current="page"' if href == cur else "") + f">{esc(label)}</a>"
         for href, label in NAV)
     ld = f'\n<script type="application/ld+json">{json.dumps(jsonld)}</script>' if jsonld else ""
-    foot_offer = f'<a href="{up}">Get League Desk for your league, $200</a>' if offer_link else ""
+    foot_offer = ""  # the $200 playoff offer closed Dec 7, 2026: no offer link in any footer
     if path.startswith("sample/"):  # G5.3: the league is the star, League Desk is the printer's line
         rest = line.split(" · ", 1)[1] if line.startswith(esc(LEAGUE) + " · ") else line
         mast = (f'<div class="mast wrap league"><a class="name" href="{up}sample/">{esc(LEAGUE)}</a>'
@@ -2910,7 +2910,7 @@ def render(d, a, sim):
                 + (" A tied record is listed once for each team that holds it." if any(len(e) > 1 for _, e in rb) else ""))
 
     body = f"""<section>
-<p class="lede">A made-up league showing what League Desk sends a commissioner: a newspaper for the league's playoffs. League Desk is a test; nothing is charged now. <a href="../">Get it for yours: $200.</a></p>
+<p class="lede">A made-up league showing what League Desk sends a commissioner: a newspaper for the league's playoffs. The League Desk test has ended. Nobody was or will be charged.</p>
 <p class="byline">How a real league's data gets in: the commissioner sends the league ID from Sleeper or ESPN, and League Desk reads the scores, rosters and past seasons from there. {ESPN_PRIVATE}</p>
 <h1>{esc(LEAGUE)}</h1>
 <p class="for">Twelve owners, the same twelve since {FIRST_SEASON}. This is season {SEASON - FIRST_SEASON + 1}, and one week of the regular season is left.</p>
@@ -3385,7 +3385,6 @@ def render(d, a, sim):
 
     # ================================================================ offer
     feat = sim["feature"]
-    p4, p6 = pieces(4), pieces(6)
     r1 = render_round_one(d, a, sim)
     p1 = render_preview_one(d, a, sim)
     px, py = p1["big"]
@@ -3404,9 +3403,7 @@ def render(d, a, sim):
                   f"book after Week 14, and the all-time series in each game ({'; '.join(series_s(x) for x in r1['series'])}).")
     body = f"""<section class="top">
 <h1>A newspaper for your fantasy league's playoffs</h1>
-<p class="for">For fantasy football commissioners on Sleeper or ESPN. League Desk writes it from your league's own data, and the pages start with your league's next playoff round after you confirm.</p>
-<p class="price">$200 for the whole playoff run</p>
-<p class="ask">If you'd want it for your league this year, comment, reply or message "in" on the post that sent you here.</p>
+<p class="for">For fantasy football commissioners on Sleeper or ESPN. League Desk writes it from your league's own data.</p>
 <p class="status">{STATUS}</p>
 </section>
 <section id="sample">
@@ -3426,23 +3423,6 @@ def render(d, a, sim):
 <p>{esc(paper_line)}</p>
 </section>
 <section>
-<h2>What your league gets</h2>
-<ul>
-<li>A recap after each playoff round, by 9 a.m. Eastern the Tuesday after.</li>
-<li>A preview of that round's biggest game, by 9 a.m. Eastern Thursday.</li>
-<li>A championship feature, by 9 a.m. Eastern the Tuesday after the final. It takes the place of the final's recap.</li>
-<li>That comes to {word(p4)} pieces for a 4-team bracket and {word(p6)} for a 6-team bracket.</li>
-</ul>
-</section>
-<section>
-<h2>How it works</h2>
-<ol>
-<li>Comment, reply or message "in" on the post that sent you here.</li>
-<li>By December 9, we tell you whether League Desk runs this year.</li>
-<li>If it runs and you confirm, you send your league ID from Sleeper or ESPN. {ESPN_PRIVATE}</li>
-</ol>
-</section>
-<section>
 <h2>See the sample league</h2>
 <p>{esc(LEAGUE)} is made up. Its playoff pieces are the first-round recap and the championship feature above; the league home has the standings, the playoff picture and every past final.</p>
 <ul class="inline">
@@ -3457,15 +3437,14 @@ def render(d, a, sim):
 </ul>
 </section>"""
     jsonld = {"@context": "https://schema.org", "@type": "Service", "name": "League Desk playoff run",
-              "serviceType": "Fantasy football league playoff recaps and previews",
-              "offers": {"@type": "Offer", "price": "200", "priceCurrency": "USD"}}
-    of_head = "A newspaper for your fantasy league's playoffs, $200"
+              "serviceType": "Fantasy football league playoff recaps and previews"}
+    of_head = "A newspaper for your fantasy league's playoffs"
     card("offer", "Playoff edition · Made-up sample league", of_head,
          f'<div class="posterbox">{poster_card(sim)}</div>',
-         f"{of_head} for the whole playoff run. The championship poster from the made-up sample league: "
+         f"{of_head}. The championship poster from the made-up sample league: "
          f"{tn(sim['champion'])}, {SEASON} champion, shown as {MARK_IDEA[sim['champion']]}.")
     page("index.html", "League Desk: a newspaper for your league's playoffs",
-         "League Desk writes up your fantasy football league's playoff run from your Sleeper or ESPN league's own data. $200 for the whole playoff run.",
+         "League Desk writes up a fantasy football league's playoff run from its own Sleeper or ESPN data. This test has ended. See the made-up sample league.",
          "Playoff edition", body, NOTE_OFFER, jsonld=jsonld, offer_link=False, og="offer")
 
     # ================================================================ privacy
@@ -4016,18 +3995,15 @@ def page_checks(info, d):
     offer = text_of("index.html")
     first = re.search(r'<section class="top">(.*?)</section>', (SITE / "index.html").read_text(encoding="utf-8"), re.S).group(1)
     assert STATUS in html.unescape(first)
-    assert offer.count("charged") == 1 and "Nothing is charged now." in offer
+    assert offer.count("charged") == 1 and "Nobody was or will be charged." in offer
+    # the $200 playoff offer closed Dec 7, 2026: no price, no ask and no dated promise on the page
+    assert "$" not in offer and "December" not in offer and '"in"' not in offer
     # no payment terms; "access" is allowed only in the private ESPN sentence, which is about data, not money
     terms = " ".join(offer.split()).replace(ESPN_PRIVATE, "")
     assert not re.search(r"\b(refund\w*|pay|paid|payment\w*|card|invoice|deposit|billing|access)\b", terms, re.I), \
         re.search(r"\b(refund\w*|pay|paid|payment\w*|card|invoice|deposit|billing|access)\b", terms, re.I)
     assert "Week 15" not in offer and "Yahoo" not in offer
-    for need in ("A recap after each playoff round, by 9 a.m. Eastern the Tuesday after.",
-                 "A preview of that round's biggest game, by 9 a.m. Eastern Thursday.",
-                 "A championship feature, by 9 a.m. Eastern the Tuesday after the final.",
-                 f"{word(pieces(4))} pieces for a 4-team bracket and {word(pieces(6))} for a 6-team bracket",
-                 "the pages start with your league's next playoff round after you confirm",
-                 "What makes it your league's paper"):
+    for need in ("What makes it your league's paper",):
         assert need in offer, need
     assert 'href="#feature"' in (SITE / "index.html").read_text(encoding="utf-8")
     # the history section talks only about League Desk: no other product, no free version
@@ -4537,8 +4513,9 @@ def writing_checks():
     # the editor says which week he writes after
     ed = text_of("sample/editor/index.html")
     assert f"Written after Week {PLAYED_WEEKS}" in ed
-    # how a real league's data gets in: the private ESPN step, on both pages that explain it
-    for path in ("sample/index.html", "index.html"):
+    # how a real league's data gets in: the private ESPN step, on the page that explains it
+    # (the offer page's "How it works" came off when the $200 playoff offer closed)
+    for path in ("sample/index.html",):
         t = " ".join(text_of(path).split())
         assert "league ID from Sleeper or ESPN" in t and ESPN_PRIVATE in t, path
         assert "Yahoo" not in t, path
