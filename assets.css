@@ -12,6 +12,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offse
 .site-head{border-bottom:1px solid var(--line)}
 .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap}
 .brand{font-weight:800;font-size:1.125rem;letter-spacing:-.005em;color:var(--fg);text-decoration:none;padding:8px 0}
+.brand img{display:block;height:36px;width:auto}
 .site-nav{display:flex;gap:8px;flex-wrap:wrap}
 .site-nav a{color:var(--fg);text-decoration:none;padding:12px 8px;min-height:44px;display:inline-block;font-size:1rem}
 .site-nav a:hover,.site-nav a[aria-current]{text-decoration:underline}
