@@ -1353,15 +1353,16 @@ def poster(sim, d, card=False):
 
 # ---------------------------------------------------------------- the privacy graphic
 # Facts from packet field 9 only: what is kept if you say you're in, what these pages never
-# have, and the deletion within 30 days after the test ends (sooner if you ask).
+# have or do, and the deletion within 30 days after the test ends (sooner if you ask). Visits are
+# counted (Dec 9, 2026), so "Tracking" is no longer one of the nevers.
 PRIV_KEPT = ["Your name", "How you reached us", "Your reply", "Your league ID"]
-PRIV_NEVER = ["Forms", "Cookies", "Tracking", "Sold or shared"]
+PRIV_NEVER = ["Forms", "Cookies", "Sold or shared"]
 
 
 def privacy_card():
-    """The privacy notice for a share card, cut to what reads at 300px wide: the four nevers and
+    """The privacy notice for a share card, cut to what reads at 300px wide: the three nevers and
     the 30 days, every word at CARD_MIN_PX."""
-    W, rows = CARD_ART_W, ["No forms", "No cookies", "No tracking", "Not sold or shared"]
+    W, rows = CARD_ART_W, ["No forms", "No cookies", "Not sold or shared"]
     body = []
     for i, r in enumerate(rows):
         y = 64 * i
@@ -1383,13 +1384,15 @@ def privacy_graphic():
     col2 = 61
     body = [f'<text x="0" y="16" class="ch">Kept if you\'re in</text>',
             f'<text x="{col2}%" y="16" class="ch">Never</text>']
-    for i, (k, n) in enumerate(zip(PRIV_KEPT, PRIV_NEVER)):
+    for i, k in enumerate(PRIV_KEPT):
         y = 44 + 26 * i
         body.append(f'<rect x="0" y="{y - 11}" width="11" height="11" rx="2" class="bar"/>'
                     f'<text x="16" y="{y}" class="cl">{esc(k)}</text>')
+    for i, n in enumerate(PRIV_NEVER):
+        y = 44 + 26 * i
         body.append(f'<rect x="{col2}%" y="{y - 10}" width="9" height="9" rx="1" class="no"/>'
                     f'<text x="{col2}%" dx="16" y="{y}" class="cl">{esc(n)}</text>')
-    t = 44 + 26 * 3 + 40
+    t = 44 + 26 * (max(len(PRIV_KEPT), len(PRIV_NEVER)) - 1) + 40
     body.append(f'<text x="0" y="{t}" class="ch">After the test ends</text>'
                 f'<rect x="0" y="{t + 12}" width="100%" height="12" rx="4" class="track"/>'
                 f'<rect x="0" y="{t + 12}" width="100%" height="12" rx="4" class="bar alt"/>'
@@ -1398,9 +1401,9 @@ def privacy_graphic():
                 f'<text x="100%" y="{t + 50}" text-anchor="end" class="cl">Deleted by day 30</text>'
                 f'<text x="0" y="{t + 74}" class="cm">Sooner if you ask.</text>')
     desc = ("If you tell us you're in, we keep your name, how you reached us, your reply and your league ID. "
-            "These pages never have forms, cookies or tracking, and we do not sell or share what we keep. "
-            "We delete it within 30 days after the test ends, or sooner if you ask. The host, GitHub Pages, "
-            "keeps standard visitor logs, such as IP addresses, for security.")
+            "These pages never have forms or cookies, and we do not sell or share what we keep. "
+            "We delete it within 30 days after the test ends, or sooner if you ask. Visits are counted, and "
+            "the host, GitHub Pages, keeps standard visitor logs, such as IP addresses, for security.")
     return svg_head("What the League Desk test keeps, and for how long", desc, t + 82) + "".join(body) + "</svg>"
 
 
@@ -1971,6 +1974,8 @@ def page(path, title, desc, line, body, note, jsonld=None, offer_link=True, og="
         for href, label in NAV)
     ld = f'\n<script type="application/ld+json">{json.dumps(jsonld)}</script>' if jsonld else ""
     foot_offer = f'<a href="{up}">Get League Desk for your league, $200</a>' if offer_link else ""
+    foot_more = (f' · <a href="../terms/">Terms and refunds</a> · <a href="mailto:{HELLO}">{HELLO}</a>'
+                 if path == "index.html" else "")  # the offer page also links the site's terms and inbox
     if path.startswith("sample/"):  # G5.3: the league is the star, League Desk is the printer's line
         rest = line.split(" · ", 1)[1] if line.startswith(esc(LEAGUE) + " · ") else line
         mast = (f'<div class="mast wrap league"><a class="name" href="{up}sample/">{esc(LEAGUE)}</a>'
@@ -2000,6 +2005,7 @@ def page(path, title, desc, line, body, note, jsonld=None, offer_link=True, og="
 <meta name="twitter:image:alt" content="{esc(CARDS[og]['alt'])}">
 <link rel="icon" href="{up}img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{up}league.css">{ld}
+<script src="/visits.js" defer></script>
 </head>
 <body>
 <header>
@@ -2012,7 +2018,7 @@ def page(path, title, desc, line, body, note, jsonld=None, offer_link=True, og="
 </main>
 <footer><div class="wrap">
 <p>Data holder: Wyatt Sparks Limited.</p>
-<p class="links">{foot_offer}<a href="{up}privacy/">Privacy notice</a></p>
+<p class="links">{foot_offer}<a href="{up}privacy/">Privacy notice</a>{foot_more}</p>
 </div></footer>
 </body>
 </html>
@@ -2026,24 +2032,38 @@ def page(path, title, desc, line, body, note, jsonld=None, offer_link=True, og="
 
 
 # ---------------------------------------------------------------- privacy notice
-# Word for word the text approved in field 9 of the test packet
-# (ventures-lab/shiva-as-a-service/tests/2026-12-02-l1-league-desk/packet.md).
-PRIVACY_NOTICE = ("Wyatt Sparks Limited is the data holder for the League Desk test. These pages have no forms, "
-                  "cookies or tracking. The site's host, GitHub Pages, keeps standard visitor logs, such as IP "
-                  "addresses, for security. If you tell us you're in, we keep your name, how you reached us, your "
-                  "reply and your league ID only to confirm whether your league is in this year's run. We do not "
-                  "sell or share it, and we delete it within 30 days after the test ends. To ask what we hold, or "
-                  "to have it deleted sooner, tell the person who sent you the link, or reply to their message.")
+# Word for word the text in field 9 of the test packet
+# (ventures-lab/shiva-as-a-service/tests/2026-12-02-l1-league-desk/packet.md). Changed Dec 9, 2026 on
+# John's yes: every page on the site now loads the visit counter (/visits.js), so the notice says so
+# and no longer says "no tracking".
+HELLO = "hello@wehelpforless.com"
+SITE_NOTICE = "We Help For Less privacy notice"  # linked to the site's own notice, /privacy/
+PRIVACY_NOTICE = ("Wyatt Sparks Limited is the data holder for the League Desk test. These pages have no forms "
+                  "and set no cookies. We count visits with an analytics service, and the We Help For Less "
+                  "privacy notice says what it receives. The site's host, GitHub Pages, keeps standard visitor "
+                  "logs, such as IP addresses, for security. If you tell us you're in, we keep your name, how you "
+                  "reached us, your reply and your league ID only to confirm whether your league is in this "
+                  "year's run. We do not sell or share it, and we delete it within 30 days after the test ends. "
+                  "To ask what we hold, or to have it deleted sooner, tell the person who sent you the link, "
+                  "reply to their message, or write to hello@wehelpforless.com.")
 PACKET = SITE.parent.parent / "ventures-lab/shiva-as-a-service/tests/2026-12-02-l1-league-desk/packet.md"
 
 
 def privacy_paragraphs():
     """The notice split into paragraphs at sentence ends; no word is added, dropped or changed."""
     sents = re.split(r"(?<=\.) ", PRIVACY_NOTICE)
-    paras = [sents[0:1], sents[1:3], sents[3:5], sents[5:]]
+    paras = [sents[0:1], sents[1:4], sents[4:6], sents[6:]]
     out = [" ".join(p) for p in paras]
-    assert " ".join(out) == PRIVACY_NOTICE
+    assert len(sents) == 7 and " ".join(out) == PRIVACY_NOTICE
     return out
+
+
+def privacy_html(text):
+    """One paragraph of the notice with its two links: the site's own notice and the inbox. The
+    words stay as they are; page_checks strips the links and compares word for word."""
+    out = esc(text)
+    out = out.replace(SITE_NOTICE, f'<a href="/privacy/">{SITE_NOTICE}</a>')
+    return out.replace(HELLO, f'<a href="mailto:{HELLO}">{HELLO}</a>')
 
 
 # ---------------------------------------------------------------- playoff round one (simulated)
@@ -3465,18 +3485,19 @@ def render(d, a, sim):
 
     # ================================================================ privacy
     body = ("<section>\n<h1>Privacy notice</h1>\n"
-            + "".join(f"<p>{esc(x)}</p>\n" for x in privacy_paragraphs())
+            + "".join(f"<p>{privacy_html(x)}</p>\n" for x in privacy_paragraphs())
             + '<p class="inline"><a href="../">Back to the League Desk offer</a></p>\n</section>\n'
             + '<section>\n<h2>At a glance</h2>\n<figure class="priv-fig">' + privacy_graphic()
-            + '<figcaption class="byline">Drawn from the notice above. The site\'s host, GitHub Pages, '
-              'also keeps standard visitor logs, such as IP addresses, for security.</figcaption></figure>\n</section>')
+            + '<figcaption class="byline">Drawn from the notice above. Visits are counted, and the site\'s '
+              'host, GitHub Pages, keeps standard visitor logs, such as IP addresses, for security.'
+              '</figcaption></figure>\n</section>')
     pv_card = "What the League Desk test keeps, and for how long"
     card("privacy", "The League Desk test · Privacy notice", pv_card, privacy_card(),
          f"{pv_card}. Kept if you say you're in: your name, how you reached us, your reply and your league ID. "
-         f"Never: forms, cookies, tracking, selling or sharing. Deleted within 30 days after the test ends.")
+         f"Never: forms, cookies, selling or sharing. Deleted within 30 days after the test ends.")
     page("privacy/index.html", "League Desk privacy notice",
          "What the League Desk test keeps if you tell us you're in, why it keeps it and when it is deleted. "
-         "These pages have no forms, cookies or tracking.",
+         "These pages have no forms and set no cookies.",
          "Privacy notice", body, NOTE_OFFER, offer_link=False, og="privacy")
     return {"featured": [fa, fb], "comeback": cb, "scenarios": scen, "scenarios_ok": ok,
             "history_line": hist_line, "tiebreak_lines": tb_lines, "shapes": assigned, "lines": glines,
@@ -4012,8 +4033,11 @@ def page_checks(info, d):
     first = re.search(r'<section class="top">(.*?)</section>', (SITE / "index.html").read_text(encoding="utf-8"), re.S).group(1)
     assert STATUS in html.unescape(first)
     assert offer.count("charged") == 1 and "Nothing is charged now." in offer
-    # no payment terms; "access" is allowed only in the private ESPN sentence, which is about data, not money
+    # no payment terms; "access" is allowed only in the private ESPN sentence, which is about data, not money.
+    # The footer's link to the site's own terms page is a link, not a term of this offer.
     terms = " ".join(offer.split()).replace(ESPN_PRIVATE, "")
+    assert terms.count("Terms and refunds") == 1
+    terms = terms.replace("Terms and refunds", "")
     assert not re.search(r"\b(refund\w*|pay|paid|payment\w*|card|invoice|deposit|billing|access)\b", terms, re.I), \
         re.search(r"\b(refund\w*|pay|paid|payment\w*|card|invoice|deposit|billing|access)\b", terms, re.I)
     assert "Week 15" not in offer and "Yahoo" not in offer
@@ -4041,6 +4065,7 @@ def page_checks(info, d):
     # the notice on the page is word for word the packet's field 9 quote
     src_priv = (SITE / "privacy/index.html").read_text(encoding="utf-8")
     body_priv = re.search(r"<h1>Privacy notice</h1>(.*?)<p class=\"inline\">", src_priv, re.S).group(1)
+    body_priv = re.sub(r"</?a\b[^>]*>", "", body_priv)  # the notice's two links; their words stay
     page_notice = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", body_priv)).split())
     assert page_notice == PRIVACY_NOTICE, page_notice
     if PACKET.exists():
