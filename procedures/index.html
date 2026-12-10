@@ -15,10 +15,10 @@
 <meta property="og:image" content="https://wehelpforless.com/procedures/img/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Your cleaning jobs, written down your way. $249 for five. Beside it, the top of a sample kitchen sheet for a made-up firm: numbered checkbox steps, a loop of numbered stops from the door, and rag colors.">
+<meta property="og:image:alt" content="Your cleaning jobs, written down your way. $249 for five. English, Español, Português. Beside it, the top of a sample kitchen sheet for a made-up firm: numbered checkbox steps, a loop of numbered stops from the door, and rag colors.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://wehelpforless.com/procedures/img/share.png">
-<meta name="twitter:image:alt" content="Your cleaning jobs, written down your way. $249 for five. Beside it, the top of a sample kitchen sheet for a made-up firm: numbered checkbox steps, a loop of numbered stops from the door, and rag colors.">
+<meta name="twitter:image:alt" content="Your cleaning jobs, written down your way. $249 for five. English, Español, Português. Beside it, the top of a sample kitchen sheet for a made-up firm: numbered checkbox steps, a loop of numbered stops from the door, and rag colors.">
 <meta name="theme-color" content="#1f5f4a">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -73,6 +73,16 @@
 .c-time b{font-size:2.25rem;line-height:1;font-weight:800}
 .c-time span{font-size:.9375rem;line-height:1.25}
 .c-body{display:grid;grid-template-columns:1fr;gap:16px;margin-top:12px}
+/* Language switch: plain links and :target. English shows unless Spanish or Portuguese is picked. */
+.sheet{display:none;scroll-margin-top:16px}
+.sheet:target{display:block}
+#en{display:block}
+.sheet:target ~ #en:not(:target){display:none}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.langs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--accent);border-radius:8px;font-weight:700;text-decoration:none;color:var(--accent)}
+.langs a[aria-current]{background:var(--accent);color:var(--accent-ink)}
+.rules .tr{display:block;color:#4a554f}
+.card .c-ai{margin-top:8px;font-size:.875rem;font-weight:700;color:#4a554f}
 .card .scope{border:2px solid var(--ink);border-radius:6px;padding:4px 8px;margin-bottom:8px}
 .c-sec{font-size:.8125rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--green);margin:8px 0 2px}
 .c-sec:first-child{margin-top:0}
@@ -132,9 +142,22 @@
 }
 
 /* Print: only the field card, one side of US letter, body 11pt. */
-@page{size:letter;margin:0.45in}
+@page{size:letter;margin:0.4in}
 @media print{
-  .site-head,.offer-top,.words,.confirm-band,.how-band,.end-band,.site-foot,.skip,.crumbs,.card-note,.card-band > .wrap > h2,.card-band > .wrap > .lede{display:none !important}
+  .site-head,.offer-top,.words,.confirm-band,.how-band,.end-band,.site-foot,.skip,.crumbs,.card-note,.card-band > .wrap > h2,.card-band > .wrap > .lede,.langs{display:none !important}
+  .card .c-ai{font-size:11pt;margin-top:4pt}
+  .sheet{scroll-margin:0}
+  .card.tight{line-height:1.12}
+  .card.tight .steps li{padding:1.3pt 0}
+  .card.tight .c-body{margin-top:4pt;gap:12pt}
+  .card.tight .c-sec{margin:3pt 0 0}
+  .card.tight .c-side{gap:5pt}
+  .card.tight .box{padding:3pt 6pt}
+  .card.tight .rules li,.card.tight .wrong li{padding:1.3pt 0}
+  .card.tight .c-head{padding-bottom:3pt}
+  .card.tight .c-foot{margin-top:5pt;padding-top:3pt}
+  .card.tight .c-ai{margin-top:2pt}
+  .card.tight .gap{display:inline-block;line-height:1.05;padding:0 2pt}
   body{background:#ffffff;font-family:Arial,Helvetica,"Liberation Sans",sans-serif}
   .band-tight{padding:0;border:0}
   .wrap{padding:0;max-width:none}
@@ -152,7 +175,6 @@
   .gap{font-size:11pt;border-width:0.75pt}
   .c-side{gap:8pt}
   .map{padding:4pt;border-width:1.5pt}
-  .map svg{max-height:2.7in;margin:0 auto}
   .map p{font-size:11pt;margin-top:2pt}
   .rag{font-size:11pt}
   .rag i{height:9pt;border-width:1pt;margin-bottom:2pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -179,6 +201,7 @@
   <p class="lede">One sheet per job, from your own words, ready for a new hire.</p>
   <div class="deal">
     <p class="price">$249 for five <span>One payment. No subscription.</span></p>
+    <p>Each guide comes in English, Spanish and Portuguese.</p>
     <p>Back within 3 business days of your last answer, or your money back.</p>
     <p class="go">To start, reply to the email that brought you here.</p>
   </div>
@@ -209,9 +232,106 @@
 
 <section class="band-tight card-band" aria-labelledby="card-h"><div class="wrap">
   <h2 id="card-h">The sheet</h2>
-  <p class="lede">One side of letter paper. The numbers on the map match the numbers on the list.</p>
+  <p class="lede">One side of letter paper. The numbers on the map match the numbers on the list. Pick a language to see that sheet.</p>
 
-  <article class="card" aria-label="Tidewick kitchen sheet">
+<div class="sheets">
+<div class="sheet" id="es">
+  <nav class="langs" aria-label="Language"><a href="#en" lang="en">English</a><a href="#es" aria-current="true" lang="es">Español</a><a href="#pt" lang="pt-BR">Português</a></nav>
+  <article class="card tight" lang="es" aria-label="Hoja de cocina de Tidewick, español">
+    <header class="c-head">
+      <div>
+        <p class="c-firm">Tidewick Home Cleaning</p>
+        <p class="c-title">Cocina, visita regular</p>
+      </div>
+      <p class="c-time"><b>25</b><span>minutos, casa normal.<br>Más de 30: algo anda mal.</span></p>
+    </header>
+    <p class="c-ai">Borrador hecho con IA. Un líder de equipo bilingüe debe revisarlo antes de usarlo.</p>
+    <div class="c-body">
+      <div>
+        <p class="scope"><b>Adentro del refri o del horno</b> solo si la orden de trabajo dice add-on (extra).</p>
+        <p class="c-sec">Al llegar</p>
+        <ol class="steps" start="1"><li><span class="bx" aria-hidden="true"></span><span class="n">1</span><span>¿Está el cliente? Saluda. Pregunta: "¿Hay algo especial hoy?" Y luego a trabajar.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">2</span><span><b>Foto de antes</b> de las barras (counters), antes de tocar nada.</span></li></ol>
+        <p class="c-sec">De arriba a abajo, a la izquierda desde la puerta</p>
+        <ol class="steps" start="3"><li><span class="bx" aria-hidden="true"></span><span class="n">3</span><span><b>Refri</b>, por fuera: arriba si alcanzas, el frente, las manijas, los lados que se ven. <span class="gap">[spray: falta que Dana diga]</span></span></li><li><span class="bx" aria-hidden="true"></span><span class="n">4</span><span>Acero inoxidable: limpia siguiendo las rayitas. Míralo de lado, con la luz.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">5</span><span><b>Microondas</b> por dentro, cada visita: saca el plato, lávalo, sécalo, ponlo otra vez.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">6</span><span><b>Puertas de los gabinetes</b>: gotas y huellas por las manijas, el gabinete de abajo del fregadero, el cajón de la basura.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">7</span><span><b>Barras</b>: mueve las cosas. Saca la tostadora. Migajas debajo de ella y detrás de la cafetera.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">8</span><span>Spray de Dawn azul del caddy. Rocía, limpia, seca con un trapo amarillo seco. Sin marcas. Todo vuelve a su lugar, como en tu foto.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">9</span><span><b>Estufa</b>: quita las parrillas. Desengrasante morado abajo. Si está muy sucio, déjalo actuar un minuto.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">10</span><span>Limpia las parrillas. Ponlas otra vez al derecho. Limpia las perillas.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">11</span><span><b>Trastes</b>: si son pocos, al lavaplatos. No lo prendas. Si es un montón: apílalos parejos a un lado y apúntalo en las notas del trabajo.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">12</span><span><b>Fregadero de acero inoxidable</b>: un poco de Bar Keepers Friend, talla siguiendo las rayitas, enjuaga bien, seca. Seca la llave también.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">13</span><span><b>Basura</b> a su bote de afuera. Bolsa nueva: debajo de su fregadero, o en el carro.</span></li></ol>
+        <p class="c-sec">Para terminar</p>
+        <ol class="steps" start="14"><li><span class="bx" aria-hidden="true"></span><span class="n">14</span><span><b>Última mirada</b> desde la puerta, como el cliente al entrar. Foto de después del fregadero y las barras en las notas del trabajo.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">15</span><span><b>Pisos, siempre al final</b>: primero aspira, las orillas y debajo del borde de los gabinetes. Luego trapea desde la esquina del fondo hacia afuera. No vuelvas a entrar.</span></li></ol>
+      </div>
+      <div class="c-side">
+        <figure class="map" style="margin:0">
+          <svg viewBox="0 0 360 236" role="img" aria-labelledby="map-t-es map-d-es">
+            <title id="map-t-es">El orden del trabajo, una vuelta desde la puerta</title>
+            <desc id="map-d-es">Empieza en la puerta y ve a la izquierda. Paradas en orden: 3 y 4 refri, 5 microondas, 6 gabinetes, 7 y 8 barras, 9 y 10 estufa, 11 y 12 trastes y fregadero, 13 basura, regresa a la puerta para 14, y 15 pisos al final, hacia la puerta.</desc>
+            <defs><marker id="ah-es" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5f4a"/></marker></defs>
+            <path d="M168 196 H140 Q120 196 120 176 V54 Q120 34 140 34 H220 Q240 34 240 54 V176 Q240 196 220 196 H190" fill="none" stroke="#1f5f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-es)"/>
+            <g font-family="inherit" font-size="17" font-weight="800" text-anchor="middle"><rect x="96.0" y="145" width="48" height="26" rx="13" fill="#1f5f4a"/><text x="120" y="164" fill="#ffffff">3, 4</text><rect x="107.0" y="103" width="26" height="26" rx="13" fill="#1f5f4a"/><text x="120" y="122" fill="#ffffff">5</text><rect x="107.0" y="61" width="26" height="26" rx="13" fill="#1f5f4a"/><text x="120" y="80" fill="#ffffff">6</text><rect x="156.0" y="21" width="48" height="26" rx="13" fill="#1f5f4a"/><text x="180" y="40" fill="#ffffff">7, 8</text><rect x="214.0" y="61" width="52" height="26" rx="13" fill="#1f5f4a"/><text x="240" y="80" fill="#ffffff">9, 10</text><rect x="212.0" y="103" width="56" height="26" rx="13" fill="#1f5f4a"/><text x="240" y="122" fill="#ffffff">11, 12</text><rect x="223.0" y="145" width="34" height="26" rx="13" fill="#1f5f4a"/><text x="240" y="164" fill="#ffffff">13</text><rect x="161" y="79" width="38" height="26" rx="13" fill="#ffffff" stroke="#15201b" stroke-width="2"/><text x="180" y="98" fill="#15201b">15</text></g>
+            <g font-family="inherit" font-size="17" font-weight="700" fill="#15201b"><text x="90" y="164" text-anchor="end">Refri</text><text x="102" y="122" text-anchor="end">Microondas</text><text x="102" y="80" text-anchor="end">Gabinetes</text><text x="272" y="80" text-anchor="start">Estufa</text><text x="274" y="113" text-anchor="start">Trastes,</text><text x="274" y="131" text-anchor="start">fregadero</text><text x="263" y="164" text-anchor="start">Basura</text><text x="180" y="14" text-anchor="middle">Barras</text><text x="180" y="138" text-anchor="middle">Pisos</text><text x="180" y="156" text-anchor="middle">al final</text></g>
+            <path d="M113 101 L120 89 L127 101 z M233 131 L240 143 L247 131 z" fill="#1f5f4a"/>
+            <circle cx="180" cy="196" r="8" fill="#15201b"/>
+            <text x="180" y="228" font-family="inherit" font-size="17" font-weight="800" fill="#15201b" text-anchor="middle">Puerta: empieza 1, 2. Regresa para 14.</text>
+          </svg>
+          <p>Cada cocina es diferente. Sigue el orden: a la izquierda desde la puerta, toda la vuelta.</p>
+        </figure>
+        <div class="rags"><p class="rag"><i style="background:#f6c700"></i><b>Amarillo</b>Cocina</p><p class="rag"><i style="background:#1e4fd0"></i><b>Azul</b>Vidrios, espejos</p><p class="rag"><i style="background:#c0111f"></i><b>Rojo</b>Solo baños</p></div>
+        <section class="box"><h3>Las cinco reglas de Dana</h3><ul class="rules"><li><q lang="en">I never ever want to see a red rag in a kitchen</q><span class="tr">Nunca, nunca quiero ver un trapo rojo en una cocina.</span></li><li><q lang="en">Never mix chemicals. We don't use bleach in kitchens at all.</q><span class="tr">Nunca mezcles químicos. No usamos cloro en las cocinas para nada.</span></li><li><q lang="en">No vinegar on granite, no Bar Keepers Friend on granite, it'll dull it.</q><span class="tr">Nada de vinagre en el granito, nada de Bar Keepers Friend en el granito, lo opaca.</span></li><li><q lang="en">Don't soak the grates in the sink, some of them are cast iron and they'll rust</q><span class="tr">No remojes las parrillas en el fregadero, algunas son de hierro fundido y se oxidan.</span></li><li><q lang="en">&#8230;a rag never gets left behind. Count your rags.</q><span class="tr">Ningún trapo se queda atrás. Cuenta tus trapos.</span></li></ul></section>
+        <section class="box"><h3>Si algo sale mal</h3><ul class="wrong"><li><b>Rompes algo:</b> para, toma una foto, mándale un texto a Dana luego luego. No lo escondas, no lo pegues, no lo tires.</li><li><b>Sin trapos amarillos:</b> llama a tu líder de equipo. No agarres uno rojo.</li><li><b>Más de 30 minutos:</b> avísale a <span class="gap">[falta que Dana diga]</span>. La casa está muy sucia ese día, o es trabajo extra que nadie pagó.</li></ul></section>
+      </div>
+    </div>
+    <footer class="c-foot">
+      <span>Imprime, enmica y marca con plumón de pizarrón.</span>
+      <span>Aprobado, Dana: <span class="ln"></span></span>
+    </footer>
+  </article>
+</div>
+<div class="sheet" id="pt">
+  <nav class="langs" aria-label="Language"><a href="#en" lang="en">English</a><a href="#es" lang="es">Español</a><a href="#pt" aria-current="true" lang="pt-BR">Português</a></nav>
+  <article class="card tight" lang="pt-BR" aria-label="Folha da cozinha da Tidewick, português">
+    <header class="c-head">
+      <div>
+        <p class="c-firm">Tidewick Home Cleaning</p>
+        <p class="c-title">Cozinha, visita normal</p>
+      </div>
+      <p class="c-time"><b>25</b><span>minutos, casa padrão.<br>Passou de 30, tem algo errado.</span></p>
+    </header>
+    <p class="c-ai">Rascunho feito por IA. Um líder de equipe bilíngue deve revisar antes de usar.</p>
+    <div class="c-body">
+      <div>
+        <p class="scope"><b>Dentro da geladeira ou do forno</b> só se a ordem de serviço disser add-on (extra).</p>
+        <p class="c-sec">Início</p>
+        <ol class="steps" start="1"><li><span class="bx" aria-hidden="true"></span><span class="n">1</span><span>Cliente em casa? Diga oi. Pergunte: "Tem algo especial hoje?" Depois, mãos à obra.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">2</span><span><b>Foto do antes</b> das bancadas, antes de mexer em qualquer coisa.</span></li></ol>
+        <p class="c-sec">De cima para baixo, pela esquerda da porta</p>
+        <ol class="steps" start="3"><li><span class="bx" aria-hidden="true"></span><span class="n">3</span><span><b>Geladeira</b>, por fora: em cima se alcançar, frente, puxadores, laterais que aparecem. <span class="gap">[spray: falta a Dana definir]</span></span></li><li><span class="bx" aria-hidden="true"></span><span class="n">4</span><span>Inox: passe o pano no sentido dos risquinhos. Olhe de lado, contra a luz.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">5</span><span><b>Micro-ondas</b> por dentro, toda visita: tire o prato, lave, seque, coloque de volta.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">6</span><span><b>Portas dos armários</b>: pingos e marcas de dedo nos puxadores, o armário da pia, a gaveta do lixo.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">7</span><span><b>Bancadas</b>: tire as coisas do lugar. Puxe a torradeira. Farelos embaixo dela e atrás da cafeteira.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">8</span><span>Spray de Dawn azul do caddy. Borrife, passe o pano, seque com um pano amarelo seco. Sem manchas. Tudo volta ao lugar da sua foto.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">9</span><span><b>Fogão</b>: tire as grades. Desengordurante roxo embaixo. Se estiver muito sujo, deixe agir um minuto.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">10</span><span>Limpe as grades. Coloque de volta do jeito certo. Limpe os botões.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">11</span><span><b>Louça</b>: pouca vai na lava-louças. Não ligue. Muita: empilhe arrumado de um lado e coloque nas notas do serviço.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">12</span><span><b>Pia de inox</b>: um pouco de Bar Keepers Friend, esfregue no sentido dos risquinhos, enxágue bem, seque. Seque a torneira também.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">13</span><span><b>Lixo</b> para a lixeira de fora. Saco novo: embaixo da pia deles, ou no carro.</span></li></ol>
+        <p class="c-sec">Final</p>
+        <ol class="steps" start="14"><li><span class="bx" aria-hidden="true"></span><span class="n">14</span><span><b>Última olhada</b> da porta, como o cliente entrando. Foto do depois da pia e das bancadas nas notas do serviço.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">15</span><span><b>Chão, sempre por último</b>: primeiro aspire tudo, inclusive as beiradas e embaixo da beirada dos armários. Depois passe o pano do canto do fundo para fora. Não entre de novo.</span></li></ol>
+      </div>
+      <div class="c-side">
+        <figure class="map" style="margin:0">
+          <svg viewBox="0 0 360 236" role="img" aria-labelledby="map-t-pt map-d-pt">
+            <title id="map-t-pt">A ordem do serviço, uma volta a partir da porta</title>
+            <desc id="map-d-pt">Comece na porta e vá pela esquerda. Paradas em ordem: 3 e 4 geladeira, 5 micro-ondas, 6 armários, 7 e 8 bancadas, 9 e 10 fogão, 11 e 12 louça e pia, 13 lixo, volta à porta no 14, e 15 chão por último, saindo pela porta.</desc>
+            <defs><marker id="ah-pt" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5f4a"/></marker></defs>
+            <path d="M168 196 H140 Q120 196 120 176 V54 Q120 34 140 34 H220 Q240 34 240 54 V176 Q240 196 220 196 H190" fill="none" stroke="#1f5f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-pt)"/>
+            <g font-family="inherit" font-size="17" font-weight="800" text-anchor="middle"><rect x="96.0" y="145" width="48" height="26" rx="13" fill="#1f5f4a"/><text x="120" y="164" fill="#ffffff">3, 4</text><rect x="107.0" y="103" width="26" height="26" rx="13" fill="#1f5f4a"/><text x="120" y="122" fill="#ffffff">5</text><rect x="107.0" y="61" width="26" height="26" rx="13" fill="#1f5f4a"/><text x="120" y="80" fill="#ffffff">6</text><rect x="156.0" y="21" width="48" height="26" rx="13" fill="#1f5f4a"/><text x="180" y="40" fill="#ffffff">7, 8</text><rect x="214.0" y="61" width="52" height="26" rx="13" fill="#1f5f4a"/><text x="240" y="80" fill="#ffffff">9, 10</text><rect x="212.0" y="103" width="56" height="26" rx="13" fill="#1f5f4a"/><text x="240" y="122" fill="#ffffff">11, 12</text><rect x="223.0" y="145" width="34" height="26" rx="13" fill="#1f5f4a"/><text x="240" y="164" fill="#ffffff">13</text><rect x="161" y="53" width="38" height="26" rx="13" fill="#ffffff" stroke="#15201b" stroke-width="2"/><text x="180" y="72" fill="#15201b">15</text></g>
+            <g font-family="inherit" font-size="17" font-weight="700" fill="#15201b"><text x="90" y="164" text-anchor="end">Geladeira</text><text x="102" y="113" text-anchor="end">Micro-</text><text x="102" y="131" text-anchor="end">ondas</text><text x="102" y="80" text-anchor="end">Armários</text><text x="272" y="80" text-anchor="start">Fogão</text><text x="274" y="113" text-anchor="start">Louça,</text><text x="274" y="131" text-anchor="start">pia</text><text x="263" y="164" text-anchor="start">Lixo</text><text x="180" y="14" text-anchor="middle">Bancadas</text><text x="180" y="96" text-anchor="middle">Chão</text><text x="180" y="114" text-anchor="middle">por</text><text x="180" y="132" text-anchor="middle">último</text></g>
+            <path d="M113 101 L120 89 L127 101 z M233 131 L240 143 L247 131 z" fill="#1f5f4a"/>
+            <circle cx="180" cy="196" r="8" fill="#15201b"/>
+            <text x="180" y="228" font-family="inherit" font-size="17" font-weight="800" fill="#15201b" text-anchor="middle">Porta: começa 1, 2. Volta no 14.</text>
+          </svg>
+          <p>Cada cozinha é diferente. Siga a ordem: pela esquerda a partir da porta, dando a volta toda.</p>
+        </figure>
+        <div class="rags"><p class="rag"><i style="background:#f6c700"></i><b>Amarelo</b>Cozinha</p><p class="rag"><i style="background:#1e4fd0"></i><b>Azul</b>Vidros, espelhos</p><p class="rag"><i style="background:#c0111f"></i><b>Vermelho</b>Só banheiros</p></div>
+        <section class="box"><h3>As cinco regras da Dana</h3><ul class="rules"><li><q lang="en">I never ever want to see a red rag in a kitchen</q><span class="tr">Nunca, jamais quero ver um pano vermelho numa cozinha.</span></li><li><q lang="en">Never mix chemicals. We don't use bleach in kitchens at all.</q><span class="tr">Nunca misture produtos químicos. Não usamos água sanitária na cozinha de jeito nenhum.</span></li><li><q lang="en">No vinegar on granite, no Bar Keepers Friend on granite, it'll dull it.</q><span class="tr">Nada de vinagre no granito, nada de Bar Keepers Friend no granito, deixa fosco.</span></li><li><q lang="en">Don't soak the grates in the sink, some of them are cast iron and they'll rust</q><span class="tr">Não deixe as grades de molho na pia, algumas são de ferro fundido e enferrujam.</span></li><li><q lang="en">&#8230;a rag never gets left behind. Count your rags.</q><span class="tr">Nenhum pano fica para trás. Conte seus panos.</span></li></ul></section>
+        <section class="box"><h3>Se algo der errado</h3><ul class="wrong"><li><b>Quebrou algo:</b> pare, tire uma foto, mande mensagem para a Dana na hora. Não esconda, não cole, não jogue fora.</li><li><b>Acabou o pano amarelo:</b> ligue para seu líder de equipe. Não pegue um vermelho.</li><li><b>Passou de 30 minutos:</b> avise <span class="gap">[falta a Dana definir]</span>. A casa está muito suja nesse dia, ou é serviço extra que ninguém pagou.</li></ul></section>
+      </div>
+    </div>
+    <footer class="c-foot">
+      <span>Imprima, plastifique e marque com caneta de quadro branco.</span>
+      <span>Aprovado, Dana: <span class="ln"></span></span>
+    </footer>
+  </article>
+</div>
+<div class="sheet" id="en">
+  <nav class="langs" aria-label="Language"><a href="#en" aria-current="true" lang="en">English</a><a href="#es" lang="es">Español</a><a href="#pt" lang="pt-BR">Português</a></nav>
+  <article class="card" lang="en" aria-label="Tidewick kitchen sheet, English">
     <header class="c-head">
       <div>
         <p class="c-firm">Tidewick Home Cleaning</p>
@@ -219,100 +339,44 @@
       </div>
       <p class="c-time"><b>25</b><span>minutes, standard house.<br>Past 30, something's wrong.</span></p>
     </header>
-
+    
     <div class="c-body">
       <div>
         <p class="scope"><b>Inside the fridge or oven</b> only if the work order says add-on.</p>
         <p class="c-sec">Start</p>
-        <ol class="steps">
-          <li><span class="bx" aria-hidden="true"></span><span class="n">1</span><span>Client home? Say hi. Ask, "Is there anything special today?" Then get to work.</span></li>
-          <li><span class="bx" aria-hidden="true"></span><span class="n">2</span><span><b>Before picture</b> of the counters, before you touch anything.</span></li>
-        </ol>
+        <ol class="steps" start="1"><li><span class="bx" aria-hidden="true"></span><span class="n">1</span><span>Client home? Say hi. Ask, "Is there anything special today?" Then get to work.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">2</span><span><b>Before picture</b> of the counters, before you touch anything.</span></li></ol>
         <p class="c-sec">Top to bottom, going left from the door</p>
-        <ol class="steps">
-          <li><span class="bx" aria-hidden="true"></span><span class="n">3</span><span><b>Fridge</b>, outside: top if you can reach, front, handles, sides you can see. <span class="gap">[spray: Dana to name]</span></span></li>
-          <li><span class="bx" aria-hidden="true"></span><span class="n">4</span><span>Stainless goes with the grain. Look from the side, in the light.</span></li>
-          <li><span class="bx" aria-hidden="true"></span><span class="n">5</span><span><b>Microwave</b>, inside, every visit: plate out, wash, dry, back in.</span></li>
-          <li><span class="bx" aria-hidden="true"></span><span class="n">6</span><span><b>Cabinet fronts</b>: drips and fingerprints by the handles, under the sink, the trash pullout.</span></li>
-          <li><span class="bx" aria-hidden="true"></span><span class="n">7</span><span><b>Counters</b>: move things. Pull the toaster out. Crumbs under it and behind the coffee maker.</span></li>
-          <li><span class="bx" aria-hidden="true"></span><span class="n">8</span><span>Blue Dawn spray from the caddy. Spray, wipe, dry with a dry yellow rag. No streaks. Things go back where your picture shows.</span></li>
-          <li><span class="bx" aria-hidden="true"></span><span class="n">9</span><span><b>Stove</b>: grates off. Purple degreaser underneath. If it's bad, let it sit a minute.</span></li>
-          <li><span class="bx" aria-hidden="true"></span><span class="n">10</span><span>Wipe the grates. Put them back the right way. Wipe the knobs.</span></li>
-          <li><span class="bx" aria-hidden="true"></span><span class="n">11</span><span><b>Dishes</b>: a few go in the dishwasher. Don't run it. A pile: stack neat on one side and put it in the job notes.</span></li>
-          <li><span class="bx" aria-hidden="true"></span><span class="n">12</span><span><b>Stainless sink</b>: a little Bar Keepers Friend, scrub with the grain, rinse well, dry. Dry the faucet too.</span></li>
-          <li><span class="bx" aria-hidden="true"></span><span class="n">13</span><span><b>Trash</b> out to their bin. New liner: under their sink, or in the car.</span></li>
-        </ol>
+        <ol class="steps" start="3"><li><span class="bx" aria-hidden="true"></span><span class="n">3</span><span><b>Fridge</b>, outside: top if you can reach, front, handles, sides you can see. <span class="gap">[spray: Dana to name]</span></span></li><li><span class="bx" aria-hidden="true"></span><span class="n">4</span><span>Stainless goes with the grain. Look from the side, in the light.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">5</span><span><b>Microwave</b>, inside, every visit: plate out, wash, dry, back in.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">6</span><span><b>Cabinet fronts</b>: drips and fingerprints by the handles, under the sink, the trash pullout.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">7</span><span><b>Counters</b>: move things. Pull the toaster out. Crumbs under it and behind the coffee maker.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">8</span><span>Blue Dawn spray from the caddy. Spray, wipe, dry with a dry yellow rag. No streaks. Things go back where your picture shows.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">9</span><span><b>Stove</b>: grates off. Purple degreaser underneath. If it's bad, let it sit a minute.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">10</span><span>Wipe the grates. Put them back the right way. Wipe the knobs.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">11</span><span><b>Dishes</b>: a few go in the dishwasher. Don't run it. A pile: stack neat on one side and put it in the job notes.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">12</span><span><b>Stainless sink</b>: a little Bar Keepers Friend, scrub with the grain, rinse well, dry. Dry the faucet too.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">13</span><span><b>Trash</b> out to their bin. New liner: under their sink, or in the car.</span></li></ol>
         <p class="c-sec">Finish</p>
-        <ol class="steps">
-          <li><span class="bx" aria-hidden="true"></span><span class="n">14</span><span><b>Last look</b> from the door, like the client walking in. After picture of the sink and counters into the job notes.</span></li>
-          <li><span class="bx" aria-hidden="true"></span><span class="n">15</span><span><b>Floors, always last</b>: vacuum first, the edges and under the cabinet lip. Then mop from the far corner out. Don't go back in.</span></li>
-        </ol>
+        <ol class="steps" start="14"><li><span class="bx" aria-hidden="true"></span><span class="n">14</span><span><b>Last look</b> from the door, like the client walking in. After picture of the sink and counters into the job notes.</span></li><li><span class="bx" aria-hidden="true"></span><span class="n">15</span><span><b>Floors, always last</b>: vacuum first, the edges and under the cabinet lip. Then mop from the far corner out. Don't go back in.</span></li></ol>
       </div>
-
       <div class="c-side">
         <figure class="map" style="margin:0">
-          <svg viewBox="0 0 360 290" role="img" aria-labelledby="map-t map-d">
-            <title id="map-t">The order of work, as a loop from the door</title>
-            <desc id="map-d">Start at the door and go left. Stops in order: 3 and 4 fridge, 5 microwave, 6 cabinet fronts, 7 and 8 counters, 9 and 10 stove, 11 and 12 dishes and sink, 13 trash, back to the door for 14, then 15 floors last, out to the door.</desc>
-            <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5f4a"/></marker></defs>
-            <path d="M168 244 H150 Q130 244 130 224 V46 Q130 26 150 26 H210 Q230 26 230 46 V224 Q230 244 210 244 H190"
-                  fill="none" stroke="#1f5f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
-            <g font-family="inherit" font-size="17" font-weight="800" text-anchor="middle">
-              <rect x="106.0" y="177" width="48" height="26" rx="13" fill="#1f5f4a"/><text x="130" y="196" fill="#ffffff">3, 4</text>
-              <rect x="117.0" y="115" width="26" height="26" rx="13" fill="#1f5f4a"/><text x="130" y="134" fill="#ffffff">5</text>
-              <rect x="117.0" y="53" width="26" height="26" rx="13" fill="#1f5f4a"/><text x="130" y="72" fill="#ffffff">6</text>
-              <rect x="156.0" y="13" width="48" height="26" rx="13" fill="#1f5f4a"/><text x="180" y="32" fill="#ffffff">7, 8</text>
-              <rect x="204.0" y="53" width="52" height="26" rx="13" fill="#1f5f4a"/><text x="230" y="72" fill="#ffffff">9, 10</text>
-              <rect x="202.0" y="115" width="56" height="26" rx="13" fill="#1f5f4a"/><text x="230" y="134" fill="#ffffff">11, 12</text>
-              <rect x="213.0" y="177" width="34" height="26" rx="13" fill="#1f5f4a"/><text x="230" y="196" fill="#ffffff">13</text>
-              <rect x="161" y="122" width="38" height="26" rx="13" fill="#ffffff" stroke="#15201b" stroke-width="2"/><text x="180" y="141" fill="#15201b">15</text>
-            </g>
-            <g font-family="inherit" font-size="17" font-weight="700" fill="#15201b">
-              <g text-anchor="end"><text x="100" y="196">Fridge</text><text x="112" y="134">Microwave</text><text x="112" y="62">Cabinet</text><text x="112" y="80">fronts</text></g>
-              <text x="180" y="12" text-anchor="middle" dy="0">Counters</text>
-              <g text-anchor="start"><text x="262" y="72">Stove</text><text x="262" y="124">Dishes,</text><text x="262" y="142">sink</text><text x="252" y="196">Trash</text></g>
-              <text x="180" y="168" text-anchor="middle" font-size="17">Floors</text><text x="180" y="186" text-anchor="middle" font-size="17">last</text>
-            </g>
-            <path d="M123 104 L130 92 L137 104 z M223 152 L230 164 L237 152 z" fill="#1f5f4a"/>
-            <circle cx="180" cy="244" r="8" fill="#15201b"/>
-            <text x="180" y="276" font-family="inherit" font-size="17" font-weight="800" fill="#15201b" text-anchor="middle">Door: start 1, 2. Back for 14.</text>
+          <svg viewBox="0 0 360 236" role="img" aria-labelledby="map-t-en map-d-en">
+            <title id="map-t-en">The order of work, as a loop from the door</title>
+            <desc id="map-d-en">Start at the door and go left. Stops in order: 3 and 4 fridge, 5 microwave, 6 cabinet fronts, 7 and 8 counters, 9 and 10 stove, 11 and 12 dishes and sink, 13 trash, back to the door for 14, then 15 floors last, out to the door.</desc>
+            <defs><marker id="ah-en" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5f4a"/></marker></defs>
+            <path d="M168 196 H140 Q120 196 120 176 V54 Q120 34 140 34 H220 Q240 34 240 54 V176 Q240 196 220 196 H190" fill="none" stroke="#1f5f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-en)"/>
+            <g font-family="inherit" font-size="17" font-weight="800" text-anchor="middle"><rect x="96.0" y="145" width="48" height="26" rx="13" fill="#1f5f4a"/><text x="120" y="164" fill="#ffffff">3, 4</text><rect x="107.0" y="103" width="26" height="26" rx="13" fill="#1f5f4a"/><text x="120" y="122" fill="#ffffff">5</text><rect x="107.0" y="61" width="26" height="26" rx="13" fill="#1f5f4a"/><text x="120" y="80" fill="#ffffff">6</text><rect x="156.0" y="21" width="48" height="26" rx="13" fill="#1f5f4a"/><text x="180" y="40" fill="#ffffff">7, 8</text><rect x="214.0" y="61" width="52" height="26" rx="13" fill="#1f5f4a"/><text x="240" y="80" fill="#ffffff">9, 10</text><rect x="212.0" y="103" width="56" height="26" rx="13" fill="#1f5f4a"/><text x="240" y="122" fill="#ffffff">11, 12</text><rect x="223.0" y="145" width="34" height="26" rx="13" fill="#1f5f4a"/><text x="240" y="164" fill="#ffffff">13</text><rect x="161" y="79" width="38" height="26" rx="13" fill="#ffffff" stroke="#15201b" stroke-width="2"/><text x="180" y="98" fill="#15201b">15</text></g>
+            <g font-family="inherit" font-size="17" font-weight="700" fill="#15201b"><text x="90" y="164" text-anchor="end">Fridge</text><text x="102" y="122" text-anchor="end">Microwave</text><text x="102" y="71" text-anchor="end">Cabinet</text><text x="102" y="89" text-anchor="end">fronts</text><text x="272" y="80" text-anchor="start">Stove</text><text x="274" y="113" text-anchor="start">Dishes,</text><text x="274" y="131" text-anchor="start">sink</text><text x="263" y="164" text-anchor="start">Trash</text><text x="180" y="14" text-anchor="middle">Counters</text><text x="180" y="138" text-anchor="middle">Floors</text><text x="180" y="156" text-anchor="middle">last</text></g>
+            <path d="M113 101 L120 89 L127 101 z M233 131 L240 143 L247 131 z" fill="#1f5f4a"/>
+            <circle cx="180" cy="196" r="8" fill="#15201b"/>
+            <text x="180" y="228" font-family="inherit" font-size="17" font-weight="800" fill="#15201b" text-anchor="middle">Door: start 1, 2. Back for 14.</text>
           </svg>
           <p>Every kitchen is different. Keep the order: go left from the door, all the way around.</p>
         </figure>
-
-        <div class="rags" aria-label="Rag colors">
-          <p class="rag"><i style="background:#f6c700"></i><b>Yellow</b>Kitchen</p>
-          <p class="rag"><i style="background:#1e4fd0"></i><b>Blue</b>Glass, mirrors</p>
-          <p class="rag"><i style="background:#c0111f"></i><b>Red</b>Bathrooms only</p>
-        </div>
-
-        <section class="box" aria-labelledby="rules-h">
-          <h3 id="rules-h">Dana's five rules</h3>
-          <ul class="rules">
-            <li><q>I never ever want to see a red rag in a kitchen</q></li>
-            <li><q>Never mix chemicals. We don't use bleach in kitchens at all.</q></li>
-            <li><q>No vinegar on granite, no Bar Keepers Friend on granite, it'll dull it.</q></li>
-            <li><q>Don't soak the grates in the sink, some of them are cast iron and they'll rust</q></li>
-            <li><q>&#8230;a rag never gets left behind. Count your rags.</q></li>
-          </ul>
-        </section>
-
-        <section class="box" aria-labelledby="wrong-h">
-          <h3 id="wrong-h">If something goes wrong</h3>
-          <ul class="wrong">
-            <li><b>You break something:</b> stop, take a picture, text Dana right away. Don't hide it, glue it or throw it away.</li>
-            <li><b>Out of yellow rags:</b> call your team lead. Don't grab a red one.</li>
-            <li><b>Past 30 minutes:</b> tell <span class="gap">[Dana to name]</span>. The house is a mess that day, or it's extra work nobody paid for.</li>
-          </ul>
-        </section>
+        <div class="rags"><p class="rag"><i style="background:#f6c700"></i><b>Yellow</b>Kitchen</p><p class="rag"><i style="background:#1e4fd0"></i><b>Blue</b>Glass, mirrors</p><p class="rag"><i style="background:#c0111f"></i><b>Red</b>Bathrooms only</p></div>
+        <section class="box"><h3>Dana's five rules</h3><ul class="rules"><li><q lang="en">I never ever want to see a red rag in a kitchen</q></li><li><q lang="en">Never mix chemicals. We don't use bleach in kitchens at all.</q></li><li><q lang="en">No vinegar on granite, no Bar Keepers Friend on granite, it'll dull it.</q></li><li><q lang="en">Don't soak the grates in the sink, some of them are cast iron and they'll rust</q></li><li><q lang="en">&#8230;a rag never gets left behind. Count your rags.</q></li></ul></section>
+        <section class="box"><h3>If something goes wrong</h3><ul class="wrong"><li><b>You break something:</b> stop, take a picture, text Dana right away. Don't hide it, glue it or throw it away.</li><li><b>Out of yellow rags:</b> call your team lead. Don't grab a red one.</li><li><b>Past 30 minutes:</b> tell <span class="gap">[Dana to name]</span>. The house is a mess that day, or it's extra work nobody paid for.</li></ul></section>
       </div>
     </div>
-
     <footer class="c-foot">
       <span>Print, laminate, check off with a <span style="white-space:nowrap">dry-erase</span> marker.</span>
       <span>Approved, Dana: <span class="ln"></span></span>
     </footer>
   </article>
+</div>
+</div>
 </div></section>
 
 <section class="band-tight confirm-band" aria-labelledby="confirm-h"><div class="wrap">
@@ -336,7 +400,7 @@
     <li>You pick five jobs: kitchen, bathroom, bedrooms, move-out, or your own.</li>
     <li>We email you questions about each one. Your answers need to be in by December 30. If they aren't, we refund your order in full.</li>
     <li>You answer in your own words. Type it, or talk into your phone.</li>
-    <li>You get five sheets like the one above, with a short list of questions for you.</li>
+    <li>You get five sheets like the one above, each in English, Spanish and Portuguese, with a short list of questions for you.</li>
     <li>One round of changes. Then you sign off.</li>
   </ol>
 </div></section>
