@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>We Help For Less | Things done for you, at a price you see first</title>
-<meta name="description" content="Things done for you, your family, your group or your business. Each one shows its price, what you get and the delivery date, with a full refund if we miss it.">
+<title>We Help For Less | Pick the job, see the price, get it by the date</title>
+<meta name="description" content="Pick the job. See the price. Get it by the date, or your money back. Cleaning procedures for $249 for five, leaf cleanup in Lucas, Texas for $120 a visit, and more.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://wehelpforless.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="We Help For Less">
-<meta property="og:title" content="We Help For Less | Things done for you, at a price you see first">
-<meta property="og:description" content="Things done for you, your family, your group or your business. Each one shows its price, what you get and the delivery date, with a full refund if we miss it.">
+<meta property="og:title" content="We Help For Less | Pick the job, see the price, get it by the date">
+<meta property="og:description" content="Pick the job. See the price. Get it by the date, or your money back.">
 <meta property="og:url" content="https://wehelpforless.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1f5f4a">
@@ -22,78 +22,246 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="We Help For Less. Things done for you, at a price you see first.">
 <link rel="stylesheet" href="/assets.css">
+<style>
+/* Home only. Phone first: every offer as a picture, a line, a price and one link on the first screen. */
+.site-head .wrap{min-height:0;padding-top:8px;padding-bottom:4px;row-gap:0}
+.site-nav{flex-wrap:nowrap;gap:4px;margin-left:-8px}
+.site-nav a{padding:10px 8px}
+.home-hero{padding:16px 0 24px;background:var(--accent);color:var(--accent-ink)}
+.home-hero h1{font-size:clamp(1.5rem,5vw,3rem);margin:0 0 4px;max-width:22ch}
+.home-hero .lede{font-size:1rem;margin:0 0 16px;color:var(--accent-ink)}
+.home-hero a{color:var(--accent-ink)}
+.home-hero a:focus-visible{outline-color:var(--accent-ink)}
+.hero-card{background:var(--bg);color:var(--fg);border-radius:8px;padding:16px;display:grid;gap:12px;max-width:60rem}
+.hero-card a{color:var(--accent)}
+.hero-card .btn.primary{color:var(--accent-ink);justify-self:start;margin:12px 0 4px}
+.hc-body{display:flex;flex-direction:column;align-items:flex-start}
+.nm{font-weight:700;font-size:1.0625rem;line-height:1.25;margin:0}
+.hero-card .nm{font-size:1.375rem}
+.pr{font-weight:800;font-size:1.25rem;line-height:1.2;margin:4px 0 0}
+.hero-card .pr{font-size:2rem;line-height:1.1}
+.ln{color:var(--muted);font-size:1rem;line-height:1.4;margin:4px 0 0}
+.trust{margin:16px 0 0;font-size:1rem;font-weight:600}
+.hero-card .pair{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);align-items:center;gap:6px;margin:12px 0 0;border-top:2px solid var(--fg);padding-top:12px;width:100%}
+.pair blockquote{margin:0;font-size:1rem;line-height:1.4}
+.pair blockquote::before{content:"Dana, the made-up owner, said:";display:block;font-size:.875rem;font-weight:700;color:var(--muted);margin-bottom:2px}
+.pair .arrow{color:var(--accent);font-weight:800;font-size:1.25rem;line-height:1;text-align:center}
+.pair .became{margin:0;background:var(--panel);border-radius:8px;padding:8px 12px;font-weight:700;font-size:1rem;line-height:1.4}
+.pair .became small{display:block;font-weight:700;font-size:.875rem;color:var(--accent);margin-bottom:2px}
+.langs{margin:8px 0 0;font-size:1rem;font-weight:700;color:var(--accent)}
+
+/* a picture with its label on it */
+.shot{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;align-self:start}
+.shot img,.shot svg.flow{display:block;width:100%;height:auto}
+.shot .mk{display:block;background:var(--panel);color:var(--fg);font-size:.8125rem;font-weight:700;line-height:1.3;padding:4px 8px;border-top:1px solid var(--line)}
+.more{padding:24px 0 32px}
+.picks{list-style:none;padding:0;margin:0;display:grid;gap:24px}
+.pk{display:grid;grid-template-columns:136px 1fr;column-gap:16px;align-items:start;align-content:start}
+.pk.wide{grid-template-columns:1fr;row-gap:12px}
+.pk .st{margin:4px 0 0;font-size:1rem;color:var(--muted);line-height:1.35}
+.pk .go{font-size:1rem;font-weight:700;display:inline-flex;align-items:center;min-height:44px;line-height:1.25}
+.tag{display:inline-block;font-size:.8125rem;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 6px;margin-left:4px;vertical-align:2px;color:var(--muted);white-space:nowrap}
+.tag.open{color:var(--accent)}
+.st .tag{margin:0 4px 0 0}
+.door-line{margin:16px 0 0;font-size:1rem;font-weight:700}.door-line a{display:inline-flex;align-items:center;min-height:44px}
+/* drawn flow, in the site's own colors */
+svg.flow{font-family:inherit}
+.fl-bg{fill:var(--panel)}.fl-ink{fill:var(--fg)}.fl-acc{fill:var(--accent)}.fl-on{fill:var(--accent-ink)}.fl-mut{fill:var(--muted)}
+.fl-st{fill:none;stroke:var(--fg);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.fl-sta{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.fl-paper{fill:var(--bg);stroke:var(--fg);stroke-width:5}
+/* full detail, one tap away */
+.full{max-width:44rem;margin-top:24px}
+.full>details{background:var(--bg);border:1px solid var(--line);border-radius:8px;margin:0 0 16px}
+.full summary{cursor:pointer;min-height:48px;display:flex;align-items:center;padding:12px 24px;list-style-position:inside}
+.full summary h3{display:inline;margin:0;font-size:1.125rem}
+.full .offer{border:0;padding:0 24px 24px;background:none}
+.offer .start{font-size:1rem;margin:0 0 16px}
+.offer .acts{display:flex;flex-wrap:wrap;gap:12px}
+.offer .acts .btn{margin-top:0}
+.offer .not{font-size:1rem;color:var(--muted)}
+.offer dl{grid-template-columns:1fr;gap:0}.offer dd{margin:0 0 12px}
+.pine{margin:16px 0 0}
+.guarantee{font-size:1.25rem;font-weight:600;max-width:44rem;margin:0 0 16px}
+.door{max-width:var(--read)}
+.band{padding:48px 0}
+@media (min-width:48rem){
+ .hero-card{grid-template-columns:minmax(0,11fr) minmax(0,9fr);padding:24px;gap:32px}
+ .hero-card .shot{align-self:center}
+ .hero-card .pair{grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);gap:8px}
+ .home-hero{padding:40px 0}
+ .home-hero .lede{font-size:1.125rem}
+ .picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+ .pk{grid-template-columns:1fr;row-gap:12px}
+}
+@media (max-width:23rem){.site-nav{flex-wrap:wrap}.pk{grid-template-columns:112px 1fr}}
+@media (max-width:30rem){.site-nav{gap:0}.site-nav a{padding:10px 6px;font-size:.9375rem}.brand img{height:30px}.site-head .wrap{gap:0}.full summary{padding:12px 16px}.full .offer{padding:0 16px 16px}.offer .btn{padding:0 16px}}
+</style>
 <script src="/visits.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://wehelpforless.com/#org","name":"We Help For Less","url":"https://wehelpforless.com/","email":"hello@wehelpforless.com","description":"AI put to work for people, families, groups and businesses. Every service states its price, what you get and when, with a full refund if we miss the date.","address":{"@type":"PostalAddress","streetAddress":"1747 Olentangy River Rd #1208","addressLocality":"Columbus","addressRegion":"OH","postalCode":"43212","addressCountry":"US"},"parentOrganization":{"@type":"Organization","name":"Wyatt Sparks Limited"}},{"@type":"WebSite","@id":"https://wehelpforless.com/#site","url":"https://wehelpforless.com/","name":"We Help For Less","publisher":{"@id":"https://wehelpforless.com/#org"}},{"@type":"ItemList","name":"Services","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Service","name":"League Desk","url":"https://wehelpforless.com/league-desk/","provider":{"@id":"https://wehelpforless.com/#org"},"description":"A newspaper for your fantasy league's playoffs, written from your league's own data.","offers":{"@type":"Offer","price":"200","priceCurrency":"USD","description":"One price for the whole playoff run"}}},{"@type":"ListItem","position":2,"item":{"@type":"Service","name":"Draftdesk","url":"https://wehelpforless.com/draftdesk/","provider":{"@id":"https://wehelpforless.com/#org"},"description":"Email replies drafted from your own past emails, approved by your team before anything sends.","offers":{"@type":"Offer","price":"299","priceCurrency":"USD","description":"$350 setup, then $299 a month for up to 2,500 drafts"}}}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who runs We Help For Less?","acceptedAnswer":{"@type":"Answer","text":"We Help For Less is a trade name of Wyatt Sparks Limited, an Ohio limited liability company in Columbus, Ohio."}},{"@type":"Question","name":"What if you miss the delivery date?","acceptedAnswer":{"@type":"Answer","text":"Every service page states a delivery date. If we miss it, you can have a full refund."}},{"@type":"Question","name":"Can I cancel?","acceptedAnswer":{"@type":"Answer","text":"Cancel before we start work and we refund you in full. Monthly services can be cancelled at any time and stop at the end of the month you have paid for."}},{"@type":"Question","name":"How fast do you answer email?","acceptedAnswer":{"@type":"Answer","text":"Within two business days, at hello@wehelpforless.com."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://wehelpforless.com/#org","name":"We Help For Less","url":"https://wehelpforless.com/","email":"hello@wehelpforless.com","description":"AI put to work for people, families, groups and businesses. Every service states its price and when you get it before you pay, with a full refund if we miss the date.","address":{"@type":"PostalAddress","streetAddress":"1747 Olentangy River Rd #1208","addressLocality":"Columbus","addressRegion":"OH","postalCode":"43212","addressCountry":"US"},"parentOrganization":{"@type":"Organization","name":"Wyatt Sparks Limited"}},{"@type":"WebSite","@id":"https://wehelpforless.com/#site","url":"https://wehelpforless.com/","name":"We Help For Less","publisher":{"@id":"https://wehelpforless.com/#org"}},{"@type":"ItemList","name":"Services","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Service","name":"Cleaning procedures","url":"https://wehelpforless.com/#procedures","provider":{"@id":"https://wehelpforless.com/#org"},"description":"Five cleaning procedures written from the owner's own words, each in English, Spanish and Portuguese. Back within 3 business days of your last answer, or your money back.","offers":{"@type":"Offer","price":"249","priceCurrency":"USD","description":"$249 for five. One payment. No subscription."}}},{"@type":"ListItem","position":2,"item":{"@type":"Service","name":"Leaf cleanup","url":"https://wehelpforless.com/#yard","provider":{"@id":"https://wehelpforless.com/#org"},"areaServed":{"@type":"City","name":"Lucas, Texas"},"description":"One visit, one provider, up to 2 hours of leaf cleanup, outside only, leaves bagged and left at the curb. Not bookable yet.","offers":{"@type":"Offer","price":"120","priceCurrency":"USD","description":"$120 for one visit"}}},{"@type":"ListItem","position":3,"item":{"@type":"Service","name":"Draftdesk","url":"https://wehelpforless.com/draftdesk/","provider":{"@id":"https://wehelpforless.com/#org"},"description":"Email replies drafted from your own past emails, approved by your team before anything sends. Waitlist: setups are not open yet.","offers":{"@type":"Offer","price":"299","priceCurrency":"USD","description":"$350 setup, then $299 a month for up to 2,500 drafts, when setups open"}}}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who runs We Help For Less?","acceptedAnswer":{"@type":"Answer","text":"We Help For Less is a trade name of Wyatt Sparks Limited, an Ohio limited liability company in Columbus, Ohio."}},{"@type":"Question","name":"What if you miss the date?","acceptedAnswer":{"@type":"Answer","text":"Every service says when you get it before you pay. If we miss that date, you can have a full refund. Write to hello@wehelpforless.com."}},{"@type":"Question","name":"Can I cancel?","acceptedAnswer":{"@type":"Answer","text":"Cancel before we start work and we refund you in full. Monthly services can be cancelled at any time and stop at the end of the month you have paid for."}},{"@type":"Question","name":"Is this AI?","acceptedAnswer":{"@type":"Answer","text":"Partly, and we always say where. AI drafts written work, such as cleaning procedures, and a separate check reads it before you get it. Penny, an AI assistant, answers our texts first and passes anything else to a person. Local people do the yard work."}},{"@type":"Question","name":"How fast do you answer email?","acceptedAnswer":{"@type":"Answer","text":"Within two business days, at hello@wehelpforless.com."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
 <a class="brand" href="/"><picture><source srcset="/brand/logo-dark.svg" media="(prefers-color-scheme:dark)"><img src="/brand/logo.svg" alt="We Help For Less" width="224" height="36"></picture></a>
-<nav class="site-nav" aria-label="Main"><a href="/#services">Services</a><a href="/about/">About</a><a href="/terms/">Terms and refunds</a><a href="/#contact">Contact</a></nav>
+<nav class="site-nav" aria-label="Main"><a href="/#services">Services</a><a href="/#providers">Providers</a><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/#contact">Contact</a></nav>
 </div></header>
 <main id="main">
-<section class="hero"><div class="wrap">
-<h1>Small jobs done for you, at a price you see first</h1>
-<p class="lede">We Help For Less runs focused services that take a job off your plate, for you, your family, your group or your business. Each one has its own page with the price, what you get and the date you get it. Miss the date and you can have your money back.</p>
-<div class="actions"><a class="btn primary" href="#services">See the services</a><a class="btn ghost" href="/terms/">How refunds work</a></div>
+<section class="home-hero" aria-labelledby="hero-h"><div class="wrap">
+<h1 id="hero-h">Pick the job. See the price.</h1>
+<p class="lede">Get it by the date, or your money back (<a href="#guarantee">how to ask</a>). No sales calls.</p>
+<article class="hero-card" aria-labelledby="hc-h">
+<figure class="shot"><img src="/img/proc-sheet-hero.webp" width="1040" height="363" alt="The top of a finished cleaning procedure sheet for Tidewick Home Cleaning, a made-up firm: Kitchen, regular visit, 25 minutes for a standard house, numbered steps with check boxes, and a map of the kitchen with the stops numbered in order from the door."><figcaption class="mk">Sample: made-up firm</figcaption></figure>
+<div class="hc-body">
+<h2 id="hc-h" class="nm">Cleaning procedures <span class="tag open">Open now</span></h2>
+<p class="pr">$249 for five</p>
+<div class="pair"><blockquote>"Pull the toaster out, there's always crumbs under the toaster and behind the coffee maker."</blockquote><span class="arrow" aria-hidden="true">&#8594;</span><p class="became"><small>Step 7</small>Pull the toaster out. Crumbs under it and behind the coffee maker.</p></div>
+<p class="langs"><span lang="en">English</span> / <span lang="es">Español</span> / <span lang="pt-BR">Português</span></p>
+<a class="btn primary" href="/procedures/">See a finished sample</a>
+<p class="ln">For cleaning companies. Back within 3 business days of your last answer, or your money back. To start, reply to our email.</p>
+</div>
+</article>
+<p class="trust">Questions, orders or refunds: <a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a>. We answer within two business days.</p>
+</div></section>
+
+<section class="more" aria-label="More services"><div class="wrap">
+<ul class="picks">
+<li class="pk wide"><figure class="shot"><svg class="flow" viewBox="0 0 800 210" width="800" height="210" role="img" aria-labelledby="flow-t flow-d"><title id="flow-t">How leaf cleanup will work, in four steps</title><desc id="flow-d">Drawing: 1, text JOBS to us. 2, you pay first. 3, the leaves are bagged and left at the curb. 4, before and after photos are sent to you, and we hold the provider's pay until the photos check out.</desc>
+<rect class="fl-bg" width="800" height="210" rx="8"/>
+<g font-weight="800" font-size="28" text-anchor="middle"><text class="fl-acc" x="100" y="32">1</text><text class="fl-acc" x="300" y="32">2</text><text class="fl-acc" x="500" y="32">3</text><text class="fl-acc" x="700" y="32">4</text></g>
+<path class="fl-acc" d="M52 52h96a10 10 0 0 1 10 10v54a10 10 0 0 1-10 10H86l-18 18v-18H52a10 10 0 0 1-10-10V62a10 10 0 0 1 10-10z"/>
+<text class="fl-on" x="100" y="99" font-size="28" font-weight="800" text-anchor="middle">JOBS</text>
+<path class="fl-sta" d="M184 96h18m-7-8 8 8-8 8"/>
+<rect class="fl-acc" x="244" y="58" width="112" height="74" rx="10"/>
+<rect class="fl-on" x="244" y="74" width="112" height="14"/>
+<rect class="fl-on" x="258" y="104" width="30" height="16" rx="3"/>
+<path class="fl-sta" d="M384 96h18m-7-8 8 8-8 8"/>
+<g transform="translate(330 -22) scale(0.85)">
+<path class="fl-acc" d="M186 76q14 10 28 0l-6 26h-16z"/><path class="fl-sta" d="M184 98h32"/>
+<path class="fl-acc" d="M182 100h36q14 0 18 18l6 56q2 18-16 18h-52q-18 0-16-18l6-56q4-18 18-18z"/>
+<path class="fl-on" d="M190 166c-10-14-4-32 14-36 4 16-2 30-14 36z"/>
+<path class="fl-on" d="M212 160c-2-14 8-24 20-22-2 12-8 20-20 22z"/>
+<path class="fl-st" d="M146 200h108"/>
+</g>
+<path class="fl-sta" d="M584 96h18m-7-8 8 8-8 8"/>
+<rect class="fl-paper" x="624" y="48" width="72" height="56" rx="6"/>
+<path class="fl-acc" d="M636 92c-4-8 0-16 10-16 0 9-4 14-10 16zm22 4c-4-8 2-16 10-14-1 8-4 12-10 14zm14-14c-2-8 4-13 12-10-2 7-6 10-12 10z"/>
+<rect class="fl-paper" x="704" y="86" width="72" height="56" rx="6"/>
+<path class="fl-sta" d="M724 114l10 10 22-22"/>
+<g font-weight="700" font-size="38" text-anchor="middle"><text class="fl-ink" x="100" y="190">Text</text><text class="fl-ink" x="300" y="190">Pay</text><text class="fl-ink" x="500" y="190">Leaves</text><text class="fl-ink" x="700" y="190">Photos</text></g>
+</svg><figcaption class="mk">How it will work, once we sign on a local crew</figcaption></figure>
+<div><p class="nm">Leaf cleanup, Lucas, Texas</p><p class="st"><span class="tag">Not bookable yet</span> We are signing on a local crew.</p><p class="pr">$120 a visit</p><p class="ln">Up to 2 hours, bagged at the curb.</p><a class="go" href="sms:+18882481333?&amp;body=JOBS">Text JOBS to (888) 248-1333</a></div></li>
+<li class="pk"><figure class="shot"><img src="/img/draftdesk-draft.webp" width="480" height="360" alt="A made-up example: a draft reply to a customer, quoting a case price from the price list, waiting with Edit and Send buttons for your team."><figcaption class="mk">Sample: made-up example</figcaption></figure>
+<div><p class="nm">Draftdesk <span class="tag">Waitlist</span></p><p class="pr">$350 setup, then $299 a month</p><p class="ln">Email replies drafted for your team.</p><a class="go" href="/draftdesk/">See a worked example</a></div></li>
+<li class="pk"><figure class="shot"><img src="/img/league-poster.webp" width="480" height="360" loading="lazy" alt="The championship poster League Desk made for the Harbor Twelve, a made-up league: 2026 Champion, Prevent Defense, 117 to 96 over Two-Minute Drill in the final."><figcaption class="mk">Sample: made-up league</figcaption></figure>
+<div><p class="nm">League Desk <span class="tag">Closed this season</span></p><p class="pr">Closed</p><p class="ln">A newspaper for a fantasy league's playoffs.</p><a class="go" href="/league-desk/">See the sample league</a></div></li>
+</ul>
+<p class="door-line"><a href="#providers">Do yard work in Lucas? Get paid jobs by text</a></p>
 </div></section>
 
 <section class="band alt" id="services" aria-labelledby="services-h"><div class="wrap">
-<h2 id="services-h">Services</h2>
-<p class="lede">Two online services today. Each is priced in full on its page, with no sales call needed.</p>
-<div class="offers">
-<article class="offer">
-<h3><a href="/league-desk/">League Desk</a></h3>
-<p class="for">A newspaper for your fantasy league's playoffs, written from your league's own data.</p>
-<p class="price">$200</p><p class="terms">One price for the whole playoff run</p>
-<dl><dt>Who it's for</dt><dd>Fantasy league commissioners</dd><dt>What you get</dt><dd>Playoff coverage of your league, built from its own results</dd></dl>
-<a class="btn ghost" href="/league-desk/">See League Desk</a>
-</article>
-<article class="offer">
-<h3><a href="/draftdesk/">Draftdesk</a></h3>
+<h2 id="services-h">Every service, in full</h2>
+<p class="lede">Each one says what you get, when, and what it costs before you pay.</p>
+<div class="full">
+
+<details><summary><h3 id="proc-h">Cleaning procedures <span class="tag open">Open now</span></h3></summary>
+<div class="offer" id="procedures">
+<p class="for">Your cleaning jobs, written down your way. One sheet per job, from your own words, ready for a new hire.</p>
+<p class="price">$249 for five</p><p class="terms">One payment. No subscription.</p>
+<dl>
+<dt>When</dt><dd>Back within 3 business days of your last answer, or your money back. Your answers by December 30, or a full refund.</dd>
+<dt>What you get</dt><dd>Five sheets, each in English, Spanish and Portuguese. One round of changes, then you sign off.</dd>
+<dt>Who does it</dt><dd>AI drafts each sheet from your own words. A separate check reads it against what you said, and you sign off.</dd>
+<dt>Where</dt><dd>Done by email, wherever your firm is.</dd>
+</dl>
+<p class="start">To start, reply to the email we sent you.</p>
+<div class="acts"><a class="btn primary" href="/procedures/">See a finished sample</a></div>
+<p class="not" style="margin:16px 0 0">Got the Pinewhistle sample instead? <a href="/samples/pinewhistle/">It is here</a>, with its own dates on its page.</p>
+<figure class="pine shot"><img src="/img/pinewhistle-card.webp" width="720" height="428" loading="lazy" alt="The top of the first-day card from the Pinewhistle sample, a made-up firm: when to call or text the owner, and which color cloth goes where, pink for toilets, yellow for sinks, blue for glass, green for the kitchen."><figcaption class="mk">Sample: made-up firm</figcaption></figure>
+</div></details>
+
+<details><summary><h3 id="yard-h">Leaf cleanup <span class="tag">Not bookable yet</span></h3></summary>
+<div class="offer" id="yard">
+<p class="for">One visit of leaf cleanup at your home, booked, done and checked for you. Lucas, Texas only, through December 19.</p>
+<p class="price">$120 a visit</p><p class="terms">A yard that needs more than 2 hours gets a second visit at the same price, or we say so before you pay.</p>
+<dl>
+<dt>What $120 buys</dt><dd>One visit, one provider, up to 2 hours of leaf cleanup, outside only. Leaves bagged and left at the curb. Before and after photos sent to you.</dd>
+<dt>Not included</dt><dd>Anything inside the home, gutters, hauling to a dump, trimming, lawn chemicals.</dd>
+<dt>When</dt><dd>We tell you the date before you pay.</dd>
+<dt>Money back</dt><dd>If we cannot get a provider within 24 hours of payment, or we miss the date, your money comes back.</dd>
+<dt>Who does it</dt><dd>An independent local provider. You pay first and we hold the provider's pay until the photos check out.</dd>
+</dl>
+<p class="start">We are still signing on a local crew, so nobody can book yet. Text JOBS and we text you back. Penny, an AI assistant, answers first.</p>
+<div class="acts"><a class="btn primary" href="sms:+18882481333?&amp;body=JOBS">Text JOBS to (888) 248-1333</a></div>
+</div></details>
+
+<details><summary><h3 id="dd-h">Draftdesk <span class="tag">Waitlist</span></h3></summary>
+<div class="offer" id="draftdesk">
 <p class="for">Email replies drafted from your own past emails, approved by your team before anything sends.</p>
-<p class="price">$299 a month</p><p class="terms">$350 setup, up to 2,500 drafts a month</p>
-<dl><dt>Who it's for</dt><dd>Small teams answering the same kinds of email every day</dd><dt>What you get</dt><dd>Drafts in your voice; your team approves each one</dd></dl>
-<a class="btn ghost" href="/draftdesk/">See Draftdesk</a>
-</article>
+<p class="price">$299 a month</p><p class="terms">$350 setup, up to 2,500 drafts a month, once setups open.</p>
+<dl>
+<dt>Who it's for</dt><dd>Small distributors and service firms that answer the same customer questions every day</dd>
+<dt>Works with</dt><dd>Gmail or Microsoft 365</dd>
+<dt>Now</dt><dd>Setups are not open yet. Nothing is charged.</dd>
+</dl>
+<p class="start">Reply "yes" to our email and we will write to you when setups open.</p>
+<div class="acts"><a class="btn ghost" href="/draftdesk/">See a worked example</a></div>
+</div></details>
+
+<details><summary><h3 id="ld-h">League Desk <span class="tag">Closed this season</span></h3></summary>
+<div class="offer" id="league">
+<p class="for">A newspaper for a fantasy league's playoffs, written from the league's own data.</p>
+<p class="price">Closed</p><p class="terms">Not for sale this season.</p>
+<p class="not">The samples stay up to show the work: a made-up league's recaps, previews and championship feature. Nothing there is for sale.</p>
+<div class="acts"><a class="btn ghost" href="/league-desk/">See the sample league</a></div>
+</div></details>
+
 </div>
 </div></section>
 
-<section class="band" id="home-jobs" aria-labelledby="home-jobs-h"><div class="wrap">
-<h2 id="home-jobs-h">Home and yard jobs, by text</h2>
-<p class="lede">We also arrange one-time outdoor jobs, such as leaf cleanup, done by independent local providers. You get the full price before you pay.</p>
-<p>We text customers and providers about their own jobs, and only after they text us first. To start, text JOBS to <a href="sms:+18882481333">(888) 248-1333</a>. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. See <a href="/text/">texts from us</a>, our <a href="/terms/#texts">text message terms</a> and our <a href="/privacy/">privacy notice</a>.</p>
+<section class="band" id="guarantee" aria-labelledby="guarantee-h"><div class="wrap">
+<h2 id="guarantee-h">Our guarantee, in one line</h2>
+<p class="guarantee">Miss the date and you get a full refund; if what we deliver does not match its page, tell us within 14 days and we fix it or refund you. Write to <a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a>.</p>
+<div class="faq"><details><summary>When a refund shows up</summary><p>Refunds go back to the card you paid with. Your bank may take 5 to 10 business days to show them. <a href="/terms/">Terms and refunds</a></p></details></div>
+</div></section>
+
+<section class="band alt" id="providers" aria-labelledby="providers-h"><div class="wrap door">
+<h2 id="providers-h">Do yard work? Get paid jobs by text</h2>
+<p>Text JOBS to <a href="sms:+18882481333?&amp;body=JOBS">(888) 248-1333</a> and say you're a provider.</p>
+<div class="faq"><details><summary>How providers are paid</summary><p>Our first jobs are in Lucas, Texas. Customers pay up front, and you are paid by direct deposit through Stripe once the job's before and after photos pass our check. You are an independent contractor, paid per job, and you bring your own tools and bags.</p></details></div>
+<p class="muted">We text customers and providers about their own jobs, and only after they text us first. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. See <a href="/text/">texts from us</a>, our <a href="/terms/#texts">text message terms</a> and our <a href="/privacy/">privacy notice</a>.</p>
 </div></section>
 
 <section class="band" aria-labelledby="promise-h"><div class="wrap">
 <h2 id="promise-h">What every service promises</h2>
-<ol class="promises">
-<li><h3>The price is on the page</h3><p>Every service states its full price before you buy. No quotes, no calls.</p></li>
-<li><h3>A date we keep</h3><p>Every service names when you get it. If we miss that date, you can have a full refund.</p></li>
-<li><h3>Cancel before we start</h3><p>Change your mind before work begins and we refund you in full. Monthly services stop at the end of the month you paid for.</p></li>
-<li><h3>Your data stays yours</h3><p>Each service uses only what it needs to do the job, and its privacy notice says what that is.</p></li>
-</ol>
+<div class="faq">
+<details><summary>The price comes first</summary><p>Every service states its full price before you pay. No sales calls.</p></details>
+<details><summary>A date we keep</summary><p>Every service says when you get it before you pay. If we miss that date, you can have a full refund.</p></details>
+<details><summary>Cancel before we start</summary><p>Change your mind before work begins and we refund you in full. Monthly services stop at the end of the month you paid for.</p></details>
+<details><summary>Your data stays yours</summary><p>Each service uses only what it needs to do the job.</p></details>
+</div>
 </div></section>
 
 <section class="band alt" aria-labelledby="faq-h"><div class="wrap">
 <h2 id="faq-h">Questions buyers ask</h2>
 <div class="faq">
 <details><summary>Who runs We Help For Less?</summary><p>We Help For Less is a trade name of Wyatt Sparks Limited, an Ohio limited liability company in Columbus, Ohio.</p></details>
-<details><summary>What if you miss the delivery date?</summary><p>Every service page states a delivery date. If we miss it, you can have a full refund.</p></details>
+<details><summary>What if you miss the date?</summary><p>Every service says when you get it before you pay. If we miss that date, you can have a full refund. Write to hello@wehelpforless.com.</p></details>
 <details><summary>Can I cancel?</summary><p>Cancel before we start work and we refund you in full. Monthly services can be cancelled at any time and stop at the end of the month you have paid for.</p></details>
+<details><summary>Is this AI?</summary><p>Partly, and we always say where. AI drafts written work, such as cleaning procedures, and a separate check reads it before you get it. Penny, an AI assistant, answers our texts first and passes anything else to a person. Local people do the yard work.</p></details>
 <details><summary>How fast do you answer email?</summary><p>Within two business days, at hello@wehelpforless.com.</p></details>
 </div>
 </div></section>
 
 <section class="band" id="contact" aria-labelledby="contact-h"><div class="wrap">
 <h2 id="contact-h">Talk to us</h2>
-<p class="lede">Questions, orders or refunds: <a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a>. We answer within two business days.</p>
+<p class="lede"><a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a></p>
 <p><a href="/about/">Read our mission and values</a></p>
 </div></section>
 </main>
 <footer class="site-foot"><div class="wrap">
 <div><p><strong>We Help For Less</strong></p><p>A trade name of Wyatt Sparks Limited, an Ohio limited liability company.</p><p>1747 Olentangy River Rd #1208, Columbus, OH 43212</p></div>
-<div><p><strong>Services</strong></p><ul><li><a href="/league-desk/">League Desk</a></li><li><a href="/draftdesk/">Draftdesk</a></li></ul></div>
+<div><p><strong>Services</strong></p><ul><li><a href="/procedures/">Cleaning procedures</a></li><li><a href="/#yard">Leaf cleanup, Lucas, Texas</a></li><li><a href="/draftdesk/">Draftdesk (waitlist)</a></li><li><a href="/league-desk/">League Desk samples</a></li></ul></div>
 <div><p><strong>Company</strong></p><ul><li><a href="/about/">About, mission and values</a></li><li><a href="/terms/">Terms and refunds</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/text/">Texts from us</a></li><li><a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a></li></ul></div>
 </div></footer>
 </body>

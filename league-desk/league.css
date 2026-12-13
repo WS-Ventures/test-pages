@@ -159,3 +159,44 @@ table.full td,table.full th{padding:8px 4px}
 table.ties caption{text-align:left;font-weight:600;padding:0 0 8px}
 table.ties th[colspan]{padding:16px 8px 8px;color:var(--ink);border-bottom:0}
 table.ties td{vertical-align:top}
+/* round 8 (Dec 13, 2026): show, not tell. The poster leads; the score and the paper side by side; each linked page shows its own card art. */
+.top .poster-fig{margin:8px 0 24px}
+.sbs{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;align-items:start;margin:0 0 16px}
+.side{border:1px solid var(--rule);border-radius:var(--r);padding:12px}
+.side.paper{background:var(--panel)}
+.side h3{margin:0 0 8px;font-size:1.1rem}
+.board{border-bottom:1px solid var(--rule);padding-bottom:8px;margin:0 0 12px}
+.board p{margin:0 0 8px;line-height:1.2;font-weight:600}
+.board .num{display:block;margin-top:4px}
+.side ul{padding-left:20px;margin:0;font-size:1rem}
+.side li{margin:0 0 8px;line-height:1.4}
+.lf{margin:0 0 16px}
+.lf-h{font-weight:700;font-size:1rem;margin:0 0 4px}
+.lf-r{display:grid;grid-template-columns:auto 1fr;font-size:1rem;line-height:1.3;margin:0 0 6px;font-variant-numeric:tabular-nums}
+.lf-v{text-align:right;font-weight:600}
+.lf-t{grid-column:1/-1;display:block;height:10px;background:var(--paper);border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-top:2px}
+.lf-b{display:block;height:100%;background:var(--ink)}
+.lf-r.near .lf-b{background:var(--accent)}
+.lf-r.near .lf-v{color:var(--accent)}
+ul.thumbs li{display:grid;grid-template-columns:116px minmax(0,1fr);gap:16px;align-items:start;max-width:none}
+.th{display:block;width:116px;height:auto;aspect-ratio:116/126;background:var(--tile);border:1px solid var(--rule);border-radius:var(--r)}
+ul.thumbs li>div{max-width:34em}
+@media (max-width:420px){ul.thumbs li{grid-template-columns:88px minmax(0,1fr);gap:12px}.th{width:88px}}
+@media (max-width:480px){.sbs{grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:8px}.side{padding:8px}}
+.side:first-child .board{border:0;padding:0;margin:0}
+/* round 9 (Dec 13, 2026): a key on the lost-finals bars, one tap under the poster, the panels stacked on a phone */
+.lf-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:1rem;color:var(--muted);margin:0 0 8px}
+.lf-key i{display:inline-block;width:24px;height:10px;border-radius:4px;margin-right:8px;vertical-align:middle}
+.lf-key .k-b{background:var(--ink)}
+.lf-key .k-t{background:var(--paper);border:1px solid var(--rule)}
+.go{margin:0 0 24px;text-align:center;max-width:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:var(--r);background:var(--accent);color:var(--paper);font-weight:700;text-decoration:none}
+.btn:hover{text-decoration:underline}
+.top{padding-top:16px}
+.top .poster-fig{margin:0 0 16px}
+@media (max-width:480px){.sbs{grid-template-columns:minmax(0,1fr)}}
+/* round 10 (Dec 13, 2026): in dark mode the poster's mark loses its white square: the art is inverted (ink turns light, red stays red) and screened onto the dark poster */
+@media (prefers-color-scheme:dark){.poster image{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}}
+.poster-fig .go{margin:12px 0 8px}
+/* round 11: the home page's band says what League Desk is; the poster's button stays above the phone fold */
+@media (max-width:600px){.top{padding-top:8px}.poster-fig .go{margin:8px 0}.note{line-height:1.35;padding:6px var(--gut)}}

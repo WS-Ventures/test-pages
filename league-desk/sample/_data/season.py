@@ -1355,36 +1355,34 @@ def poster(sim, d, card=False):
 # Facts from packet field 9 only: what is kept if you say you're in, what these pages never
 # have or do, and the deletion within 30 days after the test ends (sooner if you ask). Visits are
 # counted (Dec 9, 2026), so "Tracking" is no longer one of the nevers.
-PRIV_KEPT = ["Your name", "How you reached us", "Your reply", "Your league ID"]
-PRIV_NEVER = ["Forms", "Cookies", "Sold or shared"]
+PRIV_COUNTED = ["Visits", "Host visitor logs"]
+PRIV_NEVER = ["Forms", "Cookies", "Sign-ups", "Orders"]
 
 
 def privacy_card():
-    """The privacy notice for a share card, cut to what reads at 300px wide: the three nevers and
-    the 30 days, every word at CARD_MIN_PX."""
-    W, rows = CARD_ART_W, ["No forms", "No cookies", "Not sold or shared"]
+    """The privacy notice for a share card, cut to what reads at 300px wide: what these pages
+    never have, and that nothing is taken. Every word at CARD_MIN_PX."""
+    W, rows = CARD_ART_W, ["No forms", "No cookies", "No sign-ups"]
     body = []
     for i, r in enumerate(rows):
         y = 64 * i
         body.append(f'<rect x="3" y="{y + 12}" width="30" height="30" rx="3" class="no"/>'
                     f'<text x="52" y="{y + 44}" class="cl">{esc(r)}</text>')
     t = 64 * len(rows) + 28
-    body.append(f'<rect x="0" y="{t}" width="{W}" height="28" rx="6" class="bar alt"/>'
-                + tick_line("0", t - 6, t + 34) + tick_line(str(W), t - 6, t + 34)
-                + f'<text x="0" y="{t + 94}" class="cl">Deleted by day 30</text>'
-                f'<text x="0" y="{t + 150}" class="cm">after the test ends</text>')
-    h = t + 166
+    body.append(f'<text x="0" y="{t + 50}" class="cl">Not taking orders</text>'
+                f'<text x="0" y="{t + 106}" class="cm">this season</text>')
+    h = t + 122
     return (f'<svg class="chart cardchart" width="{W}" height="{h}" viewBox="0 0 {W} {h}" aria-hidden="true">'
             + "".join(body) + "</svg>")
 
 
 def privacy_graphic():
-    """Two columns, kept and never, then the 30 days after the test ends on a line. x is in percent
-    and y in pixels, as in bar_chart, so the text keeps its size at every width."""
-    col2 = 61
-    body = [f'<text x="0" y="16" class="ch">Kept if you\'re in</text>',
+    """Two columns: what is counted when a page loads, and what these pages never have or take.
+    x is in percent and y in pixels, as in bar_chart, so the text keeps its size at every width."""
+    col2 = 55
+    body = [f'<text x="0" y="16" class="ch">Counted</text>',
             f'<text x="{col2}%" y="16" class="ch">Never</text>']
-    for i, k in enumerate(PRIV_KEPT):
+    for i, k in enumerate(PRIV_COUNTED):
         y = 44 + 26 * i
         body.append(f'<rect x="0" y="{y - 11}" width="11" height="11" rx="2" class="bar"/>'
                     f'<text x="16" y="{y}" class="cl">{esc(k)}</text>')
@@ -1392,19 +1390,11 @@ def privacy_graphic():
         y = 44 + 26 * i
         body.append(f'<rect x="{col2}%" y="{y - 10}" width="9" height="9" rx="1" class="no"/>'
                     f'<text x="{col2}%" dx="16" y="{y}" class="cl">{esc(n)}</text>')
-    t = 44 + 26 * (max(len(PRIV_KEPT), len(PRIV_NEVER)) - 1) + 40
-    body.append(f'<text x="0" y="{t}" class="ch">After the test ends</text>'
-                f'<rect x="0" y="{t + 12}" width="100%" height="12" rx="4" class="track"/>'
-                f'<rect x="0" y="{t + 12}" width="100%" height="12" rx="4" class="bar alt"/>'
-                + tick_line("0", t + 6, t + 30) + tick_line("100%", t + 6, t + 30) +
-                f'<text x="0" y="{t + 50}" class="cl">Test ends</text>'
-                f'<text x="100%" y="{t + 50}" text-anchor="end" class="cl">Deleted by day 30</text>'
-                f'<text x="0" y="{t + 74}" class="cm">Sooner if you ask.</text>')
-    desc = ("If you tell us you're in, we keep your name, how you reached us, your reply and your league ID. "
-            "These pages never have forms or cookies, and we do not sell or share what we keep. "
-            "We delete it within 30 days after the test ends, or sooner if you ask. Visits are counted, and "
-            "the host, GitHub Pages, keeps standard visitor logs, such as IP addresses, for security.")
-    return svg_head("What the League Desk test keeps, and for how long", desc, t + 82) + "".join(body) + "</svg>"
+    t = 44 + 26 * (max(len(PRIV_COUNTED), len(PRIV_NEVER)) - 1) + 40
+    body.append(f'<text x="0" y="{t}" class="cm">League Desk is not taking orders this season.</text>')
+    desc = ("Counted: visits, and the host's standard visitor logs, such as IP addresses, for security. "
+            "Never: forms, cookies, sign-ups or orders. League Desk is not taking orders this season.")
+    return svg_head("What the League Desk pages count, and what they never do", desc, t + 16) + "".join(body) + "</svg>"
 
 
 # ---------------------------------------------------------------- the bench note
@@ -1651,7 +1641,7 @@ def cards_html(aw, say, label, period="week"):
 BASE_URL = "https://wehelpforless.com/league-desk/"
 # One share card per page (rubric S1), keyed by page. Each is drawn from an HTML source in
 # _data/art/ and rendered to img/og-<key>.png at 1200 x 630, the privacy page included.
-OG_PAGES = {"offer": "index.html", "sample": "sample/index.html", "recap": "sample/recap/index.html",
+OG_PAGES = {"home": "index.html", "sample": "sample/index.html", "recap": "sample/recap/index.html",
             "preview": "sample/preview/index.html", "round-1": "sample/playoffs/round-1/index.html",
             "editor": "sample/editor/index.html", "privacy": "privacy/index.html",
             "round-1-preview": "sample/playoffs/round-1/preview/index.html"}
@@ -1681,6 +1671,23 @@ def card_bars(rows, caption=None, compact=False):
         y += 64
     return (f'<svg class="chart cardchart" width="{W}" height="{y}" viewBox="0 0 {W} {y}" role="img" aria-hidden="true">'
             + "".join(body) + "</svg>")
+
+
+THUMBS = ("round-1", "round-1-preview", "sample", "recap", "preview", "editor")
+
+
+def write_thumbs():
+    """The landing page's small pictures: each linked page's own share card, cut to its art column
+    (right of the 600px headline panel), at twice the 116 x 126 slot, as WebP."""
+    try:
+        from PIL import Image
+    except ImportError:
+        print("thumbs: Pillow not installed, thumbnails not re-cut")
+        return
+    for key in THUMBS:
+        Image.open(SITE / og_png(key)).convert("RGB").crop((610, 0, 1190, 630)).resize(
+            (232, 252), Image.LANCZOS).save(SITE / f"img/thumb-{key}.webp", quality=80, method=6)
+    print(f"thumbs: {len(THUMBS)} thumbnails cut from the share cards")
 
 
 def og_png(key):
@@ -1912,11 +1919,11 @@ def layout_checks():
 
 
 # ---------------------------------------------------------------- html
-NAV = [("", "Offer"), ("sample/", "League"), ("sample/playoffs/round-1/preview/", "Preview"),
+NAV = [("", "Home"), ("sample/", "League"), ("sample/playoffs/round-1/preview/", "Preview"),
        ("sample/playoffs/round-1/", "Recap"), ("sample/editor/", "Editor")]
-STATUS = "Nothing is charged now."
+STATUS = "League Desk is not taking orders this season."
 NOTE_SAMPLE = "Sample league. Every name, team, player and number on these pages is made up."
-NOTE_OFFER = "The sample league on this site is made up: every name, team, player and number."
+NOTE_OFFER = "The Harbor Twelve is made up: every name, team, player and number on this site."
 # The league ID is all League Desk needs for a Sleeper league or a public ESPN league. A private
 # ESPN league needs one more access step, explained before anything is shared. Both pages that say
 # how the data gets in carry this sentence word for word.
@@ -1963,7 +1970,7 @@ def short_title(*options):
     raise AssertionError(("no og:title fits", options))
 
 
-def page(path, title, desc, line, body, note, jsonld=None, offer_link=True, og="offer", og_title=None):
+def page(path, title, desc, line, body, note, jsonld=None, offer_link=True, og="home", og_title=None):
     og_title = short_title(og_title or title)
     assert 110 <= len(desc) <= 160, (path, len(desc), desc)  # G7.5: previews cut longer ones, shorter look unfinished
     depth = path.count("/")
@@ -1973,8 +1980,8 @@ def page(path, title, desc, line, body, note, jsonld=None, offer_link=True, og="
         f'<a href="{up}{href}"' + (' aria-current="page"' if href == cur else "") + f">{esc(label)}</a>"
         for href, label in NAV)
     ld = f'\n<script type="application/ld+json">{json.dumps(jsonld)}</script>' if jsonld else ""
-    foot_offer = f'<a href="{up}">Get League Desk for your league, $200</a>' if offer_link else ""
-    foot_more = (f' · <a href="../terms/">Terms and refunds</a> · <a href="mailto:{HELLO}">{HELLO}</a>'
+    foot_offer = f'<a href="{up}">About League Desk</a>' if offer_link else ""
+    foot_more = (f'<a href="../terms/">Terms and refunds</a><a href="mailto:{HELLO}">{HELLO}</a>'
                  if path == "index.html" else "")  # the offer page also links the site's terms and inbox
     if path.startswith("sample/"):  # G5.3: the league is the star, League Desk is the printer's line
         rest = line.split(" · ", 1)[1] if line.startswith(esc(LEAGUE) + " · ") else line
@@ -2038,23 +2045,23 @@ def page(path, title, desc, line, body, note, jsonld=None, offer_link=True, og="
 # and no longer says "no tracking".
 HELLO = "hello@wehelpforless.com"
 SITE_NOTICE = "We Help For Less privacy notice"  # linked to the site's own notice, /privacy/
-PRIVACY_NOTICE = ("Wyatt Sparks Limited is the data holder for the League Desk test. These pages have no forms "
+# Reworded Dec 13, 2026 on John's ruling that League Desk stays up as samples only: the sign-up
+# sentence ("If you tell us you're in ... your league ID") is gone, since nothing is taken.
+PRIVACY_NOTICE = ("Wyatt Sparks Limited is the data holder for the League Desk pages. These pages have no forms "
                   "and set no cookies. We count visits with an analytics service, and the We Help For Less "
                   "privacy notice says what it receives. The site's host, GitHub Pages, keeps standard visitor "
-                  "logs, such as IP addresses, for security. If you tell us you're in, we keep your name, how you "
-                  "reached us, your reply and your league ID only to confirm whether your league is in this "
-                  "year's run. We do not sell or share it, and we delete it within 30 days after the test ends. "
-                  "To ask what we hold, or to have it deleted sooner, tell the person who sent you the link, "
-                  "reply to their message, or write to hello@wehelpforless.com.")
+                  "logs, such as IP addresses, for security. League Desk is not taking orders this season, and "
+                  "these pages ask nothing about you or your league. If you write to hello@wehelpforless.com, "
+                  "the We Help For Less privacy notice says what we keep and how to see or delete it.")
 PACKET = SITE.parent.parent / "ventures-lab/shiva-as-a-service/tests/2026-12-02-l1-league-desk/packet.md"
 
 
 def privacy_paragraphs():
     """The notice split into paragraphs at sentence ends; no word is added, dropped or changed."""
     sents = re.split(r"(?<=\.) ", PRIVACY_NOTICE)
-    paras = [sents[0:1], sents[1:4], sents[4:6], sents[6:]]
+    paras = [sents[0:1], sents[1:4], sents[4:5], sents[5:]]
     out = [" ".join(p) for p in paras]
-    assert len(sents) == 7 and " ".join(out) == PRIVACY_NOTICE
+    assert len(sents) == 6 and " ".join(out) == PRIVACY_NOTICE
     return out
 
 
@@ -2369,7 +2376,7 @@ def render_round_one(d, a, sim):
 <li><a href="../../preview/">Week 13 preview</a></li>
 <li><a href="preview/">First-round preview</a></li>
 <li><a href="../../#champions">Every past champion and final</a></li>
-<li><a href="../../../#feature">The championship feature, on the offer page</a></li>
+<li><a href="../../../#feature">The championship feature, on the League Desk home page</a></li>
 </ul>
 </section>"""
     card_rows = [dict(label=f"{on(t)}, won" if winner_of(g)[0] == t else on(t), value=str(team_score(g, t)),
@@ -2930,8 +2937,7 @@ def render(d, a, sim):
                 + (" A tied record is listed once for each team that holds it." if any(len(e) > 1 for _, e in rb) else ""))
 
     body = f"""<section>
-<p class="lede">A made-up league showing what League Desk sends a commissioner: a newspaper for the league's playoffs. Nothing is charged now. <a href="../">Get it for yours: $200.</a></p>
-<p class="byline">How a real league's data gets in: the commissioner sends the league ID from Sleeper or ESPN, and League Desk reads the scores, rosters and past seasons from there. {ESPN_PRIVATE}</p>
+<p class="lede">A made-up league, and the playoff newspaper League Desk printed for it. {STATUS} <a href="../">About League Desk</a></p>
 <h1>{esc(LEAGUE)}</h1>
 <p class="for">Twelve owners, the same twelve since {FIRST_SEASON}. This is season {SEASON - FIRST_SEASON + 1}, and one week of the regular season is left.</p>
 <h2>{esc(tn(fa))} and {esc(tn(fb))} Play for {race_word}</h2>
@@ -3403,101 +3409,127 @@ def render(d, a, sim):
          f"coming back to: {on(loser)}'s {word(len(lf['finals']))} lost finals.",
          f"{esc(LEAGUE)} · The editor", body, NOTE_SAMPLE, og="editor")
 
-    # ================================================================ offer
+    # ================================================================ home (samples only)
+    # John, Dec 13, 2026: League Desk stays up as samples only, with no price and no way to order.
+    # The page leads with the best piece of the sample, the championship feature.
     feat = sim["feature"]
-    p4, p6 = pieces(4), pieces(6)
     r1 = render_round_one(d, a, sim)
     p1 = render_preview_one(d, a, sim)
     px, py = p1["big"]
-    preview_desc = (f"The preview of the first round's biggest game, {on(px)} against {on(py)}, written before it "
-                    f"was played: who the winner meets next, the quarterbacks, tale of the tape, common opponents "
-                    f"and all-time head to head.")
-    pairs = [f"{on(w_)} over {on(l_)}" for w_, l_ in zip(r1["winners"], r1["losers"])]
-    recap_desc = (f"The recap of the first playoff round, {join_and(pairs)}, with each game's all-time head to head, "
-                  f"each owner's past finals and the league's record book after Week 14.")
+    champ, runner = sim["champion"], sim["runner_up"]
+    hist = d["history"]
+    seed_c = sim["seeds"].index(champ) + 1
 
     def series_s(sf):
         lead_, trail_, lw_, lt_ = sf
-        return (f"{on(lead_)} and {on(trail_)} are {lw_}-{lt_}" if lw_ == lt_ else
+        return (f"{on(lead_)} and {on(trail_)} are {lw_}-{lt_} all time" if lw_ == lt_ else
                 f"{on(lead_)} leads {on(trail_)} {lw_}-{lt_}")
-    paper_line = ("The sample recap shows all three: the four owners' past titles and finals, the league's record "
-                  f"book after Week 14, and the all-time series in each game ({'; '.join(series_s(x) for x in r1['series'])}).")
-    body = f"""<section class="top">
-<h1>A newspaper for your fantasy league's playoffs</h1>
-<p class="for">For fantasy football commissioners on Sleeper or ESPN. League Desk writes it from your league's own data, and the pages start with your league's next playoff round after you confirm.</p>
-<p class="price">$200 for the whole playoff run</p>
-<p class="status">{STATUS}</p>
-</section>
-<section id="sample">
-<h2>Sample pieces from a made-up league</h2>
-<p class="label">The Harbor Twelve is made up, and its Week 13 and playoff games are simulated from the same rosters.</p>
-<p class="lede"><a href="{R1_PATH.rsplit('index.html', 1)[0]}">A playoff recap from the sample league</a></p>
-<p>{esc(recap_desc)}</p>
-<p class="lede"><a href="{P1_PATH.rsplit('index.html', 1)[0]}">A playoff preview</a></p>
-<p>{esc(preview_desc)}</p>
-<p class="label" id="feature">Part of the championship feature League Desk wrote for the Harbor Twelve, from the same simulated playoff.</p>
-<blockquote><p class="kicker">{esc(feat['head'])}</p>{''.join(f'<p>{esc(p)}</p>' for p in feat['paras'])}</blockquote>
-<figure class="poster-fig">{poster(sim, d)}<figcaption class="byline">The poster that runs with the championship feature: the champion's mark and his road through the bracket, each bar drawn to scale.</figcaption></figure>
+    paper_line = f"After the first round, {'; '.join(series_s(x) for x in r1['series'])}."
+
+    # what the paper added to the final's score, each line from the data
+    added = []
+    lost = [s_ for s_ in hist if s_["runner_up"] == champ]
+    if lost:
+        close = min(lost, key=lambda s_: s_["final"]["winner_score"] - s_["final"]["loser_score"])
+        cm = close["final"]["winner_score"] - close["final"]["loser_score"]
+        added.append(f"{on(champ)}'s {word(len(lost))} lost {plural(len(lost), 'final')}, the closest by {cm} "
+                     f"{plural(cm, 'point')}: {sc(close['final']['winner_score'], close['final']['loser_score'])} "
+                     f"to {on(close['champion'])} in {close['year']}.")
+    semis = [g for g in sim["games"] if g["week"] == 15]
+    mine = next(g for g in semis if champ in (g["a"], g["b"]))
+    other = next(g for g in semis if champ not in (g["a"], g["b"]))
+    ow, ows, ol, ols = winner_of(other)
+    assert ow == runner
+    added.append(f"{on(runner)} reached the final by beating {on(ol)} {sc(ows, ols)} in the other semifinal.")
+    r_fin = [s_ for s_ in hist if runner in (s_["champion"], s_["runner_up"])]
+    if len(r_fin) == 1 and r_fin[0]["champion"] == runner:
+        rs_ = r_fin[0]["seeds"].index(runner) + 1
+        added.append(f"{on(runner)} won his only other final, in {r_fin[0]['year']}, as a No. {rs_} seed"
+                     + (" too." if rs_ == seed_c else "."))
+    finals_h = [s_ for s_ in hist]
+    widest = max(finals_h, key=lambda s_: s_["final"]["winner_score"] - s_["final"]["loser_score"])
+    mw, mws, ml, mls = winner_of(mine)
+    if mw == champ and {widest["champion"], widest["runner_up"]} == {champ, ml} and widest["runner_up"] == champ:
+        added.append(f"{on(champ)}'s semifinal was a rematch of the widest final in the record book: {on(ml)} "
+                     f"beat him {sc(widest['final']['winner_score'], widest['final']['loser_score'])} in "
+                     f"{widest['year']}. This time {on(champ)} won, {sc(mws, mls)}.")
+    fw, fws, fl, fls = winner_of(next(g for g in sim["games"] if g["week"] == 16))
+    r1_games = [winner_of(g) for g in r1["r1"]]
+    r1_line = join_and(f"{on(w_)} beat {on(l_)} {sc(ws_, ls_)}" for w_, ws_, l_, ls_ in r1_games)
+    board = ('<div class="board">' + "".join(f'<p><span>{esc(tn(t_))}</span><b class="num">{v_}</b></p>'
+                                              for t_, v_ in ((fw, fws), (fl, fls))) + "</div>")
+    lost_y = sorted(lost, key=lambda s_: s_["year"])
+    top_ = max(s_["final"]["winner_score"] for s_ in lost_y)
+    lf_chart = (f'<div class="lf" role="img" aria-label="{esc(on(champ))}\'s {word(len(lost_y))} lost finals, the winner\'s score first: '
+                + ", ".join(f"{s_['year']} {s_['final']['winner_score']} to {s_['final']['loser_score']}" for s_ in lost_y)
+                + f'. The bar is {esc(on(champ))}\'s score; the track is the winner\'s."><p class="lf-h" aria-hidden="true">{esc(on(champ))}\'s lost finals</p>'
+                + f'<p class="lf-key" aria-hidden="true"><span><i class="k-b"></i>Bar: {esc(on(champ))}</span><span><i class="k-t"></i>Track: winner</span></p>'
+                + "".join(f'<div class="lf-r{" near" if s_ is close else ""}" aria-hidden="true"><span>{s_["year"]}</span><span class="lf-v">'
+                          f'{sc(s_["final"]["winner_score"], s_["final"]["loser_score"])}</span>'
+                          f'<i class="lf-t" style="width:{100 * s_["final"]["winner_score"] / top_:.1f}%"><i class="lf-b" style="width:{100 * s_["final"]["loser_score"] / s_["final"]["winner_score"]:.1f}%"></i></i></div>'
+                          for s_ in lost_y) + "</div>") if lost else ""
+    def thumb(k_):
+        return (f'<img class="th" src="img/thumb-{k_}.webp" width="116" height="126" loading="lazy" '
+                f'alt="{esc(CARDS[k_]["alt"])}">')
+    body = f"""<section class="top" id="feature">
+<figure class="poster-fig">{poster(sim, d)}<p class="go"><a class="btn" href="sample/">Read the {esc(LEAGUE[4:])}'s paper</a></p><figcaption class="byline">The poster that ran with the feature: the champion's mark and his road through the bracket, each bar drawn to scale.</figcaption></figure>
+<p class="byline">The championship feature League Desk wrote for the {esc(LEAGUE[4:])}, a made-up league. {esc(NOTE_OFFER)}</p>
+<h1>{esc(feat['head'])} After {cap(word(len(lost)))} Lost {plural(len(lost), 'Final')}</h1>
+<p class="lede">League Desk wrote this league a playoff newspaper: a preview and a recap each round, then this feature. It is not taking orders this season.</p>
+<blockquote>{''.join(f'<p>{esc(p)}</p>' for p in feat['paras'])}</blockquote>
+<p class="byline">Written by {esc(EDITOR)}, the paper's made-up editor, from the league's own data. {esc(LEAGUE)}'s Week 13 and playoff games are simulated from the same rosters as the rest of its season.</p>
 </section>
 <section>
-<h2>What makes it your league's paper</h2>
-<p>Every piece League Desk writes carries your league's own history: past champions, records, and the head-to-head record between the teams playing.</p>
-<p>{esc(paper_line)}</p>
-</section>
-<section>
-<h2>What your league gets</h2>
+<h2>The score, and what the paper added to it</h2>
+<p>On the bracket, this final is two numbers: {esc(tn(fw))} {fws}, {esc(tn(fl))} {fls}. The paper put the league's own history around them.</p>
+<div class="sbs">
+<div class="side"><h3>On the bracket</h3>{board}</div>
+<div class="side paper"><h3>In the paper</h3>{board}{lf_chart}
 <ul>
-<li>A recap after each playoff round, by 9 a.m. Eastern the Tuesday after.</li>
-<li>A preview of that round's biggest game, by 9 a.m. Eastern Thursday.</li>
-<li>A championship feature, by 9 a.m. Eastern the Tuesday after the final. It takes the place of the final's recap.</li>
-<li>That comes to {word(p4)} pieces for a 4-team bracket and {word(p6)} for a 6-team bracket.</li>
+{''.join(f'<li>{esc(x)}</li>' for x in added)}
+</ul></div>
+</div>
+<p>Every piece carries that kind of history: past champions, the league's record book and the all-time series between the two teams playing. {esc(paper_line)}</p>
+</section>
+<section>
+<h2>The rest of the {esc(LEAGUE[4:])}'s paper</h2>
+<p>Each page is printed from one season file, so every score, record and standing agrees from page to page.</p>
+<ul class="plain games thumbs">
+<li>{thumb("round-1")}<div><a class="lede" href="{R1_PATH.rsplit('index.html', 1)[0]}">First-round recap: {esc(r1['head'])}</a><br>{esc(r1_line)}, with the round's best and worst, players of the round and the benchwarmers.</div></li>
+<li>{thumb("round-1-preview")}<div><a class="lede" href="{P1_PATH.rsplit('index.html', 1)[0]}">First-round preview: {esc(on(px))} against {esc(on(py))}</a><br>Written before the game was played: who the winner meets next, the two quarterbacks, tale of the tape and common opponents.</div></li>
+<li>{thumb("sample")}<div><a class="lede" href="sample/">League home: standings, the twelve teams and every past final</a><br>Twelve owners, the same twelve since {FIRST_SEASON}, with each team's character and the record book.</div></li>
+<li>{thumb("recap")}<div><a class="lede" href="sample/recap/">Week 12 recap: {esc(cb_head)}</a><br>Every game of the week, the week by the numbers and the standings.</div></li>
+<li>{thumb("preview")}<div><a class="lede" href="sample/preview/">Week 13 preview: {esc(pv_head)}</a><br>Every way the last playoff seats could fall.</div></li>
+<li>{thumb("editor")}<div><a class="lede" href="sample/editor/">The editor: {esc(EDITOR)}</a><br>How the made-up editor works, and the story the editor kept coming back to: {esc(on(lost_finals(d)['owner']))}'s {word(len(lost_finals(d)['finals']))} lost finals.</div></li>
 </ul>
 </section>
 <section>
-<h2>How it works</h2>
-<p>You send your league ID from Sleeper or ESPN. {ESPN_PRIVATE}</p>
-</section>
-<section>
-<h2>See the sample league</h2>
-<p>{esc(LEAGUE)} is made up. Its playoff pieces are the first-round recap and the championship feature above; the league home has the standings, the playoff picture and every past final.</p>
-<ul class="inline">
-<li><a href="#feature">The championship feature, above</a></li>
-<li><a href="sample/">League home: standings, playoff picture, past champions</a></li>
-<li><a href="sample/editor/">The editor</a></li>
-</ul>
-<h3>How the season led here</h3>
-<ul class="inline">
-<li><a href="sample/recap/">Week 12 recap</a></li>
-<li><a href="sample/preview/">Week 13 preview</a></li>
-</ul>
+<h2>Where League Desk stands</h2>
+<p>League Desk was built to write this kind of paper for a real league's playoffs. It is not taking orders this season, so there is nothing here to buy or sign up for. {esc(LEAGUE)} stays up so anyone can read what it made.</p>
 </section>"""
-    jsonld = {"@context": "https://schema.org", "@type": "Service", "name": "League Desk playoff run",
-              "serviceType": "Fantasy football league playoff recaps and previews",
-              "offers": {"@type": "Offer", "price": "200", "priceCurrency": "USD"}}
-    of_head = "A newspaper for your fantasy league's playoffs, $200"
-    card("offer", "Playoff edition · Made-up sample league", of_head,
+    home_head = f"{feat['head']} After {cap(word(len(lost)))} Lost {plural(len(lost), 'Final')}"
+    card("home", "Sample edition · Made-up sample league", home_head,
          f'<div class="posterbox">{poster_card(sim)}</div>',
-         f"{of_head} for the whole playoff run. The championship poster from the made-up sample league: "
-         f"{tn(sim['champion'])}, {SEASON} champion, shown as {MARK_IDEA[sim['champion']]}.")
-    page("index.html", "League Desk: a newspaper for your league's playoffs",
-         "League Desk writes up your fantasy football league's playoff run from your Sleeper or ESPN league's own data. $200 for the whole playoff run.",
-         "Playoff edition", body, NOTE_OFFER, jsonld=jsonld, offer_link=False, og="offer")
+         f"{home_head}: the championship poster from the made-up sample league, {tn(champ)}, {SEASON} champion, "
+         f"shown as {MARK_IDEA[champ]}. League Desk is not taking orders this season.")
+    page("index.html", "League Desk: the paper it wrote for one made-up league",
+         "What League Desk wrote for the Harbor Twelve, a made-up fantasy football league: a championship feature, "
+         "playoff previews and recaps, and every past final.",
+         "Sample edition", body, "League Desk writes a fantasy league a playoff newspaper. Closed this season; this is a made-up sample.",
+         offer_link=False, og="home")
 
     # ================================================================ privacy
     body = ("<section>\n<h1>Privacy notice</h1>\n"
             + "".join(f"<p>{privacy_html(x)}</p>\n" for x in privacy_paragraphs())
-            + '<p class="inline"><a href="../">Back to the League Desk offer</a></p>\n</section>\n'
+            + '<p class="inline"><a href="../">About League Desk</a></p>\n</section>\n'
             + '<section>\n<h2>At a glance</h2>\n<figure class="priv-fig">' + privacy_graphic()
-            + '<figcaption class="byline">Drawn from the notice above. Visits are counted, and the site\'s '
-              'host, GitHub Pages, keeps standard visitor logs, such as IP addresses, for security.'
-              '</figcaption></figure>\n</section>')
-    pv_card = "What the League Desk test keeps, and for how long"
-    card("privacy", "The League Desk test · Privacy notice", pv_card, privacy_card(),
-         f"{pv_card}. Kept if you say you're in: your name, how you reached us, your reply and your league ID. "
-         f"Never: forms, cookies, selling or sharing. Deleted within 30 days after the test ends.")
+            + '<figcaption class="byline">Drawn from the notice above.</figcaption></figure>\n</section>')
+    pv_card = "League Desk asks nothing about you or your league"
+    card("privacy", "Privacy notice", pv_card, privacy_card(),
+         f"{pv_card}. No forms, no cookies, no sign-ups. League Desk is not taking orders this season.")
     page("privacy/index.html", "League Desk privacy notice",
-         "What the League Desk test keeps if you tell us you're in, why it keeps it and when it is deleted. "
-         "These pages have no forms and set no cookies.",
+         "What the League Desk pages count and collect: visits are counted, and there are no forms, no cookies "
+         "and no sign-ups.",
          "Privacy notice", body, NOTE_OFFER, offer_link=False, og="privacy")
     return {"featured": [fa, fb], "comeback": cb, "scenarios": scen, "scenarios_ok": ok,
             "history_line": hist_line, "tiebreak_lines": tb_lines, "shapes": assigned, "lines": glines,
@@ -4030,59 +4062,39 @@ def page_checks(info, d):
     record_book_checks(d, info["round1"]["facts"]["reg"])
 
     offer = text_of("index.html")
-    first = re.search(r'<section class="top">(.*?)</section>', (SITE / "index.html").read_text(encoding="utf-8"), re.S).group(1)
-    assert STATUS in html.unescape(first)
-    assert offer.count("charged") == 1 and "Nothing is charged now." in offer
-    # no payment terms; "access" is allowed only in the private ESPN sentence, which is about data, not money.
-    # The footer's link to the site's own terms page is a link, not a term of this offer.
-    terms = " ".join(offer.split()).replace(ESPN_PRIVATE, "")
-    assert terms.count("Terms and refunds") == 1
-    terms = terms.replace("Terms and refunds", "")
-    assert not re.search(r"\b(refund\w*|pay|paid|payment\w*|card|invoice|deposit|billing|access)\b", terms, re.I), \
-        re.search(r"\b(refund\w*|pay|paid|payment\w*|card|invoice|deposit|billing|access)\b", terms, re.I)
-    assert "Week 15" not in offer and "Yahoo" not in offer
-    for need in ("A recap after each playoff round, by 9 a.m. Eastern the Tuesday after.",
-                 "A preview of that round's biggest game, by 9 a.m. Eastern Thursday.",
-                 "A championship feature, by 9 a.m. Eastern the Tuesday after the final.",
-                 f"{word(pieces(4))} pieces for a 4-team bracket and {word(pieces(6))} for a 6-team bracket",
-                 "the pages start with your league's next playoff round after you confirm",
-                 "What makes it your league's paper"):
-        assert need in offer, need
-    assert 'href="#feature"' in (SITE / "index.html").read_text(encoding="utf-8")
-    # the history section talks only about League Desk: no other product, no free version
-    paper = html.unescape(re.search(r"<h2>What makes it your league's paper</h2>(.*?)</section>",
-                                    (SITE / "index.html").read_text(encoding="utf-8"), re.S).group(1))
-    assert not re.search(r"\b(free|apps?|other|instead|unlike|than)\b", paper, re.I), paper
-    assert not re.search(r"\b(free|apps?)\b", offer, re.I)
-    for need in ("past champions", "records", "head-to-head record between the teams playing"):
-        assert need in paper, need
-    # the main sample comes before the championship excerpt, and the season links stay
     src = (SITE / "index.html").read_text(encoding="utf-8")
-    assert src.index('href="sample/playoffs/round-1/">A playoff recap from the sample league<') < src.index('id="feature"')
-    assert "How the season led here" in offer and 'href="sample/recap/"' in src and 'href="sample/preview/"' in src
+    first = re.search(r'<section class="top" id="feature">(.*?)</section>', src, re.S).group(1)
+    assert STATUS.replace("League Desk is", "It is") in " ".join(html.unescape(re.sub(r"<[^>]+>", " ", first)).split())
+    # samples only (John, Dec 13, 2026): no price, no way to order, no delivery dates, no league ID
+    flat = " ".join(offer.split())
+    assert "$" not in flat and "charged" not in flat and "league ID" not in flat, "offer language on the home page"
+    assert not re.search(r"\b(by 9 a\.m\.|next playoff round|after you confirm|send your|sign up for your)\b", flat, re.I)
+    terms = flat.replace("Terms and refunds", "", 1)
+    assert not re.search(r"\b(refund\w*|pay|paid|payment\w*|card|invoice|deposit|billing|access|price\w*)\b", terms, re.I), \
+        re.search(r"\b(refund\w*|pay|paid|payment\w*|card|invoice|deposit|billing|access|price\w*)\b", terms, re.I)
+    assert "Yahoo" not in offer and not re.search(r"\b(free|apps?)\b", offer, re.I)
+    assert "not taking orders this season" in flat
+    assert 'application/ld+json' not in src
+    assert len(re.findall(r"<p>", re.search(r"<blockquote>(.*?)</blockquote>", first, re.S).group(1))) == 3
+    # the feature leads, then the rest of the paper; the season links stay
+    assert src.index('id="feature"') < src.index('class="lede" href="sample/playoffs/round-1/"')
+    assert 'href="sample/recap/"' in src and 'href="sample/preview/"' in src
     assert 'href="playoffs/round-1/"' in (SITE / "sample/index.html").read_text(encoding="utf-8")
     priv = text_of("privacy/index.html")
-    # the notice on the page is word for word the packet's field 9 quote
+    # the notice on the page is word for word PRIVACY_NOTICE (reworded Dec 13, 2026; the packet's
+    # field 9 quote was the test's sign-up notice and no longer applies)
     src_priv = (SITE / "privacy/index.html").read_text(encoding="utf-8")
     body_priv = re.search(r"<h1>Privacy notice</h1>(.*?)<p class=\"inline\">", src_priv, re.S).group(1)
-    body_priv = re.sub(r"</?a\b[^>]*>", "", body_priv)  # the notice's two links; their words stay
+    body_priv = re.sub(r"</?a\b[^>]*>", "", body_priv)  # the notice's links; their words stay
     page_notice = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", body_priv)).split())
     assert page_notice == PRIVACY_NOTICE, page_notice
-    if PACKET.exists():
-        field9 = re.search(r"^## 9\. Privacy notice\n(.*?)^## 10\.", PACKET.read_text(encoding="utf-8"), re.S | re.M).group(1)
-        quoted = re.findall(r'"([^"]+)"', field9)
-        assert len(quoted) == 1, quoted
-        assert page_notice == " ".join(quoted[0].split()), "privacy notice differs from packet field 9"
-        print("privacy: page matches packet field 9 word for word")
-    else:
-        print("privacy: PACKET NOT FOUND, compared with the copy in PRIVACY_NOTICE only")
-    for need in ("your name", "how you reached us", "your reply", "league ID"):
-        assert need in priv, need
+    for gone in ("league ID", "you're in", "you are in", "$"):
+        assert gone not in priv, gone
     assert not re.search(r"\b(payment|card|access|password)\b", priv, re.I)
 
     home = text_of("sample/index.html")
     lede = re.search(r'<p class="lede">(.*?)</p>', (SITE / "sample/index.html").read_text(encoding="utf-8")).group(1)
-    assert "commissioner" in lede
+    assert "made-up" in lede and STATUS in lede and "About League Desk" in lede
     # bye clinch notes carry the head-to-head results behind them
     for line in re.findall(r"clinched a first-round bye;[^.]*\.", home):
         assert re.search(r"lost to \w+ \d+\u2011\d+ in Week \d+", line), line
@@ -4217,7 +4229,7 @@ def art_checks(d, sim, info):
         assert png_size(img) == (1200, 630) == (int(tags["og:image:width"]), int(tags["og:image:height"])), (path, img)
         assert img.stat().st_size < 150_000, img
         assert tags.get("twitter:image") == tags["og:image"], (path, "twitter:image")
-        own = next((k for k, v in OG_PAGES.items() if v == path), "offer")
+        own = next((k for k, v in OG_PAGES.items() if v == path), "home")
         assert tags["og:image"] == BASE_URL + og_png(own), (path, tags["og:image"])
         assert (HERE / "art" / f"og-{own}.html").exists(), (path, own)
         assert re.search(r'<meta name="robots" content="noindex', src), (path, "noindex")
@@ -4230,7 +4242,10 @@ def art_checks(d, sim, info):
         for tag_ in re.findall(r"<img [^>]*>", src):
             src_ = re.search(r'src="([^"]+)"', tag_).group(1)
             f_ = ((SITE / path).parent / src_).resolve()
-            assert "/img/cast/" in f_.as_posix() and f_.exists(), (path, src_)
+            assert ("/img/cast/" in f_.as_posix() or re.search(r"/img/thumb-[a-z0-9-]+\.webp$", f_.as_posix())) \
+                and f_.exists(), (path, src_)
+            if "/img/thumb-" in f_.as_posix():
+                assert f_.stat().st_size < 30_000, f_
             assert re.search(r'width="\d+" height="\d+"', tag_) and ' alt="' in tag_ and 'loading="lazy"' in tag_, (path, tag_)
         for src_ in set(re.findall(r'(?:src|srcset|href)="([^"]*img/cast/[^"]+)"', src)):
             f_ = ((SITE / path).parent / src_).resolve()
@@ -4557,10 +4572,14 @@ def writing_checks():
     # the editor says which week he writes after
     ed = text_of("sample/editor/index.html")
     assert f"Written after Week {PLAYED_WEEKS}" in ed
-    # how a real league's data gets in: the private ESPN step, on both pages that explain it
+    # samples only (John, Dec 13, 2026): no page asks for a league ID or names a price
+    for path in ALL_PAGES:
+        t = " ".join(text_of(path).split())
+        assert "league ID" not in t and "$" not in t and "Nothing is charged" not in t, path
+        assert "Get League Desk" not in t and "Get it for yours" not in t and ESPN_PRIVATE not in t, path
+        assert ">Offer<" not in (SITE / path).read_text(encoding="utf-8"), path
     for path in ("sample/index.html", "index.html"):
         t = " ".join(text_of(path).split())
-        assert "league ID from Sleeper or ESPN" in t and ESPN_PRIVATE in t, path
         assert "Yahoo" not in t, path
         low = t.lower()
         for word in ("cookie", "login", "log in", "extension"):
@@ -4573,7 +4592,7 @@ def writing_checks():
     assert hc == [str(n_season)], ("card", CARDS["sample"]["headline"], n_season)
     card_src = (HERE / "art/og-sample.html").read_text(encoding="utf-8")
     assert f"season {n_season}" in card_src and "seasons of history" not in card_src
-    print("writing: each fact once on every page; bench count, outright leads, editor week and the private ESPN step checked")
+    print("writing: each fact once on every page; bench count, outright leads and editor week checked; no page names a price or asks for a league ID")
 
 
 def num_of(w):
@@ -4591,6 +4610,7 @@ def main():
     sim = simulate_playoffs(d)
     info = render(d, a, sim)
     render_cards()
+    write_thumbs()
     layout_checks()
     page_checks(info, d)
     round_one_checks(d, a, sim, info)
@@ -4646,3 +4666,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
