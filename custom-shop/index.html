@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Custom Shop &amp; Team Gear | We Help For Less (Central Ohio)</title>
+<title>Custom shop and team gear | We Help For Less (Central Ohio)</title>
 <meta name="description" content="Custom apparel, company polos, quarter-zips, group shirts, and Central Ohio team sports uniforms from We Help For Less in Columbus, Ohio. See the price first, no minimums.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://wehelpforless.com/custom-shop/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="We Help For Less">
-<meta property="og:title" content="Custom Shop &amp; Team Gear | We Help For Less">
+<meta property="og:title" content="Custom shop and team gear | We Help For Less">
 <meta property="og:description" content="Custom polos, quarter-zips, group shirts, and Central Ohio team sports uniforms. Individual team stores or bulk boxes, with the price stated first.">
 <meta property="og:url" content="https://wehelpforless.com/custom-shop/">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,12 +21,15 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="We Help For Less Custom Shop. Custom apparel and team gear in Central Ohio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets.css">
 <style>
-.shop-hero{padding:40px 0 48px;background:var(--accent);color:var(--accent-ink)}
+.shop-hero{padding:36px 0 44px;background:var(--accent);color:var(--accent-ink)}
 .shop-hero h1{font-size:clamp(1.85rem,4.5vw,3rem);margin:0 0 12px;max-width:22ch}
-.shop-hero .lede{color:var(--accent-ink);margin:0 0 24px;max-width:52ch}
-.shop-hero .meta-line{font-size:.9375rem;font-weight:700;margin:0 0 12px;opacity:.92}
+.shop-hero .lede{color:var(--accent-ink);margin:0 0 20px;max-width:54ch}
+.shop-hero .meta-line{font-size:.9375rem;font-weight:700;margin:0 0 12px}
 .shop-hero .actions{margin-top:20px}
 .shop-hero .btn.primary{background:var(--bg);color:var(--accent);border-color:var(--bg)}
 .shop-hero .btn.ghost{color:var(--accent-ink);border-color:var(--accent-ink)}
@@ -35,46 +38,58 @@
 .tag.open{color:var(--accent)}
 .tag.soon{color:#9a5b00}
 @media (prefers-color-scheme:dark){.tag.soon{color:#f0b866}}
-.catalog{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));margin-top:24px}
+.catalog{display:grid;gap:24px;grid-template-columns:1fr;margin-top:24px}
+@media (min-width:48rem){.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .item-card{background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
-.mockup{background:var(--panel);padding:20px 16px 12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;align-items:center}
-.mockup svg{width:100%;max-width:220px;height:auto;display:block}
-.mockup .cap{font-size:.8125rem;font-weight:700;color:var(--muted);margin-top:8px}
-.item-body{padding:20px;display:flex;flex-direction:column;flex:1}
-.item-body h3{margin:0 0 4px;font-size:1.1875rem}
-.item-body .price{font-size:1.5rem;font-weight:800;line-height:1.15;margin:4px 0 6px}
+.media{background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+.media img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:var(--panel)}
+.media .cap{font-size:.8125rem;font-weight:700;color:var(--fg);padding:8px 16px;border-top:1px solid var(--line);background:var(--panel)}
+.kit-preview{background:var(--panel);padding:24px;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.kit-preview-head{font-size:.875rem;font-weight:800;color:var(--accent);letter-spacing:.02em;text-transform:uppercase;margin:0}
+.kit-preview-title{font-size:1.375rem;font-weight:800;margin:0;color:var(--fg)}
+.kit-list{list-style:none;margin:4px 0 0;padding:0;border-top:2px solid var(--fg)}
+.kit-list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.kit-list strong{color:var(--fg)}
+.kit-list span{color:var(--muted);text-align:right}
+.item-body{padding:24px;display:flex;flex-direction:column;flex:1}
+.item-body h3{margin:0 0 4px;font-size:1.25rem}
+.item-body .price{font-size:1.5rem;font-weight:800;line-height:1.15;margin:4px 0 8px}
 .item-body .desc{color:var(--muted);font-size:.95rem;margin:0 0 12px}
-.item-body .specs{font-size:.875rem;color:var(--muted);margin:0 0 16px;padding-left:18px}
+.item-body .specs{font-size:.9375rem;color:var(--muted);margin:0 0 16px;padding-left:18px}
 .item-body .specs li{margin-bottom:4px}
-.item-body .btn{margin-top:auto;align-self:flex-start}
-.swatches{display:flex;gap:6px;margin:0 0 12px;align-items:center}
-.sw{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);display:inline-block}
+.swatch-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;align-items:center}
+.swatch-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;font-size:.875rem;font-weight:700;cursor:pointer}
+.swatch-btn[aria-pressed="true"]{border:2px solid var(--accent);background:var(--bg)}
+.swatch-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sw{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);display:inline-block;flex-shrink:0}
+.color-note{font-size:.875rem;color:var(--muted);margin:0 0 12px}
+.card-acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.card-acts .btn{margin-top:0}
 .steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
 .steps li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:24px}
 .steps .num{font-size:1.5rem;font-weight:800;color:var(--accent);margin:0 0 6px}
 .steps h3{margin:0 0 8px}
 .steps p{margin:0;color:var(--muted)}
-.team-banner{background:var(--bg);border:2px solid var(--accent);border-radius:8px;padding:28px;margin-top:24px;display:grid;gap:24px;align-items:center}
-@media (min-width:48rem){.team-banner{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.team-banner{background:var(--bg);border:2px solid var(--accent);border-radius:8px;padding:28px;margin-top:24px;display:grid;gap:24px;align-items:start}
+@media (min-width:48rem){.team-banner{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
 .team-list{margin:12px 0 20px;padding-left:20px;color:var(--muted)}
 .team-list li{margin-bottom:6px}
+.fact-sheet{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px}
+.fact-sheet h4{margin:0 0 12px;font-size:1.125rem;color:var(--fg)}
+.fact-sheet dl{margin:0;display:grid;gap:12px}
+.fact-sheet dt{font-size:.8125rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.03em}
+.fact-sheet dd{margin:2px 0 0;color:var(--fg);font-size:.95rem}
 .shops-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));margin-top:24px}
-.shop-card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:24px;display:flex;flex-direction:column}
-.shop-card h3{margin:0 0 8px}
-.shop-card p{color:var(--muted);margin:0 0 16px}
-.shop-card .btn{margin-top:auto;align-self:flex-start}
-.garment-fill{fill:#ffffff;stroke:#15201b;stroke-width:3;stroke-linejoin:round}
-.garment-navy{fill:#1d2b3a;stroke:#0d151e;stroke-width:3;stroke-linejoin:round}
-.garment-green{fill:#1f5f4a;stroke:#11382b;stroke-width:3;stroke-linejoin:round}
-.garment-slate{fill:#d9e0dc;stroke:#15201b;stroke-width:3;stroke-linejoin:round}
-.logo-box{fill:none;stroke:#1f5f4a;stroke-width:2;stroke-dasharray:5 4}
-.logo-box-light{fill:none;stroke:#ffffff;stroke-width:2;stroke-dasharray:5 4}
-.ws-badge{fill:#1f5f4a}
-.ws-badge-light{fill:#ffffff}
-@media (prefers-color-scheme:dark){
- .garment-fill{fill:#e8ece9;stroke:#0b0f0d}
- .garment-slate{fill:#b7c2bc;stroke:#0b0f0d}
-}
+.shop-card{background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.shop-card .shop-thumb{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--panel);border-bottom:1px solid var(--line)}
+.shop-card-body{padding:24px;display:flex;flex-direction:column;flex:1}
+.shop-card-body h3{margin:0 0 8px}
+.shop-card-body p{color:var(--muted);margin:0 0 16px}
+.shop-card-body .btn{margin-top:auto;align-self:flex-start}
+.policies{margin:32px 0 0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:24px}
+.policies h3{margin:0 0 12px}
+.policies ul{margin:0;padding-left:20px;color:var(--muted)}
+.policies li{margin-bottom:6px}
 </style>
 <script src="/visits.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportingGoodsStore","name":"We Help For Less Custom Shop","url":"https://wehelpforless.com/custom-shop/","email":"hello@wehelpforless.com","telephone":"+1-888-248-1333","description":"Custom apparel, team spirit wear, company polos, fleece quarter-zips, and Central Ohio team sports uniforms from We Help For Less in Columbus, Ohio.","areaServed":{"@type":"AdministrativeArea","name":"Central Ohio"},"address":{"@type":"PostalAddress","streetAddress":"1747 Olentangy River Rd #1208","addressLocality":"Columbus","addressRegion":"OH","postalCode":"43212","addressCountry":"US"},"parentOrganization":{"@type":"Organization","name":"Wyatt Sparks Limited"}}</script>
@@ -83,117 +98,119 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
 <a class="brand" href="/"><picture><source srcset="/brand/logo-dark.svg" media="(prefers-color-scheme:dark)"><img src="/brand/logo.svg" alt="We Help For Less" width="224" height="36"></picture></a>
-<nav class="site-nav" aria-label="Main"><a href="/#services">Services</a><a href="/custom-shop/" aria-current="page">Custom shop</a><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/#contact">Contact</a></nav>
+<nav class="site-nav" aria-label="Main"><a href="/custom-shop/" aria-current="page">Custom shop</a><a href="/#services">Services</a><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/#contact">Contact</a></nav>
 </div></header>
 
 <main id="main">
 <section class="shop-hero" aria-labelledby="shop-h"><div class="wrap">
 <p class="meta-line">Columbus, Ohio · Serving Central Ohio teams, clubs, schools and businesses</p>
 <h1 id="shop-h">Custom apparel and team gear, priced up front.</h1>
-<p class="lede">Send your logo or team colors. We mock up your gear before anything is made, then open one private store link so every player, parent or employee orders their own size with no minimum.</p>
+<p class="lede">Send your logo or team colors. We send a picture of your logo on the actual garment within 1 business day, then open one private store link so every player, parent or employee orders their own size with no minimum. Holiday orders arrive in early January; standard delivery is about two weeks.</p>
 <div class="actions">
 <a class="btn primary" href="mailto:hello@wehelpforless.com?subject=Custom%20Apparel%20or%20Team%20Gear%20Quote">Request a free mockup</a>
-<a class="btn ghost" href="#team-sports">Team sports &amp; uniforms</a>
+<a class="btn ghost" href="#team-sports">Team sports and uniforms</a>
 </div>
 </div></section>
 
 <section class="band" id="blanks" aria-labelledby="blanks-h"><div class="wrap">
 <h2 id="blanks-h">Custom blanks ready for your logo</h2>
-<p class="lede">Every item below is available with your team crest, company mark or event design. Prices shown are standard per-piece rates with no minimum order. Embroidery and bulk team runs quoted on request.</p>
+<p class="lede">Every item below is available with your team crest, company mark or event design. Prices shown are per-piece rates with no minimum order. Embroidery and bulk team runs are quoted on request.</p>
 
 <div class="catalog">
 
 <article class="item-card">
-<div class="mockup">
-<svg viewBox="0 0 240 220" role="img" aria-label="Blank polo shirt showing left-chest logo placement">
-<path class="garment-fill" d="M84 26 L120 44 L156 26 L186 42 L222 86 L194 106 L176 84 L176 198 L64 198 L64 84 L46 106 L18 86 L54 42 Z"/>
-<path fill="none" stroke="#15201b" stroke-width="2.5" d="M84 26 L106 52 L120 44 L134 52 L156 26 M120 44 L120 84"/>
-<circle cx="120" cy="58" r="2.5" fill="#15201b"/><circle cx="120" cy="72" r="2.5" fill="#15201b"/>
-<rect class="logo-box" x="132" y="70" width="34" height="24" rx="3"/>
-<text x="149" y="81" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1f5f4a" font-family="system-ui,sans-serif">YOUR</text>
-<text x="149" y="90" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1f5f4a" font-family="system-ui,sans-serif">LOGO</text>
-</svg>
-<span class="cap">Port Authority K500 · Left-chest placement</span>
+<div class="media">
+<img id="polo-img" src="/custom-shop/img/whfl-polo-white.webp" width="720" height="720" alt="White Port Authority K500 pique polo shirt with a sample left-chest tag mark.">
+<span class="cap">Sample shown with our mark · Port Authority K500 · Left-chest placement</span>
 </div>
 <div class="item-body">
-<h3>Team &amp; Company Polo <span class="tag open">Open now</span></h3>
+<h3>Team and company polo <span class="tag open">Open now</span></h3>
 <p class="price">$32</p>
-<p class="desc">Classic heavyweight pique polo for coaches, staff and business teams. Sizes S to XL ($34 to $40 for 2XL to 5XL).</p>
-<div class="swatches" aria-label="Available colors"><span class="sw" style="background:#ffffff" title="White"></span><span class="sw" style="background:#d9d6ce" title="Stone"></span><span class="sw" style="background:#9ea5a8" title="Heather"></span><span class="sw" style="background:#1d2b3a" title="Navy"></span><span class="sw" style="background:#15181a" title="Black"></span></div>
+<p class="desc">Classic heavyweight pique polo for coaches, staff and business teams. Sizes S to XL ($34 2XL, $36 3XL, $38 4XL, $40 5XL). Runs large; most people size down one.</p>
+<div class="swatch-row" role="group" aria-label="Preview polo color">
+<button type="button" class="swatch-btn" data-target="polo-img" data-src="/custom-shop/img/whfl-polo-white.webp" data-alt="White Port Authority K500 pique polo shirt with a sample left-chest tag mark." aria-pressed="true"><span class="sw" style="background:#ffffff"></span>White</button>
+<button type="button" class="swatch-btn" data-target="polo-img" data-src="/custom-shop/img/whfl-polo-navy.webp" data-alt="Navy Port Authority K500 pique polo shirt with a sample left-chest tag mark." aria-pressed="false"><span class="sw" style="background:#1d2b3a"></span>Navy</button>
+</div>
+<p class="color-note">All available colors: White, Stone, Cool Heather, Navy, Black.</p>
 <ul class="specs">
 <li>Your logo mocked up on the shirt within 1 business day</li>
 <li>Individual checkout links or one box to your office</li>
-<li>No minimum order</li>
+<li>No minimum order · Embroidery quoted on request</li>
 </ul>
+<div class="card-acts">
 <a class="btn primary" href="mailto:hello@wehelpforless.com?subject=Custom%20Polo%20Mockup%20Request">Put your logo on this</a>
+<a class="btn ghost" href="https://we-help-for-less-shop.fourthwall.com" target="_blank" rel="noopener">Visit live shop</a>
+</div>
 </div>
 </article>
 
 <article class="item-card">
-<div class="mockup">
-<svg viewBox="0 0 240 220" role="img" aria-label="Blank fleece quarter-zip pullover showing left-chest logo placement">
-<path class="garment-navy" d="M88 22 L152 22 L156 38 L188 48 L224 148 L196 158 L174 96 L174 198 L66 198 L66 96 L44 158 L16 148 L52 48 L84 38 Z"/>
-<path fill="none" stroke="#cfd8df" stroke-width="2.5" d="M88 38 L152 38 M120 38 L120 92"/>
-<rect x="116" y="88" width="8" height="10" rx="2" fill="#cfd8df"/>
-<rect class="logo-box-light" x="132" y="72" width="34" height="24" rx="3"/>
-<text x="149" y="83" text-anchor="middle" font-size="7.5" font-weight="800" fill="#ffffff" font-family="system-ui,sans-serif">YOUR</text>
-<text x="149" y="92" text-anchor="middle" font-size="7.5" font-weight="800" fill="#ffffff" font-family="system-ui,sans-serif">LOGO</text>
-</svg>
-<span class="cap">Lane Seven LS14014 · 8.25 oz fleece</span>
+<div class="media">
+<img id="qzip-img" src="/custom-shop/img/whfl-qzip-navy.webp" width="720" height="720" alt="Navy Lane Seven LS14014 fleece quarter-zip pullover with a sample left-chest tag mark.">
+<span class="cap">Sample shown with our mark · Lane Seven LS14014 · 8.25 oz fleece</span>
 </div>
 <div class="item-body">
-<h3>Fleece Quarter-Zip <span class="tag open">Open now</span></h3>
+<h3>Fleece quarter-zip <span class="tag open">Open now</span></h3>
 <p class="price">$39</p>
 <p class="desc">Midweight pullover for sidelines, travel days and office teams. Sizes S to XL ($41 for 2XL, $43 for 3XL).</p>
-<div class="swatches" aria-label="Available colors"><span class="sw" style="background:#8f969a" title="Grey"></span><span class="sw" style="background:#d6cbb8" title="Sand"></span><span class="sw" style="background:#1d2b3a" title="Navy"></span><span class="sw" style="background:#15181a" title="Black"></span></div>
+<div class="swatch-row" role="group" aria-label="Preview quarter-zip color">
+<button type="button" class="swatch-btn" data-target="qzip-img" data-src="/custom-shop/img/whfl-qzip-navy.webp" data-alt="Navy Lane Seven LS14014 fleece quarter-zip pullover with a sample left-chest tag mark." aria-pressed="true"><span class="sw" style="background:#1d2b3a"></span>Navy</button>
+<button type="button" class="swatch-btn" data-target="qzip-img" data-src="/custom-shop/img/whfl-qzip-grey.webp" data-alt="Heather grey Lane Seven LS14014 fleece quarter-zip pullover with a sample left-chest tag mark." aria-pressed="false"><span class="sw" style="background:#8f969a"></span>Heather grey</button>
+</div>
+<p class="color-note">All available colors: Grey, Sand, Navy, Black.</p>
 <ul class="specs">
 <li>Left-chest logo print or embroidery quote on request</li>
 <li>Everyone picks their own size from one link</li>
-<li>No minimum order</li>
+<li>No minimum order · Standard delivery about two weeks</li>
 </ul>
+<div class="card-acts">
 <a class="btn primary" href="mailto:hello@wehelpforless.com?subject=Custom%20Quarter-Zip%20Mockup%20Request">Put your logo on this</a>
+<a class="btn ghost" href="https://we-help-for-less-shop.fourthwall.com" target="_blank" rel="noopener">Visit live shop</a>
+</div>
 </div>
 </article>
 
 <article class="item-card">
-<div class="mockup">
-<svg viewBox="0 0 240 220" role="img" aria-label="Blank crew-neck t-shirt showing front chest Wyatt Sparks sample design">
-<path class="garment-slate" d="M88 30 Q120 50 152 30 L186 46 L222 90 L194 110 L176 88 L176 198 L64 198 L64 88 L46 110 L18 90 L54 46 Z"/>
-<rect class="logo-box" x="82" y="72" width="76" height="58" rx="4"/>
-<rect class="ws-badge" x="92" y="81" width="56" height="16" rx="3"/>
-<text x="120" y="92" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff" font-family="system-ui,sans-serif">WYATT SPARKS</text>
-<text x="120" y="110" text-anchor="middle" font-size="8.5" font-weight="800" fill="#15201b" font-family="system-ui,sans-serif">YOUR TEAM</text>
-<text x="120" y="122" text-anchor="middle" font-size="8" font-weight="700" fill="#1f5f4a" font-family="system-ui,sans-serif">OR EVENT ART</text>
-</svg>
-<span class="cap">Custom Group &amp; Spirit Tee · Full front print</span>
+<div class="media">
+<img id="tee-img" src="/custom-shop/img/shiva-front-page-tee.webp" width="720" height="720" alt="Live custom printed white group t-shirt from The Shiva Shop.">
+<span class="cap">Live printed tee from The Shiva Shop · Your group art mocked up free</span>
 </div>
 <div class="item-body">
-<h3>Group &amp; Spirit Shirts <span class="tag open">Open now</span></h3>
+<h3>Group and spirit shirts <span class="tag open">Open now</span></h3>
 <p class="price">$24 adult · $20 youth</p>
 <p class="desc">Custom tees for rec leagues, fan sections, family trips, charity runs and local events.</p>
+<div class="swatch-row" role="group" aria-label="Preview live group shirt sample">
+<button type="button" class="swatch-btn" data-target="tee-img" data-src="/custom-shop/img/shiva-front-page-tee.webp" data-alt="Live custom printed white group t-shirt from The Shiva Shop." aria-pressed="true"><span class="sw" style="background:#ffffff"></span>White tee sample</button>
+<button type="button" class="swatch-btn" data-target="tee-img" data-src="/custom-shop/img/shiva-olympics-tee.webp" data-alt="Live custom printed black group t-shirt from The Shiva Shop." aria-pressed="false"><span class="sw" style="background:#15181a"></span>Black tee sample</button>
+</div>
 <ul class="specs">
 <li>Full front or left-chest artwork placement</li>
 <li>Share one link so every family pays for their own shirts</li>
 <li>Ships direct to each home or in one group box</li>
 </ul>
+<div class="card-acts">
 <a class="btn primary" href="mailto:hello@wehelpforless.com?subject=Custom%20Group%20Shirt%20Request">Start a group shirt</a>
+<a class="btn ghost" href="https://the-shiva-shop.fourthwall.com/products/shivalympics-shirt" target="_blank" rel="noopener">View live product and sizing</a>
+</div>
 </div>
 </article>
 
 <article class="item-card">
-<div class="mockup">
-<svg viewBox="0 0 240 220" role="img" aria-label="Sublimated sports jersey blank showing team crest and jersey number placement">
-<path class="garment-green" d="M88 26 L120 48 L152 26 L186 44 L220 88 L192 108 L174 86 L174 198 L66 198 L66 86 L48 108 L20 88 L54 44 Z"/>
-<path fill="none" stroke="#ffffff" stroke-width="3" d="M88 26 L120 48 L152 26 M48 104 L62 84 M192 104 L178 84"/>
-<rect class="logo-box-light" x="86" y="64" width="68" height="24" rx="3"/>
-<text x="120" y="79" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff" font-family="system-ui,sans-serif">TEAM NAME</text>
-<text x="120" y="142" text-anchor="middle" font-size="44" font-weight="800" fill="#ffffff" font-family="system-ui,sans-serif">00</text>
-<text x="120" y="164" text-anchor="middle" font-size="8" font-weight="700" fill="#cfe9dd" font-family="system-ui,sans-serif">CUSTOM SUBLIMATED</text>
-</svg>
-<span class="cap">Team Uniforms · Central Ohio dealer program</span>
+<div class="media">
+<div class="kit-preview" aria-label="Team sports uniform kit preview">
+<p class="kit-preview-head">Central Ohio dealer program · Coming soon</p>
+<h4 class="kit-preview-title">Sample roster kit</h4>
+<ul class="kit-list">
+<li><strong>Game jersey</strong><span>Custom colors, crest, numbers</span></li>
+<li><strong>Practice or shorts</strong><span>Matching cut, youth to adult</span></li>
+<li><strong>Coach polo or pullover</strong><span>Left-chest team logo</span></li>
+<li><strong>Parent spirit store</strong><span>One link, direct home ship</span></li>
+</ul>
+</div>
+<span class="cap">Team uniforms · Taking Central Ohio inquiries now</span>
 </div>
 <div class="item-body">
-<h3>Team Sports Uniforms <span class="tag soon">Coming soon</span></h3>
+<h3>Team sports uniforms <span class="tag soon">Coming soon</span></h3>
 <p class="price">Quoted by roster</p>
 <p class="desc">Full custom sublimated jerseys, shorts, warm-ups and coach gear for Central Ohio youth, rec, club and school programs.</p>
 <ul class="specs">
@@ -201,7 +218,9 @@
 <li>Matching parent spirit wear store included</li>
 <li>Taking Central Ohio spring and summer team inquiries now</li>
 </ul>
+<div class="card-acts">
 <a class="btn ghost" href="#team-sports">Inquire for your team</a>
+</div>
 </div>
 </article>
 
@@ -209,13 +228,13 @@
 </div></section>
 
 <section class="band alt" id="team-sports" aria-labelledby="team-h"><div class="wrap">
-<h2 id="team-h">Team sports &amp; uniforms in Central Ohio <span class="tag soon">Coming soon</span></h2>
+<h2 id="team-h">Team sports and uniforms in Central Ohio <span class="tag soon">Coming soon</span></h2>
 <p class="lede">We are expanding our Columbus custom shop into full team sports uniforms and sublimated athletic wear for Central Ohio leagues, travel clubs and schools.</p>
 
 <div class="team-banner">
 <div>
 <h3>Built for athletic directors, league commissioners and coaches</h3>
-<p>Ordering uniforms should not eat up three weekends of spreadsheets and Venmo chases. Send us your team colors, logo and sport. We build the mockup, quote the roster price up front, and run the team store so families can order jerseys and spirit wear in one place.</p>
+<p>Ordering uniforms should not eat up three weekends of spreadsheets and payment chases. Send us your team colors, logo and sport. We build the mockup, quote the roster price up front, and run the team store so families can order jerseys and spirit wear in one place.</p>
 <ul class="team-list">
 <li><strong>Sports covered:</strong> basketball, baseball, softball, soccer, flag football, volleyball, lacrosse and track.</li>
 <li><strong>Full kit options:</strong> sublimated game jerseys, reversible practice jerseys, shorts, hoodies, quarter-zips and coach polos.</li>
@@ -226,17 +245,27 @@
 <a class="btn ghost" href="tel:+18882481333">Call (888) 248-1333</a>
 </div>
 </div>
-<div class="mockup" style="border:1px solid var(--line);border-radius:8px;padding:24px">
-<svg viewBox="0 0 280 180" role="img" aria-label="We Help For Less and Wyatt Sparks Central Ohio custom team gear mark">
-<rect width="280" height="180" rx="8" fill="#1f5f4a"/>
-<rect x="16" y="16" width="248" height="148" rx="6" fill="none" stroke="#86cfb0" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="140" y="56" text-anchor="middle" font-size="11" font-weight="800" fill="#86cfb0" letter-spacing="1.5" font-family="system-ui,sans-serif">CENTRAL OHIO CUSTOM DEALER</text>
-<text x="140" y="92" text-anchor="middle" font-size="22" font-weight="800" fill="#ffffff" font-family="system-ui,sans-serif">We Help For Less</text>
-<text x="140" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#e2f2ea" font-family="system-ui,sans-serif">Custom Shop &amp; Team Sports</text>
-<text x="140" y="144" text-anchor="middle" font-size="10.5" font-weight="600" fill="#cfe9dd" font-family="system-ui,sans-serif">Operated by Wyatt Sparks Limited · Columbus, OH</text>
-</svg>
-<span class="cap">Dealer &amp; team inquiries: hello@wehelpforless.com</span>
+<aside class="fact-sheet" aria-label="Central Ohio dealer facts">
+<h4>Central Ohio custom dealer</h4>
+<dl>
+<div>
+<dt>Operator</dt>
+<dd>We Help For Less, a trade name of Wyatt Sparks Limited (Ohio LLC)</dd>
 </div>
+<div>
+<dt>Columbus office</dt>
+<dd>1747 Olentangy River Rd #1208, Columbus, OH 43212</dd>
+</div>
+<div>
+<dt>Ordering models</dt>
+<dd>Private per-player store link (no minimum) or one bulk roster box</dd>
+</div>
+<div>
+<dt>Direct desk</dt>
+<dd><a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a> · <a href="tel:+18882481333">(888) 248-1333</a></dd>
+</div>
+</dl>
+</aside>
 </div>
 </div></section>
 
@@ -246,15 +275,21 @@
 
 <div class="shops-grid">
 <article class="shop-card">
+<img class="shop-thumb" src="/custom-shop/img/whfl-polo-navy.webp" width="720" height="720" loading="lazy" alt="Navy custom polo preview from We Help For Less Shop.">
+<div class="shop-card-body">
 <h3>We Help For Less Shop <span class="tag open">Live on Fourthwall</span></h3>
-<p>Our main custom apparel storefront for company polos, fleece quarter-zips, Wyatt Sparks gear and private client team links.</p>
+<p>Our main custom apparel storefront for company polos, fleece quarter-zips and private client team links.</p>
 <a class="btn primary" href="https://we-help-for-less-shop.fourthwall.com" target="_blank" rel="noopener">Visit We Help For Less Shop</a>
+</div>
 </article>
 
 <article class="shop-card">
+<img class="shop-thumb" src="/custom-shop/img/shiva-front-page-tee.webp" width="720" height="720" loading="lazy" alt="Printed league t-shirt live on The Shiva Shop.">
+<div class="shop-card-body">
 <h3>The Shiva Shop <span class="tag open">Live on Fourthwall</span></h3>
-<p>A live custom league storefront with $24 league tees and mugs, built and fulfilled on demand so every member orders their own size.</p>
+<p>A live custom league storefront with $24 league tees and $14 mugs, built and fulfilled on demand so every member orders their own size.</p>
 <a class="btn ghost" href="https://the-shiva-shop.fourthwall.com" target="_blank" rel="noopener">Visit The Shiva Shop</a>
+</div>
 </article>
 </div>
 </div></section>
@@ -270,7 +305,7 @@
 <li>
 <p class="num">2</p>
 <h3>Approve your mockup</h3>
-<p>We send a picture of your logo on the actual garment within one business day, along with the full per-item price.</p>
+<p>We send a picture of your logo on the actual garment within 1 business day, along with the full per-item price.</p>
 </li>
 <li>
 <p class="num">3</p>
@@ -278,6 +313,15 @@
 <p>Share one link so each person orders their own size, or approve one bulk order shipped straight to your office or field.</p>
 </li>
 </ol>
+<div class="policies">
+<h3>Turnaround and order terms</h3>
+<ul>
+<li><strong>Delivery:</strong> Holiday orders arrive in early January; standard delivery is about two weeks after order.</li>
+<li><strong>Pricing:</strong> Per-piece rates shown above have no minimum order. Shipping and sales tax are added at checkout.</li>
+<li><strong>Replacements:</strong> Misprints and damaged items are replaced or refunded. Size swaps are not offered on custom-printed items.</li>
+<li><strong>Logo rights:</strong> Nothing is built or sold until the logo owner gives written approval.</li>
+</ul>
+</div>
 </div></section>
 
 <section class="band" id="contact" aria-labelledby="contact-h"><div class="wrap prose">
@@ -289,9 +333,26 @@
 </main>
 
 <footer class="site-foot"><div class="wrap">
-<div><p><strong>We Help For Less</strong></p><p>A trade name of Wyatt Sparks Limited, an Ohio limited liability company.</p><p>1747 Olentangy River Rd #1208, Columbus, OH 43212</p></div>
+<div><p><strong>We Help For Less</strong></p><p>A trade name of Wyatt Sparks Limited, an Ohio limited liability company.</p><p>1747 Olentangy River Rd #1208, Columbus, OH 43212</p><p><a href="tel:+18882481333">(888) 248-1333</a></p></div>
 <div><p><strong>Services</strong></p><ul><li><a href="/custom-shop/">Custom shop &amp; team gear</a></li><li><a href="/procedures/">Cleaning procedures</a></li><li><a href="/#yard">Leaf cleanup, Lucas, Texas</a></li><li><a href="/draftdesk/">Draftdesk (waitlist)</a></li><li><a href="/league-desk/">League Desk samples</a></li></ul></div>
 <div><p><strong>Company</strong></p><ul><li><a href="/about/">About, mission and values</a></li><li><a href="/terms/">Terms and refunds</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/text/">Texts from us</a></li><li><a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a></li></ul></div>
 </div></footer>
+
+<script>
+document.querySelectorAll('.swatch-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var img=document.getElementById(btn.dataset.target);
+    if(!img)return;
+    img.src=btn.dataset.src;
+    img.alt=btn.dataset.alt;
+    var row=btn.closest('.swatch-row');
+    if(row){
+      row.querySelectorAll('.swatch-btn').forEach(function(b){
+        b.setAttribute('aria-pressed',b===btn?'true':'false');
+      });
+    }
+  });
+});
+</script>
 </body>
 </html>
