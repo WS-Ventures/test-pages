@@ -36,6 +36,7 @@ REQUIRED_AREAS = [
     "money-and-paperwork",
 ]
 EXPECTED_TAGLINE = "Less time, less effort, less money. Less friction to say yes."
+MAX_PAGE_PAYLOAD_BYTES = 500 * 1024
 
 
 def html_path_for_url(url_path: str) -> pathlib.Path | None:
@@ -125,6 +126,21 @@ def check_page(path: pathlib.Path, expect_indexable: bool, is_live_service: bool
 
     if is_live_service and expect_indexable and "Service" not in ld_types:
         errors.append(f"{rel}: live indexable service missing Service JSON-LD")
+
+    # Payload budget (< 500 KB for HTML + shared assets.css + visits.js)
+    css_bytes = (ROOT / "assets.css").stat().st_size if (ROOT / "assets.css").is_file() else 0
+    js_bytes = (ROOT / "visits.js").stat().st_size if (ROOT / "visits.js").is_file() else 0
+    total_bytes = path.stat().st_size + css_bytes + js_bytes
+    if total_bytes >= MAX_PAGE_PAYLOAD_BYTES:
+        errors.append(f"{rel}: payload {total_bytes} bytes exceeds 500 KB budget")
+
+    # Internal #anchor integrity check on key interactive/multi-section pages
+    if rel in (pathlib.Path("index.html"), pathlib.Path("custom-shop/index.html")):
+        ids = set(re.findall(r'\bid="([^"]+)"', text))
+        href_anchors = re.findall(r'\bhref="#([^"]+)"', text)
+        for anchor in href_anchors:
+            if anchor not in ids:
+                errors.append(f"{rel}: broken internal anchor href=\"#{anchor}\"")
 
 
 def validate(data: dict, check_sitemap_sync: bool) -> list[str]:

@@ -53,7 +53,8 @@
 /* Catalog grid & live logo overlay stage */
 .catalog{display:grid;gap:24px;grid-template-columns:1fr;margin-top:24px}
 @media (min-width:48rem){.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.item-card{background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.item-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-card);transition:border-color 150ms var(--ease),box-shadow 150ms var(--ease)}
+.item-card:hover,.shop-card:hover{border-color:var(--accent);box-shadow:var(--shadow-lift)}
 .media{background:#eeeeec;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
 .stage{position:relative;width:100%;aspect-ratio:1/1;background:#eeeeec;overflow:hidden}
 .stage img.garment{display:block;width:100%;height:100%;object-fit:contain}
@@ -91,7 +92,7 @@
 
 /* Team sports & fact sheet */
 .steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
-.steps li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:24px}
+.steps li{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-card)}
 .steps .num{font-size:1.5rem;font-weight:800;color:var(--accent);margin:0 0 8px}
 .steps h3{margin:0 0 8px}
 .steps p{margin:0;color:var(--muted)}
@@ -118,7 +119,7 @@
 
 /* Live storefronts */
 .shops-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));margin-top:24px}
-.shop-card{background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.shop-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-card);transition:border-color 150ms var(--ease),box-shadow 150ms var(--ease)}
 .shop-card .shop-thumb{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#eeeeec;border-bottom:1px solid var(--line)}
 .shop-card-body{padding:24px;display:flex;flex-direction:column;flex:1}
 .shop-card-body h3{margin:0 0 8px}
@@ -144,6 +145,33 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 .check-row{display:flex;gap:12px;align-items:flex-start;font-size:.9375rem}
 .check-row input{width:22px;height:22px;margin-top:2px;flex-shrink:0;accent-color:var(--accent)}
 .modal-result{padding:16px;border-radius:8px;background:var(--panel);border:1px solid var(--accent);display:grid;gap:12px}
+
+/* Interactive price & delivery estimator */
+.est-card{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-card)}
+.est-card h3{margin:0 0 8px;font-size:1.25rem}
+.est-sub{margin:0 0 16px;color:var(--muted);font-size:1rem}
+.est-grid{display:grid;gap:24px;grid-template-columns:1fr;align-items:start}
+@media (min-width:48rem){.est-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.est-controls{display:grid;gap:16px}
+.est-controls label{display:block;font-weight:700;font-size:.9375rem;margin-bottom:6px}
+.est-controls select,.est-controls input[type="number"]{font:inherit;padding:10px 12px;border:1px solid var(--muted);border-radius:8px;background:var(--bg);color:var(--fg);min-height:44px;width:100%}
+.est-qty-row{display:grid;gap:8px;grid-template-columns:1fr auto;align-items:center}
+@media (max-width:34rem){.est-qty-row{grid-template-columns:1fr}}
+.qty-pills{display:flex;flex-wrap:wrap;gap:8px}
+.est-qty-input{max-width:6.5rem}
+.est-readout{background:var(--bg);border:2px solid var(--accent);border-radius:var(--radius);padding:20px;display:grid;gap:12px}
+.est-total{font-size:2rem;font-weight:800;line-height:1.1;margin:0;color:var(--fg);font-variant-numeric:tabular-nums}
+.est-unit{font-size:1rem;font-weight:700;color:var(--accent);margin:4px 0 0;font-variant-numeric:tabular-nums}
+.est-dates{margin:0;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.est-dates div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9375rem}
+.est-dates dt{font-weight:700;color:var(--muted)}
+.est-dates dd{margin:0;font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums}
+.est-note{font-size:.875rem;color:var(--muted);margin:0}
+.price-table-box{margin-top:32px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:16px 24px}
+.price-table-box summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700;font-size:1.0625rem;list-style:none}
+.price-table-box summary::-webkit-details-marker{display:none}
+.price-table-box summary::after{content:"+";font-weight:800;font-size:1.25rem;color:var(--accent)}
+.price-table-box[open] summary::after{content:"\2212"}
 </style>
 <script src="/visits.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SportingGoodsStore","@id":"https://wehelpforless.com/custom-shop/#store","name":"We Help For Less Custom Shop","url":"https://wehelpforless.com/custom-shop/","email":"hello@wehelpforless.com","telephone":"+1-888-248-1333","description":"Custom apparel, team spirit wear, company polos, fleece quarter-zips, and Central Ohio team sports uniforms from We Help For Less in Columbus, Ohio.","areaServed":{"@type":"AdministrativeArea","name":"Central Ohio"},"address":{"@type":"PostalAddress","streetAddress":"1747 Olentangy River Rd #1208","addressLocality":"Columbus","addressRegion":"OH","postalCode":"43212","addressCountry":"US"},"parentOrganization":{"@id":"https://wehelpforless.com/#org"}},{"@type":"Service","name":"Custom shop and team gear","url":"https://wehelpforless.com/custom-shop/","provider":{"@id":"https://wehelpforless.com/#org"},"areaServed":{"@type":"AdministrativeArea","name":"Central Ohio"},"description":"Custom polos, quarter-zips, group shirts, and Central Ohio team sports uniforms. Logo mockup within 1 business day; standard delivery in about two weeks.","offers":[{"@type":"Offer","name":"Youth group t-shirt","price":"20","priceCurrency":"USD"},{"@type":"Offer","name":"Adult group t-shirt","price":"24","priceCurrency":"USD"},{"@type":"Offer","name":"Team and company polo","price":"32","priceCurrency":"USD"},{"@type":"Offer","name":"Fleece quarter-zip","price":"39","priceCurrency":"USD"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://wehelpforless.com/"},{"@type":"ListItem","position":2,"name":"Custom shop","item":"https://wehelpforless.com/custom-shop/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the delivery time for custom shop orders?","acceptedAnswer":{"@type":"Answer","text":"Standard delivery is about two weeks after order."}},{"@type":"Question","name":"What is the minimum order and pricing?","acceptedAnswer":{"@type":"Answer","text":"Per-piece rates shown above have no minimum order. Shipping and sales tax are added at checkout."}},{"@type":"Question","name":"How do replacements and size swaps work?","acceptedAnswer":{"@type":"Answer","text":"Misprints and damaged items are replaced or refunded. Size swaps are not offered on custom-printed items."}},{"@type":"Question","name":"When do you start printing my logo?","acceptedAnswer":{"@type":"Answer","text":"Nothing is built or sold until the logo owner gives written approval."}}]}]}</script>
@@ -186,6 +214,57 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 <h2 id="blanks-h">Top sellers and custom blanks</h2>
 <p class="lede">Every item below is available with your team crest, company mark or event design. Prices shown are per-piece rates with no minimum order. Embroidery and bulk team runs are quoted on request.</p>
 
+<section class="est-card" id="estimator" aria-labelledby="est-h">
+<h3 id="est-h">Price and delivery estimator</h3>
+<p class="est-sub">Pick an item, size and quantity to see your exact merchandise total and estimated timeline before starting.</p>
+<div class="est-grid">
+<div class="est-controls">
+<div>
+<label for="est-sku">Item</label>
+<select id="est-sku">
+<option value="k500-polo">Team and company polo ($32 base)</option>
+<option value="ls14014-qzip">Fleece quarter-zip ($39 base)</option>
+<option value="group-spirit-tee" selected>Group and spirit shirts ($24 adult / $20 youth)</option>
+<option value="heavyweight-hoodie">Heavyweight pullover hoodie ($44 base)</option>
+<option value="athletic-tee">Performance athletic tee ($28 base)</option>
+<option value="coach-cap">Coach cap ($26)</option>
+<option value="team-mug">11 oz ceramic team mug ($14)</option>
+<option value="canvas-tote">Heavy canvas tote bag ($22)</option>
+</select>
+</div>
+<div>
+<label for="est-size">Size</label>
+<select id="est-size"></select>
+</div>
+<div>
+<label for="est-qty">Quantity</label>
+<div class="est-qty-row">
+<div class="qty-pills" role="group" aria-label="Preset quantities">
+<button type="button" class="pill-btn est-qty-pill" data-est-qty="1" aria-pressed="false">1</button>
+<button type="button" class="pill-btn est-qty-pill" data-est-qty="12" aria-pressed="true">12</button>
+<button type="button" class="pill-btn est-qty-pill" data-est-qty="25" aria-pressed="false">25</button>
+<button type="button" class="pill-btn est-qty-pill" data-est-qty="50" aria-pressed="false">50</button>
+<button type="button" class="pill-btn est-qty-pill" data-est-qty="100" aria-pressed="false">100</button>
+</div>
+<input class="est-qty-input" id="est-qty" type="number" min="1" max="500" value="12" aria-label="Custom quantity">
+</div>
+</div>
+</div>
+<div class="est-readout" aria-live="polite">
+<div>
+<p class="est-total" id="est-total">$288</p>
+<p class="est-unit" id="est-unit">$24 each · 12 items</p>
+</div>
+<dl class="est-dates">
+<div><dt>Mockup sent by</dt><dd id="est-mockup-date">Next business day</dd></div>
+<div><dt>Estimated delivery</dt><dd id="est-delivery-date">About two weeks</dd></div>
+</dl>
+<p class="est-note">No minimum order. Shipping and sales tax added at checkout. Delivery date is an estimate (~2 weeks standard delivery).</p>
+<button type="button" class="btn primary" id="est-start-btn">Put your logo on this</button>
+</div>
+</div>
+</section>
+
 <div class="filter-row" role="group" aria-label="Filter catalog">
 <button type="button" class="pill-btn" data-filter="all" aria-pressed="true">All blanks</button>
 <button type="button" class="pill-btn" data-filter="top" aria-pressed="false">Top sellers</button>
@@ -220,7 +299,6 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 </ul>
 <div class="card-acts">
 <button type="button" class="btn primary open-buy" data-sku="k500-polo" data-title="Team and company polo" data-base="32" data-img="/custom-shop/img/blank-polo-white.webp" data-kind="chest" data-tone="light" data-color="White" data-colors="White,Navy,Stone,Cool Heather,Black" data-sizes="S,M,L,XL,2XL,3XL,4XL,5XL" data-lock-place="none">Put your logo on this</button>
-<a class="inline-link" href="https://we-help-for-less-shop.fourthwall.com" target="_blank" rel="noopener">See live shop<span class="sr-only"> (opens in new tab)</span></a>
 </div>
 </div>
 </article>
@@ -249,7 +327,6 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 </ul>
 <div class="card-acts">
 <button type="button" class="btn primary open-buy" data-sku="ls14014-qzip" data-title="Fleece quarter-zip" data-base="39" data-img="/custom-shop/img/blank-qzip-navy.webp" data-kind="chest" data-tone="dark" data-color="Navy" data-colors="Navy,Heather grey,Sand,Black" data-sizes="S,M,L,XL,2XL,3XL" data-lock-place="none">Put your logo on this</button>
-<a class="inline-link" href="https://we-help-for-less-shop.fourthwall.com" target="_blank" rel="noopener">See live shop<span class="sr-only"> (opens in new tab)</span></a>
 </div>
 </div>
 </article>
@@ -278,7 +355,6 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 </ul>
 <div class="card-acts">
 <button type="button" class="btn primary open-buy" data-sku="group-spirit-tee" data-title="Group and spirit shirts" data-base="24" data-img="/custom-shop/img/blank-tee-white.webp" data-kind="tee" data-tone="light" data-color="White" data-colors="White,Black,Navy,Heather grey" data-sizes="Youth S,Youth M,Youth L,S,M,L,XL,2XL,3XL,4XL,5XL" data-lock-place="none">Start a group shirt</button>
-<a class="inline-link" href="https://the-shiva-shop.fourthwall.com/products/shivalympics-shirt" target="_blank" rel="noopener">See live shirt sample<span class="sr-only"> (opens in new tab)</span></a>
 </div>
 </div>
 </article>
@@ -406,6 +482,25 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 <div class="load-more-wrap">
 <button type="button" class="btn ghost" id="load-more-btn">Show more blanks (4 more)</button>
 </div>
+
+<details class="price-table-box" id="price-table">
+<summary>All 8 blanks at a glance</summary>
+<div class="table-wrap">
+<table class="spec-table">
+<thead><tr><th>Item</th><th>Base price</th><th>Sizes</th><th>Placement</th><th>Turnaround</th></tr></thead>
+<tbody>
+<tr><td>Team and company polo</td><td>$32 (2XL–5XL +$2 to +$8)</td><td>S to 5XL</td><td>Left chest or full front</td><td>Mockup 1 business day · Delivery ~2 weeks</td></tr>
+<tr><td>Fleece quarter-zip</td><td>$39 (2XL $41, 3XL $43)</td><td>S to 3XL</td><td>Left chest or full front</td><td>Mockup 1 business day · Delivery ~2 weeks</td></tr>
+<tr><td>Group and spirit shirts</td><td>$24 adult · $20 youth</td><td>Youth S to 5XL</td><td>Full front or left chest</td><td>Mockup 1 business day · Delivery ~2 weeks</td></tr>
+<tr><td>Heavyweight pullover hoodie</td><td>$44 (2XL $46, 3XL $48)</td><td>S to 3XL</td><td>Left chest or full front</td><td>Mockup 1 business day · Delivery ~2 weeks</td></tr>
+<tr><td>Performance athletic tee</td><td>$28 (2XL $30, 3XL $32)</td><td>S to 3XL</td><td>Full front or left chest</td><td>Mockup 1 business day · Delivery ~2 weeks</td></tr>
+<tr><td>Coach cap</td><td>$26</td><td>One size</td><td>Front panel</td><td>Mockup 1 business day · Delivery ~2 weeks</td></tr>
+<tr><td>11 oz ceramic team mug</td><td>$14</td><td>11 oz</td><td>Full color print</td><td>Mockup 1 business day · Delivery ~2 weeks</td></tr>
+<tr><td>Heavy canvas tote bag</td><td>$22</td><td>One size</td><td>Front print</td><td>Mockup 1 business day · Delivery ~2 weeks</td></tr>
+</tbody>
+</table>
+</div>
+</details>
 </div></section>
 
 <section class="band alt" id="team-sports" aria-labelledby="team-h"><div class="wrap">
@@ -563,6 +658,14 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 </div>
 <form class="modal-controls" id="buy-form">
 <p class="modal-price" id="modal-price">$32</p>
+<label class="check-row">
+<input type="checkbox" id="m-send-later">
+<span>I do not have my logo file ready yet (I will email it later).</span>
+</label>
+<div class="form-row" id="m-name-row" hidden>
+<label for="m-name">Your name or group</label>
+<input id="m-name" name="name" type="text" placeholder="Coach name, team, or business">
+</div>
 <div class="form-row">
 <label for="m-color">Color</label>
 <select id="m-color" name="color"></select>
@@ -586,7 +689,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 <label for="m-email">Your email (for your private link and receipt)</label>
 <input id="m-email" name="email" type="email" required placeholder="you@example.com">
 </div>
-<label class="check-row">
+<label class="check-row" id="m-rights-row">
 <input type="checkbox" id="m-rights" required>
 <span>I own or have permission from the owner to print this logo.</span>
 </label>
@@ -907,55 +1010,146 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
     applyLogoToAll();
   }
 
+  function openBuyModalFromBtn(btn,presetSize,presetQty){
+    currentItem={
+      sku:btn.dataset.sku,
+      title:btn.dataset.title,
+      base:Number(btn.dataset.base),
+      img:btn.dataset.img,
+      kind:btn.dataset.kind,
+      tone:btn.dataset.tone,
+      color:btn.dataset.color,
+      colors:(btn.dataset.colors||"").split(","),
+      sizes:(btn.dataset.sizes||"").split(","),
+      lockPlace:btn.dataset.lockPlace||"none"
+    };
+    document.getElementById("modal-title").textContent=currentItem.title;
+    var st=document.getElementById("modal-stage");
+    st.dataset.kind=currentItem.kind;
+    st.dataset.tone=currentItem.tone;
+    var placeRow=document.getElementById("m-place-row");
+    var placeSel=document.getElementById("m-place");
+    if(currentItem.lockPlace!=="none"){
+      placeRow.hidden=true;
+      placeSel.value=currentItem.lockPlace;
+      st.dataset.place=currentItem.lockPlace;
+    }else{
+      placeRow.hidden=false;
+      placeSel.value=activePlacement;
+      st.dataset.place=activePlacement;
+    }
+    var cSel=document.getElementById("m-color");
+    cSel.innerHTML="";
+    currentItem.colors.forEach(function(c){
+      var o=document.createElement("option");o.value=c;o.textContent=c;
+      if(c===currentItem.color)o.selected=true;
+      cSel.appendChild(o);
+    });
+    var sSel=document.getElementById("m-size");
+    sSel.innerHTML="";
+    currentItem.sizes.forEach(function(s){
+      var o=document.createElement("option");o.value=s;o.textContent=s;
+      if(presetSize){
+        if(s===presetSize)o.selected=true;
+      }else if(s==="L"||s==="One size"||s==="11 oz"){
+        o.selected=true;
+      }
+      sSel.appendChild(o);
+    });
+    if(presetQty){
+      document.getElementById("m-qty").value=String(safeQty(presetQty));
+    }
+    document.getElementById("modal-result").hidden=true;
+    updateModalColorPreview(currentItem.color);
+    updateModalPrice();
+    modal.showModal();
+  }
+
   document.querySelectorAll(".open-buy").forEach(function(btn){
     btn.addEventListener("click",function(){
-      currentItem={
-        sku:btn.dataset.sku,
-        title:btn.dataset.title,
-        base:Number(btn.dataset.base),
-        img:btn.dataset.img,
-        kind:btn.dataset.kind,
-        tone:btn.dataset.tone,
-        color:btn.dataset.color,
-        colors:(btn.dataset.colors||"").split(","),
-        sizes:(btn.dataset.sizes||"").split(","),
-        lockPlace:btn.dataset.lockPlace||"none"
-      };
-      document.getElementById("modal-title").textContent=currentItem.title;
-      var st=document.getElementById("modal-stage");
-      st.dataset.kind=currentItem.kind;
-      st.dataset.tone=currentItem.tone;
-      var placeRow=document.getElementById("m-place-row");
-      var placeSel=document.getElementById("m-place");
-      if(currentItem.lockPlace!=="none"){
-        placeRow.hidden=true;
-        placeSel.value=currentItem.lockPlace;
-        st.dataset.place=currentItem.lockPlace;
-      }else{
-        placeRow.hidden=false;
-        placeSel.value=activePlacement;
-        st.dataset.place=activePlacement;
-      }
-      var cSel=document.getElementById("m-color");
-      cSel.innerHTML="";
-      currentItem.colors.forEach(function(c){
-        var o=document.createElement("option");o.value=c;o.textContent=c;
-        if(c===currentItem.color)o.selected=true;
-        cSel.appendChild(o);
-      });
-      var sSel=document.getElementById("m-size");
-      sSel.innerHTML="";
-      currentItem.sizes.forEach(function(s){
-        var o=document.createElement("option");o.value=s;o.textContent=s;
-        if(s==="L"||s==="One size"||s==="11 oz")o.selected=true;
-        sSel.appendChild(o);
-      });
-      document.getElementById("modal-result").hidden=true;
-      updateModalColorPreview(currentItem.color);
-      updateModalPrice();
-      modal.showModal();
+      openBuyModalFromBtn(btn,null,null);
     });
   });
+
+  function addBusinessDays(startDate,days){
+    var d=new Date(startDate.getTime());
+    var left=days;
+    while(left>0){
+      d.setDate(d.getDate()+1);
+      var day=d.getDay();
+      if(day!==0&&day!==6)left-=1;
+    }
+    return d;
+  }
+
+  var dateFmt=new Intl.DateTimeFormat("en-US",{weekday:"short",month:"short",day:"numeric"});
+  var estSkuEl=document.getElementById("est-sku");
+  var estSizeEl=document.getElementById("est-size");
+  var estQtyEl=document.getElementById("est-qty");
+
+  function syncEstimatorSizes(){
+    var btn=document.querySelector('.open-buy[data-sku="'+estSkuEl.value+'"]');
+    if(!btn)return;
+    var sizes=(btn.dataset.sizes||"").split(",");
+    var prev=estSizeEl.value;
+    estSizeEl.innerHTML="";
+    sizes.forEach(function(s){
+      var o=document.createElement("option");o.value=s;o.textContent=s;
+      if(s===prev||(prev===""&&(s==="L"||s==="One size"||s==="11 oz")))o.selected=true;
+      estSizeEl.appendChild(o);
+    });
+    if(!estSizeEl.value&&sizes.length)estSizeEl.value=sizes[0];
+  }
+
+  function updateEstimator(){
+    var btn=document.querySelector('.open-buy[data-sku="'+estSkuEl.value+'"]');
+    if(!btn)return;
+    var base=Number(btn.dataset.base);
+    var size=estSizeEl.value;
+    var qty=safeQty(estQtyEl.value);
+    var unit=size.indexOf("Youth")===0?YOUTH_PRICE:(base+(SIZE_SURCHARGE[size]||0));
+    var total=unit*qty;
+    document.getElementById("est-total").textContent="$"+total;
+    document.getElementById("est-unit").textContent="$"+unit+" each · "+qty+" "+(qty===1?"item":"items");
+    var now=new Date();
+    document.getElementById("est-mockup-date").textContent=dateFmt.format(addBusinessDays(now,1));
+    document.getElementById("est-delivery-date").textContent="Around "+dateFmt.format(addBusinessDays(now,10));
+    document.querySelectorAll(".est-qty-pill").forEach(function(p){
+      p.setAttribute("aria-pressed",Number(p.dataset.estQty)===qty?"true":"false");
+    });
+  }
+
+  if(estSkuEl&&estSizeEl&&estQtyEl){
+    syncEstimatorSizes();
+    updateEstimator();
+    estSkuEl.addEventListener("change",function(){syncEstimatorSizes();updateEstimator();});
+    estSizeEl.addEventListener("change",updateEstimator);
+    estQtyEl.addEventListener("input",updateEstimator);
+    document.querySelectorAll(".est-qty-pill").forEach(function(p){
+      p.addEventListener("click",function(){
+        estQtyEl.value=p.dataset.estQty;
+        updateEstimator();
+      });
+    });
+    document.getElementById("est-start-btn").addEventListener("click",function(){
+      var btn=document.querySelector('.open-buy[data-sku="'+estSkuEl.value+'"]');
+      if(btn)openBuyModalFromBtn(btn,estSizeEl.value,safeQty(estQtyEl.value));
+    });
+  }
+
+  var sendLaterEl=document.getElementById("m-send-later");
+  function syncSendLaterUI(){
+    var sendLater=Boolean(sendLaterEl&&sendLaterEl.checked);
+    document.getElementById("m-name-row").hidden=!sendLater;
+    document.getElementById("m-name").required=sendLater;
+    document.getElementById("m-rights").required=!sendLater;
+    document.getElementById("m-rights-row").hidden=sendLater;
+    document.getElementById("m-submit-btn").textContent=sendLater?"Request mockup (send logo later)":"Create buyable checkout link";
+  }
+  if(sendLaterEl){
+    sendLaterEl.addEventListener("change",syncSendLaterUI);
+    syncSendLaterUI();
+  }
 
   document.getElementById("modal-close-btn").addEventListener("click",function(){modal.close();});
   document.getElementById("m-color").addEventListener("change",function(e){updateModalColorPreview(e.target.value);});
@@ -970,15 +1164,78 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
     e.preventDefault();
     var resBox=document.getElementById("modal-result");
     var submitBtn=document.getElementById("m-submit-btn");
+    var sendLater=Boolean(sendLaterEl&&sendLaterEl.checked);
     resBox.textContent="";
+    if(sendLater){
+      var buyerName=document.getElementById("m-name").value.trim();
+      var buyerEmail=document.getElementById("m-email").value.trim();
+      if(!buyerName||!buyerEmail){
+        resBox.hidden=false;
+        var needP=document.createElement("p");
+        needP.textContent="Please enter your name or group and your email address.";
+        resBox.appendChild(needP);
+        resBox.scrollIntoView({block:"nearest"});
+        return;
+      }
+      var mSize=document.getElementById("m-size").value;
+      var mColor=document.getElementById("m-color").value;
+      var mPlace=document.getElementById("m-place").value;
+      var mQty=safeQty(document.getElementById("m-qty").value);
+      var mUnit=mSize.indexOf("Youth")===0?YOUTH_PRICE:(currentItem.base+(SIZE_SURCHARGE[mSize]||0));
+      var mTotal=mUnit*mQty;
+      submitBtn.disabled=true;
+      submitBtn.textContent="Sending request...";
+      fetch(API_BASE+"/api/inquiry",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          name:buyerName,
+          email:buyerEmail,
+          item:currentItem.title+" ("+mColor+", "+mSize+", "+mPlace+")",
+          quantity:mQty,
+          notes:"Send artwork later. Estimated merchandise total: $"+mTotal+" ($"+mUnit+"/item)."
+        })
+      }).then(function(r){return r.json();}).then(function(data){
+        resBox.textContent="";
+        resBox.hidden=false;
+        if(!data.ok){
+          var errP=document.createElement("p");
+          errP.textContent=data.error||"Could not send request right now.";
+          resBox.appendChild(errP);
+        }else{
+          var p=document.createElement("p");
+          var s=document.createElement("strong");
+          s.textContent="Request saved (Ref "+String(data.referenceId||"")+"). ";
+          p.appendChild(s);
+          p.appendChild(document.createTextNode("We will email you within 1 business day so you can reply with your logo file."));
+          resBox.appendChild(p);
+        }
+        resBox.scrollIntoView({block:"nearest"});
+      }).catch(function(){
+        resBox.textContent="";
+        resBox.hidden=false;
+        var cp=document.createElement("p");
+        cp.appendChild(document.createTextNode("Connection interrupted. Please email "));
+        var ea=document.createElement("a");
+        ea.href="mailto:hello@wehelpforless.com";
+        ea.textContent="hello@wehelpforless.com";
+        cp.appendChild(ea);
+        cp.appendChild(document.createTextNode(" or call (888) 248-1333."));
+        resBox.appendChild(cp);
+      }).finally(function(){
+        submitBtn.disabled=false;
+        syncSendLaterUI();
+      });
+      return;
+    }
     if(!activeLogoUrl){
       resBox.hidden=false;
       var warn=document.createElement("p");
-      warn.appendChild(document.createTextNode("Please upload your logo or click "));
+      warn.appendChild(document.createTextNode("Please upload your logo, click "));
       var b=document.createElement("strong");
       b.textContent="Use sample logo";
       warn.appendChild(b);
-      warn.appendChild(document.createTextNode(" first."));
+      warn.appendChild(document.createTextNode(", or check the send-later box above."));
       resBox.appendChild(warn);
       resBox.scrollIntoView({block:"nearest"});
       return;
@@ -1060,7 +1317,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
       resBox.appendChild(cp);
     }).finally(function(){
       submitBtn.disabled=false;
-      submitBtn.textContent="Create buyable checkout link";
+      syncSendLaterUI();
     });
   });
 

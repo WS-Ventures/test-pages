@@ -28,12 +28,13 @@
 <style>
 /* Home only. Light daylight hero, clean 1:1 visual tiles, zero duplicate cards below. */
 .home-hero{padding:24px 0 32px;background:var(--panel);color:var(--fg);border-bottom:1px solid var(--line)}
-.home-hero h1{font-size:clamp(1.75rem,5vw,3rem);margin:0 0 24px;max-width:28ch}
+.home-hero h1{font-size:clamp(1.75rem,5vw,3rem);margin:0 0 12px;max-width:28ch}
 .home-hero .hero-tag{display:block;color:var(--accent);font-size:clamp(1.25rem,3vw,1.875rem);font-weight:700;margin-top:8px}
 .home-hero a{color:var(--accent)}
 .home-hero a:focus-visible{outline-color:var(--accent)}
-.hero-showcase{display:grid;gap:16px}
-.hero-tile{background:var(--bg);color:var(--fg);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);text-decoration:none}
+.hero-showcase{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.hero-tile{background:var(--bg);color:var(--fg);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);text-decoration:none;min-width:0;box-shadow:var(--shadow-card);transition:transform 150ms var(--ease),box-shadow 150ms var(--ease),border-color 150ms var(--ease)}
+.hero-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift);border-color:var(--accent)}
 .hero-tile:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .hero-tile .shot{border:0;border-bottom:1px solid var(--line);border-radius:0;background:#eeeeec}
 .hero-tile .shot.doc{background:#ffffff}
@@ -64,12 +65,18 @@
 .shot .mk{display:block;background:var(--panel);color:var(--fg);font-size:.875rem;font-weight:700;line-height:1.3;padding:8px 16px;border-top:1px solid var(--line)}
 .more{padding:32px 0 40px}
 .more h2{margin:0 0 24px}
-.picks{list-style:none;padding:0;margin:0;display:grid;gap:24px}
-.pk{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:24px;display:grid;grid-template-columns:1fr;row-gap:16px;align-content:start}
+.picks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.pk{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;grid-template-columns:minmax(0,1fr);row-gap:16px;align-content:start;min-width:0;box-shadow:var(--shadow-card)}
 .pk .st{margin:4px 0 0;font-size:1rem;color:var(--muted);line-height:1.35}
 .pk .go{font-size:1rem;font-weight:700;display:inline-flex;align-items:center;min-height:44px;line-height:1.25;margin-top:8px}
 .pk .btn{margin-top:16px}
-.pk-body{display:flex;flex-direction:column;align-items:flex-start}
+.pk-body{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.order-steps{list-style:none;padding:0;margin:16px 0 0;width:100%;border-top:2px solid var(--fg)}
+.order-steps li{padding:12px 0;border-bottom:1px solid var(--line)}
+.order-steps li:last-child{border-bottom:0}
+.order-steps strong{display:block;font-size:1rem;color:var(--fg)}
+.order-steps span{display:block;font-size:.9375rem;color:var(--muted);margin-top:2px}
+.order-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:8px}
 .tag{display:inline-block;font-size:.8125rem;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 8px;margin-left:4px;vertical-align:2px;color:var(--muted);white-space:nowrap}
 .tag.open{color:var(--accent)}
 .st .tag{margin:0 4px 0 0}
@@ -117,11 +124,19 @@ svg.flow{font-family:inherit}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
 <a class="brand" href="/"><img src="/brand/logo.svg" alt="We Help For Less" width="224" height="36"></a>
+<div class="head-tools">
 <nav class="site-nav" aria-label="Main"><a href="/custom-shop/">Custom shop</a><a href="/#services">Services</a><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/#contact">Contact</a></nav>
+<a class="nav-phone" href="tel:+18882481333">(888) 248-1333</a>
+</div>
 </div></header>
 <main id="main">
 <section class="home-hero" aria-labelledby="hero-h"><div class="wrap">
 <h1 id="hero-h">Less time, less effort, less money. <span class="hero-tag">Less friction to say yes.</span></h1>
+<ul class="ethos-strip" aria-label="How we work">
+<li>Price shown first</li>
+<li>Keep the date or your money back</li>
+<li>Columbus, Ohio</li>
+</ul>
 <div class="hero-showcase">
 <a class="hero-tile" href="/custom-shop/">
 <figure class="shot"><img src="/custom-shop/img/whfl-polo-navy.webp" width="720" height="720" alt="Navy pique polo shirt with the We Help For Less price tag mark on the left chest."></figure>
@@ -155,7 +170,7 @@ svg.flow{font-family:inherit}
 </div></section>
 
 <section class="more" aria-labelledby="samples-h"><div class="wrap">
-<h2 id="samples-h">How the work looks, and what is next</h2>
+<h2 id="samples-h">How the work looks</h2>
 <ul class="picks">
 <li class="pk">
 <figure class="shot"><img src="/img/pinewhistle-card.webp" width="720" height="428" alt="The top of the first-day card from the Pinewhistle sample, a made-up firm: when to call or text the owner, and which color cloth goes where, pink for toilets, yellow for sinks, blue for glass, green for the kitchen."><figcaption class="mk">Sample: made-up firm (Pinewhistle)</figcaption></figure>
@@ -168,6 +183,92 @@ svg.flow{font-family:inherit}
 <a class="go" href="/samples/pinewhistle/">See the Pinewhistle sample</a>
 </div>
 </li>
+<li class="pk">
+<div class="pk-body">
+<h3 class="nm">How every order works</h3>
+<p class="pr">Zero surprise fees</p>
+<p class="ln">Every service states its full price and delivery date before you pay. No sales calls.</p>
+<ol class="order-steps">
+<li><strong>1. Price and date up front</strong><span>See the full rate and turnaround on the page before you start.</span></li>
+<li><strong>2. Preview or sample before final sign-off</strong><span>Custom shop sends a mockup in 1 business day; procedures include one round of changes.</span></li>
+<li><strong>3. Delivered on time or full refund</strong><span>Miss the date and your money comes back to the card you paid with.</span></li>
+</ol>
+<div class="order-links">
+<a class="go" href="/custom-shop/">Browse custom shop</a>
+<a class="go" href="/terms/">Terms and refunds</a>
+</div>
+</div>
+</li>
+</ul>
+</div></section>
+
+<section class="band alt" id="services" aria-labelledby="services-h"><div class="wrap">
+<h2 id="services-h">Open services, in full</h2>
+<p class="lede">Each one says what you get, when, and what it costs before you pay.</p>
+<div class="full">
+
+<details open><summary><h3 id="shop-h">Custom shop &amp; team gear <span class="tag open">Open now</span></h3></summary>
+<div class="offer" id="custom-shop">
+<p class="for">Custom apparel, company polos, quarter-zips and group shirts, plus Central Ohio team sports uniforms coming soon.</p>
+<p class="price">From $24 tees · $32 polos · $39 quarter-zips</p><p class="terms">No minimum order. Individual team store links or one bulk box.</p>
+<dl>
+<dt>When</dt><dd>Upload your logo to preview online at once. Production mockups sent in 1 business day; standard delivery is about two weeks.</dd>
+<dt>Where</dt><dd>Columbus, Ohio, serving Central Ohio teams, schools, clubs and businesses.</dd>
+<dt>Live shops</dt><dd>We Help For Less Shop and The Shiva Shop online storefronts.</dd>
+<dt>Team uniforms</dt><dd>Sublimated jerseys and full team kits coming soon; taking team inquiries now.</dd>
+</dl>
+<div class="acts"><a class="btn primary" href="/custom-shop/">Open custom shop</a></div>
+</div></details>
+
+<details><summary><h3 id="proc-h">Cleaning procedures <span class="tag open">Open now</span></h3></summary>
+<div class="offer" id="procedures">
+<p class="for">Your cleaning jobs, written down your way. One sheet per job, from your own words, ready for a new hire.</p>
+<p class="price">$249 for five</p><p class="terms">One payment. No subscription.</p>
+<dl>
+<dt>When</dt><dd>Back within 3 business days of your last answer, or your money back.</dd>
+<dt>What you get</dt><dd>Five sheets, each in English, Spanish and Portuguese. One round of changes, then you sign off.</dd>
+<dt>Who does it</dt><dd>AI drafts each sheet from your own words. A separate check reads it against what you said, and you sign off.</dd>
+<dt>Where</dt><dd>Done by email, wherever your firm is.</dd>
+</dl>
+<div class="acts"><a class="btn primary" href="/procedures/">See a finished sample</a><a class="btn ghost" href="mailto:hello@wehelpforless.com?subject=Cleaning%20Procedures%20Order%20(%24249)">Email to start ($249)</a></div>
+<p class="not" style="margin:16px 0 0">Got the Pinewhistle sample instead? <a href="/samples/pinewhistle/">It is here</a>, with its own dates on its page.</p>
+</div></details>
+
+</div>
+</div></section>
+
+<section class="band" id="guarantee" aria-labelledby="guarantee-h"><div class="wrap">
+<div class="guarantee-box">
+<h2 id="guarantee-h">Our guarantee, in one line</h2>
+<p class="guarantee">Miss the date and you get a full refund; if what we deliver does not match its page, tell us within 14 days and we fix it or refund you. Write to <a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a>.</p>
+<div class="faq"><details><summary>When a refund shows up</summary><p>Refunds go back to the card you paid with. Your bank may take 5 to 10 business days to show them. <a href="/terms/">Terms and refunds</a></p></details></div>
+</div>
+</div></section>
+
+<section class="band alt" aria-labelledby="promise-h"><div class="wrap">
+<h2 id="promise-h">What every service promises</h2>
+<ol class="promises">
+<li><h3>The price comes first</h3><p>Every service states its full price before you pay. No sales calls.</p></li>
+<li><h3>A date we keep</h3><p>Every service says when you get it before you pay. If we miss that date, you can have a full refund.</p></li>
+<li><h3>Cancel before we start</h3><p>Change your mind before work begins and we refund you in full. Monthly services stop at the end of the month you paid for.</p></li>
+<li><h3>Your data stays yours</h3><p>Each service uses only what it needs to do the job.</p></li>
+</ol>
+</div></section>
+
+<section class="band" aria-labelledby="faq-h"><div class="wrap">
+<h2 id="faq-h">Questions buyers ask</h2>
+<div class="faq">
+<details><summary>Who runs We Help For Less?</summary><p>We Help For Less is a trade name of Wyatt Sparks Limited, an Ohio limited liability company in Columbus, Ohio.</p></details>
+<details><summary>Is this AI?</summary><p>Partly, and we always say where. AI drafts written work, such as cleaning procedures, and a separate check reads it before you get it. Penny, an AI assistant, answers our texts first and passes anything else to a person. Local people do the yard work.</p></details>
+<details><summary>How fast do you answer email?</summary><p>Within two business days, at hello@wehelpforless.com.</p></details>
+</div>
+</div></section>
+
+<section class="labs-band" id="labs" aria-labelledby="labs-h"><div class="wrap">
+<h2 id="labs-h">Labs, waitlists and seasonal</h2>
+<p class="lede">Tests, waitlists and seasonal offers that are not open for immediate booking today.</p>
+
+<ul class="labs-grid" style="list-style:none;padding:0">
 <li class="pk">
 <figure class="shot"><svg class="flow" viewBox="0 0 800 210" width="800" height="210" role="img" aria-labelledby="flow-t flow-d"><title id="flow-t">How leaf cleanup will work, in four steps</title><desc id="flow-d">Drawing: 1, text JOBS to us. 2, you pay first. 3, the leaves are bagged and left at the curb. 4, before and after photos are sent to you, and we hold the provider's pay until the photos check out.</desc>
 <rect class="fl-bg" width="800" height="210" rx="8"/>
@@ -220,41 +321,8 @@ svg.flow{font-family:inherit}
 </div>
 </li>
 </ul>
-<p class="door-line"><a href="#providers">Do yard work in Lucas? Get paid jobs by text</a></p>
-</div></section>
 
-<section class="band alt" id="services" aria-labelledby="services-h"><div class="wrap">
-<h2 id="services-h">Every service, in full</h2>
-<p class="lede">Each one says what you get, when, and what it costs before you pay.</p>
 <div class="full">
-
-<details open><summary><h3 id="shop-h">Custom shop &amp; team gear <span class="tag open">Open now</span></h3></summary>
-<div class="offer" id="custom-shop">
-<p class="for">Custom apparel, company polos, quarter-zips and group shirts, plus Central Ohio team sports uniforms coming soon.</p>
-<p class="price">From $24 tees · $32 polos · $39 quarter-zips</p><p class="terms">No minimum order. Individual team store links or one bulk box.</p>
-<dl>
-<dt>When</dt><dd>Upload your logo to preview online at once. Production mockups sent in 1 business day; standard delivery is about two weeks.</dd>
-<dt>Where</dt><dd>Columbus, Ohio, serving Central Ohio teams, schools, clubs and businesses.</dd>
-<dt>Live shops</dt><dd>We Help For Less Shop and The Shiva Shop online storefronts.</dd>
-<dt>Team uniforms</dt><dd>Sublimated jerseys and full team kits coming soon; taking team inquiries now.</dd>
-</dl>
-<div class="acts"><a class="btn primary" href="/custom-shop/">Open custom shop</a></div>
-</div></details>
-
-<details><summary><h3 id="proc-h">Cleaning procedures <span class="tag open">Open now</span></h3></summary>
-<div class="offer" id="procedures">
-<p class="for">Your cleaning jobs, written down your way. One sheet per job, from your own words, ready for a new hire.</p>
-<p class="price">$249 for five</p><p class="terms">One payment. No subscription.</p>
-<dl>
-<dt>When</dt><dd>Back within 3 business days of your last answer, or your money back.</dd>
-<dt>What you get</dt><dd>Five sheets, each in English, Spanish and Portuguese. One round of changes, then you sign off.</dd>
-<dt>Who does it</dt><dd>AI drafts each sheet from your own words. A separate check reads it against what you said, and you sign off.</dd>
-<dt>Where</dt><dd>Done by email, wherever your firm is.</dd>
-</dl>
-<div class="acts"><a class="btn primary" href="/procedures/">See a finished sample</a><a class="btn ghost" href="mailto:hello@wehelpforless.com?subject=Cleaning%20Procedures%20Order%20(%24249)">Email to start ($249)</a></div>
-<p class="not" style="margin:16px 0 0">Got the Pinewhistle sample instead? <a href="/samples/pinewhistle/">It is here</a>, with its own dates on its page.</p>
-</div></details>
-
 <details><summary><h3 id="yard-h">Leaf cleanup <span class="tag">Not bookable yet</span></h3></summary>
 <div class="offer" id="yard">
 <p class="for">One visit of leaf cleanup at your home, booked, done and checked for you. Lucas, Texas only.</p>
@@ -289,39 +357,13 @@ svg.flow{font-family:inherit}
 <p class="not">The samples stay up to show the work: a made-up league's recaps, previews and championship feature. Nothing there is for sale.</p>
 <div class="acts"><a class="btn ghost" href="/league-desk/">See the sample league</a></div>
 </div></details>
-
 </div>
-</div></section>
 
-<section class="band" id="guarantee" aria-labelledby="guarantee-h"><div class="wrap">
-<h2 id="guarantee-h">Our guarantee, in one line</h2>
-<p class="guarantee">Miss the date and you get a full refund; if what we deliver does not match its page, tell us within 14 days and we fix it or refund you. Write to <a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a>.</p>
-<div class="faq"><details><summary>When a refund shows up</summary><p>Refunds go back to the card you paid with. Your bank may take 5 to 10 business days to show them. <a href="/terms/">Terms and refunds</a></p></details></div>
-</div></section>
-
-<section class="band alt" id="providers" aria-labelledby="providers-h"><div class="wrap door">
-<h2 id="providers-h">Do yard work? Get paid jobs by text</h2>
+<div id="providers" class="door" style="margin-top:32px;padding-top:24px;border-top:1px solid var(--line)">
+<h3 id="providers-h">Do yard work in Lucas? Get paid jobs by text</h3>
 <p>Text JOBS to <a href="sms:+18882481333?body=JOBS">(888) 248-1333</a> and say you're a provider.</p>
 <div class="faq"><details><summary>How providers are paid</summary><p>Our first jobs are in Lucas, Texas. Customers pay up front, and you are paid by direct deposit through Stripe once the job's before and after photos pass our check. You are an independent contractor, paid per job, and you bring your own tools and bags.</p></details></div>
-<p class="muted">We text customers and providers about their own jobs, and only after they text us first. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. See <a href="/text/">texts from us</a>, our <a href="/terms/#texts">text message terms</a> and our <a href="/privacy/">privacy notice</a>.</p>
-</div></section>
-
-<section class="band" aria-labelledby="promise-h"><div class="wrap">
-<h2 id="promise-h">What every service promises</h2>
-<ol class="promises">
-<li><h3>The price comes first</h3><p>Every service states its full price before you pay. No sales calls.</p></li>
-<li><h3>A date we keep</h3><p>Every service says when you get it before you pay. If we miss that date, you can have a full refund.</p></li>
-<li><h3>Cancel before we start</h3><p>Change your mind before work begins and we refund you in full. Monthly services stop at the end of the month you paid for.</p></li>
-<li><h3>Your data stays yours</h3><p>Each service uses only what it needs to do the job.</p></li>
-</ol>
-</div></section>
-
-<section class="band alt" aria-labelledby="faq-h"><div class="wrap">
-<h2 id="faq-h">Questions buyers ask</h2>
-<div class="faq">
-<details><summary>Who runs We Help For Less?</summary><p>We Help For Less is a trade name of Wyatt Sparks Limited, an Ohio limited liability company in Columbus, Ohio.</p></details>
-<details><summary>Is this AI?</summary><p>Partly, and we always say where. AI drafts written work, such as cleaning procedures, and a separate check reads it before you get it. Penny, an AI assistant, answers our texts first and passes anything else to a person. Local people do the yard work.</p></details>
-<details><summary>How fast do you answer email?</summary><p>Within two business days, at hello@wehelpforless.com.</p></details>
+<p class="muted" style="margin-top:16px">We text customers and providers about their own jobs, and only after they text us first. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. See <a href="/text/">texts from us</a>, our <a href="/terms/#texts">text message terms</a> and our <a href="/privacy/">privacy notice</a>.</p>
 </div>
 </div></section>
 
