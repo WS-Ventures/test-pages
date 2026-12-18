@@ -228,6 +228,14 @@ def validate(data: dict, check_sitemap_sync: bool) -> list[str]:
                     errors.append(f"Duplicate meta description on {svc['url']}")
                 descs_seen.add(d)
 
+    # Validate non-indexed sample and sub-privacy pages
+    for extra_rel in (
+        "samples/pinewhistle/index.html",
+        "draftdesk/privacy/index.html",
+        "league-desk/privacy/index.html",
+    ):
+        check_page(ROOT / extra_rel, expect_indexable=False, is_live_service=False, errors=errors)
+
     # Validate robots.txt
     robots_file = ROOT / "robots.txt"
     if not robots_file.is_file():
