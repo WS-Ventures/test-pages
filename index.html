@@ -29,15 +29,15 @@
 /* Home only. Clean visual overview first, then full samples and expandable details below. */
 .site-head .wrap{min-height:0;padding-top:8px;padding-bottom:8px;row-gap:8px}
 .site-nav{margin-left:-8px}
-.home-hero{padding:24px 0 32px;background:var(--accent);color:var(--accent-ink)}
+.home-hero{padding:24px 0 32px;background:var(--panel);color:var(--fg);border-bottom:1px solid var(--line)}
 .home-hero h1{font-size:clamp(1.75rem,5vw,3rem);margin:0 0 20px;max-width:24ch}
-.home-hero a{color:var(--accent-ink)}
-.home-hero a:focus-visible{outline-color:var(--accent-ink)}
+.home-hero a{color:var(--accent)}
+.home-hero a:focus-visible{outline-color:var(--accent)}
 .hero-showcase{display:grid;gap:16px}
-.hero-tile{background:var(--bg);color:var(--fg);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);text-decoration:none}
-.hero-tile:focus-visible{outline:3px solid var(--accent-ink);outline-offset:3px}
-.hero-tile .shot{border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--panel)}
-.hero-tile .shot img{aspect-ratio:4/3;object-fit:contain;background:var(--panel)}
+.hero-tile{background:var(--bg);color:var(--fg);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);text-decoration:none;box-shadow:0 1px 2px rgba(21,32,27,.04)}
+.hero-tile:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hero-tile .shot{border:0;border-bottom:1px solid var(--line);border-radius:0;background:#ffffff}
+.hero-tile .shot img{aspect-ratio:4/3;object-fit:contain;background:#ffffff}
 .hero-tile-body{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .hero-tile-title{font-weight:700;font-size:1.0625rem;line-height:1.25;color:var(--fg)}
 .hero-tile-price{font-weight:800;font-size:1.25rem;line-height:1.2;color:var(--fg)}
@@ -113,7 +113,7 @@ svg.flow{font-family:inherit}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-<a class="brand" href="/"><picture><source srcset="/brand/logo-dark.svg" media="(prefers-color-scheme:dark)"><img src="/brand/logo.svg" alt="We Help For Less" width="224" height="36"></picture></a>
+<a class="brand" href="/"><img src="/brand/logo.svg" alt="We Help For Less" width="224" height="36"></a>
 <nav class="site-nav" aria-label="Main"><a href="/custom-shop/">Custom shop</a><a href="/#services">Services</a><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/#contact">Contact</a></nav>
 </div></header>
 <main id="main">

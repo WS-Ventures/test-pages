@@ -26,18 +26,17 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets.css">
 <style>
-.shop-hero{padding:36px 0 44px;background:var(--accent);color:var(--accent-ink)}
+.shop-hero{padding:36px 0 44px;background:var(--panel);color:var(--fg);border-bottom:1px solid var(--line)}
 .shop-hero h1{font-size:clamp(1.85rem,4.5vw,3rem);margin:0 0 12px;max-width:22ch}
-.shop-hero .lede{color:var(--accent-ink);margin:0 0 20px;max-width:54ch}
-.shop-hero .meta-line{font-size:.9375rem;font-weight:700;margin:0 0 12px}
+.shop-hero .lede{color:var(--muted);margin:0 0 20px;max-width:54ch}
+.shop-hero .meta-line{color:var(--accent);font-size:.9375rem;font-weight:700;margin:0 0 12px}
 .shop-hero .actions{margin-top:20px}
-.shop-hero .btn.primary{background:var(--bg);color:var(--accent);border-color:var(--bg)}
-.shop-hero .btn.ghost{color:var(--accent-ink);border-color:var(--accent-ink)}
-.shop-hero a:focus-visible{outline-color:var(--accent-ink)}
+.shop-hero .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.shop-hero .btn.ghost{background:var(--bg);color:var(--accent);border-color:var(--accent)}
+.shop-hero a:focus-visible{outline-color:var(--accent)}
 .tag{display:inline-block;font-size:.8125rem;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:2px;color:var(--muted);white-space:nowrap}
 .tag.open{color:var(--accent)}
 .tag.soon{color:#9a5b00}
-@media (prefers-color-scheme:dark){.tag.soon{color:#f0b866}}
 .catalog{display:grid;gap:24px;grid-template-columns:1fr;margin-top:24px}
 @media (min-width:48rem){.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .item-card{background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
@@ -97,7 +96,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-<a class="brand" href="/"><picture><source srcset="/brand/logo-dark.svg" media="(prefers-color-scheme:dark)"><img src="/brand/logo.svg" alt="We Help For Less" width="224" height="36"></picture></a>
+<a class="brand" href="/"><img src="/brand/logo.svg" alt="We Help For Less" width="224" height="36"></a>
 <nav class="site-nav" aria-label="Main"><a href="/custom-shop/" aria-current="page">Custom shop</a><a href="/#services">Services</a><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/#contact">Contact</a></nav>
 </div></header>
 

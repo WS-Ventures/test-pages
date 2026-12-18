@@ -1,6 +1,5 @@
 /* We Help For Less, parent site. Neutral look: type-led, no imagery, one accent. 8px grid. */
-:root{--bg:#ffffff;--panel:#f2f5f3;--fg:#15201b;--muted:#4a554f;--accent:#1f5f4a;--accent-ink:#ffffff;--line:#dde3df;--max:68rem;--read:40rem}
-@media (prefers-color-scheme:dark){:root{--bg:#111613;--panel:#19201c;--fg:#eaeee9;--muted:#b3bcb6;--accent:#86cfb0;--accent-ink:#0d1a14;--line:#2c3530}}
+:root{color-scheme:light;--bg:#ffffff;--panel:#f5f8f6;--fg:#15201b;--muted:#4a554f;--accent:#1f5f4a;--accent-ink:#ffffff;--line:#dde5e0;--max:68rem;--read:40rem}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 "Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;text-wrap:pretty}
