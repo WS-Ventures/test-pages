@@ -14,6 +14,11 @@ Every site, page, taxonomy, and design decision follows this tie-breaker order:
 - **One folder per service, flat URL:** `/<service>/` (as `/league-desk/`, `/draftdesk/`). Short and stable, never nested under a category, so a service can change category without a redirect. A slug is never reused.
 - **Each service owns its page and look.** The parent site owns only the shared chrome: brand bar, footer, terms, about.
 
+## Visual system and product expression (John, Dec 18, 2026)
+- **Option B Warm Neighborly Craft (live house palette and type):** Warm Paper `#FAF9F6` ground, Warm Stone `#F2EFE7` alternate bands, Deep Pine Ink `#15201B`, Slate Muted `#4B544E`, Single WHFL Brand Green `#1F5F4A` (keeping Stripe, YouTube, and mark parity), unified `8px` radius, and flat `1px` `#DDD8CC` rules with no resting shadow+border stacking (`design-standards.md`).
+- **Free cross-platform typography:** `Plus Jakarta Sans` (SIL Open Font License 1.1; free across Google Fonts, Google Docs, Canva, Figma, and Fourthwall) for display headings and price figures (clean unslashed numerals), paired with `Atkinson Hyperlegible Next` (`18px/1.6`) for body copy, specs, and terms.
+- **Quiet House, Expressive Product:** The We Help For Less house shell stays muted and gallery-calm so each business idea's card on `/` and its own PDP pop on their own merit with product-specific stage framing (`data-stage`) and merchandising personality owned by its Hustler.
+
 ## What gets added, in order, as the count grows
 
 | When | Add | Why |

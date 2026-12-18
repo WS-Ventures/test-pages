@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="We Help For Less Custom Shop. Custom apparel and team gear in Central Ohio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
 <link rel="stylesheet" href="/assets.css">
 <style>
 .shop-hero{padding:32px 0 40px;background:var(--panel);color:var(--fg);border-bottom:1px solid var(--line)}
@@ -53,7 +53,7 @@
 /* Catalog grid & live logo overlay stage */
 .catalog{display:grid;gap:24px;grid-template-columns:1fr;margin-top:24px}
 @media (min-width:48rem){.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.item-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-card);transition:border-color 150ms var(--ease),box-shadow 150ms var(--ease)}
+.item-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color 150ms var(--ease),box-shadow 150ms var(--ease)}
 .item-card:hover,.shop-card:hover{border-color:var(--accent);box-shadow:var(--shadow-lift)}
 .media{background:#eeeeec;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
 .stage{position:relative;width:100%;aspect-ratio:1/1;background:#eeeeec;overflow:hidden}
@@ -92,7 +92,7 @@
 
 /* Team sports & fact sheet */
 .steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
-.steps li{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-card)}
+.steps li{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
 .steps .num{font-size:1.5rem;font-weight:800;color:var(--accent);margin:0 0 8px}
 .steps h3{margin:0 0 8px}
 .steps p{margin:0;color:var(--muted)}
@@ -119,7 +119,7 @@
 
 /* Live storefronts */
 .shops-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));margin-top:24px}
-.shop-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-card);transition:border-color 150ms var(--ease),box-shadow 150ms var(--ease)}
+.shop-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color 150ms var(--ease),box-shadow 150ms var(--ease)}
 .shop-card .shop-thumb{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#eeeeec;border-bottom:1px solid var(--line)}
 .shop-card-body{padding:24px;display:flex;flex-direction:column;flex:1}
 .shop-card-body h3{margin:0 0 8px}
@@ -147,7 +147,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 .modal-result{padding:16px;border-radius:8px;background:var(--panel);border:1px solid var(--accent);display:grid;gap:12px}
 
 /* Interactive price & delivery estimator */
-.est-card{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-card)}
+.est-card{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
 .est-card h3{margin:0 0 8px;font-size:1.25rem}
 .est-sub{margin:0 0 16px;color:var(--muted);font-size:1rem}
 .est-grid{display:grid;gap:24px;grid-template-columns:1fr;align-items:start}
@@ -159,7 +159,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 @media (max-width:34rem){.est-qty-row{grid-template-columns:1fr}}
 .qty-pills{display:flex;flex-wrap:wrap;gap:8px}
 .est-qty-input{max-width:6.5rem}
-.est-readout{background:var(--bg);border:2px solid var(--accent);border-radius:var(--radius);padding:20px;display:grid;gap:12px}
+.est-readout{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--radius);padding:20px;display:grid;gap:12px}
 .est-total{font-size:2rem;font-weight:800;line-height:1.1;margin:0;color:var(--fg);font-variant-numeric:tabular-nums}
 .est-unit{font-size:1rem;font-weight:700;color:var(--accent);margin:4px 0 0;font-variant-numeric:tabular-nums}
 .est-dates{margin:0;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}
@@ -174,7 +174,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 .price-table-box[open] summary::after{content:"\2212"}
 </style>
 <script src="/visits.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SportingGoodsStore","@id":"https://wehelpforless.com/custom-shop/#store","name":"We Help For Less Custom Shop","url":"https://wehelpforless.com/custom-shop/","email":"hello@wehelpforless.com","telephone":"+1-888-248-1333","description":"Custom apparel, team spirit wear, company polos, fleece quarter-zips, and Central Ohio team sports uniforms from We Help For Less in Columbus, Ohio.","areaServed":{"@type":"AdministrativeArea","name":"Central Ohio"},"address":{"@type":"PostalAddress","streetAddress":"1747 Olentangy River Rd #1208","addressLocality":"Columbus","addressRegion":"OH","postalCode":"43212","addressCountry":"US"},"parentOrganization":{"@id":"https://wehelpforless.com/#org"}},{"@type":"Service","name":"Custom shop and team gear","url":"https://wehelpforless.com/custom-shop/","provider":{"@id":"https://wehelpforless.com/#org"},"areaServed":{"@type":"AdministrativeArea","name":"Central Ohio"},"description":"Custom polos, quarter-zips, group shirts, and Central Ohio team sports uniforms. Logo mockup within 1 business day; standard delivery in about two weeks.","offers":[{"@type":"Offer","name":"Youth group t-shirt","price":"20","priceCurrency":"USD"},{"@type":"Offer","name":"Adult group t-shirt","price":"24","priceCurrency":"USD"},{"@type":"Offer","name":"Team and company polo","price":"32","priceCurrency":"USD"},{"@type":"Offer","name":"Fleece quarter-zip","price":"39","priceCurrency":"USD"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://wehelpforless.com/"},{"@type":"ListItem","position":2,"name":"Custom shop","item":"https://wehelpforless.com/custom-shop/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the delivery time for custom shop orders?","acceptedAnswer":{"@type":"Answer","text":"Standard delivery is about two weeks after order."}},{"@type":"Question","name":"What is the minimum order and pricing?","acceptedAnswer":{"@type":"Answer","text":"Per-piece rates shown above have no minimum order. Shipping and sales tax are added at checkout."}},{"@type":"Question","name":"How do replacements and size swaps work?","acceptedAnswer":{"@type":"Answer","text":"Misprints and damaged items are replaced or refunded. Size swaps are not offered on custom-printed items."}},{"@type":"Question","name":"When do you start printing my logo?","acceptedAnswer":{"@type":"Answer","text":"Nothing is built or sold until the logo owner gives written approval."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SportingGoodsStore","@id":"https://wehelpforless.com/custom-shop/#store","name":"We Help For Less Custom Shop","url":"https://wehelpforless.com/custom-shop/","email":"hello@wehelpforless.com","telephone":"+1-888-248-1333","description":"Custom apparel, team spirit wear, company polos, fleece quarter-zips, and Central Ohio team sports uniforms from We Help For Less in Columbus, Ohio.","areaServed":{"@type":"AdministrativeArea","name":"Central Ohio"},"address":{"@type":"PostalAddress","streetAddress":"1747 Olentangy River Rd #1208","addressLocality":"Columbus","addressRegion":"OH","postalCode":"43212","addressCountry":"US"},"parentOrganization":{"@id":"https://wehelpforless.com/#org"}},{"@type":"Service","name":"Custom shop and team gear","url":"https://wehelpforless.com/custom-shop/","provider":{"@id":"https://wehelpforless.com/#org"},"areaServed":{"@type":"AdministrativeArea","name":"Central Ohio"},"description":"Custom polos, quarter-zips, group shirts, and Central Ohio team sports uniforms. Logo mockup within 1 business day; standard delivery in about two weeks.","offers":[{"@type":"Offer","name":"Youth group t-shirt","price":"20","priceCurrency":"USD"},{"@type":"Offer","name":"Adult group t-shirt","price":"24","priceCurrency":"USD"},{"@type":"Offer","name":"Team and company polo","price":"32","priceCurrency":"USD"},{"@type":"Offer","name":"Fleece quarter-zip","price":"39","priceCurrency":"USD"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://wehelpforless.com/"},{"@type":"ListItem","position":2,"name":"Custom shop","item":"https://wehelpforless.com/custom-shop/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the delivery time for custom shop orders?","acceptedAnswer":{"@type":"Answer","text":"Standard delivery is about two weeks after an order is placed. Your garment mockup arrives within 1 business day."}},{"@type":"Question","name":"What is the minimum order and how does pricing work?","acceptedAnswer":{"@type":"Answer","text":"There is no minimum order. You pay the per-piece price shown on this page whether you order 1 item or 100. Shipping and sales tax are added at checkout."}},{"@type":"Question","name":"How do individual team store links compare to a bulk order?","acceptedAnswer":{"@type":"Answer","text":"With a private team store link, you share one link and every player or family picks their own size and pays directly. For bulk orders, we quote and ship everything together in one box."}},{"@type":"Question","name":"How do replacements and size swaps work?","acceptedAnswer":{"@type":"Answer","text":"Misprints and damaged items are replaced or refunded. Size swaps are not offered on custom-printed items, so check sizing carefully before ordering."}},{"@type":"Question","name":"When do you start printing my logo?","acceptedAnswer":{"@type":"Answer","text":"Nothing is built or sold until the logo owner gives written approval on the mockup."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -632,7 +632,18 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 </div>
 </div></section>
 
-<section class="band" id="contact" aria-labelledby="contact-h"><div class="wrap prose">
+<section class="band" id="faq" aria-labelledby="shop-faq-h"><div class="wrap">
+<h2 id="shop-faq-h">Questions buyers ask</h2>
+<div class="faq">
+<details><summary>What is the delivery time for custom shop orders?</summary><p>Standard delivery is about two weeks after an order is placed. Your garment mockup arrives within 1 business day.</p></details>
+<details><summary>What is the minimum order and how does pricing work?</summary><p>There is no minimum order. You pay the per-piece price shown on this page whether you order 1 item or 100. Shipping and sales tax are added at checkout.</p></details>
+<details><summary>How do individual team store links compare to a bulk order?</summary><p>With a private team store link, you share one link and every player or family picks their own size and pays directly. For bulk orders, we quote and ship everything together in one box.</p></details>
+<details><summary>How do replacements and size swaps work?</summary><p>Misprints and damaged items are replaced or refunded. Size swaps are not offered on custom-printed items, so check sizing carefully before ordering.</p></details>
+<details><summary>When do you start printing my logo?</summary><p>Nothing is built or sold until the logo owner gives written approval on the mockup.</p></details>
+</div>
+</div></section>
+
+<section class="band alt" id="contact" aria-labelledby="contact-h"><div class="wrap prose">
 <h2 id="contact-h">Start a custom order or dealer inquiry</h2>
 <p><strong>Email:</strong> <a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a> (answered within two business days)</p>
 <p><strong>Phone / Text:</strong> <a href="tel:+18882481333">(888) 248-1333</a></p>

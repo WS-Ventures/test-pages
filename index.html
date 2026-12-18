@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="We Help For Less. Less time, less effort, less money. Less friction to say yes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
 <link rel="stylesheet" href="/assets.css">
 <style>
 /* Home only. Light daylight hero, clean 1:1 visual tiles, zero duplicate cards below. */
@@ -33,17 +33,23 @@
 .home-hero a{color:var(--accent)}
 .home-hero a:focus-visible{outline-color:var(--accent)}
 .hero-showcase{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.hero-tile{background:var(--bg);color:var(--fg);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);text-decoration:none;min-width:0;box-shadow:var(--shadow-card);transition:transform 150ms var(--ease),box-shadow 150ms var(--ease),border-color 150ms var(--ease)}
+.hero-tile{background:var(--bg);color:var(--fg);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);text-decoration:none;min-width:0;transition:transform 150ms var(--ease),box-shadow 150ms var(--ease),border-color 150ms var(--ease)}
 .hero-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift);border-color:var(--accent)}
 .hero-tile:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.hero-tile .shot{border:0;border-bottom:1px solid var(--line);border-radius:0;background:#eeeeec}
-.hero-tile .shot.doc{background:#ffffff}
-.hero-tile .shot img{aspect-ratio:1/1;object-fit:cover;background:inherit}
+.hero-tile .shot{border:0;border-bottom:1px solid var(--line);border-radius:0;background:#eaece8}
+.hero-tile .shot img{aspect-ratio:1/1;object-fit:cover;background:inherit;transition:transform 200ms var(--ease)}
+.hero-tile:hover .shot img{transform:scale(1.025)}
+.hero-tile[data-stage="apparel"] .shot{background:#eaece8}
+.hero-tile[data-stage="procedures"] .shot{background:#1b2a24;padding:18px}
+.hero-tile[data-stage="procedures"] .shot img{object-fit:contain;background:#ffffff;border-radius:4px}
+.hero-tile[data-stage="spirit"] .shot{background:#f6f3ec}
 .hero-tile-body{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
-.hero-tile-title{font-weight:700;font-size:1.0625rem;line-height:1.25;color:var(--fg)}
-.hero-tile-price{font-weight:800;font-size:1.25rem;line-height:1.2;color:var(--fg)}
-.hero-tile-meta{font-size:1rem;line-height:1.35;color:var(--muted);margin-top:auto;padding-top:4px}
-.hero-tile-go{font-size:1rem;font-weight:700;color:var(--accent);margin-top:8px;text-decoration:underline;text-underline-offset:3px}
+.tile-kicker{font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.hero-tile-title{font-family:var(--font-display);font-weight:800;font-size:1.125rem;line-height:1.25;color:var(--fg)}
+.hero-tile-price{font-family:var(--font-display);font-weight:800;font-size:1.375rem;line-height:1.2;color:var(--fg);margin-top:2px}
+.hero-tile-meta{font-size:1rem;line-height:1.35;color:var(--muted);margin-top:4px;margin-bottom:12px}
+.hero-tile-go{font-size:1rem;font-weight:700;color:var(--accent);margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;width:100%;text-decoration:none}
+.hero-tile:hover .hero-tile-go{text-decoration:underline;text-underline-offset:3px}
 .trust{margin:16px 0 0;font-size:1rem;font-weight:600;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .trust a{display:inline-flex;align-items:center;min-height:44px}
 
@@ -66,7 +72,7 @@
 .more{padding:32px 0 40px}
 .more h2{margin:0 0 24px}
 .picks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
-.pk{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;grid-template-columns:minmax(0,1fr);row-gap:16px;align-content:start;min-width:0;box-shadow:var(--shadow-card)}
+.pk{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;grid-template-columns:minmax(0,1fr);row-gap:16px;align-content:start;min-width:0}
 .pk .st{margin:4px 0 0;font-size:1rem;color:var(--muted);line-height:1.35}
 .pk .go{font-size:1rem;font-weight:700;display:inline-flex;align-items:center;min-height:44px;line-height:1.25;margin-top:8px}
 .pk .btn{margin-top:16px}
@@ -134,35 +140,38 @@ svg.flow{font-family:inherit}
 <h1 id="hero-h">Less time, less effort, less money. <span class="hero-tag">Less friction to say yes.</span></h1>
 <ul class="ethos-strip" aria-label="How we work">
 <li>Price shown first</li>
-<li>Keep the date or your money back</li>
+<li>Date named before you pay</li>
 <li>Columbus, Ohio</li>
 </ul>
 <div class="hero-showcase">
-<a class="hero-tile" href="/custom-shop/">
+<a class="hero-tile" href="/custom-shop/" data-stage="apparel">
 <figure class="shot"><img src="/custom-shop/img/whfl-polo-navy.webp" width="720" height="720" alt="Navy pique polo shirt with the We Help For Less price tag mark on the left chest."></figure>
 <div class="hero-tile-body">
+<span class="tile-kicker">Central Ohio Apparel</span>
 <span class="hero-tile-title">Custom shop &amp; team gear <span class="tag open">Open now</span></span>
 <span class="hero-tile-price">From $32 polos · $39 quarter-zips</span>
 <span class="hero-tile-meta">Columbus, Ohio · Mockup in 1 business day · Ships in ~2 weeks</span>
-<span class="hero-tile-go">Browse custom shop</span>
+<span class="hero-tile-go"><span>Browse custom shop</span><span aria-hidden="true">&#8594;</span></span>
 </div>
 </a>
-<a class="hero-tile" href="/procedures/">
+<a class="hero-tile" href="/procedures/" data-stage="procedures">
 <figure class="shot doc"><img src="/img/proc-sheet-card.webp" width="720" height="720" alt="A sample kitchen cleaning procedure sheet with numbered steps, check boxes, and a room loop map."></figure>
 <div class="hero-tile-body">
+<span class="tile-kicker">Operations · Bilingual SOPs</span>
 <span class="hero-tile-title">Cleaning procedures <span class="tag open">Open now</span></span>
 <span class="hero-tile-price">$249 for five</span>
 <span class="hero-tile-meta">English, Español, Português · Back in 3 business days</span>
-<span class="hero-tile-go">See a finished sample</span>
+<span class="hero-tile-go"><span>See a finished sample</span><span aria-hidden="true">&#8594;</span></span>
 </div>
 </a>
-<a class="hero-tile" href="/custom-shop/#blanks">
+<a class="hero-tile" href="/custom-shop/#blanks" data-stage="spirit">
 <figure class="shot"><img src="/custom-shop/img/shiva-front-page-tee.webp" width="720" height="720" alt="Live custom printed white group t-shirt from The Shiva Shop."></figure>
 <div class="hero-tile-body">
+<span class="tile-kicker">On-Demand Team Stores</span>
 <span class="hero-tile-title">Group &amp; spirit shirts <span class="tag open">Open now</span></span>
 <span class="hero-tile-price">$24 adult · $20 youth</span>
 <span class="hero-tile-meta">One store link · Mockup in 1 business day · Ships in ~2 weeks</span>
-<span class="hero-tile-go">Start a group shirt</span>
+<span class="hero-tile-go"><span>Start a group shirt</span><span aria-hidden="true">&#8594;</span></span>
 </div>
 </a>
 </div>
@@ -369,11 +378,12 @@ svg.flow{font-family:inherit}
 
 <section class="band" id="contact" aria-labelledby="contact-h"><div class="wrap prose">
 <h2 id="contact-h">Talk to us</h2>
+<p>People in Columbus, Ohio answer <a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a> within two business days. Need help on an order or custom mockup? Call <a href="tel:+18882481333">(888) 248-1333</a>, or text anytime (our assistant Penny answers first and passes anything that needs a person to our team).</p>
 <div class="contact-links">
 <a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a>
 <a href="tel:+18882481333">(888) 248-1333</a>
 </div>
-<p>We answer email within two business days. Mailing address: 1747 Olentangy River Rd #1208, Columbus, OH 43212.</p>
+<p>Mailing address: 1747 Olentangy River Rd #1208, Columbus, OH 43212.</p>
 <p><a href="/about/">Read our mission and values</a></p>
 </div></section>
 </main>
