@@ -1,6 +1,14 @@
 # Plan: wehelpforless.com at thousands of services
 
-Status: plan, not built. Written Dec 4, 2026 after John's direction: the site will hold thousands of one-page businesses, built slowly. Nothing here changes the live rules in README.md (a page goes public only under its packet's yes; test pages stay noindex until then).
+Status: plan, not built yet (services.json and build script unbuilt). Written Dec 4, 2026 after John's direction: the site will hold thousands of one-page businesses, built slowly. Updated Dec 18, 2026 with John's priority order, official tagline, AEO guards, and subcategory split rules. Nothing here changes the live rules in README.md (a page goes public only under its packet's yes; test pages stay noindex until then).
+
+## Priority order (John, Dec 18, 2026)
+
+Every site, page, taxonomy, and design decision follows this tie-breaker order:
+
+1. **Customer first, less friction to say yes.** Official tagline: "Less time, less effort, less money. Less friction to say yes." Show the price first, what you get, the delivery date, the refund guarantee, and a real sample in plain words with the fewest clicks to say yes. Never add SEO filler or extra category clicks that slow a buyer down.
+2. **SEO and AEO.** Search engines and AI answer engines must be able to crawl, parse, and quote every live business accurately. Keep flat `/<service>/` URLs, crawlable static HTML hubs and links, unique title/description/canonical, valid JSON-LD (`Organization` with `slogan`, `ItemList`, `Service`, `FAQPage`, `BreadcrumbList`), and plain factual blocks (who it is for, exact price, delivery date, included/excluded, area served, refund rule, where AI is used) that answer engines can cite verbatim. Never hide key offer facts behind heavy JS or decorative minimalism.
+3. **Beauty, elegance, and branding.** Clean, calm, trustworthy polish above the non-negotiable floor (`design-standards.md`: WCAG AA contrast, 44px touch targets, 16px+ mobile body, 8px grid, anti-slop). Serves #1 and #2; never trades away buyer clarity or crawlability for aesthetics.
 
 ## What stays
 - **One folder per service, flat URL:** `/<service>/` (as `/league-desk/`, `/draftdesk/`). Short and stable, never nested under a category, so a service can change category without a redirect. A slug is never reused.
@@ -10,13 +18,24 @@ Status: plan, not built. Written Dec 4, 2026 after John's direction: the site wi
 
 | When | Add | Why |
 |---|---|---|
-| Next service (3+) | `services.json`: one row per service (slug, name, one-line promise, price line, audience, area, status draft/live/retired, indexable yes/no, packet link). A build script writes the home list, the ItemList schema and `sitemap.xml` from it. | One source of truth; no hand-edited lists drifting apart. |
-| 10+ | Area hubs at `/for/<area>/`, following the mission: home and family, friends and groups, work and business, health and self, money and paperwork. Each hub has its own intro copy and lists its live services. Home shows the areas plus a few featured services. | Home cannot list thousands. Hubs give search engines and buyers a way in. |
+| Next service (3+) | `services.json`: one row per service (`slug`, `name`, `one_line_promise`, `price_line`, `turnaround`, `audience`, `area`, `subarea` [null until split], `area_served`, `tags`, `status` [`draft`/`live`/`retired`], `indexable` [`yes`/`no`], `packet_link`). A build script writes the home list, the `ItemList` schema and `sitemap.xml` from it. | One source of truth; no hand-edited lists drifting apart. |
+| 10+ | Level 1 **Area hubs** at `/for/<area>/`, following the mission: `home-and-family`, `friends-and-groups`, `work-and-business`, `health-and-self`, `money-and-paperwork`. Each hub has its own intro copy and lists its live services. Home shows the areas plus a few featured services. | Home cannot list thousands. Hubs give search engines and buyers a way in. |
+| 8+ live services in one area hub | Level 2 **Subcategory hubs** at `/for/<area>/<subarea>/`, added only for a cluster with at least 3 live services (never 1 or 2). Service URLs stay flat at `/<service>/`. Maximum 2 hub levels (`/for/<area>/` and `/for/<area>/<subarea>/`); never a 3rd category level. Beyond that, buyers use `/services/` search and in-hub filters. | Keeps each hub scannable while honoring Priority #1 (fewer clicks to say yes). |
 | 50+ | `/services/` A to Z index with a static search box that reads `services.json` (no tracking, no backend). | Findability without a server. |
-| 1,000+ | Split `sitemap.xml` into a sitemap index by area. The build fails if any live page lacks a unique title, description, canonical or Service schema. | Sitemap limits and quality checks at scale. |
+| 1,000+ | Split `sitemap.xml` into a sitemap index by area. The build fails if any live page lacks a unique title, description, canonical, `Service` schema, or required AEO offer facts. | Sitemap limits and quality checks at scale. |
 
-## Guards (SEO and trust at scale)
+## Categories and subcategories
+
+- **Hubs organize discovery only; services stay flat.** Every business page lives at `/<service>/`. Area hubs (`/for/<area>/`) and subcategory hubs (`/for/<area>/<subarea>/`) only group links and context.
+- **When a category splits into subcategories:** An area hub stays one flat list until it holds 8 or more live services. Once it reaches 8+, any distinct group with at least 3 live services gets a subcategory hub at `/for/<area>/<subarea>/`. Clusters of 1 or 2 services stay directly on the parent area hub so there are never thin hubs.
+- **Two-level depth cap:** Never create a 3rd category level under a subcategory. At scale, buyers find specific offers via `/services/` search and in-hub filters, not deeper folder trees.
+- **Anti-thin-hub rule:** Every indexed hub page must have a unique 2 to 3 sentence buyer intro and at least 3 live services before it is marked `index, follow` and added to `sitemap.xml`.
+
+## Guards (SEO, AEO and trust at scale)
 - **No thin or templated pages.** Google treats mass-produced near-duplicate pages as scaled content abuse, which can sink the whole domain. A service is listed and indexable only when its page has real, unique copy, a price, a delivery date and a packet yes. Drafts stay noindex and out of the sitemap and hubs.
+- **Plain crawlable HTML offer facts (AEO).** Every live service page states in plain HTML text (never locked inside images): who it is for, exact price, turnaround or delivery date, what is included and excluded, geography or area served, refund guarantee, and where AI is used.
+- **Matching JSON-LD schema (AEO/SEO).** Every live service page carries `Service` (with `Offer` and `provider` `#org`) and `BreadcrumbList`; house and hub pages carry `Organization` (with `slogan`), `ItemList`, and `FAQPage` matching the visible copy word for word.
+- **Direct Q&A blocks (AEO).** House, hub, and service pages include short 1 to 3 sentence plain-language answers to real buyer questions and objections.
 - **Retired services** keep a short page that says it closed and links to its hub (noindex), so old links never hit a bare 404.
 - **Shared promises live in one place** (terms). Service pages link to them and never state different ones.
 - **Search Console:** add `wehelpforless.com` as a domain property (DNS record in Cloudflare) so sitemaps can be submitted and the Thursday SEO check can cover it.
