@@ -26,69 +26,124 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets.css">
 <style>
-.shop-hero{padding:36px 0 44px;background:var(--panel);color:var(--fg);border-bottom:1px solid var(--line)}
-.shop-hero h1{font-size:clamp(1.85rem,4.5vw,3rem);margin:0 0 12px;max-width:22ch}
-.shop-hero .lede{color:var(--muted);margin:0 0 20px;max-width:54ch}
-.shop-hero .meta-line{color:var(--accent);font-size:.9375rem;font-weight:700;margin:0 0 12px}
-.shop-hero .actions{margin-top:20px}
-.shop-hero .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.shop-hero .btn.ghost{background:var(--bg);color:var(--accent);border-color:var(--accent)}
+.shop-hero{padding:32px 0 40px;background:var(--panel);color:var(--fg);border-bottom:1px solid var(--line)}
+.shop-hero h1{font-size:clamp(1.85rem,4.5vw,3rem);margin:0 0 16px;max-width:22ch}
+.shop-hero .lede{color:var(--muted);margin:0 0 24px;max-width:56ch}
+.shop-hero .actions{margin-top:24px}
 .shop-hero a:focus-visible{outline-color:var(--accent)}
-.tag{display:inline-block;font-size:.8125rem;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:2px;color:var(--muted);white-space:nowrap}
-.tag.open{color:var(--accent)}
-.tag.soon{color:#9a5b00}
+.tag{display:inline-block;font-size:.8125rem;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 8px;margin-left:8px;vertical-align:2px;color:var(--muted);white-space:nowrap}
+.tag.soon{color:var(--fg);background:var(--panel);border-color:var(--muted)}
+
+/* Logo bar: static below desktop, single-row sticky on desktop */
+.logo-bar{background:var(--bg);border-bottom:1px solid var(--line);padding:16px 0}
+.logo-bar + .band{border-top:0}
+@media (min-width:64rem){.logo-bar{position:sticky;top:0;z-index:20}}
+.logo-bar-inner{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.logo-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.upload-label{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer;border:2px solid var(--accent);position:relative}
+.upload-label:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+.upload-label input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pill-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;font-size:.9375rem;font-weight:700;cursor:pointer}
+.pill-btn[aria-pressed="true"]{border:2px solid var(--accent);background:var(--bg);color:var(--accent)}
+.logo-status{display:flex;align-items:center;gap:8px;font-size:.9375rem;color:var(--muted)}
+.logo-thumb{width:40px;height:40px;border-radius:4px;border:1px solid var(--line);background:#eeeeec;object-fit:contain;padding:4px;display:none;flex-shrink:0}
+.logo-thumb.active{display:block}
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+
+/* Catalog grid & live logo overlay stage */
 .catalog{display:grid;gap:24px;grid-template-columns:1fr;margin-top:24px}
 @media (min-width:48rem){.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .item-card{background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
-.media{background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-direction:column}
-.media img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:var(--panel)}
-.media .cap{font-size:.8125rem;font-weight:700;color:var(--fg);padding:8px 16px;border-top:1px solid var(--line);background:var(--panel)}
-.kit-preview{background:var(--panel);padding:24px;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:center;gap:12px}
-.kit-preview-head{font-size:.875rem;font-weight:800;color:var(--accent);letter-spacing:.02em;text-transform:uppercase;margin:0}
-.kit-preview-title{font-size:1.375rem;font-weight:800;margin:0;color:var(--fg)}
-.kit-list{list-style:none;margin:4px 0 0;padding:0;border-top:2px solid var(--fg)}
-.kit-list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem}
-.kit-list strong{color:var(--fg)}
-.kit-list span{color:var(--muted);text-align:right}
+.media{background:#eeeeec;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+.stage{position:relative;width:100%;aspect-ratio:1/1;background:#eeeeec;overflow:hidden}
+.stage img.garment{display:block;width:100%;height:100%;object-fit:contain}
+.stage .logo-overlay{position:absolute;pointer-events:none;display:none;object-fit:contain}
+.stage.has-logo .logo-overlay{display:block}
+.stage[data-tone="light"] .logo-overlay{mix-blend-mode:multiply;opacity:.92}
+.stage[data-tone="dark"] .logo-overlay{opacity:.96}
+/* Calibrated garment placement coordinates */
+.stage[data-kind="chest"][data-place="left-chest"] .logo-overlay{top:34%;left:56.5%;width:10.5%;height:10.5%}
+.stage[data-kind="chest"][data-place="full-front"] .logo-overlay{top:31%;left:36%;width:28%;height:26%}
+.stage[data-kind="hoodie"][data-place="left-chest"] .logo-overlay{top:37%;left:56%;width:10.5%;height:10.5%}
+.stage[data-kind="hoodie"][data-place="full-front"] .logo-overlay{top:36%;left:37%;width:26%;height:20%}
+.stage[data-kind="tee"][data-place="left-chest"] .logo-overlay{top:30%;left:56%;width:11.5%;height:11.5%}
+.stage[data-kind="tee"][data-place="full-front"] .logo-overlay{top:27%;left:34%;width:32%;height:32%}
+.stage[data-kind="cap"] .logo-overlay{top:36%;left:39%;width:20%;height:15%}
+.stage[data-kind="mug"] .logo-overlay{top:41%;left:32%;width:24%;height:24%}
+.stage[data-kind="tote"] .logo-overlay{top:48%;left:35%;width:30%;height:28%}
+.media .cap{font-size:.875rem;font-weight:700;color:var(--fg);padding:8px 16px;border-top:1px solid var(--line);background:var(--panel)}
+
 .item-body{padding:24px;display:flex;flex-direction:column;flex:1}
-.item-body h3{margin:0 0 4px;font-size:1.25rem}
-.item-body .price{font-size:1.5rem;font-weight:800;line-height:1.15;margin:4px 0 8px}
-.item-body .desc{color:var(--muted);font-size:.95rem;margin:0 0 12px}
-.item-body .specs{font-size:.9375rem;color:var(--muted);margin:0 0 16px;padding-left:18px}
+.item-body h3{margin:0 0 8px;font-size:1.25rem}
+.item-body .price{font-size:1.5rem;font-weight:800;line-height:1.15;margin:0 0 8px}
+.item-body .desc{color:var(--muted);font-size:1rem;margin:0 0 16px}
+.item-body .specs{font-size:1rem;color:var(--muted);margin:0 0 16px;padding-left:20px}
 .item-body .specs li{margin-bottom:4px}
 .swatch-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;align-items:center}
-.swatch-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;font-size:.875rem;font-weight:700;cursor:pointer}
+.swatch-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;font-size:.9375rem;font-weight:700;cursor:pointer}
 .swatch-btn[aria-pressed="true"]{border:2px solid var(--accent);background:var(--bg)}
-.swatch-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.sw{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);display:inline-block;flex-shrink:0}
-.color-note{font-size:.875rem;color:var(--muted);margin:0 0 12px}
-.card-acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sw{width:16px;height:16px;border-radius:50%;border:1px solid var(--muted);display:inline-block;flex-shrink:0}
+.color-note{font-size:1rem;color:var(--muted);margin:0 0 16px}
+.card-acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 .card-acts .btn{margin-top:0}
+.card-acts .inline-link{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.load-more-wrap{margin-top:32px;display:flex;justify-content:center}
+
+/* Team sports & fact sheet */
 .steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
 .steps li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:24px}
-.steps .num{font-size:1.5rem;font-weight:800;color:var(--accent);margin:0 0 6px}
+.steps .num{font-size:1.5rem;font-weight:800;color:var(--accent);margin:0 0 8px}
 .steps h3{margin:0 0 8px}
 .steps p{margin:0;color:var(--muted)}
-.team-banner{background:var(--bg);border:2px solid var(--accent);border-radius:8px;padding:28px;margin-top:24px;display:grid;gap:24px;align-items:start}
-@media (min-width:48rem){.team-banner{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
-.team-list{margin:12px 0 20px;padding-left:20px;color:var(--muted)}
-.team-list li{margin-bottom:6px}
+.team-banner{background:var(--bg);border:2px solid var(--accent);border-radius:8px;padding:24px;margin-top:24px;display:grid;gap:24px;align-items:start}
+@media (min-width:48rem){.team-banner{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);padding:32px}}
+.team-list{margin:16px 0 24px;padding-left:20px;color:var(--muted)}
+.team-list li{margin-bottom:8px}
+.team-side{display:grid;gap:24px}
+.kit-photo{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#eeeeec}
+.kit-photo img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
+.kit-photo figcaption{padding:8px 16px;font-size:.875rem;font-weight:700;background:var(--panel);color:var(--fg);border-top:1px solid var(--line)}
 .fact-sheet{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px}
-.fact-sheet h4{margin:0 0 12px;font-size:1.125rem;color:var(--fg)}
-.fact-sheet dl{margin:0;display:grid;gap:12px}
-.fact-sheet dt{font-size:.8125rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.03em}
-.fact-sheet dd{margin:2px 0 0;color:var(--fg);font-size:.95rem}
+.fact-sheet h3{margin:0 0 16px;font-size:1.125rem;color:var(--fg)}
+.fact-sheet dl{margin:0;display:grid;gap:16px}
+.fact-sheet dt{font-size:.875rem;font-weight:700;color:var(--accent)}
+.fact-sheet dd{margin:4px 0 0;color:var(--fg);font-size:1rem}
+.dd-links{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.dd-links a{display:inline-flex;align-items:center;min-height:44px}
+.inquiry-form{margin-top:24px;border-top:1px solid var(--line);padding-top:24px;display:grid;gap:16px;max-width:34rem}
+.form-row{display:grid;gap:8px}
+.form-row label{font-weight:700;font-size:1rem}
+.form-row input,.form-row select,.form-row textarea{font:inherit;padding:12px;border:1px solid var(--muted);border-radius:8px;background:var(--bg);color:var(--fg);min-height:44px;width:100%}
+.form-msg{padding:16px;border-radius:8px;background:var(--panel);border:1px solid var(--accent);font-weight:600}
+
+/* Live storefronts */
 .shops-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));margin-top:24px}
 .shop-card{background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
-.shop-card .shop-thumb{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--panel);border-bottom:1px solid var(--line)}
+.shop-card .shop-thumb{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#eeeeec;border-bottom:1px solid var(--line)}
 .shop-card-body{padding:24px;display:flex;flex-direction:column;flex:1}
 .shop-card-body h3{margin:0 0 8px}
 .shop-card-body p{color:var(--muted);margin:0 0 16px}
 .shop-card-body .btn{margin-top:auto;align-self:flex-start}
 .policies{margin:32px 0 0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:24px}
-.policies h3{margin:0 0 12px}
+.policies h3{margin:0 0 16px}
 .policies ul{margin:0;padding-left:20px;color:var(--muted)}
-.policies li{margin-bottom:6px}
+.policies li{margin-bottom:8px}
+
+/* Preview & Buy modal */
+dialog.buy-dialog{width:min(48rem,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);overflow:auto}
+dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line);background:var(--panel)}
+.modal-head h2{margin:0;font-size:1.25rem}
+.modal-close{min-width:44px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-weight:700;cursor:pointer}
+.modal-body{padding:24px;display:grid;gap:24px}
+@media (min-width:44rem){.modal-body{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}}
+.modal-preview .stage{border:1px solid var(--line);border-radius:8px}
+.modal-controls{display:grid;gap:16px}
+.modal-price{font-size:1.75rem;font-weight:800;margin:0}
+.modal-note{font-size:.9375rem;color:var(--muted);margin:0}
+.check-row{display:flex;gap:12px;align-items:flex-start;font-size:.9375rem}
+.check-row input{width:22px;height:22px;margin-top:2px;flex-shrink:0;accent-color:var(--accent)}
+.modal-result{padding:16px;border-radius:8px;background:var(--panel);border:1px solid var(--accent);display:grid;gap:12px}
 </style>
 <script src="/visits.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportingGoodsStore","name":"We Help For Less Custom Shop","url":"https://wehelpforless.com/custom-shop/","email":"hello@wehelpforless.com","telephone":"+1-888-248-1333","description":"Custom apparel, team spirit wear, company polos, fleece quarter-zips, and Central Ohio team sports uniforms from We Help For Less in Columbus, Ohio.","areaServed":{"@type":"AdministrativeArea","name":"Central Ohio"},"address":{"@type":"PostalAddress","streetAddress":"1747 Olentangy River Rd #1208","addressLocality":"Columbus","addressRegion":"OH","postalCode":"43212","addressCountry":"US"},"parentOrganization":{"@type":"Organization","name":"Wyatt Sparks Limited"}}</script>
@@ -102,133 +157,259 @@
 
 <main id="main">
 <section class="shop-hero" aria-labelledby="shop-h"><div class="wrap">
-<p class="meta-line">Columbus, Ohio · Serving Central Ohio teams, clubs, schools and businesses</p>
 <h1 id="shop-h">Custom apparel and team gear, priced up front.</h1>
-<p class="lede">Send your logo or team colors. We send a picture of your logo on the actual garment within 1 business day, then open one private store link so every player, parent or employee orders their own size with no minimum. Holiday orders arrive in early January; standard delivery is about two weeks.</p>
+<p class="lede">Columbus, Ohio · Serving Central Ohio teams, clubs, schools and businesses. Polos $32, quarter-zips $39, group tees from $20, with no minimum. We send a picture of your logo on the actual garment within 1 business day, then open one private link so everyone orders their own size. Standard delivery is about two weeks.</p>
 <div class="actions">
-<a class="btn primary" href="mailto:hello@wehelpforless.com?subject=Custom%20Apparel%20or%20Team%20Gear%20Quote">Request a free mockup</a>
+<a class="btn primary" href="#blanks">Upload logo and browse blanks</a>
 <a class="btn ghost" href="#team-sports">Team sports and uniforms</a>
 </div>
 </div></section>
 
+<div class="logo-bar" role="region" aria-label="Live logo preview tool">
+<div class="wrap logo-bar-inner">
+<div class="logo-controls">
+<label class="upload-label" for="logo-file">Upload logo<input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+<button type="button" class="pill-btn" id="sample-logo-btn">Try sample logo</button>
+<button type="button" class="pill-btn" data-place-btn="left-chest" aria-pressed="true">Left chest</button>
+<button type="button" class="pill-btn" data-place-btn="full-front" aria-pressed="false">Full front</button>
+<button type="button" class="pill-btn" id="clear-logo-btn" hidden>Clear</button>
+</div>
+<div class="logo-status">
+<img id="bar-logo-thumb" class="logo-thumb" width="40" height="40" alt="Active uploaded logo preview">
+<span id="logo-status-text" role="status" aria-live="polite">PNG, JPG, SVG, or phone photo. Updates all items below.</span>
+</div>
+</div>
+</div>
+
 <section class="band" id="blanks" aria-labelledby="blanks-h"><div class="wrap">
-<h2 id="blanks-h">Custom blanks ready for your logo</h2>
+<h2 id="blanks-h">Top sellers and custom blanks</h2>
 <p class="lede">Every item below is available with your team crest, company mark or event design. Prices shown are per-piece rates with no minimum order. Embroidery and bulk team runs are quoted on request.</p>
 
-<div class="catalog">
+<div class="filter-row" role="group" aria-label="Filter catalog">
+<button type="button" class="pill-btn" data-filter="all" aria-pressed="true">All blanks</button>
+<button type="button" class="pill-btn" data-filter="top" aria-pressed="false">Top sellers</button>
+<button type="button" class="pill-btn" data-filter="fleece" aria-pressed="false">Polos &amp; fleece</button>
+<button type="button" class="pill-btn" data-filter="tees" aria-pressed="false">Tees</button>
+<button type="button" class="pill-btn" data-filter="gear" aria-pressed="false">Caps &amp; gear</button>
+</div>
 
-<article class="item-card">
+<div class="catalog" id="catalog-grid">
+
+<article class="item-card" data-cat="top fleece" data-sku="k500-polo" data-price="32">
 <div class="media">
-<img id="polo-img" src="/custom-shop/img/whfl-polo-white.webp" width="720" height="720" alt="White Port Authority K500 pique polo shirt with a sample left-chest tag mark.">
-<span class="cap">Sample shown with our mark · Port Authority K500 · Left-chest placement</span>
+<div class="stage" id="stage-polo" data-kind="chest" data-place="left-chest" data-tone="light">
+<img class="garment" id="polo-img" src="/custom-shop/img/blank-polo-white.webp" width="720" height="720" alt="White Port Authority K500 pique polo shirt ready for your logo.">
+<img class="logo-overlay" alt="" aria-hidden="true">
+</div>
+<span class="cap">Port Authority K500 · Left-chest placement</span>
 </div>
 <div class="item-body">
-<h3>Team and company polo <span class="tag open">Open now</span></h3>
+<h3>Team and company polo</h3>
 <p class="price">$32</p>
 <p class="desc">Classic heavyweight pique polo for coaches, staff and business teams. Sizes S to XL ($34 2XL, $36 3XL, $38 4XL, $40 5XL). Runs large; most people size down one.</p>
 <div class="swatch-row" role="group" aria-label="Preview polo color">
-<button type="button" class="swatch-btn" data-target="polo-img" data-src="/custom-shop/img/whfl-polo-white.webp" data-alt="White Port Authority K500 pique polo shirt with a sample left-chest tag mark." aria-pressed="true"><span class="sw" style="background:#ffffff"></span>White</button>
-<button type="button" class="swatch-btn" data-target="polo-img" data-src="/custom-shop/img/whfl-polo-navy.webp" data-alt="Navy Port Authority K500 pique polo shirt with a sample left-chest tag mark." aria-pressed="false"><span class="sw" style="background:#1d2b3a"></span>Navy</button>
+<button type="button" class="swatch-btn" data-target="polo-img" data-stage="stage-polo" data-tone="light" data-color="White" data-src="/custom-shop/img/blank-polo-white.webp" data-alt="White Port Authority K500 pique polo shirt ready for your logo." aria-pressed="true"><span class="sw" style="background:#ffffff"></span>White</button>
+<button type="button" class="swatch-btn" data-target="polo-img" data-stage="stage-polo" data-tone="dark" data-color="Navy" data-src="/custom-shop/img/blank-polo-navy.webp" data-alt="Navy Port Authority K500 pique polo shirt ready for your logo." aria-pressed="false"><span class="sw" style="background:#1d2b3a"></span>Navy</button>
 </div>
 <p class="color-note">All available colors: White, Stone, Cool Heather, Navy, Black.</p>
 <ul class="specs">
 <li>Your logo mocked up on the shirt within 1 business day</li>
 <li>Individual checkout links or one box to your office</li>
-<li>No minimum order · Embroidery quoted on request</li>
+<li>No minimum order · Standard delivery about two weeks</li>
 </ul>
 <div class="card-acts">
-<a class="btn primary" href="mailto:hello@wehelpforless.com?subject=Custom%20Polo%20Mockup%20Request">Put your logo on this</a>
-<a class="btn ghost" href="https://we-help-for-less-shop.fourthwall.com" target="_blank" rel="noopener">Visit live shop</a>
+<button type="button" class="btn primary open-buy" data-sku="k500-polo" data-title="Team and company polo" data-base="32" data-img="/custom-shop/img/blank-polo-white.webp" data-kind="chest" data-tone="light" data-color="White" data-colors="White,Navy,Stone,Cool Heather,Black" data-sizes="S,M,L,XL,2XL,3XL,4XL,5XL" data-lock-place="none">Put your logo on this</button>
+<a class="inline-link" href="https://we-help-for-less-shop.fourthwall.com" target="_blank" rel="noopener">See live shop<span class="sr-only"> (opens in new tab)</span></a>
 </div>
 </div>
 </article>
 
-<article class="item-card">
+<article class="item-card" data-cat="top fleece" data-sku="ls14014-qzip" data-price="39">
 <div class="media">
-<img id="qzip-img" src="/custom-shop/img/whfl-qzip-navy.webp" width="720" height="720" alt="Navy Lane Seven LS14014 fleece quarter-zip pullover with a sample left-chest tag mark.">
-<span class="cap">Sample shown with our mark · Lane Seven LS14014 · 8.25 oz fleece</span>
+<div class="stage" id="stage-qzip" data-kind="chest" data-place="left-chest" data-tone="dark">
+<img class="garment" id="qzip-img" src="/custom-shop/img/blank-qzip-navy.webp" width="720" height="720" alt="Navy Lane Seven LS14014 fleece quarter-zip pullover ready for your logo.">
+<img class="logo-overlay" alt="" aria-hidden="true">
+</div>
+<span class="cap">Lane Seven LS14014 · 8.25 oz fleece</span>
 </div>
 <div class="item-body">
-<h3>Fleece quarter-zip <span class="tag open">Open now</span></h3>
+<h3>Fleece quarter-zip</h3>
 <p class="price">$39</p>
 <p class="desc">Midweight pullover for sidelines, travel days and office teams. Sizes S to XL ($41 for 2XL, $43 for 3XL).</p>
 <div class="swatch-row" role="group" aria-label="Preview quarter-zip color">
-<button type="button" class="swatch-btn" data-target="qzip-img" data-src="/custom-shop/img/whfl-qzip-navy.webp" data-alt="Navy Lane Seven LS14014 fleece quarter-zip pullover with a sample left-chest tag mark." aria-pressed="true"><span class="sw" style="background:#1d2b3a"></span>Navy</button>
-<button type="button" class="swatch-btn" data-target="qzip-img" data-src="/custom-shop/img/whfl-qzip-grey.webp" data-alt="Heather grey Lane Seven LS14014 fleece quarter-zip pullover with a sample left-chest tag mark." aria-pressed="false"><span class="sw" style="background:#8f969a"></span>Heather grey</button>
+<button type="button" class="swatch-btn" data-target="qzip-img" data-stage="stage-qzip" data-tone="dark" data-color="Navy" data-src="/custom-shop/img/blank-qzip-navy.webp" data-alt="Navy Lane Seven LS14014 fleece quarter-zip pullover ready for your logo." aria-pressed="true"><span class="sw" style="background:#1d2b3a"></span>Navy</button>
+<button type="button" class="swatch-btn" data-target="qzip-img" data-stage="stage-qzip" data-tone="light" data-color="Heather grey" data-src="/custom-shop/img/blank-qzip-grey.webp" data-alt="Heather grey Lane Seven LS14014 fleece quarter-zip pullover ready for your logo." aria-pressed="false"><span class="sw" style="background:#8f969a"></span>Heather grey</button>
 </div>
-<p class="color-note">All available colors: Grey, Sand, Navy, Black.</p>
+<p class="color-note">All available colors: Heather grey, Sand, Navy, Black.</p>
 <ul class="specs">
 <li>Left-chest logo print or embroidery quote on request</li>
 <li>Everyone picks their own size from one link</li>
 <li>No minimum order · Standard delivery about two weeks</li>
 </ul>
 <div class="card-acts">
-<a class="btn primary" href="mailto:hello@wehelpforless.com?subject=Custom%20Quarter-Zip%20Mockup%20Request">Put your logo on this</a>
-<a class="btn ghost" href="https://we-help-for-less-shop.fourthwall.com" target="_blank" rel="noopener">Visit live shop</a>
+<button type="button" class="btn primary open-buy" data-sku="ls14014-qzip" data-title="Fleece quarter-zip" data-base="39" data-img="/custom-shop/img/blank-qzip-navy.webp" data-kind="chest" data-tone="dark" data-color="Navy" data-colors="Navy,Heather grey,Sand,Black" data-sizes="S,M,L,XL,2XL,3XL" data-lock-place="none">Put your logo on this</button>
+<a class="inline-link" href="https://we-help-for-less-shop.fourthwall.com" target="_blank" rel="noopener">See live shop<span class="sr-only"> (opens in new tab)</span></a>
 </div>
 </div>
 </article>
 
-<article class="item-card">
+<article class="item-card" data-cat="top tees" data-sku="group-spirit-tee" data-price="24">
 <div class="media">
-<img id="tee-img" src="/custom-shop/img/shiva-front-page-tee.webp" width="720" height="720" alt="Live custom printed white group t-shirt from The Shiva Shop.">
-<span class="cap">Live printed tee from The Shiva Shop · Your group art mocked up free</span>
+<div class="stage" id="stage-tee" data-kind="tee" data-place="full-front" data-tone="light">
+<img class="garment" id="tee-img" src="/custom-shop/img/blank-tee-white.webp" width="720" height="720" alt="White cotton crew-neck group t-shirt ready for your team or event design.">
+<img class="logo-overlay" alt="" aria-hidden="true">
+</div>
+<span class="cap" id="tee-cap">Custom group &amp; spirit tee · Full front or left chest</span>
 </div>
 <div class="item-body">
-<h3>Group and spirit shirts <span class="tag open">Open now</span></h3>
+<h3>Group and spirit shirts</h3>
 <p class="price">$24 adult · $20 youth</p>
-<p class="desc">Custom tees for rec leagues, fan sections, family trips, charity runs and local events.</p>
-<div class="swatch-row" role="group" aria-label="Preview live group shirt sample">
-<button type="button" class="swatch-btn" data-target="tee-img" data-src="/custom-shop/img/shiva-front-page-tee.webp" data-alt="Live custom printed white group t-shirt from The Shiva Shop." aria-pressed="true"><span class="sw" style="background:#ffffff"></span>White tee sample</button>
-<button type="button" class="swatch-btn" data-target="tee-img" data-src="/custom-shop/img/shiva-olympics-tee.webp" data-alt="Live custom printed black group t-shirt from The Shiva Shop." aria-pressed="false"><span class="sw" style="background:#15181a"></span>Black tee sample</button>
+<p class="desc">Custom tees for rec leagues, fan sections, family trips, charity runs and local events. Shipping and sales tax added at checkout.</p>
+<div class="swatch-row" role="group" aria-label="Preview group tee color or live sample">
+<button type="button" class="swatch-btn" data-target="tee-img" data-stage="stage-tee" data-cap="tee-cap" data-cap-text="Custom group &amp; spirit tee · Full front or left chest" data-tone="light" data-color="White" data-src="/custom-shop/img/blank-tee-white.webp" data-alt="White cotton crew-neck group t-shirt ready for your team or event design." aria-pressed="true"><span class="sw" style="background:#ffffff"></span>White</button>
+<button type="button" class="swatch-btn" data-target="tee-img" data-stage="stage-tee" data-cap="tee-cap" data-cap-text="Custom group &amp; spirit tee · Full front or left chest" data-tone="dark" data-color="Black" data-src="/custom-shop/img/blank-tee-black.webp" data-alt="Black cotton crew-neck group t-shirt ready for your team or event design." aria-pressed="false"><span class="sw" style="background:#15181a"></span>Black</button>
+<button type="button" class="swatch-btn" data-target="tee-img" data-stage="stage-tee" data-cap="tee-cap" data-cap-text="Live printed league tee from The Shiva Shop" data-tone="sample" data-color="Live sample" data-src="/custom-shop/img/shiva-front-page-tee.webp" data-alt="Live printed league t-shirt from The Shiva Shop." aria-pressed="false">Live sample</button>
 </div>
 <ul class="specs">
-<li>Full front or left-chest artwork placement</li>
+<li>Mockup in 1 business day · Standard delivery about two weeks</li>
 <li>Share one link so every family pays for their own shirts</li>
 <li>Ships direct to each home or in one group box</li>
 </ul>
 <div class="card-acts">
-<a class="btn primary" href="mailto:hello@wehelpforless.com?subject=Custom%20Group%20Shirt%20Request">Start a group shirt</a>
-<a class="btn ghost" href="https://the-shiva-shop.fourthwall.com/products/shivalympics-shirt" target="_blank" rel="noopener">View live product and sizing</a>
+<button type="button" class="btn primary open-buy" data-sku="group-spirit-tee" data-title="Group and spirit shirts" data-base="24" data-img="/custom-shop/img/blank-tee-white.webp" data-kind="tee" data-tone="light" data-color="White" data-colors="White,Black,Navy,Heather grey" data-sizes="Youth S,Youth M,Youth L,S,M,L,XL,2XL,3XL,4XL,5XL" data-lock-place="none">Start a group shirt</button>
+<a class="inline-link" href="https://the-shiva-shop.fourthwall.com/products/shivalympics-shirt" target="_blank" rel="noopener">See live shirt sample<span class="sr-only"> (opens in new tab)</span></a>
 </div>
 </div>
 </article>
 
-<article class="item-card">
+<article class="item-card" data-cat="top fleece" data-sku="heavyweight-hoodie" data-price="44">
 <div class="media">
-<div class="kit-preview" aria-label="Team sports uniform kit preview">
-<p class="kit-preview-head">Central Ohio dealer program · Coming soon</p>
-<h4 class="kit-preview-title">Sample roster kit</h4>
-<ul class="kit-list">
-<li><strong>Game jersey</strong><span>Custom colors, crest, numbers</span></li>
-<li><strong>Practice or shorts</strong><span>Matching cut, youth to adult</span></li>
-<li><strong>Coach polo or pullover</strong><span>Left-chest team logo</span></li>
-<li><strong>Parent spirit store</strong><span>One link, direct home ship</span></li>
-</ul>
+<div class="stage" id="stage-hoodie" data-kind="hoodie" data-place="left-chest" data-tone="dark">
+<img class="garment" id="hoodie-img" src="/custom-shop/img/blank-hoodie-navy.webp" width="720" height="720" alt="Navy heavyweight pullover hoodie ready for your logo.">
+<img class="logo-overlay" alt="" aria-hidden="true">
 </div>
-<span class="cap">Team uniforms · Taking Central Ohio inquiries now</span>
+<span class="cap">Heavyweight pullover hoodie · Left chest or front print</span>
 </div>
 <div class="item-body">
-<h3>Team sports uniforms <span class="tag soon">Coming soon</span></h3>
-<p class="price">Quoted by roster</p>
-<p class="desc">Full custom sublimated jerseys, shorts, warm-ups and coach gear for Central Ohio youth, rec, club and school programs.</p>
+<h3>Heavyweight pullover hoodie</h3>
+<p class="price">$44</p>
+<p class="desc">Warm cotton-fleece hoodie for teams, booster clubs and winter work crews. Sizes S to XL ($46 2XL, $48 3XL).</p>
+<div class="swatch-row" role="group" aria-label="Preview hoodie color">
+<button type="button" class="swatch-btn" data-target="hoodie-img" data-stage="stage-hoodie" data-tone="dark" data-color="Navy" data-src="/custom-shop/img/blank-hoodie-navy.webp" data-alt="Navy heavyweight pullover hoodie ready for your logo." aria-pressed="true"><span class="sw" style="background:#1d2b3a"></span>Navy</button>
+<button type="button" class="swatch-btn" data-target="hoodie-img" data-stage="stage-hoodie" data-tone="light" data-color="Heather grey" data-src="/custom-shop/img/blank-hoodie-grey.webp" data-alt="Heather grey heavyweight pullover hoodie ready for your logo." aria-pressed="false"><span class="sw" style="background:#8f969a"></span>Heather grey</button>
+</div>
 <ul class="specs">
-<li>Custom colors, crest, player names and numbers</li>
-<li>Matching parent spirit wear store included</li>
-<li>Taking Central Ohio spring and summer team inquiries now</li>
+<li>Mockup in 1 business day · Standard delivery about two weeks</li>
+<li>No minimum order</li>
 </ul>
 <div class="card-acts">
-<a class="btn ghost" href="#team-sports">Inquire for your team</a>
+<button type="button" class="btn primary open-buy" data-sku="heavyweight-hoodie" data-title="Heavyweight pullover hoodie" data-base="44" data-img="/custom-shop/img/blank-hoodie-navy.webp" data-kind="hoodie" data-tone="dark" data-color="Navy" data-colors="Navy,Heather grey,Black" data-sizes="S,M,L,XL,2XL,3XL" data-lock-place="none">Put your logo on this</button>
 </div>
 </div>
 </article>
 
+<article class="item-card extra-item" data-cat="tees" data-sku="athletic-tee" data-price="28" hidden>
+<div class="media">
+<div class="stage" id="stage-ath" data-kind="tee" data-place="full-front" data-tone="light">
+<img class="garment" id="ath-img" src="/custom-shop/img/blank-tee-white.webp" width="720" height="720" alt="White performance athletic tee ready for your team logo.">
+<img class="logo-overlay" alt="" aria-hidden="true">
+</div>
+<span class="cap">Performance athletic tee · Practice and sideline shirt</span>
+</div>
+<div class="item-body">
+<h3>Performance athletic tee</h3>
+<p class="price">$28</p>
+<p class="desc">Lightweight team practice tee for warm-ups, summer camps and outdoor crews. Sizes S to XL ($30 2XL, $32 3XL).</p>
+<div class="swatch-row" role="group" aria-label="Preview athletic tee color">
+<button type="button" class="swatch-btn" data-target="ath-img" data-stage="stage-ath" data-tone="light" data-color="White" data-src="/custom-shop/img/blank-tee-white.webp" data-alt="White performance athletic tee ready for your team logo." aria-pressed="true"><span class="sw" style="background:#ffffff"></span>White</button>
+<button type="button" class="swatch-btn" data-target="ath-img" data-stage="stage-ath" data-tone="dark" data-color="Black" data-src="/custom-shop/img/blank-tee-black.webp" data-alt="Black performance athletic tee ready for your team logo." aria-pressed="false"><span class="sw" style="background:#15181a"></span>Black</button>
+</div>
+<ul class="specs">
+<li>Mockup in 1 business day · Standard delivery about two weeks</li>
+<li>No minimum order</li>
+</ul>
+<div class="card-acts">
+<button type="button" class="btn primary open-buy" data-sku="athletic-tee" data-title="Performance athletic tee" data-base="28" data-img="/custom-shop/img/blank-tee-white.webp" data-kind="tee" data-tone="light" data-color="White" data-colors="White,Black,Navy" data-sizes="S,M,L,XL,2XL,3XL" data-lock-place="none">Put your logo on this</button>
+</div>
+</div>
+</article>
+
+<article class="item-card extra-item" data-cat="gear" data-sku="coach-cap" data-price="26" hidden>
+<div class="media">
+<div class="stage" id="stage-cap" data-kind="cap" data-place="full-front" data-tone="dark">
+<img class="garment" id="cap-img" src="/custom-shop/img/blank-cap-navy.webp" width="720" height="720" alt="Navy brushed cotton coach cap ready for your logo.">
+<img class="logo-overlay" alt="" aria-hidden="true">
+</div>
+<span class="cap">Coach cap · Front panel placement</span>
+</div>
+<div class="item-body">
+<h3>Coach cap</h3>
+<p class="price">$26</p>
+<p class="desc">Unstructured brushed-cotton cap with adjustable strap for coaches, parents and staff. One size fits most.</p>
+<ul class="specs">
+<li>Mockup in 1 business day · Standard delivery about two weeks</li>
+<li>No minimum order</li>
+</ul>
+<div class="card-acts">
+<button type="button" class="btn primary open-buy" data-sku="coach-cap" data-title="Coach cap" data-base="26" data-img="/custom-shop/img/blank-cap-navy.webp" data-kind="cap" data-tone="dark" data-color="Navy" data-colors="Navy" data-sizes="One size" data-lock-place="full-front">Put your logo on this</button>
+</div>
+</div>
+</article>
+
+<article class="item-card extra-item" data-cat="gear" data-sku="team-mug" data-price="14" hidden>
+<div class="media">
+<div class="stage" id="stage-mug" data-kind="mug" data-place="full-front" data-tone="light">
+<img class="garment" id="mug-img" src="/custom-shop/img/blank-mug-white.webp" width="720" height="720" alt="White 11 oz ceramic team mug ready for your logo.">
+<img class="logo-overlay" alt="" aria-hidden="true">
+</div>
+<span class="cap">11 oz ceramic mug · Full color print</span>
+</div>
+<div class="item-body">
+<h3>11 oz ceramic team mug</h3>
+<p class="price">$14</p>
+<p class="desc">Classic ceramic mug for league prizes, coach thank-yous and office desks.</p>
+<ul class="specs">
+<li>Mockup in 1 business day · Standard delivery about two weeks</li>
+<li>No minimum order</li>
+</ul>
+<div class="card-acts">
+<button type="button" class="btn primary open-buy" data-sku="team-mug" data-title="11 oz ceramic team mug" data-base="14" data-img="/custom-shop/img/blank-mug-white.webp" data-kind="mug" data-tone="light" data-color="White" data-colors="White" data-sizes="11 oz" data-lock-place="full-front">Put your logo on this</button>
+</div>
+</div>
+</article>
+
+<article class="item-card extra-item" data-cat="gear" data-sku="canvas-tote" data-price="22" hidden>
+<div class="media">
+<div class="stage" id="stage-tote" data-kind="tote" data-place="full-front" data-tone="light">
+<img class="garment" id="tote-img" src="/custom-shop/img/blank-tote-natural.webp" width="720" height="720" alt="Natural heavy cotton canvas tote bag ready for your logo.">
+<img class="logo-overlay" alt="" aria-hidden="true">
+</div>
+<span class="cap">Heavy canvas tote bag · Front print</span>
+</div>
+<div class="item-body">
+<h3>Heavy canvas tote bag</h3>
+<p class="price">$22</p>
+<p class="desc">Natural unbleached cotton canvas bag for tournament packets, client welcome kits and events.</p>
+<ul class="specs">
+<li>Mockup in 1 business day · Standard delivery about two weeks</li>
+<li>No minimum order</li>
+</ul>
+<div class="card-acts">
+<button type="button" class="btn primary open-buy" data-sku="canvas-tote" data-title="Heavy canvas tote bag" data-base="22" data-img="/custom-shop/img/blank-tote-natural.webp" data-kind="tote" data-tone="light" data-color="Natural" data-colors="Natural" data-sizes="One size" data-lock-place="full-front">Put your logo on this</button>
+</div>
+</div>
+</article>
+
+</div>
+
+<div class="load-more-wrap">
+<button type="button" class="btn ghost" id="load-more-btn">Show more blanks (4 more)</button>
 </div>
 </div></section>
 
 <section class="band alt" id="team-sports" aria-labelledby="team-h"><div class="wrap">
 <h2 id="team-h">Team sports and uniforms in Central Ohio <span class="tag soon">Coming soon</span></h2>
-<p class="lede">We are expanding our Columbus custom shop into full team sports uniforms and sublimated athletic wear for Central Ohio leagues, travel clubs and schools.</p>
+<p class="lede">We are expanding our Columbus custom shop into full team sports uniforms and sublimated athletic wear for Central Ohio leagues, travel clubs and schools. Quoted by roster with 1-business-day mockups and full team store setup.</p>
 
 <div class="team-banner">
 <div>
@@ -239,13 +420,43 @@
 <li><strong>Full kit options:</strong> sublimated game jerseys, reversible practice jerseys, shorts, hoodies, quarter-zips and coach polos.</li>
 <li><strong>Service area:</strong> Columbus, Dublin, Westerville, Grove City, Powell, Worthington, New Albany and surrounding Central Ohio communities.</li>
 </ul>
-<div class="actions" style="margin-top:16px">
-<a class="btn primary" href="mailto:hello@wehelpforless.com?subject=Central%20Ohio%20Team%20Uniform%20Inquiry">Request a team quote</a>
-<a class="btn ghost" href="tel:+18882481333">Call (888) 248-1333</a>
+
+<form class="inquiry-form" id="team-inquiry-form">
+<h3>Request a team uniform or bulk quote</h3>
+<div class="form-row">
+<label for="inq-name">Your name or organization</label>
+<input id="inq-name" name="name" type="text" required placeholder="Coach name, league, or business">
 </div>
+<div class="form-row">
+<label for="inq-email">Email</label>
+<input id="inq-email" name="email" type="email" required placeholder="you@example.com">
 </div>
+<div class="form-row">
+<label for="inq-phone">Phone or text (optional)</label>
+<input id="inq-phone" name="phone" type="tel" placeholder="(614) 555-0100">
+</div>
+<div class="form-row">
+<label for="inq-item">Sport, items, and rough count</label>
+<input id="inq-item" name="item" type="text" placeholder="Example: 15 youth basketball jerseys + coach polos">
+</div>
+<div class="form-row">
+<label for="inq-notes">Colors or target date</label>
+<textarea id="inq-notes" name="notes" rows="3" placeholder="Tell us your colors or target date. No logo file needed yet."></textarea>
+</div>
+<div class="actions" style="margin-top:8px">
+<button type="submit" class="btn primary" id="inq-submit-btn">Send team inquiry</button>
+<a class="btn ghost" href="tel:+18882481333">Call or text (888) 248-1333</a>
+</div>
+<div class="form-msg" id="inq-msg" role="status" aria-live="polite" hidden></div>
+</form>
+</div>
+<div class="team-side">
+<figure class="kit-photo">
+<img src="/custom-shop/img/team-uniform-kit.webp" width="720" height="720" loading="lazy" alt="Forest green and white athletic team jersey and matching shorts uniform kit.">
+<figcaption>Sample team uniform kit · Custom colors, crest and numbers</figcaption>
+</figure>
 <aside class="fact-sheet" aria-label="Central Ohio dealer facts">
-<h4>Central Ohio custom dealer</h4>
+<h3>Central Ohio custom dealer</h3>
 <dl>
 <div>
 <dt>Operator</dt>
@@ -261,33 +472,34 @@
 </div>
 <div>
 <dt>Direct desk</dt>
-<dd><a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a> · <a href="tel:+18882481333">(888) 248-1333</a></dd>
+<dd class="dd-links"><a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a><a href="tel:+18882481333">(888) 248-1333</a></dd>
 </div>
 </dl>
 </aside>
+</div>
 </div>
 </div></section>
 
 <section class="band" id="live-shops" aria-labelledby="shops-h"><div class="wrap">
 <h2 id="shops-h">Live storefronts powered by our custom shop</h2>
-<p class="lede">See how our live Fourthwall storefronts work today. Every store gives buyers clear pricing, size selection and direct checkout.</p>
+<p class="lede">See how our live online storefronts work today. Every store gives buyers clear pricing, size selection and direct checkout.</p>
 
 <div class="shops-grid">
 <article class="shop-card">
 <img class="shop-thumb" src="/custom-shop/img/whfl-polo-navy.webp" width="720" height="720" loading="lazy" alt="Navy custom polo preview from We Help For Less Shop.">
 <div class="shop-card-body">
-<h3>We Help For Less Shop <span class="tag open">Live on Fourthwall</span></h3>
+<h3>We Help For Less Shop</h3>
 <p>Our main custom apparel storefront for company polos, fleece quarter-zips and private client team links.</p>
-<a class="btn primary" href="https://we-help-for-less-shop.fourthwall.com" target="_blank" rel="noopener">Visit We Help For Less Shop</a>
+<a class="btn primary" href="https://we-help-for-less-shop.fourthwall.com" target="_blank" rel="noopener">Visit We Help For Less Shop<span class="sr-only"> (opens in new tab)</span></a>
 </div>
 </article>
 
 <article class="shop-card">
 <img class="shop-thumb" src="/custom-shop/img/shiva-front-page-tee.webp" width="720" height="720" loading="lazy" alt="Printed league t-shirt live on The Shiva Shop.">
 <div class="shop-card-body">
-<h3>The Shiva Shop <span class="tag open">Live on Fourthwall</span></h3>
+<h3>The Shiva Shop</h3>
 <p>A live custom league storefront with $24 league tees and $14 mugs, built and fulfilled on demand so every member orders their own size.</p>
-<a class="btn ghost" href="https://the-shiva-shop.fourthwall.com" target="_blank" rel="noopener">Visit The Shiva Shop</a>
+<a class="btn ghost" href="https://the-shiva-shop.fourthwall.com" target="_blank" rel="noopener">Visit The Shiva Shop<span class="sr-only"> (opens in new tab)</span></a>
 </div>
 </article>
 </div>
@@ -298,8 +510,8 @@
 <ol class="steps">
 <li>
 <p class="num">1</p>
-<h3>Send your logo and colors</h3>
-<p>Email your logo file (vector, PDF or large PNG) and rough headcount to <a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a>.</p>
+<h3>Upload your logo or send a photo</h3>
+<p>Upload your artwork above (PNG, JPG, SVG, or a clear phone photo) or email it to <a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a>.</p>
 </li>
 <li>
 <p class="num">2</p>
@@ -315,7 +527,7 @@
 <div class="policies">
 <h3>Turnaround and order terms</h3>
 <ul>
-<li><strong>Delivery:</strong> Holiday orders arrive in early January; standard delivery is about two weeks after order.</li>
+<li><strong>Delivery:</strong> Standard delivery is about two weeks after order.</li>
 <li><strong>Pricing:</strong> Per-piece rates shown above have no minimum order. Shipping and sales tax are added at checkout.</li>
 <li><strong>Replacements:</strong> Misprints and damaged items are replaced or refunded. Size swaps are not offered on custom-printed items.</li>
 <li><strong>Logo rights:</strong> Nothing is built or sold until the logo owner gives written approval.</li>
@@ -327,9 +539,62 @@
 <h2 id="contact-h">Start a custom order or dealer inquiry</h2>
 <p><strong>Email:</strong> <a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a> (answered within two business days)</p>
 <p><strong>Phone / Text:</strong> <a href="tel:+18882481333">(888) 248-1333</a></p>
-<p><strong>Columbus Office:</strong> We Help For Less, a trade name of Wyatt Sparks Limited, 1747 Olentangy River Rd #1208, Columbus, OH 43212</p>
+<p><strong>Columbus office:</strong> We Help For Less, a trade name of Wyatt Sparks Limited, 1747 Olentangy River Rd #1208, Columbus, OH 43212</p>
 </div></section>
 </main>
+
+<dialog class="buy-dialog" id="buy-modal" aria-labelledby="modal-title">
+<div class="modal-head">
+<h2 id="modal-title">Preview and buy</h2>
+<button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">Close</button>
+</div>
+<div class="modal-body">
+<div class="modal-preview">
+<div class="stage" id="modal-stage" data-kind="chest" data-place="left-chest" data-tone="light">
+<img class="garment" id="modal-garment-img" src="/custom-shop/img/blank-polo-white.webp" width="720" height="720" alt="Selected blank garment preview">
+<img class="logo-overlay" alt="" aria-hidden="true">
+</div>
+<p class="modal-note" id="modal-color-note" style="margin-top:8px" hidden></p>
+<div class="logo-controls" style="margin-top:16px">
+<label class="upload-label" for="modal-logo-file"><span id="modal-logo-label">Upload logo</span><input id="modal-logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+<button type="button" class="pill-btn" id="modal-sample-btn">Use sample logo</button>
+</div>
+</div>
+<form class="modal-controls" id="buy-form">
+<p class="modal-price" id="modal-price">$32</p>
+<div class="form-row">
+<label for="m-color">Color</label>
+<select id="m-color" name="color"></select>
+</div>
+<div class="form-row">
+<label for="m-size">Size</label>
+<select id="m-size" name="size"></select>
+</div>
+<div class="form-row" id="m-place-row">
+<label for="m-place">Placement</label>
+<select id="m-place" name="placement">
+<option value="left-chest">Left chest</option>
+<option value="full-front">Full front</option>
+</select>
+</div>
+<div class="form-row">
+<label for="m-qty">Quantity</label>
+<input id="m-qty" name="quantity" type="number" min="1" max="500" value="1">
+</div>
+<div class="form-row">
+<label for="m-email">Your email (for your private link and receipt)</label>
+<input id="m-email" name="email" type="email" required placeholder="you@example.com">
+</div>
+<label class="check-row">
+<input type="checkbox" id="m-rights" required>
+<span>I own or have permission from the owner to print this logo.</span>
+</label>
+<p class="modal-note">Mockup in 1 business day · Standard delivery ~2 weeks · Shipping &amp; tax added at checkout.</p>
+<button type="submit" class="btn primary" id="m-submit-btn">Create buyable checkout link</button>
+<div class="modal-result" id="modal-result" role="status" aria-live="polite" hidden></div>
+</form>
+</div>
+</dialog>
 
 <footer class="site-foot"><div class="wrap">
 <div><p><strong>We Help For Less</strong></p><p>A trade name of Wyatt Sparks Limited, an Ohio limited liability company.</p><p>1747 Olentangy River Rd #1208, Columbus, OH 43212</p><p><a href="tel:+18882481333">(888) 248-1333</a></p></div>
@@ -338,20 +603,500 @@
 </div></footer>
 
 <script>
-document.querySelectorAll('.swatch-btn').forEach(function(btn){
-  btn.addEventListener('click',function(){
-    var img=document.getElementById(btn.dataset.target);
-    if(!img)return;
-    img.src=btn.dataset.src;
-    img.alt=btn.dataset.alt;
-    var row=btn.closest('.swatch-row');
-    if(row){
-      row.querySelectorAll('.swatch-btn').forEach(function(b){
-        b.setAttribute('aria-pressed',b===btn?'true':'false');
-      });
+(function(){
+  var API_BASE="https://shop-api.wehelpforless.com";
+  var activeLogoUrl="";
+  var activeLogoDarkUrl="";
+  var activeLogoName="";
+  var activePlacement="left-chest";
+  var currentItem=null;
+  var showingAll=false;
+  var currentFilter="all";
+  var templateMap={};
+
+  var SIZE_SURCHARGE={"2XL":2,"3XL":4,"4XL":6,"5XL":8};
+  var YOUTH_PRICE=20;
+
+  var COLOR_PREVIEWS={
+    "k500-polo":{
+      "White":{src:"/custom-shop/img/blank-polo-white.webp",tone:"light"},
+      "Navy":{src:"/custom-shop/img/blank-polo-navy.webp",tone:"dark"},
+      "Stone":{src:"/custom-shop/img/blank-polo-white.webp",tone:"light",note:"Studio preview shown on white polo; order prints on Stone."},
+      "Cool Heather":{src:"/custom-shop/img/blank-polo-white.webp",tone:"light",note:"Studio preview shown on white polo; order prints on Cool Heather."},
+      "Black":{src:"/custom-shop/img/blank-polo-navy.webp",tone:"dark",note:"Studio preview shown on dark polo; order prints on Black."}
+    },
+    "ls14014-qzip":{
+      "Navy":{src:"/custom-shop/img/blank-qzip-navy.webp",tone:"dark"},
+      "Heather grey":{src:"/custom-shop/img/blank-qzip-grey.webp",tone:"light"},
+      "Sand":{src:"/custom-shop/img/blank-qzip-grey.webp",tone:"light",note:"Studio preview shown on grey pullover; order prints on Sand."},
+      "Black":{src:"/custom-shop/img/blank-qzip-navy.webp",tone:"dark",note:"Studio preview shown on dark pullover; order prints on Black."}
+    },
+    "group-spirit-tee":{
+      "White":{src:"/custom-shop/img/blank-tee-white.webp",tone:"light"},
+      "Black":{src:"/custom-shop/img/blank-tee-black.webp",tone:"dark"},
+      "Navy":{src:"/custom-shop/img/blank-tee-black.webp",tone:"dark",note:"Studio preview shown on dark tee; order prints on Navy."},
+      "Heather grey":{src:"/custom-shop/img/blank-tee-white.webp",tone:"light",note:"Studio preview shown on white tee; order prints on Heather grey."}
+    },
+    "heavyweight-hoodie":{
+      "Navy":{src:"/custom-shop/img/blank-hoodie-navy.webp",tone:"dark"},
+      "Heather grey":{src:"/custom-shop/img/blank-hoodie-grey.webp",tone:"light"},
+      "Black":{src:"/custom-shop/img/blank-hoodie-navy.webp",tone:"dark",note:"Studio preview shown on dark hoodie; order prints on Black."}
+    },
+    "athletic-tee":{
+      "White":{src:"/custom-shop/img/blank-tee-white.webp",tone:"light"},
+      "Black":{src:"/custom-shop/img/blank-tee-black.webp",tone:"dark"},
+      "Navy":{src:"/custom-shop/img/blank-tee-black.webp",tone:"dark",note:"Studio preview shown on dark tee; order prints on Navy."}
+    },
+    "coach-cap":{"Navy":{src:"/custom-shop/img/blank-cap-navy.webp",tone:"dark"}},
+    "team-mug":{"White":{src:"/custom-shop/img/blank-mug-white.webp",tone:"light"}},
+    "canvas-tote":{"Natural":{src:"/custom-shop/img/blank-tote-natural.webp",tone:"light"}}
+  };
+
+  fetch(API_BASE+"/api/catalog").then(function(r){return r.json();}).then(function(d){
+    if(d&&Array.isArray(d.items)){
+      d.items.forEach(function(it){if(it.sku&&it.productTemplateId){templateMap[it.sku]=it.productTemplateId;}});
     }
+  }).catch(function(){});
+
+  function applyLogoToAll(){
+    var thumb=document.getElementById("bar-logo-thumb");
+    var statusText=document.getElementById("logo-status-text");
+    var clearBtn=document.getElementById("clear-logo-btn");
+    document.querySelectorAll(".stage").forEach(function(st){
+      var ov=st.querySelector(".logo-overlay");
+      var kind=st.dataset.kind;
+      if(kind==="uniform")return;
+      var tone=st.dataset.tone||"light";
+      var chosenSrc=(tone==="dark"&&activeLogoDarkUrl)?activeLogoDarkUrl:activeLogoUrl;
+      if(chosenSrc&&tone!=="sample"){
+        st.classList.add("has-logo");
+        if(ov){ov.src=chosenSrc;}
+      }else{
+        st.classList.remove("has-logo");
+        if(ov){ov.removeAttribute("src");}
+      }
+      if(kind==="chest"||kind==="hoodie"||kind==="tee"){
+        st.dataset.place=activePlacement;
+      }
+    });
+    if(activeLogoUrl){
+      thumb.src=activeLogoUrl;
+      thumb.classList.add("active");
+      clearBtn.hidden=false;
+      statusText.textContent="Previewing "+activeLogoName+" on all blanks.";
+    }else{
+      thumb.removeAttribute("src");
+      thumb.classList.remove("active");
+      clearBtn.hidden=true;
+      statusText.textContent="PNG, JPG, SVG, or phone photo. Updates all items below.";
+    }
+    var mLbl=document.getElementById("modal-logo-label");
+    if(mLbl)mLbl.textContent=has?"Change logo":"Upload logo";
+  }
+
+  function clearActiveLogo(msg){
+    activeLogoUrl="";activeLogoDarkUrl="";activeLogoName="";
+    var f1=document.getElementById("logo-file"),f2=document.getElementById("modal-logo-file");
+    if(f1)f1.value="";
+    if(f2)f2.value="";
+    applyLogoToAll();
+    if(msg)document.getElementById("logo-status-text").textContent=msg;
+  }
+
+  function handleFile(file){
+    if(!file)return;
+    var reader=new FileReader();
+    reader.onload=function(e){
+      var img=new Image();
+      img.onload=function(){
+        var max=600,w=img.naturalWidth||img.width||400,h=img.naturalHeight||img.height||400;
+        if(w>max||h>max){
+          if(w>=h){h=Math.max(1,Math.round(h*(max/w)));w=max;}else{w=Math.max(1,Math.round(w*(max/h)));h=max;}
+        }
+        var c=document.createElement("canvas");
+        c.width=w;c.height=h;
+        c.getContext("2d").drawImage(img,0,0,w,h);
+        activeLogoUrl=c.toDataURL("image/png");
+        activeLogoDarkUrl="";
+        activeLogoName=file.name;
+        applyLogoToAll();
+      };
+      img.onerror=function(){
+        clearActiveLogo("Could not preview that file type in browser. Try PNG or JPG, or email it to hello@wehelpforless.com.");
+      };
+      img.src=e.target.result;
+    };
+    reader.onerror=function(){
+      clearActiveLogo("Could not read that file. Try PNG or JPG, or email it to hello@wehelpforless.com.");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function svgToPngDataUrl(svgText,w,h,cb){
+    var blob=new Blob([svgText],{type:"image/svg+xml"});
+    var url=URL.createObjectURL(blob);
+    var img=new Image();
+    img.onload=function(){
+      var c=document.createElement("canvas");
+      c.width=w;c.height=h;
+      c.getContext("2d").drawImage(img,0,0,w,h);
+      URL.revokeObjectURL(url);
+      cb(c.toDataURL("image/png"));
+    };
+    img.onerror=function(){
+      URL.revokeObjectURL(url);
+      clearActiveLogo("Sample mark could not load right now. Please upload your PNG or JPG file.");
+    };
+    img.src=url;
+  }
+
+  function loadSampleLogo(){
+    fetch("/brand/mark.svg").then(function(r){
+      if(!r.ok)throw new Error("HTTP "+r.status);
+      return r.text();
+    }).then(function(svg){
+      var darkSvg=svg
+        .replace(/#1f5f4a/g,"#86cfb0")
+        .replace(/#ffffff/g,"#15201b")
+        .replace(/stroke="#86cfb0"/g,'stroke="#1f5f4a"');
+      svgToPngDataUrl(svg,400,256,function(lightUrl){
+        svgToPngDataUrl(darkSvg,400,256,function(darkUrl){
+          activeLogoUrl=lightUrl;
+          activeLogoDarkUrl=darkUrl;
+          activeLogoName="We Help For Less mark";
+          applyLogoToAll();
+        });
+      });
+    }).catch(function(){
+      clearActiveLogo("Sample mark could not load right now. Please upload your PNG or JPG file.");
+    });
+  }
+
+  document.getElementById("logo-file").addEventListener("change",function(e){handleFile(e.target.files[0]);});
+  document.getElementById("modal-logo-file").addEventListener("change",function(e){handleFile(e.target.files[0]);});
+  document.getElementById("sample-logo-btn").addEventListener("click",loadSampleLogo);
+  document.getElementById("modal-sample-btn").addEventListener("click",loadSampleLogo);
+  document.getElementById("clear-logo-btn").addEventListener("click",function(){
+    activeLogoUrl="";activeLogoDarkUrl="";activeLogoName="";
+    document.getElementById("logo-file").value="";
+    document.getElementById("modal-logo-file").value="";
+    applyLogoToAll();
   });
-});
+
+  function setPlacementUI(place){
+    activePlacement=place;
+    document.querySelectorAll("[data-place-btn]").forEach(function(b){
+      b.setAttribute("aria-pressed",b.dataset.placeBtn===place?"true":"false");
+    });
+    applyLogoToAll();
+  }
+
+  document.querySelectorAll("[data-place-btn]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      setPlacementUI(btn.dataset.placeBtn);
+      if(currentItem&&currentItem.lockPlace==="none"){
+        document.getElementById("m-place").value=activePlacement;
+        document.getElementById("modal-stage").dataset.place=activePlacement;
+      }
+    });
+  });
+
+  document.querySelectorAll(".swatch-btn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var img=document.getElementById(btn.dataset.target);
+      var st=document.getElementById(btn.dataset.stage);
+      if(img){img.src=btn.dataset.src;img.alt=btn.dataset.alt;}
+      if(st&&btn.dataset.tone){st.dataset.tone=btn.dataset.tone;}
+      if(btn.dataset.cap){
+        var capEl=document.getElementById(btn.dataset.cap);
+        if(capEl&&btn.dataset.capText)capEl.textContent=btn.dataset.capText;
+      }
+      var row=btn.closest(".swatch-row");
+      if(row){
+        row.querySelectorAll(".swatch-btn").forEach(function(b){
+          b.setAttribute("aria-pressed",b===btn?"true":"false");
+        });
+      }
+      var buyBtn=btn.closest(".item-card")?.querySelector(".open-buy");
+      if(buyBtn&&btn.dataset.tone!=="sample"){
+        buyBtn.dataset.img=btn.dataset.src;
+        buyBtn.dataset.tone=btn.dataset.tone;
+        buyBtn.dataset.color=btn.dataset.color;
+      }
+      applyLogoToAll();
+    });
+  });
+
+  function applyFilter(){
+    document.querySelectorAll("#catalog-grid .item-card").forEach(function(card){
+      var cats=(card.dataset.cat||"").split(" ");
+      if(currentFilter==="all"){
+        card.hidden=card.classList.contains("extra-item")&&!showingAll;
+      }else{
+        card.hidden=!cats.includes(currentFilter);
+      }
+    });
+    document.getElementById("load-more-btn").hidden=(currentFilter!=="all"||showingAll);
+  }
+
+  document.querySelectorAll("[data-filter]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      currentFilter=btn.dataset.filter;
+      document.querySelectorAll("[data-filter]").forEach(function(b){
+        b.setAttribute("aria-pressed",b===btn?"true":"false");
+      });
+      applyFilter();
+    });
+  });
+
+  document.getElementById("load-more-btn").addEventListener("click",function(){
+    showingAll=true;
+    applyFilter();
+  });
+
+  function safeQty(val){
+    var n=Number(val);
+    return Number.isFinite(n)?Math.max(1,Math.min(500,Math.floor(n))):1;
+  }
+
+  function safeHref(url,fallback){
+    try{
+      var u=new URL(url,window.location.origin);
+      if(u.protocol==="https:"||u.protocol==="http:"||u.protocol==="mailto:")return u.href;
+    }catch{}
+    return fallback||"#";
+  }
+
+  function newTabLink(cls,href,label){
+    var a=document.createElement("a");
+    a.className=cls;
+    a.href=safeHref(href);
+    a.target="_blank";
+    a.rel="noopener";
+    a.textContent=label;
+    var sr=document.createElement("span");
+    sr.className="sr-only";
+    sr.textContent=" (opens in new tab)";
+    a.appendChild(sr);
+    return a;
+  }
+
+  var modal=document.getElementById("buy-modal");
+  function updateModalPrice(){
+    if(!currentItem)return;
+    var size=document.getElementById("m-size").value;
+    var qty=safeQty(document.getElementById("m-qty").value);
+    var unit=size.indexOf("Youth")===0?YOUTH_PRICE:(currentItem.base+(SIZE_SURCHARGE[size]||0));
+    document.getElementById("modal-price").textContent="$"+(unit*qty)+(qty>1?" ($"+unit+" each)":"");
+  }
+
+  function updateModalColorPreview(color){
+    if(!currentItem)return;
+    var map=(COLOR_PREVIEWS[currentItem.sku]||{})[color];
+    var st=document.getElementById("modal-stage");
+    var img=document.getElementById("modal-garment-img");
+    var note=document.getElementById("modal-color-note");
+    if(map){
+      img.src=map.src;
+      st.dataset.tone=map.tone;
+      if(map.note){note.textContent=map.note;note.hidden=false;}else{note.hidden=true;}
+    }else{
+      note.hidden=true;
+    }
+    applyLogoToAll();
+  }
+
+  document.querySelectorAll(".open-buy").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      currentItem={
+        sku:btn.dataset.sku,
+        title:btn.dataset.title,
+        base:Number(btn.dataset.base),
+        img:btn.dataset.img,
+        kind:btn.dataset.kind,
+        tone:btn.dataset.tone,
+        color:btn.dataset.color,
+        colors:(btn.dataset.colors||"").split(","),
+        sizes:(btn.dataset.sizes||"").split(","),
+        lockPlace:btn.dataset.lockPlace||"none"
+      };
+      document.getElementById("modal-title").textContent=currentItem.title;
+      var st=document.getElementById("modal-stage");
+      st.dataset.kind=currentItem.kind;
+      st.dataset.tone=currentItem.tone;
+      var placeRow=document.getElementById("m-place-row");
+      var placeSel=document.getElementById("m-place");
+      if(currentItem.lockPlace!=="none"){
+        placeRow.hidden=true;
+        placeSel.value=currentItem.lockPlace;
+        st.dataset.place=currentItem.lockPlace;
+      }else{
+        placeRow.hidden=false;
+        placeSel.value=activePlacement;
+        st.dataset.place=activePlacement;
+      }
+      var cSel=document.getElementById("m-color");
+      cSel.innerHTML="";
+      currentItem.colors.forEach(function(c){
+        var o=document.createElement("option");o.value=c;o.textContent=c;
+        if(c===currentItem.color)o.selected=true;
+        cSel.appendChild(o);
+      });
+      var sSel=document.getElementById("m-size");
+      sSel.innerHTML="";
+      currentItem.sizes.forEach(function(s){
+        var o=document.createElement("option");o.value=s;o.textContent=s;
+        if(s==="L"||s==="One size"||s==="11 oz")o.selected=true;
+        sSel.appendChild(o);
+      });
+      document.getElementById("modal-result").hidden=true;
+      updateModalColorPreview(currentItem.color);
+      updateModalPrice();
+      modal.showModal();
+    });
+  });
+
+  document.getElementById("modal-close-btn").addEventListener("click",function(){modal.close();});
+  document.getElementById("m-color").addEventListener("change",function(e){updateModalColorPreview(e.target.value);});
+  document.getElementById("m-size").addEventListener("change",updateModalPrice);
+  document.getElementById("m-qty").addEventListener("input",updateModalPrice);
+  document.getElementById("m-place").addEventListener("change",function(e){
+    setPlacementUI(e.target.value);
+    document.getElementById("modal-stage").dataset.place=e.target.value;
+  });
+
+  document.getElementById("buy-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var resBox=document.getElementById("modal-result");
+    var submitBtn=document.getElementById("m-submit-btn");
+    resBox.textContent="";
+    if(!activeLogoUrl){
+      resBox.hidden=false;
+      var warn=document.createElement("p");
+      warn.appendChild(document.createTextNode("Please upload your logo or click "));
+      var b=document.createElement("strong");
+      b.textContent="Use sample logo";
+      warn.appendChild(b);
+      warn.appendChild(document.createTextNode(" first."));
+      resBox.appendChild(warn);
+      resBox.scrollIntoView({block:"nearest"});
+      return;
+    }
+    var st=document.getElementById("modal-stage");
+    var tone=st.dataset.tone||"light";
+    var logoToSend=(tone==="dark"&&activeLogoDarkUrl)?activeLogoDarkUrl:activeLogoUrl;
+    submitBtn.disabled=true;
+    submitBtn.textContent="Creating your custom item...";
+    fetch(API_BASE+"/api/create-product",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        sku:currentItem.sku,
+        productTemplateId:templateMap[currentItem.sku]||null,
+        title:currentItem.title,
+        color:document.getElementById("m-color").value,
+        size:document.getElementById("m-size").value,
+        quantity:safeQty(document.getElementById("m-qty").value),
+        placement:document.getElementById("m-place").value,
+        logoDataUrl:logoToSend,
+        logoFilename:activeLogoName||"logo.png",
+        email:document.getElementById("m-email").value,
+        logoRightsConfirmed:document.getElementById("m-rights").checked
+      })
+    }).then(function(r){return r.json();}).then(function(data){
+      resBox.textContent="";
+      resBox.hidden=false;
+      if(!data.ok){
+        var errP=document.createElement("p");
+        errP.textContent=data.error||"Could not create link.";
+        resBox.appendChild(errP);
+      }else if(data.mode==="live"){
+        var p1=document.createElement("p");
+        var s1=document.createElement("strong");
+        s1.textContent="Your custom product is ready.";
+        p1.appendChild(s1);
+        resBox.appendChild(p1);
+        if(data.mockupUrl){
+          var im=document.createElement("img");
+          im.src=safeHref(data.mockupUrl);
+          im.alt="Production garment mockup";
+          im.style.cssText="max-width:220px;border-radius:8px;border:1px solid var(--line)";
+          resBox.appendChild(im);
+        }
+        var row1=document.createElement("div");
+        row1.className="card-acts";
+        row1.appendChild(newTabLink("btn primary",data.checkoutUrl,"Proceed to checkout"));
+        row1.appendChild(newTabLink("btn ghost",data.productUrl,"Open team store link"));
+        resBox.appendChild(row1);
+      }else{
+        var p2=document.createElement("p");
+        var s2=document.createElement("strong");
+        s2.textContent="Order request received (Ref "+String(data.referenceId||"")+").";
+        p2.appendChild(s2);
+        p2.appendChild(document.createTextNode(" We will email your production mockup and private checkout link within 1 business day. Want to attach your original file directly now?"));
+        resBox.appendChild(p2);
+        var row2=document.createElement("div");
+        row2.className="card-acts";
+        var mailBtn=document.createElement("a");
+        mailBtn.className="btn primary";
+        mailBtn.href=safeHref(data.fallbackMailto,"mailto:hello@wehelpforless.com");
+        mailBtn.textContent="Attach file by email";
+        row2.appendChild(mailBtn);
+        row2.appendChild(newTabLink("inline-link","https://"+String(data.checkoutDomain||"we-help-for-less-shop.fourthwall.com").replace(/[^a-zA-Z0-9.-]/g,""),"See live shop"));
+        resBox.appendChild(row2);
+      }
+      resBox.scrollIntoView({block:"nearest"});
+    }).catch(function(){
+      resBox.textContent="";
+      resBox.hidden=false;
+      var cp=document.createElement("p");
+      cp.appendChild(document.createTextNode("Connection interrupted. Please email "));
+      var ea=document.createElement("a");
+      ea.href="mailto:hello@wehelpforless.com";
+      ea.textContent="hello@wehelpforless.com";
+      cp.appendChild(ea);
+      cp.appendChild(document.createTextNode(" or call (888) 248-1333."));
+      resBox.appendChild(cp);
+    }).finally(function(){
+      submitBtn.disabled=false;
+      submitBtn.textContent="Create buyable checkout link";
+    });
+  });
+
+  document.getElementById("team-inquiry-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var form=e.target;
+    var btn=document.getElementById("inq-submit-btn");
+    var msg=document.getElementById("inq-msg");
+    btn.disabled=true;
+    btn.textContent="Sending...";
+    fetch(API_BASE+"/api/inquiry",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        name:document.getElementById("inq-name").value,
+        email:document.getElementById("inq-email").value,
+        phone:document.getElementById("inq-phone").value,
+        item:document.getElementById("inq-item").value,
+        notes:document.getElementById("inq-notes").value
+      })
+    }).then(function(r){return r.json();}).then(function(d){
+      msg.hidden=false;
+      if(d.ok){
+        msg.textContent="Inquiry received (Ref "+d.referenceId+"). We will reply within 1 business day, or call/text (888) 248-1333.";
+        form.reset();
+      }else{
+        msg.textContent=d.error||"Please check your name and email.";
+      }
+    }).catch(function(){
+      msg.hidden=false;
+      msg.textContent="Could not send online right now. Please email hello@wehelpforless.com or text (888) 248-1333.";
+    }).finally(function(){
+      btn.disabled=false;
+      btn.textContent="Send team inquiry";
+    });
+  });
+})();
 </script>
 </body>
 </html>

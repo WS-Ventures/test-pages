@@ -1,18 +1,20 @@
-/* We Help For Less, parent site. Neutral look: type-led, no imagery, one accent. 8px grid. */
+/* We Help For Less, parent site. Neutral look: type-led, daylight-first, one accent. 8px grid. */
 :root{color-scheme:light;--bg:#ffffff;--panel:#f5f8f6;--fg:#15201b;--muted:#4a554f;--accent:#1f5f4a;--accent-ink:#ffffff;--line:#dde5e0;--max:68rem;--read:40rem}
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 "Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;text-wrap:pretty}
 a{color:var(--accent);text-underline-offset:3px}
-a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+a:focus-visible,.btn:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--bg);padding:8px 16px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--bg);padding:8px 16px;z-index:50}
 /* header */
-.site-head{border-bottom:1px solid var(--line)}
-.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap}
+.site-head{border-bottom:1px solid var(--line);background:var(--bg)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:0;padding-top:8px;padding-bottom:8px;row-gap:8px;flex-wrap:wrap}
 .brand{font-weight:800;font-size:1.125rem;letter-spacing:-.005em;color:var(--fg);text-decoration:none;padding:8px 0}
 .brand img{display:block;height:36px;width:auto}
-.site-nav{display:flex;gap:8px;flex-wrap:wrap}
+.site-nav{display:flex;gap:8px;flex-wrap:wrap;margin-left:-8px}
 .site-nav a{color:var(--fg);text-decoration:none;padding:8px;min-height:44px;display:inline-flex;align-items:center;font-size:1rem}
 .site-nav a:hover,.site-nav a[aria-current]{text-decoration:underline}
 /* type */
@@ -30,9 +32,9 @@ p{margin:0 0 16px}
 .band{padding:64px 0;border-top:1px solid var(--line)}
 .band.alt{background:var(--panel);border-top:0}
 .actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:8px 24px;border-radius:8px;font:inherit;font-weight:700;text-decoration:none;border:2px solid var(--accent);cursor:pointer;background:transparent}
 .btn.primary{background:var(--accent);color:var(--accent-ink)}
-.btn.ghost{color:var(--accent)}
+.btn.ghost{color:var(--accent);background:var(--bg)}
 /* offers: two real products, laid out as a comparison, not an icon grid */
 .offers{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));margin-top:32px}
 .offer{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:32px;display:flex;flex-direction:column}
@@ -49,7 +51,10 @@ p{margin:0 0 16px}
 /* faq */
 .faq{max-width:var(--read)}
 .faq details{border-bottom:1px solid var(--line);padding:16px 0}
-.faq summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.faq summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none}
+.faq summary::-webkit-details-marker,.full summary::-webkit-details-marker{display:none}
+.faq summary::after,.full summary::after{content:"+";font-weight:800;font-size:1.25rem;line-height:1;color:var(--accent);flex-shrink:0;margin-left:auto}
+.faq details[open]>summary::after,.full details[open]>summary::after{content:"\2212"}
 .faq details p{margin:8px 0 0;color:var(--muted)}
 /* values page */
 .values{list-style:none;padding:0;margin:24px 0 0;max-width:var(--read)}
@@ -63,4 +68,6 @@ p{margin:0 0 16px}
 .site-foot .wrap{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
 .site-foot a{color:var(--fg)}
 .site-foot ul{list-style:none;padding:0;margin:0}
-.site-foot li{padding:4px 0}
+.site-foot li{padding:0}
+.site-foot li a{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:30rem){.brand img{height:30px}}
