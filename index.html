@@ -97,7 +97,7 @@ svg.flow{font-family:inherit}
 .full{max-width:44rem;margin-top:24px}
 .full>details{background:var(--bg);border:1px solid var(--line);border-radius:8px;margin:0 0 16px}
 .full summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;list-style:none}
-.full summary h3{display:inline;margin:0;font-size:1.125rem}
+.full summary .sum-title{display:inline;margin:0;font-family:var(--font-display);font-size:1.125rem;font-weight:800;color:var(--fg)}
 .full .offer{border:0;padding:0 24px 24px;background:none}
 .offer .start{font-size:1rem;margin:0 0 16px}
 .offer .acts{display:flex;flex-wrap:wrap;gap:12px}
@@ -145,7 +145,7 @@ svg.flow{font-family:inherit}
 </ul>
 <div class="hero-showcase">
 <a class="hero-tile" href="/custom-shop/" data-stage="apparel">
-<figure class="shot"><img src="/custom-shop/img/whfl-polo-navy.webp" width="720" height="720" alt="Navy pique polo shirt with the We Help For Less price tag mark on the left chest."></figure>
+<figure class="shot"><img src="/custom-shop/img/whfl-polo-navy.webp" width="720" height="720" fetchpriority="high" alt="Navy pique polo shirt with the We Help For Less price tag mark on the left chest."></figure>
 <div class="hero-tile-body">
 <span class="tile-kicker">Central Ohio Apparel</span>
 <span class="hero-tile-title">Custom shop &amp; team gear <span class="tag open">Open now</span></span>
@@ -182,7 +182,7 @@ svg.flow{font-family:inherit}
 <h2 id="samples-h">How the work looks</h2>
 <ul class="picks">
 <li class="pk">
-<figure class="shot"><img src="/img/pinewhistle-card.webp" width="720" height="428" alt="The top of the first-day card from the Pinewhistle sample, a made-up firm: when to call or text the owner, and which color cloth goes where, pink for toilets, yellow for sinks, blue for glass, green for the kitchen."><figcaption class="mk">Sample: made-up firm (Pinewhistle)</figcaption></figure>
+<figure class="shot"><img src="/img/pinewhistle-card.webp" width="720" height="428" loading="lazy" alt="The top of the first-day card from the Pinewhistle sample, a made-up firm: when to call or text the owner, and which color cloth goes where, pink for toilets, yellow for sinks, blue for glass, green for the kitchen."><figcaption class="mk">Sample: made-up firm (Pinewhistle)</figcaption></figure>
 <div class="pk-body">
 <h3 class="nm">From your own words to a finished sheet</h3>
 <p class="pr">$249 for five</p>
@@ -216,7 +216,7 @@ svg.flow{font-family:inherit}
 <p class="lede">Each one says what you get, when, and what it costs before you pay.</p>
 <div class="full">
 
-<details open><summary><h3 id="shop-h">Custom shop &amp; team gear <span class="tag open">Open now</span></h3></summary>
+<details open><summary id="shop-h"><span class="sum-title">Custom shop &amp; team gear <span class="tag open">Open now</span></span></summary>
 <div class="offer" id="custom-shop">
 <p class="for">Custom apparel, company polos, quarter-zips and group shirts, plus Central Ohio team sports uniforms coming soon.</p>
 <p class="price">From $24 tees · $32 polos · $39 quarter-zips</p><p class="terms">No minimum order. Individual team store links or one bulk box.</p>
@@ -229,7 +229,7 @@ svg.flow{font-family:inherit}
 <div class="acts"><a class="btn primary" href="/custom-shop/">Open custom shop</a></div>
 </div></details>
 
-<details><summary><h3 id="proc-h">Cleaning procedures <span class="tag open">Open now</span></h3></summary>
+<details><summary id="proc-h"><span class="sum-title">Cleaning procedures <span class="tag open">Open now</span></span></summary>
 <div class="offer" id="procedures">
 <p class="for">Your cleaning jobs, written down your way. One sheet per job, from your own words, ready for a new hire.</p>
 <p class="price">$249 for five</p><p class="terms">One payment. No subscription.</p>
@@ -332,7 +332,7 @@ svg.flow{font-family:inherit}
 </ul>
 
 <div class="full">
-<details><summary><h3 id="yard-h">Leaf cleanup <span class="tag">Not bookable yet</span></h3></summary>
+<details><summary id="yard-h"><span class="sum-title">Leaf cleanup <span class="tag">Not bookable yet</span></span></summary>
 <div class="offer" id="yard">
 <p class="for">One visit of leaf cleanup at your home, booked, done and checked for you. Lucas, Texas only.</p>
 <p class="price">$120 a visit</p><p class="terms">A yard that needs more than 2 hours gets a second visit at the same price, or we say so before you pay.</p>
@@ -347,7 +347,7 @@ svg.flow{font-family:inherit}
 <div class="acts"><a class="btn primary" href="sms:+18882481333?body=JOBS">Text JOBS to (888) 248-1333</a></div>
 </div></details>
 
-<details><summary><h3 id="dd-h">Draftdesk <span class="tag">Waitlist</span></h3></summary>
+<details><summary id="dd-h"><span class="sum-title">Draftdesk <span class="tag">Waitlist</span></span></summary>
 <div class="offer" id="draftdesk">
 <p class="for">Email replies drafted from your own past emails, approved by your team before anything sends.</p>
 <p class="price">$299 a month</p><p class="terms">$350 setup, up to 2,500 drafts a month, once setups open.</p>
@@ -359,7 +359,7 @@ svg.flow{font-family:inherit}
 <div class="acts"><a class="btn ghost" href="/draftdesk/">See a worked example</a><a class="btn ghost" href="mailto:hello@wehelpforless.com?subject=Draftdesk%20Waitlist">Email to join waitlist</a></div>
 </div></details>
 
-<details><summary><h3 id="ld-h">League Desk <span class="tag">Closed this season</span></h3></summary>
+<details><summary id="ld-h"><span class="sum-title">League Desk <span class="tag">Closed this season</span></span></summary>
 <div class="offer" id="league">
 <p class="for">A newspaper for a fantasy league's playoffs, written from the league's own data.</p>
 <p class="price">Closed</p><p class="terms">Not for sale this season.</p>

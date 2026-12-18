@@ -115,6 +115,7 @@
 .form-row{display:grid;gap:8px}
 .form-row label{font-weight:700;font-size:1rem}
 .form-row input,.form-row select,.form-row textarea{font:inherit;padding:12px;border:1px solid var(--muted);border-radius:8px;background:var(--bg);color:var(--fg);min-height:44px;width:100%}
+.form-row input:user-invalid,.form-row textarea:user-invalid,.est-controls input[type="number"]:user-invalid{border-color:#a64b17}
 .form-msg{padding:16px;border-radius:8px;background:var(--panel);border:1px solid var(--accent);font-weight:600}
 
 /* Live storefronts */
@@ -132,7 +133,8 @@
 
 /* Preview & Buy modal */
 dialog.buy-dialog{width:min(48rem,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);overflow:auto}
-dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
+dialog.buy-dialog:modal{overscroll-behavior:contain}
+dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55);overflow:hidden;overscroll-behavior:contain}
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line);background:var(--panel)}
 .modal-head h2{margin:0;font-size:1.25rem}
 .modal-close{min-width:44px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-weight:700;cursor:pointer}
@@ -246,7 +248,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 <button type="button" class="pill-btn est-qty-pill" data-est-qty="50" aria-pressed="false">50</button>
 <button type="button" class="pill-btn est-qty-pill" data-est-qty="100" aria-pressed="false">100</button>
 </div>
-<input class="est-qty-input" id="est-qty" type="number" min="1" max="500" value="12" aria-label="Custom quantity">
+<input class="est-qty-input" id="est-qty" type="number" min="1" max="500" value="12" inputmode="numeric" aria-label="Custom quantity">
 </div>
 </div>
 </div>
@@ -278,7 +280,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 <article class="item-card" data-cat="top fleece" data-sku="k500-polo" data-price="32">
 <div class="media">
 <div class="stage" id="stage-polo" data-kind="chest" data-place="left-chest" data-tone="light">
-<img class="garment" id="polo-img" src="/custom-shop/img/blank-polo-white.webp" width="720" height="720" alt="White Port Authority K500 pique polo shirt ready for your logo.">
+<img class="garment" id="polo-img" src="/custom-shop/img/blank-polo-white.webp" width="720" height="720" fetchpriority="high" alt="White Port Authority K500 pique polo shirt ready for your logo.">
 <img class="logo-overlay" alt="" aria-hidden="true">
 </div>
 <span class="cap">Port Authority K500 · Left-chest placement</span>
@@ -518,19 +520,19 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 <li><strong>Service area:</strong> Columbus, Dublin, Westerville, Grove City, Powell, Worthington, New Albany and surrounding Central Ohio communities.</li>
 </ul>
 
-<form class="inquiry-form" id="team-inquiry-form">
-<h3>Request a team uniform or bulk quote</h3>
+<form class="inquiry-form" id="team-inquiry-form" aria-labelledby="inq-form-h">
+<h3 id="inq-form-h">Request a team uniform or bulk quote</h3>
 <div class="form-row">
 <label for="inq-name">Your name or organization</label>
-<input id="inq-name" name="name" type="text" required placeholder="Coach name, league, or business">
+<input id="inq-name" name="name" type="text" autocomplete="name" enterkeyhint="next" required placeholder="Coach name, league, or business">
 </div>
 <div class="form-row">
 <label for="inq-email">Email</label>
-<input id="inq-email" name="email" type="email" required placeholder="you@example.com">
+<input id="inq-email" name="email" type="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" required placeholder="you@example.com">
 </div>
 <div class="form-row">
 <label for="inq-phone">Phone or text (optional)</label>
-<input id="inq-phone" name="phone" type="tel" placeholder="(614) 555-0100">
+<input id="inq-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" placeholder="(614) 555-0100">
 </div>
 <div class="form-row">
 <label for="inq-item">Sport, items, and rough count</label>
@@ -651,7 +653,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 </div></section>
 </main>
 
-<dialog class="buy-dialog" id="buy-modal" aria-labelledby="modal-title">
+<dialog class="buy-dialog" id="buy-modal" closedby="any" aria-labelledby="modal-title">
 <div class="modal-head">
 <h2 id="modal-title">Preview and buy</h2>
 <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">Close</button>
@@ -659,7 +661,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 <div class="modal-body">
 <div class="modal-preview">
 <div class="stage" id="modal-stage" data-kind="chest" data-place="left-chest" data-tone="light">
-<img class="garment" id="modal-garment-img" src="/custom-shop/img/blank-polo-white.webp" width="720" height="720" alt="Selected blank garment preview">
+<img class="garment" id="modal-garment-img" src="/custom-shop/img/blank-polo-white.webp" width="720" height="720" fetchpriority="low" alt="Selected blank garment preview">
 <img class="logo-overlay" alt="" aria-hidden="true">
 </div>
 <p class="modal-note" id="modal-color-note" style="margin-top:8px" hidden></p>
@@ -676,7 +678,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 </label>
 <div class="form-row" id="m-name-row" hidden>
 <label for="m-name">Your name or group</label>
-<input id="m-name" name="name" type="text" placeholder="Coach name, team, or business">
+<input id="m-name" name="name" type="text" autocomplete="name" enterkeyhint="next" placeholder="Coach name, team, or business">
 </div>
 <div class="form-row">
 <label for="m-color">Color</label>
@@ -695,11 +697,11 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 </div>
 <div class="form-row">
 <label for="m-qty">Quantity</label>
-<input id="m-qty" name="quantity" type="number" min="1" max="500" value="1">
+<input id="m-qty" name="quantity" type="number" min="1" max="500" value="1" inputmode="numeric">
 </div>
 <div class="form-row">
 <label for="m-email">Your email (for your private link and receipt)</label>
-<input id="m-email" name="email" type="email" required placeholder="you@example.com">
+<input id="m-email" name="email" type="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" required placeholder="you@example.com">
 </div>
 <label class="check-row" id="m-rights-row">
 <input type="checkbox" id="m-rights" required>
@@ -998,6 +1000,14 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
   }
 
   var modal=document.getElementById("buy-modal");
+  if(!("closedBy" in HTMLDialogElement.prototype)){
+    modal.addEventListener("click",function(event){
+      if(event.target!==modal)return;
+      var r=modal.getBoundingClientRect();
+      if(r.top<=event.clientY&&event.clientY<=r.top+r.height&&r.left<=event.clientX&&event.clientX<=r.left+r.width)return;
+      modal.close();
+    });
+  }
   function updateModalPrice(){
     if(!currentItem)return;
     var size=document.getElementById("m-size").value;
