@@ -196,7 +196,7 @@ main .btn.ghost:hover,dialog.buy-dialog .btn.ghost:hover{background:#eaeae6}
 .browser-dots{display:inline-flex;gap:4px;flex-shrink:0}
 .browser-dots span{width:8px;height:8px;border-radius:50%;background:#b4b7bc}
 .browser-url{display:inline-flex;align-items:center;gap:8px;background:#ffffff;border:1px solid #c9c9c4;border-radius:var(--radius);padding:4px 8px;font-size:.75rem;font-weight:700;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.shop-card .shop-thumb{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;padding:16px;background:#e7e8e9;border-bottom:1px solid var(--line)}
+.shop-card .shop-thumb{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top center;padding:0;background:#f4f4f1;border-bottom:1px solid var(--line)}
 .shop-card-body{padding:16px 24px 24px;display:flex;flex-direction:column;flex:1}
 .shop-card-body h4{font-size:1.15rem;margin:0 0 8px}
 .shop-card-body p{color:var(--muted);font-size:.9375rem;margin:0 0 16px}
@@ -294,9 +294,9 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 <div>
 <p class="shop-crumb"><a href="/">Home</a> / <a href="/#services">Services</a> / Custom shop</p>
 <h1 id="shop-h">Your logo on custom gear. No minimums.</h1>
-<p class="lede">Order 1 piece in a few clicks, or get a $0 hosted store built for your site.</p>
+<p class="lede">Order 1 piece (1-day proof, then direct checkout), or get a $0 hosted store built for your site.</p>
 <div class="actions">
-<a class="btn primary" href="#blanks">Upload logo</a>
+<a class="btn primary" href="#logo-bar">Upload logo</a>
 <a class="btn ghost" href="#company-stores">Free custom store</a>
 </div>
 </div>
@@ -311,7 +311,7 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 </nav>
 </div></section>
 
-<div class="logo-bar" role="region" aria-label="Live logo preview tool">
+<div class="logo-bar" id="logo-bar" role="region" aria-label="Live logo preview tool">
 <div class="wrap logo-bar-inner">
 <div class="logo-controls">
 <label class="upload-label" for="logo-file">Upload your logo<input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
@@ -618,9 +618,9 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 <article class="shop-card">
 <div class="browser-bar" aria-hidden="true">
 <span class="browser-dots"><span></span><span></span><span></span></span>
-<span class="browser-url">we-help-for-less-shop.fourthwall.com</span>
+<span class="browser-url">We Help For Less · Live Storefront</span>
 </div>
-<img class="shop-thumb" src="/custom-shop/img/whfl-polo-navy.webp" width="720" height="720" loading="lazy" alt="Navy custom polo preview from We Help For Less Shop.">
+<img class="shop-thumb" src="/custom-shop/img/store-whfl-preview.webp" width="720" height="540" loading="lazy" alt="We Help For Less Shop storefront showing custom stitched quarter-zips and polos.">
 <div class="shop-card-body">
 <h4>We Help For Less Shop</h4>
 <p>Company polos, quarter-zips and private client links.</p>
@@ -631,20 +631,20 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 <article class="shop-card">
 <div class="browser-bar" aria-hidden="true">
 <span class="browser-dots"><span></span><span></span><span></span></span>
-<span class="browser-url">the-shiva-shop.fourthwall.com</span>
+<span class="browser-url">shop.gentlemenoftheshivaandross.com</span>
 </div>
-<img class="shop-thumb" src="/custom-shop/img/shiva-front-page-tee.webp" width="720" height="720" loading="lazy" alt="Printed league t-shirt live on The Shiva Shop.">
+<img class="shop-thumb" src="/custom-shop/img/store-shiva-preview.webp" width="720" height="540" loading="lazy" alt="The Shiva Shop dark storefront showing custom league mug and t-shirts.">
 <div class="shop-card-body">
 <h4>The Shiva Shop</h4>
 <p>Live league store: $24 tees and $14 mugs on demand.</p>
-<a class="btn ghost" href="https://the-shiva-shop.fourthwall.com" target="_blank" rel="noopener">Visit shop<span class="sr-only"> The Shiva Shop (opens in new tab)</span></a>
+<a class="btn ghost" href="https://shop.gentlemenoftheshivaandross.com" target="_blank" rel="noopener">Visit shop<span class="sr-only"> The Shiva Shop (opens in new tab)</span></a>
 </div>
 </article>
 </div>
 
 <div class="sub-head" id="store-catalog">
 <h3>Extra blanks we can stock</h3>
-<p>Tap styles to include in your free store request.</p>
+<p>Tap styles to include in your free store. Exact per-piece price confirmed on your 1-day proof.</p>
 </div>
 
 <div class="filter-row" role="group" aria-label="Filter white-label store catalog">
@@ -666,7 +666,7 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 <div class="cat-tile-body">
 <p class="cat-style">SWT22PQZ</p>
 <h4>1/4-zip performance polo</h4>
-<p class="cat-meta">S to 4XL</p>
+<p class="cat-meta">Est. $34-$46 · S to 4XL</p>
 <button type="button" class="pick-btn" data-pick-item="1/4-zip performance polo (SWT22PQZ)" aria-pressed="false">+ Add</button>
 </div>
 </article>
@@ -676,7 +676,7 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 <div class="cat-tile-body">
 <p class="cat-style">SWT23PLS</p>
 <h4>Long-sleeve staff polo</h4>
-<p class="cat-meta">S to 4XL</p>
+<p class="cat-meta">Est. $34-$46 · S to 4XL</p>
 <button type="button" class="pick-btn" data-pick-item="Long-sleeve staff polo (SWT23PLS)" aria-pressed="false">+ Add</button>
 </div>
 </article>
@@ -686,7 +686,7 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 <div class="cat-tile-body">
 <p class="cat-style">SWT1WS</p>
 <h4>Full-button work shirt</h4>
-<p class="cat-meta">S to 4XL</p>
+<p class="cat-meta">Est. $34-$46 · S to 4XL</p>
 <button type="button" class="pick-btn" data-pick-item="Full-button work shirt (SWT1WS)" aria-pressed="false">+ Add</button>
 </div>
 </article>
@@ -696,7 +696,7 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 <div class="cat-tile-body">
 <p class="cat-style">SWT6JK-2</p>
 <h4>Full-zip fleece jacket</h4>
-<p class="cat-meta">XS to 5XL</p>
+<p class="cat-meta">Est. $48-$65 · XS to 5XL</p>
 <button type="button" class="pick-btn" data-pick-item="Full-zip fleece jacket (SWT6JK-2)" aria-pressed="false">+ Add</button>
 </div>
 </article>
@@ -706,7 +706,7 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 <div class="cat-tile-body">
 <p class="cat-style">SWTW6JK</p>
 <h4>Women's full-zip jacket</h4>
-<p class="cat-meta">XS to 3XL</p>
+<p class="cat-meta">Est. $48-$65 · XS to 3XL</p>
 <button type="button" class="pick-btn" data-pick-item="Women's full-zip jacket (SWTW6JK)" aria-pressed="false">+ Add</button>
 </div>
 </article>
@@ -716,7 +716,7 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 <div class="cat-tile-body">
 <p class="cat-style">SWT50HQZ</p>
 <h4>1/4-zip hoodie</h4>
-<p class="cat-meta">Youth XS to 5XL</p>
+<p class="cat-meta">Est. $48-$65 · Youth XS to 5XL</p>
 <button type="button" class="pick-btn" data-pick-item="1/4-zip performance hoodie (SWT50HQZ)" aria-pressed="false">+ Add</button>
 </div>
 </article>
@@ -726,7 +726,7 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 <div class="cat-tile-body">
 <p class="cat-style">SWT58HFZ</p>
 <h4>Full-zip fleece hoodie</h4>
-<p class="cat-meta">Youth XS to 5XL</p>
+<p class="cat-meta">Est. $48-$65 · Youth XS to 5XL</p>
 <button type="button" class="pick-btn" data-pick-item="Full-zip fleece hoodie (SWT58HFZ)" aria-pressed="false">+ Add</button>
 </div>
 </article>
@@ -736,7 +736,7 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 <div class="cat-tile-body">
 <p class="cat-style">SWT52HFL</p>
 <h4>Structured-collar crew</h4>
-<p class="cat-meta">Youth XS to 4XL</p>
+<p class="cat-meta">Est. $48-$65 · Youth XS to 4XL</p>
 <button type="button" class="pick-btn" data-pick-item="Structured-collar fleece crew (SWT52HFL)" aria-pressed="false">+ Add</button>
 </div>
 </article>
@@ -746,7 +746,7 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 <div class="cat-tile-body">
 <p class="cat-style">AST6RG</p>
 <h4>Contrast raglan tee</h4>
-<p class="cat-meta">Youth XS to 5XL</p>
+<p class="cat-meta">Est. $24-$32 · Youth XS to 5XL</p>
 <button type="button" class="pick-btn" data-pick-item="Contrast-sleeve raglan tee (AST6RG)" aria-pressed="false">+ Add</button>
 </div>
 </article>
@@ -756,7 +756,7 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 <div class="cat-tile-body">
 <p class="cat-style">AST3CLS-2</p>
 <h4>Long-sleeve crew tee</h4>
-<p class="cat-meta">Youth XS to 5XL</p>
+<p class="cat-meta">Est. $24-$32 · Youth XS to 5XL</p>
 <button type="button" class="pick-btn" data-pick-item="Long-sleeve crew tee (AST3CLS-2)" aria-pressed="false">+ Add</button>
 </div>
 </article>
@@ -766,7 +766,7 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 <div class="cat-tile-body">
 <p class="cat-style">SWB2JG</p>
 <h4>Ankle-zip jogger</h4>
-<p class="cat-meta">Youth XS to 4XL</p>
+<p class="cat-meta">Est. $30-$45 · Youth XS to 4XL</p>
 <button type="button" class="pick-btn" data-pick-item="Tapered ankle-zip jogger (SWB2JG)" aria-pressed="false">+ Add</button>
 </div>
 </article>
@@ -776,7 +776,7 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 <div class="cat-tile-body">
 <p class="cat-style">SWB7P</p>
 <h4>7-inch pocket short</h4>
-<p class="cat-meta">Youth XS to 4XL</p>
+<p class="cat-meta">Est. $30-$45 · Youth XS to 4XL</p>
 <button type="button" class="pick-btn" data-pick-item="7-inch pocket training short (SWB7P)" aria-pressed="false">+ Add</button>
 </div>
 </article>
@@ -790,7 +790,7 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 <h2 id="team-h">Sublimated team uniforms</h2>
 <span class="soon-tag">Coming soon</span>
 </div>
-<p class="lede">Full game kits dyed straight into the fabric. One team link for parents, or one bulk box.</p>
+<p class="lede">Full sublimated kits typically $45-$65 per player by roster size. One team link for parents, or one bulk box.</p>
 </div>
 
 <div class="uniform-strip" aria-label="Upcoming team uniform categories">
