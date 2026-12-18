@@ -26,6 +26,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
 <link rel="stylesheet" href="/assets.css">
 <style>
+main,dialog.buy-dialog{--accent:#16181a;--accent-ink:#ffffff;--fg:#16181a;--muted:#52565c;--line:#dcdcd8;--panel:#f4f4f1;--bg:#fafaf8}
+main .btn.primary:hover,dialog.buy-dialog .btn.primary:hover,.upload-label:hover{background:#2c3035;border-color:#2c3035}
+main .btn.ghost:hover,dialog.buy-dialog .btn.ghost:hover{background:#efefed}
 .shop-hero{padding:32px 0 40px;background:var(--panel);color:var(--fg);border-bottom:1px solid var(--line)}
 .shop-hero h1{font-size:clamp(1.85rem,4.5vw,3rem);margin:0 0 16px;max-width:22ch}
 .shop-hero .lede{color:var(--muted);margin:0 0 24px;max-width:56ch}
@@ -43,10 +46,10 @@
 .upload-label{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer;border:2px solid var(--accent);position:relative}
 .upload-label:focus-within{outline:3px solid var(--accent);outline-offset:3px}
 .upload-label input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.pill-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;font-size:.9375rem;font-weight:700;cursor:pointer}
-.pill-btn[aria-pressed="true"]{border:2px solid var(--accent);background:var(--bg);color:var(--accent)}
+.pill-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--muted);background:var(--panel);color:var(--fg);font:inherit;font-size:.9375rem;font-weight:700;cursor:pointer}
+.pill-btn[aria-pressed="true"]{border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
 .logo-status{display:flex;align-items:center;gap:8px;font-size:.9375rem;color:var(--muted)}
-.logo-thumb{width:40px;height:40px;border-radius:4px;border:1px solid var(--line);background:#eeeeec;object-fit:contain;padding:4px;display:none;flex-shrink:0}
+.logo-thumb{width:40px;height:40px;border-radius:4px;border:1px solid var(--line);background:#efefed;object-fit:contain;padding:4px;display:none;flex-shrink:0}
 .logo-thumb.active{display:block}
 .filter-row{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
 
@@ -55,8 +58,8 @@
 @media (min-width:48rem){.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .item-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color 150ms var(--ease),box-shadow 150ms var(--ease)}
 .item-card:hover,.shop-card:hover{border-color:var(--accent);box-shadow:var(--shadow-lift)}
-.media{background:#eeeeec;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
-.stage{position:relative;width:100%;aspect-ratio:1/1;background:#eeeeec;overflow:hidden}
+.media{background:#efefed;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+.stage{position:relative;width:100%;aspect-ratio:1/1;background:#efefed;overflow:hidden}
 .stage img.garment{display:block;width:100%;height:100%;object-fit:contain}
 .stage .logo-overlay{position:absolute;pointer-events:none;display:none;object-fit:contain}
 .stage.has-logo .logo-overlay{display:block}
@@ -81,8 +84,8 @@
 .item-body .specs{font-size:1rem;color:var(--muted);margin:0 0 16px;padding-left:20px}
 .item-body .specs li{margin-bottom:4px}
 .swatch-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;align-items:center}
-.swatch-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;font-size:.9375rem;font-weight:700;cursor:pointer}
-.swatch-btn[aria-pressed="true"]{border:2px solid var(--accent);background:var(--bg)}
+.swatch-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--muted);background:var(--panel);color:var(--fg);font:inherit;font-size:.9375rem;font-weight:700;cursor:pointer}
+.swatch-btn[aria-pressed="true"]{border:2px solid var(--accent);background:#ffffff;color:var(--accent)}
 .sw{width:16px;height:16px;border-radius:50%;border:1px solid var(--muted);display:inline-block;flex-shrink:0}
 .color-note{font-size:1rem;color:var(--muted);margin:0 0 16px}
 .card-acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
@@ -101,7 +104,7 @@
 .team-list{margin:16px 0 24px;padding-left:20px;color:var(--muted)}
 .team-list li{margin-bottom:8px}
 .team-side{display:grid;gap:24px}
-.kit-photo{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#eeeeec}
+.kit-photo{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#efefed}
 .kit-photo img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
 .kit-photo figcaption{padding:8px 16px;font-size:.875rem;font-weight:700;background:var(--panel);color:var(--fg);border-top:1px solid var(--line)}
 .fact-sheet{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px}
@@ -121,7 +124,7 @@
 /* Live storefronts */
 .shops-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));margin-top:24px}
 .shop-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color 150ms var(--ease),box-shadow 150ms var(--ease)}
-.shop-card .shop-thumb{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#eeeeec;border-bottom:1px solid var(--line)}
+.shop-card .shop-thumb{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#efefed;border-bottom:1px solid var(--line)}
 .shop-card-body{padding:24px;display:flex;flex-direction:column;flex:1}
 .shop-card-body h3{margin:0 0 8px}
 .shop-card-body p{color:var(--muted);margin:0 0 16px}
@@ -134,10 +137,10 @@
 /* Preview & Buy modal */
 dialog.buy-dialog{width:min(48rem,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);overflow:auto}
 dialog.buy-dialog:modal{overscroll-behavior:contain}
-dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55);overflow:hidden;overscroll-behavior:contain}
+dialog.buy-dialog::backdrop{background:rgba(22,24,26,.58);overflow:hidden;overscroll-behavior:contain}
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line);background:var(--panel)}
 .modal-head h2{margin:0;font-size:1.25rem}
-.modal-close{min-width:44px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-weight:700;cursor:pointer}
+.modal-close{min-width:44px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--muted);background:var(--bg);color:var(--fg);font:inherit;font-weight:700;cursor:pointer}
 .modal-body{padding:24px;display:grid;gap:24px}
 @media (min-width:44rem){.modal-body{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}}
 .modal-preview .stage{border:1px solid var(--line);border-radius:8px}
@@ -182,7 +185,10 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55);overflow:hidden;oversc
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
 <a class="brand" href="/"><img src="/brand/logo.svg" alt="We Help For Less" width="224" height="36"></a>
+<div class="head-tools">
 <nav class="site-nav" aria-label="Main"><a href="/custom-shop/" aria-current="page">Custom shop</a><a href="/#services">Services</a><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/#contact">Contact</a></nav>
+<a class="nav-phone" href="tel:+18882481333">(888) 248-1333</a>
+</div>
 </div></header>
 
 <main id="main">
@@ -708,7 +714,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55);overflow:hidden;oversc
 <span>I own or have permission from the owner to print this logo.</span>
 </label>
 <p class="modal-note">Mockup in 1 business day · Standard delivery ~2 weeks · Shipping &amp; tax added at checkout.</p>
-<button type="submit" class="btn primary" id="m-submit-btn">Create buyable checkout link</button>
+<button type="submit" class="btn primary" id="m-submit-btn">Request mockup and checkout link</button>
 <div class="modal-result" id="modal-result" role="status" aria-live="polite" hidden></div>
 </form>
 </div>
@@ -726,6 +732,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55);overflow:hidden;oversc
   var activeLogoUrl="";
   var activeLogoDarkUrl="";
   var activeLogoName="";
+  var isSampleLogo=false;
   var activePlacement="left-chest";
   var currentItem=null;
   var showingAll=false;
@@ -733,7 +740,14 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55);overflow:hidden;oversc
   var templateMap={};
 
   var SIZE_SURCHARGE={"2XL":2,"3XL":4,"4XL":6,"5XL":8};
+  var FLAT_ADULT_SKUS={"group-spirit-tee":true};
   var YOUTH_PRICE=20;
+
+  function unitPriceFor(sku,base,size){
+    if(size.indexOf("Youth")===0)return YOUTH_PRICE;
+    var sur=FLAT_ADULT_SKUS[sku]?0:(SIZE_SURCHARGE[size]||0);
+    return base+sur;
+  }
 
   var COLOR_PREVIEWS={
     "k500-polo":{
@@ -813,7 +827,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55);overflow:hidden;oversc
   }
 
   function clearActiveLogo(msg){
-    activeLogoUrl="";activeLogoDarkUrl="";activeLogoName="";
+    activeLogoUrl="";activeLogoDarkUrl="";activeLogoName="";isSampleLogo=false;
     var f1=document.getElementById("logo-file"),f2=document.getElementById("modal-logo-file");
     if(f1)f1.value="";
     if(f2)f2.value="";
@@ -837,6 +851,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55);overflow:hidden;oversc
         activeLogoUrl=c.toDataURL("image/png");
         activeLogoDarkUrl="";
         activeLogoName=file.name;
+        isSampleLogo=false;
         applyLogoToAll();
       };
       img.onerror=function(){
@@ -882,6 +897,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55);overflow:hidden;oversc
           activeLogoUrl=lightUrl;
           activeLogoDarkUrl=darkUrl;
           activeLogoName="We Help For Less mark";
+          isSampleLogo=true;
           applyLogoToAll();
         });
       });
@@ -895,7 +911,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55);overflow:hidden;oversc
   document.getElementById("sample-logo-btn").addEventListener("click",loadSampleLogo);
   document.getElementById("modal-sample-btn").addEventListener("click",loadSampleLogo);
   document.getElementById("clear-logo-btn").addEventListener("click",function(){
-    activeLogoUrl="";activeLogoDarkUrl="";activeLogoName="";
+    activeLogoUrl="";activeLogoDarkUrl="";activeLogoName="";isSampleLogo=false;
     document.getElementById("logo-file").value="";
     document.getElementById("modal-logo-file").value="";
     applyLogoToAll();
@@ -1012,7 +1028,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55);overflow:hidden;oversc
     if(!currentItem)return;
     var size=document.getElementById("m-size").value;
     var qty=safeQty(document.getElementById("m-qty").value);
-    var unit=size.indexOf("Youth")===0?YOUTH_PRICE:(currentItem.base+(SIZE_SURCHARGE[size]||0));
+    var unit=unitPriceFor(currentItem.sku,currentItem.base,size);
     document.getElementById("modal-price").textContent="$"+(unit*qty)+(qty>1?" ($"+unit+" each)":"");
   }
 
@@ -1129,7 +1145,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55);overflow:hidden;oversc
     var base=Number(btn.dataset.base);
     var size=estSizeEl.value;
     var qty=safeQty(estQtyEl.value);
-    var unit=size.indexOf("Youth")===0?YOUTH_PRICE:(base+(SIZE_SURCHARGE[size]||0));
+    var unit=unitPriceFor(estSkuEl.value,base,size);
     var total=unit*qty;
     document.getElementById("est-total").textContent="$"+total;
     document.getElementById("est-unit").textContent="$"+unit+" each · "+qty+" "+(qty===1?"item":"items");
@@ -1166,7 +1182,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55);overflow:hidden;oversc
     document.getElementById("m-name").required=sendLater;
     document.getElementById("m-rights").required=!sendLater;
     document.getElementById("m-rights-row").hidden=sendLater;
-    document.getElementById("m-submit-btn").textContent=sendLater?"Request mockup (send logo later)":"Create buyable checkout link";
+    document.getElementById("m-submit-btn").textContent=sendLater?"Request mockup (send logo later)":"Request mockup and checkout link";
   }
   if(sendLaterEl){
     sendLaterEl.addEventListener("change",syncSendLaterUI);
@@ -1203,17 +1219,22 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55);overflow:hidden;oversc
       var mColor=document.getElementById("m-color").value;
       var mPlace=document.getElementById("m-place").value;
       var mQty=safeQty(document.getElementById("m-qty").value);
-      var mUnit=mSize.indexOf("Youth")===0?YOUTH_PRICE:(currentItem.base+(SIZE_SURCHARGE[mSize]||0));
+      var mUnit=unitPriceFor(currentItem.sku,currentItem.base,mSize);
       var mTotal=mUnit*mQty;
       submitBtn.disabled=true;
       submitBtn.textContent="Sending request...";
-      fetch(API_BASE+"/api/inquiry",{
+      fetch(API_BASE+"/api/mockup-request",{
         method:"POST",
         headers:{"Content-Type":"application/json"},
         body:JSON.stringify({
+          kind:"send_later",
           name:buyerName,
           email:buyerEmail,
-          item:currentItem.title+" ("+mColor+", "+mSize+", "+mPlace+")",
+          sku:currentItem.sku,
+          title:currentItem.title,
+          color:mColor,
+          size:mSize,
+          placement:mPlace,
           quantity:mQty,
           notes:"Send artwork later. Estimated merchandise total: $"+mTotal+" ($"+mUnit+"/item)."
         })
@@ -1253,12 +1274,16 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55);overflow:hidden;oversc
     if(!activeLogoUrl){
       resBox.hidden=false;
       var warn=document.createElement("p");
-      warn.appendChild(document.createTextNode("Please upload your logo, click "));
-      var b=document.createElement("strong");
-      b.textContent="Use sample logo";
-      warn.appendChild(b);
-      warn.appendChild(document.createTextNode(", or check the send-later box above."));
+      warn.textContent="Please upload your logo file to request a mockup, or check the send-later box above.";
       resBox.appendChild(warn);
+      resBox.scrollIntoView({block:"nearest"});
+      return;
+    }
+    if(isSampleLogo){
+      resBox.hidden=false;
+      var sampleWarn=document.createElement("p");
+      sampleWarn.textContent="You are previewing the We Help For Less sample mark. Please upload your own logo file to request a mockup, or check the send-later box above.";
+      resBox.appendChild(sampleWarn);
       resBox.scrollIntoView({block:"nearest"});
       return;
     }
@@ -1266,11 +1291,12 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55);overflow:hidden;oversc
     var tone=st.dataset.tone||"light";
     var logoToSend=(tone==="dark"&&activeLogoDarkUrl)?activeLogoDarkUrl:activeLogoUrl;
     submitBtn.disabled=true;
-    submitBtn.textContent="Creating your custom item...";
-    fetch(API_BASE+"/api/create-product",{
+    submitBtn.textContent="Saving mockup request...";
+    fetch(API_BASE+"/api/mockup-request",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
       body:JSON.stringify({
+        kind:"mockup_request",
         sku:currentItem.sku,
         productTemplateId:templateMap[currentItem.sku]||null,
         title:currentItem.title,
@@ -1280,6 +1306,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55);overflow:hidden;oversc
         placement:document.getElementById("m-place").value,
         logoDataUrl:logoToSend,
         logoFilename:activeLogoName||"logo.png",
+        isSampleLogo:isSampleLogo,
         email:document.getElementById("m-email").value,
         logoRightsConfirmed:document.getElementById("m-rights").checked
       })
@@ -1288,7 +1315,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55);overflow:hidden;oversc
       resBox.hidden=false;
       if(!data.ok){
         var errP=document.createElement("p");
-        errP.textContent=data.error||"Could not create link.";
+        errP.textContent=data.error||"Could not save mockup request right now.";
         resBox.appendChild(errP);
       }else if(data.mode==="live"){
         var p1=document.createElement("p");
@@ -1311,18 +1338,18 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55);overflow:hidden;oversc
       }else{
         var p2=document.createElement("p");
         var s2=document.createElement("strong");
-        s2.textContent="Order request received (Ref "+String(data.referenceId||"")+").";
+        s2.textContent="Mockup request saved (Ref "+String(data.referenceId||"")+").";
         p2.appendChild(s2);
-        p2.appendChild(document.createTextNode(" We will email your production mockup and private checkout link within 1 business day. Want to attach your original file directly now?"));
+        p2.appendChild(document.createTextNode(" We received your logo and will email your production mockup and private checkout link within 1 business day. Want to attach a high-resolution vector or original file too?"));
         resBox.appendChild(p2);
         var row2=document.createElement("div");
         row2.className="card-acts";
         var mailBtn=document.createElement("a");
         mailBtn.className="btn primary";
         mailBtn.href=safeHref(data.fallbackMailto,"mailto:hello@wehelpforless.com");
-        mailBtn.textContent="Attach file by email";
+        mailBtn.textContent="Email high-res file (optional)";
         row2.appendChild(mailBtn);
-        row2.appendChild(newTabLink("inline-link","https://"+String(data.checkoutDomain||"we-help-for-less-shop.fourthwall.com").replace(/[^a-zA-Z0-9.-]/g,""),"See live shop"));
+        row2.appendChild(newTabLink("inline-link","https://"+String(data.checkoutDomain||"the-shiva-shop.fourthwall.com").replace(/[^a-zA-Z0-9.-]/g,""),"See live shop"));
         resBox.appendChild(row2);
       }
       resBox.scrollIntoView({block:"nearest"});

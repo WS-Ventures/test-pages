@@ -38,15 +38,15 @@ h1{font-size:clamp(2rem,4.2vw,3rem);font-weight:800;max-width:none}
 .flagship{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;min-width:0}
 
 /* Stage 1: Apparel Studio */
-.stage-apparel{height:300px;background:#eaece8;border-bottom:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.stage-apparel{height:300px;background:#efefed;border-bottom:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
 .stage-apparel-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.35fr 1fr;gap:2px}
 .stage-apparel-grid .main-shot{width:100%;height:100%;min-height:0;object-fit:cover;display:block}
 .stage-apparel-grid .side-shots{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:2px;height:100%;min-height:0}
 .stage-apparel-grid .side-shots img{width:100%;height:100%;min-height:0;object-fit:cover;display:block;background:#f6f3ec}
 .stage-bar{padding:6px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:700;border-top:1px solid rgba(0,0,0,.08);min-height:48px}
-.stage-bar.apparel{background:#e2e6df;color:#15201b}
-.mini-pill{background:#ffffff;border:1px solid #cfd5cb;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:700;color:#1f5f4a;text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
-.mini-pill:hover{border-color:#1f5f4a;background:#f7faf8}
+.stage-bar.apparel{background:#e6e6e3;color:#16181a}
+.mini-pill{background:#ffffff;border:1px solid #c9c9c4;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:700;color:#16181a;text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+.mini-pill:hover{border-color:#16181a;background:#f7f7f5}
 
 /* Stage 2: Category-Native Cleaning Cobalt */
 .stage-proc{height:300px;background:#0f1f33;border-bottom:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
@@ -105,15 +105,19 @@ h1{font-size:clamp(2rem,4.2vw,3rem);font-weight:800;max-width:none}
 .title-row h2{font-size:1.35rem;margin:0}
 .tag{font-size:.8125rem;font-weight:700;border:1px solid var(--accent);color:var(--accent);border-radius:4px;padding:2px 8px;white-space:nowrap}
 .tag.cobalt{border-color:#0b5cad;color:#0b5cad}
+.tag.ink{border-color:#16181a;color:#16181a}
 .tag.muted-tag{border-color:var(--line);color:var(--muted)}
 .flagship .price{font-family:var(--font-display);font-size:1.45rem;font-weight:800;margin:8px 0 0;color:var(--fg);font-variant-numeric:tabular-nums}
 .flagship .desc{color:var(--muted);margin:8px 0 0;font-size:.98rem}
 .flagship-acts{margin-top:auto;padding-top:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .btn.green{background:#1f5f4a;color:#ffffff;border:2px solid #1f5f4a}
 .btn.green:hover{background:#184a39;border-color:#184a39}
+.btn.ink{background:#16181a;color:#ffffff;border:2px solid #16181a}
+.btn.ink:hover{background:#2c3035;border-color:#2c3035}
 .btn.cobalt{background:#0b5cad;color:#ffffff;border:2px solid #0b5cad}
 .btn.cobalt:hover{background:#094b8e;border-color:#094b8e}
 .text-link{color:var(--accent);font-weight:700;font-size:.98rem;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.text-link.ink{color:#16181a}
 .text-link.cobalt{color:#0b5cad}
 
 /* Band 2: How every order works */
@@ -162,7 +166,7 @@ svg.flow{font-family:inherit}
 }
 </style>
 <script src="/visits.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://wehelpforless.com/#org","name":"We Help For Less","slogan":"Less time, less effort, less money. Less friction to say yes.","url":"https://wehelpforless.com/","email":"hello@wehelpforless.com","telephone":"+1-888-248-1333","description":"Physical and digital products and services, made for you. Modern tools cut the sales and admin overhead so you get a better result faster, in fewer steps, at a better price.","address":{"@type":"PostalAddress","streetAddress":"1747 Olentangy River Rd #1208","addressLocality":"Columbus","addressRegion":"OH","postalCode":"43212","addressCountry":"US"},"parentOrganization":{"@type":"Organization","name":"Wyatt Sparks Limited"}},{"@type":"WebSite","@id":"https://wehelpforless.com/#site","url":"https://wehelpforless.com/","name":"We Help For Less","publisher":{"@id":"https://wehelpforless.com/#org"}},{"@type":"ItemList","name":"Services","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Service","name":"Custom shop and team gear","url":"https://wehelpforless.com/custom-shop/","provider":{"@id":"https://wehelpforless.com/#org"},"areaServed":{"@type":"AdministrativeArea","name":"Central Ohio"},"description":"Custom polos, quarter-zips, group shirts, and Central Ohio team sports uniforms. Logo mockup within 1 business day; standard delivery in about two weeks.","offers":{"@type":"Offer","price":"20","priceCurrency":"USD","description":"From $20 tees, $32 polos, and $39 quarter-zips"}}},{"@type":"ListItem","position":2,"item":{"@type":"Service","name":"Cleaning procedures","url":"https://wehelpforless.com/procedures/","provider":{"@id":"https://wehelpforless.com/#org"},"description":"Five cleaning procedures written from the owner's own words, each in English, Spanish and Portuguese. Back within 3 business days of your last answer.","offers":{"@type":"Offer","price":"249","priceCurrency":"USD","description":"$249 for five. One payment. No subscription."}}},{"@type":"ListItem","position":3,"item":{"@type":"Service","name":"Leaf cleanup","url":"https://wehelpforless.com/#yard","provider":{"@id":"https://wehelpforless.com/#org"},"areaServed":{"@type":"City","name":"Lucas, Texas"},"description":"One visit, one provider, up to 2 hours of leaf cleanup, outside only, leaves bagged and left at the curb. Not bookable yet.","offers":{"@type":"Offer","price":"120","priceCurrency":"USD","description":"$120 for one visit"}}},{"@type":"ListItem","position":4,"item":{"@type":"Service","name":"Draftdesk","url":"https://wehelpforless.com/draftdesk/","provider":{"@id":"https://wehelpforless.com/#org"},"description":"Email replies drafted from your own past emails, approved by your team before anything sends. Waitlist: setups are not open yet.","offers":{"@type":"Offer","price":"299","priceCurrency":"USD","description":"$350 setup, then $299 a month for up to 2,500 drafts, when setups open"}}}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who runs We Help For Less?","acceptedAnswer":{"@type":"Answer","text":"We Help For Less is a trade name of Wyatt Sparks Limited, an Ohio limited liability company in Columbus, Ohio."}},{"@type":"Question","name":"Is this AI?","acceptedAnswer":{"@type":"Answer","text":"Partly, and we always say where. AI drafts written work, such as cleaning procedures, and a separate check reads it before you get it. Penny, an AI assistant, answers our texts first and passes anything else to a person. Local people do the yard work."}},{"@type":"Question","name":"How fast do you answer email?","acceptedAnswer":{"@type":"Answer","text":"Within two business days, at hello@wehelpforless.com."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://wehelpforless.com/#org","name":"We Help For Less","slogan":"Less time, less effort, less money. Less friction to say yes.","url":"https://wehelpforless.com/","email":"hello@wehelpforless.com","telephone":"+1-888-248-1333","description":"Physical and digital products and services, made for you. Modern tools cut the sales and admin overhead so you get a better result faster, in fewer steps, at a better price.","address":{"@type":"PostalAddress","streetAddress":"1747 Olentangy River Rd #1208","addressLocality":"Columbus","addressRegion":"OH","postalCode":"43212","addressCountry":"US"},"parentOrganization":{"@type":"Organization","name":"Wyatt Sparks Limited"}},{"@type":"WebSite","@id":"https://wehelpforless.com/#site","url":"https://wehelpforless.com/","name":"We Help For Less","publisher":{"@id":"https://wehelpforless.com/#org"}},{"@type":"ItemList","name":"Services","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Service","name":"Custom shop and team gear","url":"https://wehelpforless.com/custom-shop/","provider":{"@id":"https://wehelpforless.com/#org"},"areaServed":{"@type":"AdministrativeArea","name":"Central Ohio"},"description":"Custom polos, quarter-zips, group shirts, and Central Ohio team sports uniforms. Logo mockup within 1 business day; standard delivery in about two weeks.","offers":{"@type":"AggregateOffer","lowPrice":"14","highPrice":"48","priceCurrency":"USD","description":"From $14 mugs, $20 youth tees, $24 adult tees, $32 polos, and $39 quarter-zips"}}},{"@type":"ListItem","position":2,"item":{"@type":"Service","name":"Cleaning procedures","url":"https://wehelpforless.com/procedures/","provider":{"@id":"https://wehelpforless.com/#org"},"description":"Five cleaning procedures written from the owner's own words, each in English, Spanish and Portuguese. Back within 3 business days of your last answer.","offers":{"@type":"Offer","price":"249","priceCurrency":"USD","description":"$249 for five. One payment. No subscription."}}}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who runs We Help For Less?","acceptedAnswer":{"@type":"Answer","text":"We Help For Less is a trade name of Wyatt Sparks Limited, an Ohio limited liability company in Columbus, Ohio."}},{"@type":"Question","name":"Is this AI?","acceptedAnswer":{"@type":"Answer","text":"Partly, and we always say where. AI drafts written work, such as cleaning procedures, and a separate check reads it before you get it. Penny, an AI assistant, answers our texts first and passes anything else to a person. Local people do the yard work."}},{"@type":"Question","name":"How fast do you answer email?","acceptedAnswer":{"@type":"Answer","text":"Within two business days, at hello@wehelpforless.com."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -200,13 +204,13 @@ svg.flow{font-family:inherit}
         <span class="kicker">Central Ohio Apparel · Studio Catalog</span>
         <div class="title-row">
           <h2>Custom shop &amp; team gear</h2>
-          <span class="tag">Open now</span>
+          <span class="tag ink">Open now</span>
         </div>
         <p class="price">From $20 tees · $32 polos · $39 quarter-zips</p>
         <p class="desc">Polos, quarter-zips, and group tees with no minimum order. Get a mockup in 1 business day, then share one team link or ship a bulk box.</p>
         <div class="flagship-acts">
-          <a class="btn green" href="/custom-shop/">Open custom shop</a>
-          <a class="text-link" href="/custom-shop/#estimator">Estimate your price</a>
+          <a class="btn ink" href="/custom-shop/">Open custom shop</a>
+          <a class="text-link ink" href="/custom-shop/#estimator">Estimate your price</a>
         </div>
       </div>
     </article>
