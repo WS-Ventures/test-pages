@@ -1,6 +1,6 @@
 # Plan: wehelpforless.com at thousands of services
 
-Status: plan, not built yet (services.json and build script unbuilt). Written Dec 4, 2026 after John's direction: the site will hold thousands of one-page businesses, built slowly. Updated Dec 18, 2026 with John's priority order, official tagline, AEO guards, and subcategory split rules. Nothing here changes the live rules in README.md (a page goes public only under its packet's yes; test pages stay noindex until then).
+Status: partially built (`services.json` and `scripts/build_site.py` live for the 3+ stage; 10+ area hubs, 8+ subcategories, 50+ `/services/`, and 1,000+ split sitemaps stay planned). Written Dec 4, 2026 after John's direction: the site will hold thousands of one-page businesses, built slowly. Updated Dec 18, 2026 with John's priority order, official tagline, AEO guards, and subcategory split rules. Nothing here changes the live rules in README.md (a page goes public only under its packet's yes; test pages stay noindex until then).
 
 ## Priority order (John, Dec 18, 2026)
 
@@ -18,7 +18,7 @@ Every site, page, taxonomy, and design decision follows this tie-breaker order:
 
 | When | Add | Why |
 |---|---|---|
-| Next service (3+) | `services.json`: one row per service (`slug`, `name`, `one_line_promise`, `price_line`, `turnaround`, `audience`, `area`, `subarea` [null until split], `area_served`, `tags`, `status` [`draft`/`live`/`retired`], `indexable` [`yes`/`no`], `packet_link`). A build script writes the home list, the `ItemList` schema and `sitemap.xml` from it. | One source of truth; no hand-edited lists drifting apart. |
+| Next service (3+) | `services.json` and `scripts/build_site.py` (**built**): one row per service (`slug`, `name`, `one_line_promise`, `price_line`, `turnaround`, `audience`, `area`, `subarea` [null until split], `area_served`, `tags`, `status` [`draft`/`live`/`retired`], `indexable` [`true`/`false`], `packet_link`). The build script validates pages/schema and writes `sitemap.xml` from `services.json`. | One source of truth; no hand-edited lists drifting apart. |
 | 10+ | Level 1 **Area hubs** at `/for/<area>/`, following the mission: `home-and-family`, `friends-and-groups`, `work-and-business`, `health-and-self`, `money-and-paperwork`. Each hub has its own intro copy and lists its live services. Home shows the areas plus a few featured services. | Home cannot list thousands. Hubs give search engines and buyers a way in. |
 | 8+ live services in one area hub | Level 2 **Subcategory hubs** at `/for/<area>/<subarea>/`, added only for a cluster with at least 3 live services (never 1 or 2). Service URLs stay flat at `/<service>/`. Maximum 2 hub levels (`/for/<area>/` and `/for/<area>/<subarea>/`); never a 3rd category level. Beyond that, buyers use `/services/` search and in-hub filters. | Keeps each hub scannable while honoring Priority #1 (fewer clicks to say yes). |
 | 50+ | `/services/` A to Z index with a static search box that reads `services.json` (no tracking, no backend). | Findability without a server. |

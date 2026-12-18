@@ -1,0 +1,154 @@
+{
+  "domain": "https://wehelpforless.com",
+  "tagline": "Less time, less effort, less money. Less friction to say yes.",
+  "areas": [
+    "home-and-family",
+    "friends-and-groups",
+    "work-and-business",
+    "health-and-self",
+    "money-and-paperwork"
+  ],
+  "house_pages": [
+    {
+      "path": "/",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/about/",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/terms/",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/privacy/",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/text/",
+      "lastmod": "2026-12-18"
+    }
+  ],
+  "services": [
+    {
+      "slug": "custom-shop",
+      "name": "Custom shop and team gear",
+      "url": "/custom-shop/",
+      "one_line_promise": "Custom polos, quarter-zips, group shirts, and Central Ohio team sports uniforms with no minimum order.",
+      "price_line": "From $20 youth tees, $24 adult tees, $32 polos, $39 quarter-zips",
+      "offer_price": "24",
+      "offer_currency": "USD",
+      "turnaround": "Mockup in 1 business day; standard delivery in about two weeks.",
+      "audience": "Central Ohio teams, schools, clubs, and businesses",
+      "area": "work-and-business",
+      "subarea": null,
+      "area_served": "Central Ohio",
+      "tags": [
+        "apparel",
+        "team-gear",
+        "polos",
+        "shirts",
+        "columbus"
+      ],
+      "status": "live",
+      "indexable": true,
+      "lastmod": "2026-12-18",
+      "packet_link": "we-help-for-less"
+    },
+    {
+      "slug": "procedures",
+      "name": "Cleaning procedures",
+      "url": "/procedures/",
+      "one_line_promise": "Five cleaning procedures written from the owner's own words, each in English, Spanish, and Portuguese.",
+      "price_line": "$249 for five. One payment. No subscription.",
+      "offer_price": "249",
+      "offer_currency": "USD",
+      "turnaround": "Back within 3 business days of your last answer, or your money back.",
+      "audience": "House and commercial cleaning company owners",
+      "area": "work-and-business",
+      "subarea": null,
+      "area_served": "United States",
+      "tags": [
+        "procedures",
+        "cleaning",
+        "sop",
+        "bilingual"
+      ],
+      "status": "live",
+      "indexable": false,
+      "lastmod": "2026-12-18",
+      "packet_link": "written-procedures"
+    },
+    {
+      "slug": "leaf-cleanup",
+      "name": "Leaf cleanup",
+      "url": "/#yard",
+      "one_line_promise": "One visit, one provider, up to 2 hours of leaf cleanup, outside only, leaves bagged and left at the curb.",
+      "price_line": "$120 for one visit",
+      "offer_price": "120",
+      "offer_currency": "USD",
+      "turnaround": "Date confirmed before you pay; full refund if no provider within 24 hours.",
+      "audience": "Homeowners in Lucas, Texas",
+      "area": "home-and-family",
+      "subarea": null,
+      "area_served": "Lucas, Texas",
+      "tags": [
+        "yard",
+        "leaf-cleanup",
+        "lucas-tx"
+      ],
+      "status": "draft",
+      "indexable": false,
+      "lastmod": "2026-12-18",
+      "packet_link": "yard-jobs"
+    },
+    {
+      "slug": "draftdesk",
+      "name": "Draftdesk",
+      "url": "/draftdesk/",
+      "one_line_promise": "Email replies drafted from your own past emails, approved by your team before anything sends.",
+      "price_line": "$350 setup, then $299 a month for up to 2,500 drafts",
+      "offer_price": "299",
+      "offer_currency": "USD",
+      "turnaround": "Waitlist only; setups are not open yet.",
+      "audience": "Small distributors and service firms",
+      "area": "work-and-business",
+      "subarea": null,
+      "area_served": "United States",
+      "tags": [
+        "email",
+        "drafting",
+        "inbox",
+        "waitlist"
+      ],
+      "status": "draft",
+      "indexable": false,
+      "lastmod": "2026-12-18",
+      "packet_link": "inbox-reply-agent"
+    },
+    {
+      "slug": "league-desk",
+      "name": "League Desk",
+      "url": "/league-desk/",
+      "one_line_promise": "A newspaper for a fantasy league's playoffs, written from the league's own data.",
+      "price_line": "Closed this season",
+      "offer_price": null,
+      "offer_currency": "USD",
+      "turnaround": "Not taking orders this season; sample league stays up.",
+      "audience": "Fantasy football commissioners and leagues",
+      "area": "friends-and-groups",
+      "subarea": null,
+      "area_served": "United States",
+      "tags": [
+        "fantasy",
+        "newspaper",
+        "retired"
+      ],
+      "status": "retired",
+      "indexable": false,
+      "lastmod": "2026-12-07",
+      "packet_link": "league-desk"
+    }
+  ]
+}

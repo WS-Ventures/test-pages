@@ -2,8 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /league-desk/sample/_data/
 
-# Every page carries <meta name="robots" content="noindex, nofollow">.
-# Crawling stays open so search engines can read that tag (Google: robots.txt
-# blocking hides noindex). Link-preview bots can fetch share cards.
+# House pages and approved live service pages are index, follow. Draft, test and sample pages carry noindex, nofollow.
+# Crawling stays open so search engines can read each page's robots tag.
+# Link-preview bots can fetch share cards.
 
 Sitemap: https://wehelpforless.com/sitemap.xml

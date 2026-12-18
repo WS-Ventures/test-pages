@@ -146,7 +146,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 .modal-result{padding:16px;border-radius:8px;background:var(--panel);border:1px solid var(--accent);display:grid;gap:12px}
 </style>
 <script src="/visits.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportingGoodsStore","name":"We Help For Less Custom Shop","url":"https://wehelpforless.com/custom-shop/","email":"hello@wehelpforless.com","telephone":"+1-888-248-1333","description":"Custom apparel, team spirit wear, company polos, fleece quarter-zips, and Central Ohio team sports uniforms from We Help For Less in Columbus, Ohio.","areaServed":{"@type":"AdministrativeArea","name":"Central Ohio"},"address":{"@type":"PostalAddress","streetAddress":"1747 Olentangy River Rd #1208","addressLocality":"Columbus","addressRegion":"OH","postalCode":"43212","addressCountry":"US"},"parentOrganization":{"@type":"Organization","name":"Wyatt Sparks Limited"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SportingGoodsStore","@id":"https://wehelpforless.com/custom-shop/#store","name":"We Help For Less Custom Shop","url":"https://wehelpforless.com/custom-shop/","email":"hello@wehelpforless.com","telephone":"+1-888-248-1333","description":"Custom apparel, team spirit wear, company polos, fleece quarter-zips, and Central Ohio team sports uniforms from We Help For Less in Columbus, Ohio.","areaServed":{"@type":"AdministrativeArea","name":"Central Ohio"},"address":{"@type":"PostalAddress","streetAddress":"1747 Olentangy River Rd #1208","addressLocality":"Columbus","addressRegion":"OH","postalCode":"43212","addressCountry":"US"},"parentOrganization":{"@id":"https://wehelpforless.com/#org"}},{"@type":"Service","name":"Custom shop and team gear","url":"https://wehelpforless.com/custom-shop/","provider":{"@id":"https://wehelpforless.com/#org"},"areaServed":{"@type":"AdministrativeArea","name":"Central Ohio"},"description":"Custom polos, quarter-zips, group shirts, and Central Ohio team sports uniforms. Logo mockup within 1 business day; standard delivery in about two weeks.","offers":[{"@type":"Offer","name":"Youth group t-shirt","price":"20","priceCurrency":"USD"},{"@type":"Offer","name":"Adult group t-shirt","price":"24","priceCurrency":"USD"},{"@type":"Offer","name":"Team and company polo","price":"32","priceCurrency":"USD"},{"@type":"Offer","name":"Fleece quarter-zip","price":"39","priceCurrency":"USD"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://wehelpforless.com/"},{"@type":"ListItem","position":2,"name":"Custom shop","item":"https://wehelpforless.com/custom-shop/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the delivery time for custom shop orders?","acceptedAnswer":{"@type":"Answer","text":"Standard delivery is about two weeks after order."}},{"@type":"Question","name":"What is the minimum order and pricing?","acceptedAnswer":{"@type":"Answer","text":"Per-piece rates shown above have no minimum order. Shipping and sales tax are added at checkout."}},{"@type":"Question","name":"How do replacements and size swaps work?","acceptedAnswer":{"@type":"Answer","text":"Misprints and damaged items are replaced or refunded. Size swaps are not offered on custom-printed items."}},{"@type":"Question","name":"When do you start printing my logo?","acceptedAnswer":{"@type":"Answer","text":"Nothing is built or sold until the logo owner gives written approval."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -157,6 +157,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
 
 <main id="main">
 <section class="shop-hero" aria-labelledby="shop-h"><div class="wrap">
+<p class="crumbs" style="padding-top:0;margin-bottom:16px"><a href="/">Home</a> / Custom shop</p>
 <h1 id="shop-h">Custom apparel and team gear, priced up front.</h1>
 <p class="lede">Columbus, Ohio · Serving Central Ohio teams, clubs, schools and businesses. Polos $32, quarter-zips $39, group tees from $20, with no minimum. We send a picture of your logo on the actual garment within 1 business day, then open one private link so everyone orders their own size. Standard delivery is about two weeks.</p>
 <div class="actions">
@@ -691,7 +692,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.55)}
       statusText.textContent="PNG, JPG, SVG, or phone photo. Updates all items below.";
     }
     var mLbl=document.getElementById("modal-logo-label");
-    if(mLbl)mLbl.textContent=has?"Change logo":"Upload logo";
+    if(mLbl)mLbl.textContent=activeLogoUrl?"Change logo":"Upload logo";
   }
 
   function clearActiveLogo(msg){
