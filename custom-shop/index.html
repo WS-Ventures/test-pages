@@ -26,55 +26,74 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
 <link rel="stylesheet" href="/assets.css">
 <style>
-main,dialog.buy-dialog{--forest-deep:#113327;--forest-card:#184736;--forest-line:#2c6b54;--forest-muted:#d5e7df;--gold-pill:#f5e6b8;--ink-btn:#16181a}
-main .btn.primary:hover,dialog.buy-dialog .btn.primary:hover,.upload-label:hover{background:#174939;border-color:#174939}
-main .btn.ghost:hover,dialog.buy-dialog .btn.ghost:hover{background:#ebe7dc}
+main,dialog.buy-dialog{--accent:#16181a;--accent-ink:#ffffff;--fg:#16181a;--muted:#52565c;--line:#dcdcd8;--panel:#f4f4f1;--bg:#fafaf8;--studio-dark:#16181a;--studio-card:#22252a;--studio-line:#353a40;--studio-muted:#c9cdd2;--radius:8px}
+main a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+main a.btn.primary{color:var(--accent-ink);text-decoration:none}
+main a.btn.ghost{color:var(--fg);border-color:var(--fg);text-decoration:none}
+main a.lane-pill{color:var(--fg);text-decoration:none}
+main a.lane-pill.team{color:#ffffff;text-decoration:none}
+main .btn.primary:hover,dialog.buy-dialog .btn.primary:hover,.upload-label:hover{background:#2c3035;border-color:#2c3035}
+main .btn.ghost:hover,dialog.buy-dialog .btn.ghost:hover{background:#eaeae6}
 
 /* Compact Above-the-Fold Split Hero */
-.shop-hero{padding:16px 0 22px;background:var(--panel);color:var(--fg);border-bottom:1px solid var(--line)}
-@media (min-width:52rem){.shop-hero{padding:28px 0 32px}}
+.shop-hero{padding:16px 0 24px;background:var(--panel);color:var(--fg);border-bottom:1px solid var(--line)}
+@media (min-width:52rem){.shop-hero{padding:32px 0}}
 .hero-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:center}
-@media (min-width:52rem){.hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:36px}}
-.hero-eyebrow{font-size:.8125rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
-.shop-hero h1{font-size:clamp(1.65rem,4vw,2.75rem);line-height:1.1;margin:0 0 10px;max-width:19ch}
-.shop-hero .lede{color:var(--muted);font-size:1rem;line-height:1.45;margin:0 0 14px;max-width:46ch}
-@media (min-width:52rem){.shop-hero .lede{font-size:1.125rem;margin-bottom:20px}}
-.shop-hero .actions{margin-top:0;gap:10px}
-.shop-hero .actions .btn{min-height:44px;padding:6px 16px;font-size:.95rem}
-.hero-visual{margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#e8e5dc;box-shadow:var(--shadow-lift)}
+@media (min-width:52rem){.hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:32px}}
+.shop-crumb{font-size:.875rem;color:var(--muted);margin:0 0 8px}
+.shop-crumb a{color:var(--muted)}
+.shop-hero h1{font-size:clamp(1.65rem,4vw,2.75rem);line-height:1.1;margin:0 0 8px;max-width:19ch}
+.shop-hero .lede{color:var(--muted);font-size:1rem;line-height:1.45;margin:0 0 16px;max-width:46ch}
+@media (min-width:52rem){.shop-hero .lede{font-size:1.125rem;margin-bottom:24px}}
+.shop-hero .actions{margin-top:0;gap:8px}
+.shop-hero .actions .btn{min-height:44px;padding:8px 16px;font-size:.95rem}
+.hero-visual{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#e8e5dc}
 .hero-visual img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 @media (min-width:52rem){.hero-visual img{aspect-ratio:4/3}}
 
-/* Compact 3-Pill Lane Nav Bar */
+/* Compact 3-Option Lane Nav Bar */
 .lane-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-@media (min-width:52rem){.lane-pills{margin-top:24px;gap:10px}}
-.lane-pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:.875rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:border-color 150ms var(--ease),transform 150ms var(--ease)}
-.lane-pill:hover{border-color:var(--accent);transform:translateY(-1px)}
-.lane-pill.store{border-color:#0b5cad;color:#0b5cad}
-.lane-pill.team{background:var(--forest-deep);border-color:var(--forest-line);color:var(--gold-pill)}
+@media (min-width:52rem){.lane-pills{margin-top:24px}}
+.lane-pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:var(--radius);border:1px solid #8c9096;background:#ffffff;color:var(--fg);font-size:.875rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:border-color 150ms var(--ease),background 150ms var(--ease)}
+.lane-pill:hover{border-color:var(--fg);background:#eaeae6}
+.lane-pill.team{background:var(--studio-dark);border-color:var(--studio-dark);color:#ffffff}
+.lane-pill.team:hover{background:#2c3035;border-color:#2c3035}
 
 /* Sticky Live Logo Preview Bar */
-.logo-bar{background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.logo-bar{background:var(--bg);border-bottom:1px solid var(--line);padding:16px 0}
 .logo-bar + .band{border-top:0}
-@media (min-width:64rem){.logo-bar{position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(21,32,27,.05)}}
-.logo-bar-inner{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+@media (min-width:64rem){.logo-bar{position:sticky;top:0;z-index:20}}
+.logo-bar-inner{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
 .logo-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.upload-label{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.9375rem;cursor:pointer;border:2px solid var(--accent);position:relative}
+.upload-label{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:var(--radius);background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.9375rem;cursor:pointer;border:1px solid var(--accent);position:relative}
 .upload-label:focus-within{outline:3px solid var(--accent);outline-offset:3px}
 .upload-label input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.pill-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 13px;border-radius:8px;border:1px solid var(--muted);background:var(--panel);color:var(--fg);font:inherit;font-size:.875rem;font-weight:700;cursor:pointer}
-.pill-btn[aria-pressed="true"]{border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
+
+/* Unmistakable Segmented Control, Filter Pills & Secondary Toggle (Never Color Alone) */
+.seg-control{display:inline-flex;gap:4px;background:#e6e6e2;padding:4px;border-radius:var(--radius);border:1px solid #c9c9c4}
+.seg-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 12px;border-radius:var(--radius);border:1px solid transparent;background:transparent;color:var(--fg);font:inherit;font-size:.875rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.seg-btn:hover{background:#d8d8d2}
+.seg-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.seg-btn[aria-pressed="true"]::before{content:"\2713";font-weight:800;margin-right:4px}
+
+.pill-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 16px;border-radius:var(--radius);border:1px solid #8c9096;background:#ffffff;color:var(--fg);font:inherit;font-size:.875rem;font-weight:700;cursor:pointer}
+.pill-btn:hover{border-color:var(--fg);background:#eaeae6}
+.pill-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.pill-btn[aria-pressed="true"]::before{content:"\2713";font-weight:800;margin-right:4px}
+
+.ghost-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:var(--radius);border:1px solid var(--fg);background:#ffffff;color:var(--fg);font:inherit;font-size:.875rem;font-weight:700;cursor:pointer}
+.ghost-toggle:hover{background:#eaeae6}
+
 .logo-status{display:flex;align-items:center;gap:8px;font-size:.875rem;font-weight:600;color:var(--muted)}
-.logo-thumb{width:36px;height:36px;border-radius:4px;border:1px solid var(--line);background:#efefed;object-fit:contain;padding:4px;display:none;flex-shrink:0}
+.logo-thumb{width:40px;height:40px;border-radius:var(--radius);border:1px solid var(--line);background:#efefed;object-fit:contain;padding:4px;display:none;flex-shrink:0}
 .logo-thumb.active{display:block}
 
-.section-kicker{font-size:.8125rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
-.fact-bar{list-style:none;padding:10px 14px;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);font-size:.875rem;font-weight:700;color:var(--fg)}
+.fact-bar{list-style:none;padding:8px 16px;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);font-size:.875rem;font-weight:700;color:var(--fg)}
 .filter-row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
 
 /* Lane 1: Quick-Buy Grid & Calibrated Overlay Stage */
-.catalog{display:grid;gap:20px;grid-template-columns:1fr;margin-top:18px}
-@media (min-width:48rem){.catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
+.catalog{display:grid;gap:24px;grid-template-columns:1fr;margin-top:24px}
+@media (min-width:48rem){.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .item-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color 150ms var(--ease),box-shadow 150ms var(--ease)}
 .item-card:hover,.shop-card:hover{border-color:var(--accent);box-shadow:var(--shadow-lift)}
 .media{background:#e7e8e9;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
@@ -93,51 +112,53 @@ main .btn.ghost:hover,dialog.buy-dialog .btn.ghost:hover{background:#ebe7dc}
 .stage[data-kind="cap"] .logo-overlay{top:34%;left:39.5%;width:21%;height:15.5%}
 .stage[data-kind="mug"] .logo-overlay{top:41%;left:34%;width:23.5%;height:23.5%}
 .stage[data-kind="tote"] .logo-overlay{top:48%;left:35%;width:30%;height:28%}
-.media .cap{font-size:.8125rem;font-weight:700;color:var(--fg);padding:7px 14px;border-top:1px solid var(--line);background:var(--panel)}
+.media .cap{font-size:.8125rem;font-weight:700;color:var(--fg);padding:8px 16px;border-top:1px solid var(--line);background:var(--panel)}
 
-.item-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
-.item-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
+.item-body{padding:16px 24px 24px;display:flex;flex-direction:column;flex:1}
+.item-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:4px}
 .item-body h3{margin:0;font-size:1.15rem}
 .item-body .price{font-size:1.3rem;font-weight:800;line-height:1.15;margin:0;white-space:nowrap}
-.item-body .desc{color:var(--muted);font-size:.9375rem;margin:0 0 12px}
-.swatch-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
-.swatch-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 11px;border-radius:8px;border:1px solid var(--muted);background:var(--panel);color:var(--fg);font:inherit;font-size:.875rem;font-weight:700;cursor:pointer}
-.swatch-btn[aria-pressed="true"]{border:2px solid var(--accent);background:#ffffff;color:var(--accent)}
-.sw{width:14px;height:14px;border-radius:50%;border:1px solid var(--muted);display:inline-block;flex-shrink:0}
+.item-body .desc{color:var(--muted);font-size:.9375rem;margin:0 0 16px}
+.swatch-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;align-items:center}
+.swatch-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:var(--radius);border:1px solid #8c9096;background:#ffffff;color:var(--fg);font:inherit;font-size:.875rem;font-weight:700;cursor:pointer}
+.swatch-btn:hover{border-color:var(--fg);background:#eaeae6}
+.swatch-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.swatch-btn[aria-pressed="true"]::after{content:"\2713";font-weight:800;margin-left:4px}
+.sw{width:14px;height:14px;border-radius:50%;border:1px solid #8c9096;display:inline-block;flex-shrink:0}
+.swatch-btn[aria-pressed="true"] .sw{border-color:#ffffff;box-shadow:0 0 0 1px #ffffff}
 .card-acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.card-acts .btn{margin-top:0;min-height:44px;padding:8px 18px}
-.card-acts .inline-link{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.card-acts .btn{margin-top:0;min-height:44px;padding:8px 16px}
 .load-more-wrap{margin-top:24px;display:flex;justify-content:center}
 
 /* Collapsible Calculator & Stacked Price Table Drawers */
-.quick-tools{margin-top:24px;display:grid;gap:12px}
-.price-table-box{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:12px 18px}
+.quick-tools{margin-top:24px;display:grid;gap:16px}
+.price-table-box{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:16px 24px}
 .price-table-box summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700;font-size:1rem;list-style:none}
 .price-table-box summary::-webkit-details-marker{display:none}
-.price-table-box summary::after{content:"+";font-weight:800;font-size:1.25rem;color:var(--accent)}
+.price-table-box summary::after{content:"+";font-weight:800;font-size:1.25rem;color:var(--fg)}
 .price-table-box[open] summary::after{content:"\2212"}
-.est-grid{display:grid;gap:20px;grid-template-columns:1fr;align-items:start;padding:12px 0 6px}
+.est-grid{display:grid;gap:24px;grid-template-columns:1fr;align-items:start;padding:16px 0 8px}
 @media (min-width:48rem){.est-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
-.est-controls{display:grid;gap:14px}
-.est-controls label{display:block;font-weight:700;font-size:.9375rem;margin-bottom:6px}
-.est-controls select,.est-controls input[type="number"]{font:inherit;padding:10px 12px;border:1px solid var(--muted);border-radius:8px;background:var(--bg);color:var(--fg);min-height:44px;width:100%}
+.est-controls{display:grid;gap:16px}
+.est-controls label{display:block;font-weight:700;font-size:.9375rem;margin-bottom:8px}
+.est-controls select,.est-controls input[type="number"]{font:inherit;padding:8px 12px;border:1px solid var(--muted);border-radius:var(--radius);background:var(--bg);color:var(--fg);min-height:44px;width:100%}
 .est-qty-row{display:grid;gap:8px;grid-template-columns:1fr auto;align-items:center}
 @media (max-width:34rem){.est-qty-row{grid-template-columns:1fr}}
-.qty-pills{display:flex;flex-wrap:wrap;gap:6px}
+.qty-pills{display:flex;flex-wrap:wrap;gap:8px}
 .est-qty-input{max-width:6.5rem}
-.est-readout{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--radius);padding:18px;display:grid;gap:10px}
+.est-readout{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:grid;gap:8px}
 .est-total{font-size:1.9rem;font-weight:800;line-height:1.1;margin:0;color:var(--fg);font-variant-numeric:tabular-nums}
-.est-unit{font-size:.95rem;font-weight:700;color:var(--accent);margin:4px 0 0;font-variant-numeric:tabular-nums}
-.est-dates{margin:0;display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.est-unit{font-size:.95rem;font-weight:700;color:var(--fg);margin:4px 0 0;font-variant-numeric:tabular-nums}
+.est-dates{margin:0;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:8px}
 .est-dates div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9375rem}
 .est-dates dt{font-weight:700;color:var(--muted)}
 .est-dates dd{margin:0;font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums}
 .est-note{font-size:.85rem;color:var(--muted);margin:0}
 
-.resp-table-region{container-type:inline-size;overflow-x:auto;max-inline-size:100%;margin-top:12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg)}
+.resp-table-region{container-type:inline-size;overflow-x:auto;max-inline-size:100%;margin-top:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg)}
 .resp-table{width:100%;border-collapse:separate;border-spacing:0;font-size:.9375rem;text-align:left;--lbl-2:"Base price";--lbl-3:"Sizes";--lbl-4:"Placement";--lbl-5:"Turnaround"}
 .resp-table thead{position:sticky;inset-block-start:0;z-index:1}
-.resp-table th,.resp-table td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.resp-table th,.resp-table td{padding:8px 16px;border-bottom:1px solid var(--line);vertical-align:top}
 .resp-table thead th{background:var(--panel);font-weight:700;color:var(--fg)}
 .resp-table tbody th{font-weight:700;color:var(--fg);background:var(--bg)}
 .resp-table tbody tr:last-child th,.resp-table tbody tr:last-child td{border-bottom:0}
@@ -145,10 +166,10 @@ main .btn.ghost:hover,dialog.buy-dialog .btn.ghost:hover{background:#ebe7dc}
   .resp-table,.resp-table thead,.resp-table tbody,.resp-table tr,.resp-table th,.resp-table td{display:block;min-width:0}
   .resp-table thead{display:none}
   .resp-table-region{border:0;background:transparent}
-  .resp-table tbody tr{border:1px solid var(--line);border-radius:var(--radius);margin-block-end:12px;background:var(--bg);overflow:hidden}
+  .resp-table tbody tr{border:1px solid var(--line);border-radius:var(--radius);margin-block-end:16px;background:var(--bg);overflow:hidden}
   .resp-table tbody tr:last-child{margin-block-end:0}
-  .resp-table tbody th{background:var(--panel);padding:10px 14px;border-bottom:1px solid var(--line)}
-  .resp-table tbody td{padding:8px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .resp-table tbody th{background:var(--panel);padding:8px 16px;border-bottom:1px solid var(--line)}
+  .resp-table tbody td{padding:8px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .resp-table tbody td:last-child{border-bottom:0}
   .resp-table tbody td:nth-child(2)::before{content:var(--lbl-2) ": ";font-weight:700;color:var(--muted)}
   .resp-table tbody td:nth-child(3)::before{content:var(--lbl-3) ": ";font-weight:700;color:var(--muted)}
@@ -157,104 +178,102 @@ main .btn.ghost:hover,dialog.buy-dialog .btn.ghost:hover{background:#ebe7dc}
 }
 
 /* Lane 2: Visual 3-Column Deal Stat Strip + Framed Live Storefronts + Catalog */
-.deal-stats{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}
+.deal-stats{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}
 @media (max-width:40rem){.deal-stats{grid-template-columns:minmax(0,1fr)}}
-.deal-stat{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--radius);padding:18px 20px}
-.deal-stat-num{font-family:var(--font-display);font-size:clamp(1.75rem,3vw,2.25rem);font-weight:800;line-height:1.1;color:var(--accent);margin:0 0 6px;font-variant-numeric:tabular-nums}
-.deal-stat-label{font-size:.95rem;font-weight:700;color:var(--fg);margin:0}
-.deal-cta-row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:18px}
+.deal-stat{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:16px 24px}
+.deal-stat-num{font-family:var(--font-display);font-size:clamp(1.75rem,3vw,2.25rem);font-weight:800;line-height:1.1;color:var(--fg);margin:0 0 8px;font-variant-numeric:tabular-nums}
+.deal-stat-label{font-size:.95rem;font-weight:700;color:var(--muted);margin:0}
+.deal-cta-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:24px}
 
-.sub-head{margin-top:36px}
+.sub-head{margin-top:32px}
 .sub-head h3{font-family:var(--font-display);font-size:1.35rem;margin:0 0 4px}
 .sub-head p{color:var(--muted);margin:0;max-width:56ch;font-size:.96rem}
 
 /* Mini Browser Frame Mockups for Live Storefronts */
-.shops-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));margin-top:16px}
-.shop-card{background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:border-color 150ms var(--ease),box-shadow 150ms var(--ease)}
-.browser-bar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#eceae3;border-bottom:1px solid var(--line)}
-.browser-dots{display:inline-flex;gap:5px;flex-shrink:0}
-.browser-dots span{width:8px;height:8px;border-radius:50%;background:#b9b4a8}
-.browser-url{display:inline-flex;align-items:center;gap:6px;background:#ffffff;border:1px solid #d5d0c4;border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:700;color:#4b544e;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.live-dot{width:7px;height:7px;border-radius:50%;background:#1f5f4a;flex-shrink:0}
-.shop-card .shop-thumb{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;padding:12px;background:#e7e8e9;border-bottom:1px solid var(--line)}
-.shop-card-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
-.shop-card-body h4{font-size:1.15rem;margin:0 0 6px}
-.shop-card-body p{color:var(--muted);font-size:.9375rem;margin:0 0 14px}
+.shops-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));margin-top:16px}
+.shop-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color 150ms var(--ease),box-shadow 150ms var(--ease)}
+.browser-bar{display:flex;align-items:center;gap:8px;padding:8px 16px;background:#eaeae6;border-bottom:1px solid var(--line)}
+.browser-dots{display:inline-flex;gap:4px;flex-shrink:0}
+.browser-dots span{width:8px;height:8px;border-radius:50%;background:#b4b7bc}
+.browser-url{display:inline-flex;align-items:center;gap:8px;background:#ffffff;border:1px solid #c9c9c4;border-radius:var(--radius);padding:4px 8px;font-size:.75rem;font-weight:700;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shop-card .shop-thumb{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;padding:16px;background:#e7e8e9;border-bottom:1px solid var(--line)}
+.shop-card-body{padding:16px 24px 24px;display:flex;flex-direction:column;flex:1}
+.shop-card-body h4{font-size:1.15rem;margin:0 0 8px}
+.shop-card-body p{color:var(--muted);font-size:.9375rem;margin:0 0 16px}
 .shop-card-body .btn{margin-top:auto;align-self:flex-start;min-height:44px;padding:8px 16px}
 
 /* White-Label Non-PDP Catalog Lookbook */
-.lookbook-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:16px;padding:12px 16px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius)}
-.lookbook-grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
-@media (min-width:46rem){.lookbook-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.lookbook-bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:16px;padding:16px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius)}
+.lookbook-grid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
+@media (min-width:46rem){.lookbook-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:64rem){.lookbook-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.cat-tile{background:var(--bg);border:2px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color 150ms var(--ease),box-shadow 150ms var(--ease)}
-.cat-tile.is-picked{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.cat-tile{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color 150ms var(--ease)}
+.cat-tile.is-picked{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:-1px}
 .cat-tile img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#e6e8ea;border-bottom:1px solid var(--line)}
-.cat-tile-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cat-tile-body{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .cat-style{font-size:.75rem;font-weight:700;color:var(--muted);letter-spacing:.03em;text-transform:uppercase;margin:0}
 .cat-tile-body h4{font-size:.98rem;line-height:1.25;margin:0}
 .cat-meta{font-size:.8125rem;color:var(--muted);margin:0 0 8px;flex:1}
-.pick-btn{width:100%;min-height:44px;padding:6px 10px;border-radius:6px;border:1px solid var(--muted);background:var(--panel);color:var(--fg);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;transition:background 150ms var(--ease),color 150ms var(--ease),border-color 150ms var(--ease)}
-.pick-btn:hover{border-color:var(--accent)}
-.pick-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#ffffff}
+.pick-btn{width:100%;min-height:44px;padding:8px 12px;border-radius:var(--radius);border:1px solid #8c9096;background:#ffffff;color:var(--fg);font:inherit;font-size:.875rem;font-weight:700;cursor:pointer;transition:background 150ms var(--ease),color 150ms var(--ease),border-color 150ms var(--ease)}
+.pick-btn:hover{border-color:var(--accent);background:#eaeae6}
+.pick-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 
-/* Lane 3: Elevated Deep-Forest Team Sports Showcase */
-.team-band{padding:56px 0;background:linear-gradient(165deg,#0e2b21 0%,#164232 100%);color:#ffffff;border-top:1px solid var(--forest-line)}
+/* Lane 3: Flat Apparel Studio Charcoal Team Sports Showcase */
+.team-band{padding:64px 0;background:var(--studio-dark);color:#ffffff;border-top:1px solid var(--studio-line)}
 .team-shell{display:grid;gap:24px}
-.team-head{display:flex;flex-direction:column;gap:10px;max-width:48rem}
-.team-pill-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.pill-soon{display:inline-flex;align-items:center;background:var(--gold-pill);color:#113327;font-size:.8125rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
-.pill-area{display:inline-flex;align-items:center;border:1px solid #4e8d74;color:var(--forest-muted);font-size:.8125rem;font-weight:700;padding:3px 12px;border-radius:999px}
+.team-head{display:flex;flex-direction:column;gap:8px;max-width:48rem}
+.team-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.soon-tag{display:inline-flex;align-items:center;background:#ffffff;color:var(--studio-dark);font-size:.8125rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:4px 8px;border-radius:var(--radius);white-space:nowrap}
 .team-head h2{color:#ffffff;font-size:clamp(1.65rem,3.4vw,2.35rem);margin:0}
-.team-head .lede{color:var(--forest-muted);font-size:1.05rem;margin:0;max-width:52ch}
+.team-head .lede{color:var(--studio-muted);font-size:1.05rem;margin:0;max-width:52ch}
 
-.uniform-strip{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (min-width:52rem){.uniform-strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
-.uni-card{background:var(--forest-card);border:1px solid #357a60;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-.uni-card img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#f4f5f3;padding:8px}
-.uni-card-body{padding:12px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
+.uniform-strip{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:52rem){.uniform-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.uni-card{background:var(--studio-card);border:1px solid var(--studio-line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.uni-card img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#f4f4f1;padding:8px}
+.uni-card-body{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .uni-card-body h3{font-size:1rem;color:#ffffff;margin:0}
-.uni-card-body p{font-size:.85rem;color:var(--forest-muted);margin:0}
+.uni-card-body p{font-size:.875rem;color:var(--studio-muted);margin:0}
 
-.team-lower{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.team-lower{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:52rem){.team-lower{grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr);align-items:center}}
-.team-pitch{display:grid;gap:12px}
+.team-pitch{display:grid;gap:16px}
 .sport-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
-.sport-chips li{background:rgba(17,51,39,.75);border:1px solid #4e8d74;color:#ffffff;font-size:.85rem;font-weight:700;padding:4px 10px;border-radius:6px}
-.team-cities{font-size:.9rem;color:var(--forest-muted);margin:0}
+.sport-chips li{background:var(--studio-card);border:1px solid var(--studio-line);color:#ffffff;font-size:.875rem;font-weight:700;padding:4px 12px;border-radius:var(--radius)}
+.team-cities{font-size:.9375rem;color:var(--studio-muted);margin:0}
 
-.team-action-card{background:var(--bg);color:var(--fg);border-radius:12px;padding:20px 22px;box-shadow:0 12px 32px rgba(0,0,0,.22);display:grid;gap:12px}
+.team-action-card{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;gap:16px}
 .team-action-card h3{margin:0;font-size:1.15rem;color:var(--fg)}
 .team-action-card p{margin:0;color:var(--muted);font-size:.9375rem}
 
 /* Crisp 3-Step Visual Strip */
-.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
-.steps li{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);padding:18px 20px}
-.steps .num{font-family:var(--font-display);font-size:1.35rem;font-weight:800;color:var(--accent);margin:0 0 6px}
+.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.steps li{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.steps .num{font-family:var(--font-display);font-size:1.35rem;font-weight:800;color:var(--fg);margin:0 0 8px}
 .steps h3{margin:0 0 4px;font-size:1.05rem}
 .steps p{margin:0;color:var(--muted);font-size:.95rem}
 
 /* Modals */
-dialog.buy-dialog{width:min(48rem,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);overflow:auto}
+dialog.buy-dialog{width:min(48rem,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--fg);overflow:auto}
 dialog.buy-dialog.inquiry-dialog{width:min(36rem,calc(100vw - 32px))}
 dialog.buy-dialog:modal{overscroll-behavior:contain}
-dialog.buy-dialog::backdrop{background:rgba(21,32,27,.62);overflow:hidden;overscroll-behavior:contain}
+dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;overscroll-behavior:contain}
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line);background:var(--panel)}
 .modal-head h2{margin:0;font-size:1.25rem}
-.modal-close{min-width:44px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--muted);background:var(--bg);color:var(--fg);font:inherit;font-weight:700;cursor:pointer}
+.modal-close{min-width:44px;min-height:44px;padding:0 16px;border-radius:var(--radius);border:1px solid var(--muted);background:var(--bg);color:var(--fg);font:inherit;font-weight:700;cursor:pointer}
 .modal-body{padding:24px;display:grid;gap:24px}
 @media (min-width:44rem){.modal-body.split{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}}
-.modal-preview .stage{border:1px solid var(--line);border-radius:8px}
-.modal-controls{display:grid;gap:14px}
+.modal-preview .stage{border:1px solid var(--line);border-radius:var(--radius)}
+.modal-controls{display:grid;gap:16px}
 .modal-price{font-size:1.75rem;font-weight:800;margin:0}
 .modal-note{font-size:.9rem;color:var(--muted);margin:0}
-.form-row{display:grid;gap:6px}
+.form-row{display:grid;gap:8px}
 .form-row label{font-weight:700;font-size:.95rem}
-.form-row input,.form-row select,.form-row textarea{font:inherit;padding:10px 12px;border:1px solid var(--muted);border-radius:8px;background:var(--bg);color:var(--fg);min-height:44px;width:100%}
+.form-row input,.form-row select,.form-row textarea{font:inherit;padding:8px 12px;border:1px solid var(--muted);border-radius:var(--radius);background:var(--bg);color:var(--fg);min-height:44px;width:100%}
 .form-row input:user-invalid,.form-row textarea:user-invalid,.est-controls input[type="number"]:user-invalid{border-color:#a64b17}
 .check-row{display:flex;gap:12px;align-items:flex-start;font-size:.9375rem}
 .check-row input{width:22px;height:22px;margin-top:2px;flex-shrink:0;accent-color:var(--accent)}
-.modal-result,.form-msg{padding:16px;border-radius:8px;background:var(--panel);border:1px solid var(--accent);display:grid;gap:12px;font-weight:600}
+.modal-result,.form-msg{padding:16px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--accent);display:grid;gap:12px;font-weight:600}
 </style>
 <script src="/visits.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SportingGoodsStore","@id":"https://wehelpforless.com/custom-shop/#store","name":"We Help For Less Custom Shop","url":"https://wehelpforless.com/custom-shop/","email":"hello@wehelpforless.com","telephone":"+1-888-248-1333","description":"Custom apparel with no minimums, free hosted company and club merch stores, and Central Ohio team sports uniforms from We Help For Less in Columbus, Ohio.","areaServed":{"@type":"AdministrativeArea","name":"Central Ohio"},"address":{"@type":"PostalAddress","streetAddress":"1747 Olentangy River Rd #1208","addressLocality":"Columbus","addressRegion":"OH","postalCode":"43212","addressCountry":"US"},"parentOrganization":{"@id":"https://wehelpforless.com/#org"}},{"@type":"Service","name":"Custom shop, free company stores, and team gear","url":"https://wehelpforless.com/custom-shop/","provider":{"@id":"https://wehelpforless.com/#org"},"areaServed":{"@type":"AdministrativeArea","name":"Central Ohio"},"description":"Order 1 or more custom logo garments directly with no minimums, or get a hosted custom store built for your organization for $0 ($0/month with 1 order every 6 months, or $5/month after).","offers":[{"@type":"Offer","name":"Hosted custom company or club store setup","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"11 oz ceramic team mug","price":"14","priceCurrency":"USD"},{"@type":"Offer","name":"Youth group t-shirt","price":"20","priceCurrency":"USD"},{"@type":"Offer","name":"Adult group t-shirt","price":"24","priceCurrency":"USD"},{"@type":"Offer","name":"Coach cap","price":"26","priceCurrency":"USD"},{"@type":"Offer","name":"Team and company polo","price":"32","priceCurrency":"USD"},{"@type":"Offer","name":"Fleece quarter-zip","price":"39","priceCurrency":"USD"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://wehelpforless.com/"},{"@type":"ListItem","position":2,"name":"Custom shop","item":"https://wehelpforless.com/custom-shop/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does free custom store hosting work?","acceptedAnswer":{"@type":"Answer","text":"We build and host your custom company, school, or club storefront for $0. Hosting stays $0/month as long as your store receives at least 1 order every 6 months. If 6 months pass without an order, hosting is $5/month to keep the shop live, or you can pause or close it free anytime."}},{"@type":"Question","name":"What is the minimum order and how does pricing work?","acceptedAnswer":{"@type":"Answer","text":"There is no minimum order. You pay the per-piece price shown on this page whether you order 1 item right now or 100 through a group link. Shipping and sales tax are added at checkout."}},{"@type":"Question","name":"What is the delivery time for custom shop orders?","acceptedAnswer":{"@type":"Answer","text":"Standard delivery is about two weeks after an order is placed. Your garment mockup arrives within 1 business day."}},{"@type":"Question","name":"How do replacements and size swaps work?","acceptedAnswer":{"@type":"Answer","text":"Misprints and damaged items are replaced or refunded. Size swaps are not offered on custom-printed items, so check sizing carefully before ordering."}},{"@type":"Question","name":"When do you start printing my logo?","acceptedAnswer":{"@type":"Answer","text":"Nothing is built or sold until the logo owner gives written approval on the mockup."}}]}]}</script>
@@ -264,7 +283,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.62);overflow:hidden;oversc
 <header class="site-head"><div class="wrap">
 <a class="brand" href="/"><img src="/brand/logo.svg" alt="We Help For Less" width="224" height="36"></a>
 <div class="head-tools">
-<nav class="site-nav" aria-label="Main"><a href="/custom-shop/" aria-current="page">Custom shop</a><a href="/#services">Services</a><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/#contact">Contact</a></nav>
+<nav class="site-nav" aria-label="Main"><a href="/#services">Services</a><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/#contact">Contact</a></nav>
 <a class="nav-phone" href="tel:+18882481333">(888) 248-1333</a>
 </div>
 </div></header>
@@ -273,7 +292,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.62);overflow:hidden;oversc
 <section class="shop-hero" aria-labelledby="shop-h"><div class="wrap">
 <div class="hero-grid">
 <div>
-<p class="hero-eyebrow">No minimums · Ships nationwide</p>
+<p class="shop-crumb"><a href="/">Home</a> / <a href="/#services">Services</a> / Custom shop</p>
 <h1 id="shop-h">Your logo on custom gear. No minimums.</h1>
 <p class="lede">Order 1 piece in a few clicks, or get a $0 hosted store built for your site.</p>
 <div class="actions">
@@ -287,7 +306,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.62);overflow:hidden;oversc
 </div>
 <nav class="lane-pills" aria-label="Jump to ordering option">
 <a class="lane-pill" href="#blanks">1. Quick buy ($14-$44)</a>
-<a class="lane-pill store" href="#company-stores">2. Free store ($0)</a>
+<a class="lane-pill" href="#company-stores">2. Free store ($0)</a>
 <a class="lane-pill team" href="#team-sports">3. Team kits (Soon)</a>
 </nav>
 </div></section>
@@ -296,10 +315,12 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.62);overflow:hidden;oversc
 <div class="wrap logo-bar-inner">
 <div class="logo-controls">
 <label class="upload-label" for="logo-file">Upload your logo<input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
-<button type="button" class="pill-btn" data-place-btn="left-chest" aria-pressed="true">Left chest</button>
-<button type="button" class="pill-btn" data-place-btn="full-front" aria-pressed="false">Full front</button>
-<button type="button" class="pill-btn" id="sample-logo-btn" aria-pressed="true">Hide sample</button>
-<button type="button" class="pill-btn" id="clear-logo-btn" hidden>Clear logo</button>
+<div class="seg-control" role="group" aria-label="Logo placement">
+<button type="button" class="seg-btn" data-place-btn="left-chest" aria-pressed="true">Left chest</button>
+<button type="button" class="seg-btn" data-place-btn="full-front" aria-pressed="false">Full front</button>
+</div>
+<button type="button" class="ghost-toggle" id="sample-logo-btn" aria-pressed="true">Hide sample</button>
+<button type="button" class="ghost-toggle" id="clear-logo-btn" hidden>Clear logo</button>
 </div>
 <div class="logo-status">
 <img id="bar-logo-thumb" class="logo-thumb active" src="/custom-shop/img/ws-sample-light.svg" width="400" height="330" alt="Active logo preview">
@@ -310,8 +331,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.62);overflow:hidden;oversc
 
 <!-- LANE 1: QUICK BUY -->
 <section class="band" id="blanks" aria-labelledby="blanks-h"><div class="wrap">
-<p class="section-kicker">Option 1 · Quick buy</p>
-<h2 id="blanks-h">Order 1 or more blanks right here</h2>
+<h2 id="blanks-h">Quick buy (order 1 or more)</h2>
 <ul class="fact-bar" aria-label="Standard quick-buy terms">
 <li>No minimum</li>
 <li>1-day mockup</li>
@@ -567,8 +587,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.62);overflow:hidden;oversc
 
 <!-- LANE 2: FREE COMPANY & GROUP STORES + LIVE EXAMPLES + WHITE-LABEL CATALOG -->
 <section class="band alt" id="company-stores" aria-labelledby="stores-h"><div class="wrap">
-<p class="section-kicker">Option 2 · Free hosted stores</p>
-<h2 id="stores-h">A custom shop built for your site, free</h2>
+<h2 id="stores-h">Free hosted stores</h2>
 
 <div class="deal-stats" aria-label="Hosted custom store pricing">
 <div class="deal-stat">
@@ -599,7 +618,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.62);overflow:hidden;oversc
 <article class="shop-card">
 <div class="browser-bar" aria-hidden="true">
 <span class="browser-dots"><span></span><span></span><span></span></span>
-<span class="browser-url"><span class="live-dot"></span>we-help-for-less-shop.fourthwall.com</span>
+<span class="browser-url">we-help-for-less-shop.fourthwall.com</span>
 </div>
 <img class="shop-thumb" src="/custom-shop/img/whfl-polo-navy.webp" width="720" height="720" loading="lazy" alt="Navy custom polo preview from We Help For Less Shop.">
 <div class="shop-card-body">
@@ -612,7 +631,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.62);overflow:hidden;oversc
 <article class="shop-card">
 <div class="browser-bar" aria-hidden="true">
 <span class="browser-dots"><span></span><span></span><span></span></span>
-<span class="browser-url"><span class="live-dot"></span>the-shiva-shop.fourthwall.com</span>
+<span class="browser-url">the-shiva-shop.fourthwall.com</span>
 </div>
 <img class="shop-thumb" src="/custom-shop/img/shiva-front-page-tee.webp" width="720" height="720" loading="lazy" alt="Printed league t-shirt live on The Shiva Shop.">
 <div class="shop-card-body">
@@ -767,11 +786,10 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.62);overflow:hidden;oversc
 <!-- LANE 3: ELEVATED TEAM SPORTS SHOWCASE (COMING SOON) -->
 <section class="team-band" id="team-sports" aria-labelledby="team-h"><div class="wrap team-shell">
 <div class="team-head">
-<div class="team-pill-row">
-<span class="pill-soon">Coming soon</span>
-<span class="pill-area">Central Ohio team dealer</span>
+<div class="team-title-row">
+<h2 id="team-h">Sublimated team uniforms</h2>
+<span class="soon-tag">Coming soon</span>
 </div>
-<h2 id="team-h">Sublimated team uniforms &amp; roster stores</h2>
 <p class="lede">Full game kits dyed straight into the fabric. One team link for parents, or one bulk box.</p>
 </div>
 
@@ -887,7 +905,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.62);overflow:hidden;oversc
 <p class="modal-note" id="modal-color-note" style="margin-top:8px" hidden></p>
 <div class="logo-controls" style="margin-top:14px">
 <label class="upload-label" for="modal-logo-file"><span id="modal-logo-label">Upload logo</span><input id="modal-logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
-<button type="button" class="pill-btn" id="modal-sample-btn">Show sample</button>
+<button type="button" class="ghost-toggle" id="modal-sample-btn">Show sample</button>
 </div>
 </div>
 <form class="modal-controls" id="buy-form">
@@ -1246,7 +1264,7 @@ dialog.buy-dialog::backdrop{background:rgba(21,32,27,.62);overflow:hidden;oversc
       if(idx===-1){
         pickedCatalogItems.push(label);
         btn.setAttribute("aria-pressed","true");
-        btn.textContent="Added";
+        btn.textContent="\u2713 Added";
         if(tile)tile.classList.add("is-picked");
       }else{
         pickedCatalogItems.splice(idx,1);
