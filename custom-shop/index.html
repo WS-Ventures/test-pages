@@ -869,6 +869,8 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.58);overflow:hidden;oversc
     var blob=new Blob([svgText],{type:"image/svg+xml"});
     var url=URL.createObjectURL(blob);
     var img=new Image();
+    img.width=w;
+    img.height=h;
     img.onload=function(){
       var c=document.createElement("canvas");
       c.width=w;c.height=h;
@@ -878,31 +880,27 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.58);overflow:hidden;oversc
     };
     img.onerror=function(){
       URL.revokeObjectURL(url);
-      clearActiveLogo("Sample mark could not load right now. Please upload your PNG or JPG file.");
+      clearActiveLogo("Sample logo could not load right now. Please upload your PNG or JPG file.");
     };
     img.src=url;
   }
 
   function loadSampleLogo(){
-    fetch("/brand/mark.svg").then(function(r){
-      if(!r.ok)throw new Error("HTTP "+r.status);
-      return r.text();
-    }).then(function(svg){
-      var darkSvg=svg
-        .replace(/#1f5f4a/g,"#86cfb0")
-        .replace(/#ffffff/g,"#15201b")
-        .replace(/stroke="#86cfb0"/g,'stroke="#1f5f4a"');
-      svgToPngDataUrl(svg,400,256,function(lightUrl){
-        svgToPngDataUrl(darkSvg,400,256,function(darkUrl){
+    Promise.all([
+      fetch("/custom-shop/img/ws-sample-light.svg").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text();}),
+      fetch("/custom-shop/img/ws-sample-dark.svg").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text();})
+    ]).then(function(svgs){
+      svgToPngDataUrl(svgs[0],400,330,function(lightUrl){
+        svgToPngDataUrl(svgs[1],400,330,function(darkUrl){
           activeLogoUrl=lightUrl;
           activeLogoDarkUrl=darkUrl;
-          activeLogoName="We Help For Less mark";
+          activeLogoName="Wyatt Sparks sample logo";
           isSampleLogo=true;
           applyLogoToAll();
         });
       });
     }).catch(function(){
-      clearActiveLogo("Sample mark could not load right now. Please upload your PNG or JPG file.");
+      clearActiveLogo("Sample logo could not load right now. Please upload your PNG or JPG file.");
     });
   }
 
@@ -1282,7 +1280,7 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.58);overflow:hidden;oversc
     if(isSampleLogo){
       resBox.hidden=false;
       var sampleWarn=document.createElement("p");
-      sampleWarn.textContent="You are previewing the We Help For Less sample mark. Please upload your own logo file to request a mockup, or check the send-later box above.";
+      sampleWarn.textContent="You are previewing the Wyatt Sparks sample logo. Please upload your own logo file to request a mockup, or check the send-later box above.";
       resBox.appendChild(sampleWarn);
       resBox.scrollIntoView({block:"nearest"});
       return;
