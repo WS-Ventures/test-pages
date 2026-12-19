@@ -20,6 +20,17 @@ Every site, page, taxonomy, and design decision follows this tie-breaker order:
 - **Free cross-platform typography:** `Plus Jakarta Sans` (SIL Open Font License 1.1; free across Google Fonts, Google Docs, Canva, Figma, and Fourthwall) for display headings and price figures (clean unslashed numerals), paired with `Atkinson Hyperlegible Next` (`18px/1.6`) for body copy, specs, and terms.
 - **Quiet House, Expressive Product:** The We Help For Less house shell stays muted and gallery-calm so each business idea's card on `/` and its own PDP pop on their own merit with product-specific stage framing (`data-stage`) and merchandising personality owned by its Hustler.
 
+## 7-Point Studio Craft Gate (John, Dec 19, 2026)
+
+Applied before shipping any flagship retail/service page alongside `build_site.py --check`:
+1. **Figure-Ground & Border Budget:** Cut ~70% of box-in-a-box borders; let unified backdrop tone and spacing ratios (`8 / 24 / 64 / 96px`) carry hierarchy.
+2. **Undertone Harmony (60-30-10):** Every product backdrop and page surface on a given page shares one chromatic temperature (no cool blue-grey cutouts colliding with warm paper).
+3. **4-Step Typographic Architecture:** Tight negative tracking on display headings (`-0.03em`), wide positive tracking on micro-specs (`+0.09em`), `tabular-nums` on prices, max 4 canonical font sizes.
+4. **Truth to Materials:** Default previews show real rendered materials (stitched thread curving across cap seams, matte ink absorbed into canvas, specular shine across ceramic), never flat 2D overlays; custom previews use realistic substrate displacement and weave lighting.
+5. **Editorial Pacing (Squint Test):** Distinct visual acts alternating density and contrast (hero -> borderless gallery -> asymmetric showcase -> dark band).
+6. **Progressive Disclosure:** One clear decision at a time (2-tab docks, calm cards at rest with circular color dots, clickable size pills in PDP modals).
+7. **Restrained Kinetic Polish:** `220ms cubic-bezier(0.22, 1, 0.36, 1)` transitions for swatch cross-fades, subtle hover scale, and active ring shifts, respecting `prefers-reduced-motion`.
+
 ## What gets added, in order, as the count grows
 
 | When | Add | Why |
