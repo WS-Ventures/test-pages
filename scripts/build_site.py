@@ -82,6 +82,9 @@ def check_page(path: pathlib.Path, expect_indexable: bool, is_live_service: bool
     if "\u2014" in text:
         errors.append(f"{rel}: contains forbidden em dash")
 
+    if re.search(r"\b(?:no\s+tracking|collects\s+nothing)\b", text, re.I):
+        errors.append(f"{rel}: contains forbidden privacy claim ('no tracking' or 'collects nothing')")
+
     title_m = re.search(r"<title>(.*?)</title>", text, re.S)
     if not title_m or not title_m.group(1).strip():
         errors.append(f"{rel}: missing <title>")
@@ -134,13 +137,12 @@ def check_page(path: pathlib.Path, expect_indexable: bool, is_live_service: bool
     if total_bytes >= MAX_PAGE_PAYLOAD_BYTES:
         errors.append(f"{rel}: payload {total_bytes} bytes exceeds 500 KB budget")
 
-    # Internal #anchor integrity check on key interactive/multi-section pages
-    if rel in (pathlib.Path("index.html"), pathlib.Path("custom-shop/index.html")):
-        ids = set(re.findall(r'\bid="([^"]+)"', text))
-        href_anchors = re.findall(r'\bhref="#([^"]+)"', text)
-        for anchor in href_anchors:
-            if anchor not in ids:
-                errors.append(f"{rel}: broken internal anchor href=\"#{anchor}\"")
+    # Internal #anchor integrity check across all checked HTML pages
+    ids = set(re.findall(r'\bid="([^"]+)"', text))
+    href_anchors = re.findall(r'\bhref="#([^"]+)"', text)
+    for anchor in href_anchors:
+        if anchor not in ids:
+            errors.append(f"{rel}: broken internal anchor href=\"#{anchor}\"")
 
 
 def validate(data: dict, check_sitemap_sync: bool) -> list[str]:
@@ -235,6 +237,12 @@ def validate(data: dict, check_sitemap_sync: bool) -> list[str]:
         "league-desk/privacy/index.html",
     ):
         check_page(ROOT / extra_rel, expect_indexable=False, is_live_service=False, errors=errors)
+
+    # Check core markdown docs for forbidden em dashes
+    for doc_name in ("PLAN.md", "README.md", "SITE-BUILDER-PLAYBOOK.md"):
+        doc_path = ROOT / doc_name
+        if doc_path.is_file() and "\u2014" in doc_path.read_text(encoding="utf-8"):
+            errors.append(f"{doc_name}: contains forbidden em dash")
 
     # Validate robots.txt
     robots_file = ROOT / "robots.txt"

@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://wehelpforless.com/procedures/img/share.png">
 <meta name="twitter:image:alt" content="Your cleaning jobs, written down your way. $249 for five. English, Español, Português. Beside it, the top of a sample kitchen sheet for a made-up firm: numbered checkbox steps, a loop of numbered stops from the door, and rag colors.">
-<meta name="theme-color" content="#1f5f4a">
+<meta name="theme-color" content="#0f1f33">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -30,71 +30,255 @@
 <script src="/visits.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Five written procedures","description":"Five of your cleaning jobs written as one-sheet guides for a new hire, from your own words by email.","provider":{"@id":"https://wehelpforless.com/#org"},"url":"https://wehelpforless.com/procedures/","offers":{"@type":"Offer","price":"249","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://wehelpforless.com/"},{"@type":"ListItem","position":2,"name":"Cleaning procedures","item":"https://wehelpforless.com/procedures/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do I get for $249?","acceptedAnswer":{"@type":"Answer","text":"Five one-sheet cleaning procedures written from your own words, each delivered in English, Spanish, and Portuguese, plus one round of edits before you sign off. One payment, no subscription."}},{"@type":"Question","name":"Do I have to write out neat notes first?","acceptedAnswer":{"@type":"Answer","text":"No. Reply to our questions in your own words by email, or record yourself talking into your phone and send us the voice note."}},{"@type":"Question","name":"How fast do I get my five sheets?","acceptedAnswer":{"@type":"Answer","text":"Within 3 business days of your last answer, or you get a full refund. You have 30 days after paying to send your answers."}},{"@type":"Question","name":"How is AI used on my procedures?","acceptedAnswer":{"@type":"Answer","text":"AI drafts each sheet from what you told us. A separate check reads every step against what you said and lists any gaps for you to answer, and nothing is final until you sign off."}}]}]}</script>
 <style>
-/* House shell wraps the Cleaning Procedures category-native visual system (Clean Cobalt + Deep Navy). */
-.offer-top{padding:24px 0 16px}
-.offer-top h1{font-size:2rem;line-height:1.15;margin:0 0 8px;max-width:22ch}
-.offer-top .lede{margin:0 0 16px;font-size:1.125rem}
-.deal{background:var(--panel);border:1px solid var(--line);border-top:4px solid #0b5cad;border-radius:var(--radius);padding:20px;max-width:34rem}
-.deal .price{font-size:2rem;font-weight:800;line-height:1.1;margin:0;color:#0f1f33}
-.deal .price span{display:block;margin-top:4px;font-size:1.125rem;font-weight:600;color:var(--muted)}
-.deal p{margin:8px 0 0;font-size:1rem;line-height:1.45}
-.deal .go{font-weight:800;font-size:1.0625rem;color:var(--fg)}
-.btn.proc-primary{background:#0b5cad;border-color:#0b5cad;color:#ffffff}
-.btn.proc-primary:hover{background:#094b8e;border-color:#094b8e}
-.made-up{font-size:1rem;color:var(--muted);margin:16px 0 0}
+/* Studio Craft: Cool Operational Drafting System (60-30-10)
+   60% Drafting White #f7fafd | 30% Ice Slate #edf3f9 + Field Navy #0f1f33 | 10% Clean Cobalt #0b5cad */
+main{
+  --bg:#f7fafd;
+  --panel:#edf3f9;
+  --navy:#0f1f33;
+  --navy-2:#172a43;
+  --navy-line:rgba(247,250,253,.16);
+  --navy-muted:#c6d5e6;
+  --fg:#0f1f33;
+  --muted:#45586e;
+  --cobalt:#0b5cad;
+  --cobalt-hover:#08498b;
+  --cobalt-on-dark:#8ec0f7;
+  --line:rgba(15,31,51,.14);
+  --line-strong:rgba(15,31,51,.28);
+  --danger:#b42318;
+  --danger-bg:#fef2f2;
+  --ease-craft:cubic-bezier(.22,1,.36,1);
+  --t-display:clamp(2.15rem,4.2vw,3.25rem);
+  --t-section:clamp(1.5rem,2.6vw,2.05rem);
+  --t-body:1rem;
+  --t-micro:.75rem;
+  background:var(--bg);
+  color:var(--fg);
+}
+main a{color:var(--cobalt);text-underline-offset:3px;transition:color 220ms var(--ease-craft)}
+main a:hover{color:var(--navy)}
+main .btn{
+  min-height:48px;
+  padding:10px 24px;
+  border-radius:6px;
+  font-size:var(--t-body);
+  font-weight:700;
+  text-decoration:none;
+  border:1px solid var(--cobalt);
+  background:var(--cobalt);
+  color:#ffffff;
+  box-shadow:none;
+  transition:background 220ms var(--ease-craft),border-color 220ms var(--ease-craft),color 220ms var(--ease-craft);
+}
+main .btn:hover{background:var(--cobalt-hover);border-color:var(--cobalt-hover);color:#ffffff;transform:none;box-shadow:none}
+main .btn.ghost{background:transparent;border-color:var(--line-strong);color:var(--fg)}
+main .btn.ghost:hover{background:var(--panel);border-color:var(--navy);color:var(--navy)}
+main .btn:focus-visible,main a:focus-visible,main button:focus-visible,main summary:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
 
-.band-tight{padding:40px 0;border-top:1px solid var(--line)}
-.band-tight h2{margin-bottom:8px}
-.band-tight .lede{margin-bottom:24px}
+.micro{font-family:var(--font-display);font-size:var(--t-micro);font-weight:800;letter-spacing:.09em;text-transform:uppercase;line-height:1.3;margin:0;color:var(--cobalt)}
+.num-tab{font-variant-numeric:tabular-nums}
+.sec-h{font-family:var(--font-display);font-size:var(--t-section);font-weight:800;letter-spacing:-.025em;line-height:1.12;margin:0;color:var(--fg)}
+.sec-lede{font-size:1.0625rem;line-height:1.55;color:var(--muted);margin:8px 0 0;max-width:56ch}
 
-/* Her words, her sheet */
-.pairs{list-style:none;padding:0;margin:0;display:grid;gap:16px}
-.pair{display:grid;grid-template-columns:1fr;gap:8px;border-top:2px solid var(--fg);padding-top:16px}
-.pair blockquote{margin:0;font-size:1.0625rem;line-height:1.45}
-.pair blockquote::before{content:"Dana said";display:block;font-size:.875rem;font-weight:700;color:var(--muted);margin-bottom:4px}
-.pair .arrow{color:#0b5cad;font-weight:800;font-size:1rem;line-height:1}
-.pair .became{background:var(--panel);border-radius:8px;padding:10px 16px;font-weight:700;font-size:1.0625rem;line-height:1.4;border-left:4px solid #0b5cad}
-.pair .became small{display:block;font-weight:700;font-size:.875rem;color:#0b5cad;margin-bottom:2px}
-@media (min-width:56rem){
-  .pair{grid-template-columns:1fr 40px 1fr;align-items:center;gap:16px}
-  .pair .arrow{font-size:1.5rem;text-align:center}
+/* Quiet shared header tightening on small phones only */
+@media (max-width:44rem){
+  .site-head .wrap{padding:8px 16px;gap:6px 12px}
+  .site-head .brand img{height:28px;width:auto}
+  .site-head .site-nav a,.site-head .nav-phone{font-size:.875rem;min-height:36px}
 }
 
-/* Language switch: plain links and :target. English shows unless Spanish or Portuguese is picked. */
-.sheet{display:none;scroll-margin-top:16px}
+.proc-crumbs{font-size:.9375rem;color:var(--muted);padding-top:20px;margin:0}
+.proc-crumbs a{color:var(--muted);text-decoration:none}
+.proc-crumbs a:hover{color:var(--cobalt);text-decoration:underline}
+
+/* Act 1: Split Operational Hero */
+.proc-hero{padding:24px 0 64px;background:var(--bg)}
+@media (min-width:56rem){.proc-hero{padding:40px 0 88px}}
+.hero-grid{display:grid;gap:32px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media (min-width:56rem){.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center}}
+.hero-copy{display:grid;gap:16px}
+.proc-hero h1{
+  font-family:var(--font-display);
+  font-size:var(--t-display);
+  font-weight:800;
+  letter-spacing:-.03em;
+  line-height:1.06;
+  margin:0;
+  max-width:15ch;
+  color:var(--fg);
+}
+.hero-lede{font-size:1.125rem;line-height:1.5;color:var(--muted);margin:0;max-width:42ch}
+.hero-acts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding-top:8px}
+.jump-link{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  font-size:.9375rem;
+  font-weight:700;
+  color:var(--fg);
+  text-decoration:none;
+  border-bottom:1px solid var(--line-strong);
+  transition:color 220ms var(--ease-craft),border-color 220ms var(--ease-craft);
+}
+.jump-link:hover{color:var(--cobalt);border-bottom-color:var(--cobalt)}
+.made-up{font-size:.9375rem;color:var(--muted);margin:4px 0 0}
+
+/* Sculptural Hairline Deal Ledger (no heavy bordered card) */
+.deal-ledger{
+  border-top:2px solid var(--cobalt);
+  padding-top:20px;
+  display:grid;
+  gap:16px;
+}
+.ledger-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ledger-price{
+  font-family:var(--font-display);
+  font-size:clamp(2.5rem,4.5vw,3.25rem);
+  font-weight:800;
+  letter-spacing:-.03em;
+  line-height:1;
+  color:var(--fg);
+  margin:0;
+  font-variant-numeric:tabular-nums;
+}
+.ledger-terms{font-size:.9375rem;font-weight:600;color:var(--muted);margin:6px 0 0}
+.ledger-specs{margin:0;border-top:1px solid var(--line)}
+.ledger-specs div{
+  display:grid;
+  grid-template-columns:minmax(7.5rem,36%) 1fr;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+  font-size:.9375rem;
+  line-height:1.4;
+}
+.ledger-specs dt{
+  font-family:var(--font-display);
+  font-size:var(--t-micro);
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding-top:2px;
+}
+.ledger-specs dd{margin:0;font-weight:600;color:var(--fg)}
+.ledger-go{font-size:.9375rem;color:var(--muted);margin:0}
+
+/* Act 2: Voice-to-Sheet Proof (Ice Slate Band) */
+.proc-band{padding:64px 0;background:var(--bg)}
+.proc-band.slate{background:var(--panel)}
+@media (min-width:56rem){.proc-band{padding:96px 0}}
+
+.pairs{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line-strong)}
+.pair{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+  padding:24px 0;
+  border-bottom:1px solid var(--line);
+}
+.pair blockquote{margin:0;font-size:1.0625rem;line-height:1.5;color:var(--fg)}
+.pair blockquote::before{
+  content:"Dana said";
+  display:block;
+  font-family:var(--font-display);
+  font-size:var(--t-micro);
+  font-weight:800;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+.pair .arrow{color:var(--cobalt);font-weight:800;font-size:1.25rem;line-height:1}
+.pair .became{
+  background:#ffffff;
+  border-radius:6px;
+  padding:14px 18px;
+  margin:0;
+  font-weight:700;
+  font-size:1rem;
+  line-height:1.45;
+  color:var(--fg);
+  border-left:4px solid var(--cobalt);
+}
+.pair .became small{
+  display:block;
+  font-family:var(--font-display);
+  font-size:var(--t-micro);
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--cobalt);
+  margin-bottom:4px;
+}
+@media (min-width:56rem){
+  .pair{grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:center;gap:24px}
+  .pair .arrow{text-align:center;font-size:1.5rem}
+}
+
+/* Act 3: Printable Field Sheet Artifact */
+.sheet-head-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px 24px;
+  align-items:end;
+  justify-content:space-between;
+  margin-bottom:28px;
+}
+.print-btn{
+  appearance:none;
+  background:transparent;
+  border:1px solid var(--line-strong);
+  border-radius:6px;
+  min-height:44px;
+  padding:0 18px;
+  font:inherit;
+  font-size:.9375rem;
+  font-weight:700;
+  color:var(--fg);
+  cursor:pointer;
+  transition:background 220ms var(--ease-craft),border-color 220ms var(--ease-craft),color 220ms var(--ease-craft);
+}
+.print-btn:hover{background:var(--panel);border-color:var(--navy);color:var(--navy)}
+
+/* Language switch: CSS :target fallback when JS is off; clean .js-langs class when JS is active */
+.sheet{display:none;scroll-margin-top:20px}
 .sheet:target{display:block}
 #en{display:block}
 .sheet:target ~ #en:not(:target){display:none}
+.js-langs .sheet{display:none}
+.js-langs .sheet.is-active{display:block}
 
-/* Category-Native Cleaning Procedures Field Sheet (Clean Cobalt / Deep Navy / Crimson Safety / Cloth Swatches) */
+/* Laminated Field Sheet Artifact (border-budgeted) */
 .card{
-  --cobalt:#0b5cad;
-  --navy:#0f1f33;
-  --ice:#eef5fc;
-  --rule:#d5e2ee;
-  --muted-proc:#475a70;
-  --danger:#b42318;
-  --danger-bg:#fef2f2;
+  --sheet-cobalt:#0b5cad;
+  --sheet-navy:#0f1f33;
+  --sheet-ice:#eef5fc;
+  --sheet-rule:#d5e2ee;
+  --sheet-muted:#45586e;
+  --sheet-danger:#b42318;
+  --sheet-danger-bg:#fef2f2;
   --yellow:#f5c518;
   --blue:#1d63dc;
   --red:#d62828;
   background:#ffffff;
-  color:var(--navy);
-  border:2px solid var(--navy);
-  border-radius:10px;
+  color:var(--sheet-navy);
+  border:1.5px solid var(--sheet-navy);
+  border-radius:8px;
   overflow:hidden;
   max-width:66rem;
   font-size:14px;
   line-height:1.42;
-  box-shadow:0 12px 32px rgba(15,31,51,.12);
+  box-shadow:0 12px 32px rgba(15,31,51,.09);
 }
 .card p,.card h2,.card h3,.card ol,.card ul{margin:0;padding:0}
 .card ol,.card ul{list-style:none}
 
 .s-head{
-  background:var(--navy);
+  background:var(--sheet-navy);
   color:#ffffff;
-  padding:16px 24px;
+  padding:18px 24px;
   display:flex;
   flex-wrap:wrap;
   justify-content:space-between;
@@ -121,9 +305,8 @@
 .s-right{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .langs{
   display:inline-flex;
-  background:#1a314d;
-  border:1px solid #2b4b73;
-  border-radius:8px;
+  background:#172a43;
+  border-radius:6px;
   padding:3px;
   gap:3px;
 }
@@ -132,19 +315,20 @@
   align-items:center;
   min-height:44px;
   padding:0 12px;
-  border-radius:6px;
+  border-radius:4px;
   font-size:13px;
   font-weight:700;
   text-decoration:none;
   color:#d2e3f5;
+  transition:background 220ms var(--ease-craft),color 220ms var(--ease-craft);
 }
-.langs a:hover{color:#ffffff;background:rgba(255,255,255,.08)}
-.langs a[aria-current]{background:#ffffff;color:var(--navy)}
+.langs a:hover{color:#ffffff;background:rgba(255,255,255,.1)}
+.langs a[aria-current]{background:#ffffff;color:var(--sheet-navy)}
+.langs a:focus-visible{outline:2px solid #8ec0f7;outline-offset:1px}
 
 .time-pill{
-  background:var(--cobalt);
-  border:1px solid #4c95e3;
-  border-radius:8px;
+  background:var(--sheet-cobalt);
+  border-radius:6px;
   padding:8px 14px;
   display:flex;
   align-items:center;
@@ -156,13 +340,14 @@
   line-height:1;
   font-weight:800;
   color:#ffffff;
+  font-variant-numeric:tabular-nums;
 }
 .time-pill span{font-size:12.5px;line-height:1.25;color:#eef5fc;font-weight:600}
 
 .scope-bar{
-  background:var(--ice);
-  border-bottom:1px solid var(--rule);
-  padding:9px 24px;
+  background:var(--sheet-ice);
+  border-bottom:1px solid var(--sheet-rule);
+  padding:10px 24px;
   display:flex;
   flex-wrap:wrap;
   justify-content:space-between;
@@ -171,25 +356,25 @@
   font-size:13px;
 }
 .scope-pill{
-  background:var(--cobalt);
+  background:var(--sheet-cobalt);
   color:#ffffff;
   font-family:var(--font-display);
   font-size:11px;
   font-weight:800;
   text-transform:uppercase;
-  letter-spacing:.05em;
+  letter-spacing:.06em;
   padding:2px 8px;
   border-radius:4px;
   margin-right:8px;
   display:inline-block;
 }
-.scope-note{color:var(--muted-proc);font-weight:700;font-size:12.5px}
+.scope-note{color:var(--sheet-muted);font-weight:700;font-size:12.5px}
 
 .s-body{
   display:grid;
   grid-template-columns:1fr;
-  gap:20px;
-  padding:18px 24px;
+  gap:24px;
+  padding:20px 24px;
 }
 .phase-hd{
   display:flex;
@@ -199,32 +384,32 @@
   font-size:12px;
   font-weight:800;
   text-transform:uppercase;
-  letter-spacing:.06em;
-  color:var(--cobalt);
-  margin:14px 0 6px;
+  letter-spacing:.07em;
+  color:var(--sheet-cobalt);
+  margin:16px 0 6px;
 }
 .phase-hd:first-child{margin-top:0}
 .phase-hd span{
-  background:var(--ice);
-  border:1px solid var(--rule);
-  color:var(--navy);
-  padding:1px 6px;
+  background:var(--sheet-ice);
+  color:var(--sheet-navy);
+  padding:2px 6px;
   border-radius:4px;
+  font-variant-numeric:tabular-nums;
 }
 .steps li{
   display:grid;
   grid-template-columns:18px 22px 1fr;
   column-gap:8px;
   align-items:start;
-  padding:5px 0;
-  border-bottom:1px solid #ebf1f6;
+  padding:6px 0;
+  border-bottom:1px solid #e7eff7;
   font-size:13.5px;
-  line-height:1.35;
+  line-height:1.38;
 }
 .steps li:last-child{border-bottom:0}
 .chk{
   width:16px;height:16px;
-  border:2px solid var(--navy);
+  border:2px solid var(--sheet-navy);
   border-radius:3px;
   margin-top:2px;
   background:#ffffff;
@@ -233,85 +418,85 @@
   font-family:var(--font-display);
   font-weight:800;
   font-size:12.5px;
-  color:var(--cobalt);
+  color:var(--sheet-cobalt);
   text-align:right;
   padding-top:1px;
+  font-variant-numeric:tabular-nums;
 }
 .badge{
   display:inline-block;
   font-family:var(--font-display);
   font-size:10.5px;
   font-weight:800;
-  letter-spacing:.03em;
+  letter-spacing:.04em;
   text-transform:uppercase;
   padding:1px 6px;
   border-radius:4px;
   vertical-align:1px;
   margin-right:5px;
 }
-.b-photo{background:#e6f0fa;color:var(--cobalt);border:1px solid #b8d3f2}
-.b-yellow{background:#fef3c7;color:#78350f;border:1px solid #f5c518}
+.b-photo{background:#e6f0fa;color:var(--sheet-cobalt)}
+.b-yellow{background:#fef3c7;color:#78350f}
 
-.side{display:flex;flex-direction:column;gap:12px}
+.side{display:flex;flex-direction:column;gap:14px}
 .map-box{
-  border:1.5px solid var(--navy);
-  border-radius:8px;
-  padding:10px 12px;
-  background:#ffffff;
+  border:1px solid var(--sheet-rule);
+  border-radius:6px;
+  padding:12px;
+  background:#f9fcff;
 }
 .map-box h3{
   font-family:var(--font-display);
   font-size:13px;
   font-weight:800;
-  margin:0 0 6px;
+  margin:0 0 8px;
   display:flex;
   justify-content:space-between;
   gap:8px;
 }
 .map-box svg{display:block;width:100%;height:auto}
-.map-note{font-size:12.5px;color:var(--muted-proc);font-weight:600;margin-top:4px}
+.map-note{font-size:12.5px;color:var(--sheet-muted);font-weight:600;margin-top:6px}
 
 .rags{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .rag{
-  border:1px solid var(--rule);
   border-radius:6px;
-  padding:7px 9px;
-  background:var(--ice);
+  padding:8px 10px;
+  background:var(--sheet-ice);
   font-size:12px;
   line-height:1.25;
 }
-.rag-bar{height:8px;border-radius:3px;border:1px solid rgba(15,31,51,.35);margin-bottom:5px}
-.rag b{display:block;font-size:12.5px;color:var(--navy)}
+.rag-bar{height:8px;border-radius:3px;border:1px solid rgba(15,31,51,.25);margin-bottom:6px}
+.rag b{display:block;font-size:12.5px;color:var(--sheet-navy)}
 
+/* Safety rules remain the single strongest visual warning inside the sheet */
 .safety-box{
-  border:1.5px solid var(--danger);
-  border-left:5px solid var(--danger);
-  border-radius:8px;
-  background:var(--danger-bg);
-  padding:10px 12px;
+  border-left:4px solid var(--sheet-danger);
+  border-radius:0 6px 6px 0;
+  background:var(--sheet-danger-bg);
+  padding:12px 14px;
 }
 .safety-box h3{
   font-family:var(--font-display);
-  font-size:13px;
+  font-size:12.5px;
   font-weight:800;
-  color:var(--danger);
+  color:var(--sheet-danger);
   text-transform:uppercase;
-  letter-spacing:.04em;
+  letter-spacing:.05em;
   margin-bottom:6px;
 }
-.safety-box ul{padding-left:16px;list-style:disc;font-size:12.5px;line-height:1.35;color:#2b1111}
+.safety-box ul{padding-left:16px;list-style:disc;font-size:12.5px;line-height:1.38;color:#2b1111}
 .safety-box li{margin-bottom:4px}
 .safety-box li:last-child{margin-bottom:0}
 .safety-box q{quotes:"\201C" "\201D";font-weight:600}
 .safety-box .tr{display:block;color:#4a2525;font-weight:600}
 
 .wrong-box{
-  border:1.5px solid var(--navy);
-  border-radius:8px;
-  background:var(--ice);
-  padding:9px 12px;
+  border:1px solid var(--sheet-rule);
+  border-radius:6px;
+  background:var(--sheet-ice);
+  padding:10px 12px;
   font-size:12.5px;
-  line-height:1.32;
+  line-height:1.35;
 }
 .wrong-box h3{
   font-family:var(--font-display);
@@ -319,12 +504,12 @@
   font-weight:800;
   margin-bottom:4px;
 }
-.wrong-box p{margin-bottom:3px}
+.wrong-box p{margin-bottom:4px}
 .wrong-box p:last-child{margin-bottom:0}
 
 .s-foot{
-  background:var(--ice);
-  border-top:2px solid var(--navy);
+  background:var(--sheet-ice);
+  border-top:1px solid var(--sheet-rule);
   padding:10px 24px;
   display:flex;
   flex-wrap:wrap;
@@ -334,49 +519,120 @@
   font-size:12.5px;
   font-weight:700;
 }
-.sig-line{display:inline-block;width:130px;border-bottom:1.5px solid var(--navy);height:12px;margin-left:6px}
+.sig-line{display:inline-block;width:130px;border-bottom:1.5px solid var(--sheet-navy);height:12px;margin-left:6px}
 
 @media (min-width:54rem){
   .s-body{grid-template-columns:1.22fr 1fr;gap:24px}
 }
 
-/* Owner confirm */
-.confirm{background:var(--panel);border-radius:8px;padding:24px;max-width:52rem}
-.confirm h2{font-size:1.5rem}
-.confirm .rule-line{font-weight:700;margin:0 0 16px}
-.confirm ol{margin:0;padding-left:24px}
-.confirm li{margin:0 0 8px}
-.confirm li:last-child{margin-bottom:0}
+/* Act 4: Deep Field Navy Gap-Check Authority Band */
+.gap-band{padding:72px 0;background:var(--navy);color:#f7fafd}
+@media (min-width:56rem){.gap-band{padding:96px 0}}
+.gap-grid{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:56rem){.gap-grid{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:64px;align-items:start}}
+.gap-band .micro{color:var(--cobalt-on-dark);margin-bottom:10px}
+.gap-band h2{
+  font-family:var(--font-display);
+  font-size:var(--t-section);
+  font-weight:800;
+  letter-spacing:-.025em;
+  line-height:1.12;
+  color:#f7fafd;
+  margin:0 0 12px;
+}
+.gap-rule{font-size:1.0625rem;font-weight:700;color:#ffffff;margin:0 0 12px}
+.gap-note{font-size:.9375rem;line-height:1.55;color:var(--navy-muted);margin:0;max-width:38ch}
+.gap-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--navy-line)}
+.gap-list li{
+  display:grid;
+  grid-template-columns:2.25rem 1fr;
+  gap:16px;
+  padding:16px 0;
+  border-bottom:1px solid var(--navy-line);
+  font-size:1rem;
+  line-height:1.48;
+  color:#eef4fb;
+}
+.gap-num{
+  font-family:var(--font-display);
+  font-size:.875rem;
+  font-weight:800;
+  letter-spacing:.06em;
+  color:var(--cobalt-on-dark);
+  padding-top:2px;
+  font-variant-numeric:tabular-nums;
+}
 
-/* How it works */
-.how{margin:0;padding-left:24px;max-width:var(--read)}
-.how li{margin:0 0 8px}
+/* Act 5: Process Rail, FAQ, and Closing Deal Strip */
+.how-list{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line-strong);max-width:56rem}
+.how-list li{
+  display:grid;
+  grid-template-columns:2.5rem 1fr;
+  gap:16px;
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+  font-size:1.0625rem;
+  line-height:1.5;
+  color:var(--fg);
+}
+.how-num{
+  font-family:var(--font-display);
+  font-size:var(--t-micro);
+  font-weight:800;
+  letter-spacing:.09em;
+  color:var(--cobalt);
+  padding-top:5px;
+  font-variant-numeric:tabular-nums;
+}
 
-/* Offer at the bottom */
-.deal.end{max-width:40rem}
-.ai{color:var(--muted);font-size:1rem;margin-top:16px;max-width:var(--read)}
+.proc-faq{margin-top:56px;padding-top:56px;border-top:1px solid var(--line);max-width:48rem}
+.proc-faq .faq{margin-top:16px;max-width:none;border-top:1px solid var(--line)}
+.proc-faq .faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.proc-faq .faq summary{min-height:52px;font-size:1rem}
+.proc-faq .faq summary::after{color:var(--cobalt)}
+.proc-faq .faq details p{margin:0 0 18px;color:var(--muted)}
+
+.end-grid{
+  display:grid;
+  gap:28px;
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+}
+@media (min-width:56rem){.end-grid{grid-template-columns:minmax(0,1fr) auto;gap:48px}}
+.end-price{
+  font-family:var(--font-display);
+  font-size:clamp(2rem,3.6vw,2.75rem);
+  font-weight:800;
+  letter-spacing:-.03em;
+  line-height:1.05;
+  color:var(--fg);
+  margin:8px 0 10px;
+  font-variant-numeric:tabular-nums;
+}
+.end-copy{font-size:1rem;line-height:1.55;color:var(--muted);margin:0;max-width:48ch}
+.end-go{font-size:.9375rem;font-weight:700;color:var(--fg);margin:12px 0 0}
+.end-ai{font-size:.9375rem;color:var(--muted);margin:24px 0 0;padding-top:20px;border-top:1px solid var(--line);max-width:56ch}
 
 @media (max-width:34rem){
-  .site-head .wrap{min-height:56px;gap:8px}
-  .brand img{height:28px;width:auto}
-  .site-nav{gap:4px 8px}
-  .site-nav a{padding:8px;font-size:.9375rem}
-  .offer-top{padding-top:16px}
-  .offer-top h1{font-size:1.75rem}
   .wrap{padding:0 16px}
+  .proc-hero{padding-top:16px;padding-bottom:48px}
+  .proc-band{padding:48px 0}
   .s-head,.scope-bar,.s-body,.s-foot{padding-left:16px;padding-right:16px}
   .langs{width:100%;justify-content:space-between}
   .langs a{flex:1;justify-content:center;padding:0 8px;font-size:12.5px}
-  .confirm{padding:16px}
 }
 
-/* Print: only the active field card, one side of US letter, 11pt. */
+@media (prefers-reduced-motion:reduce){
+  main *,main *::before,main *::after{transition:none !important;animation:none !important}
+}
+
+/* Print: only the active field card, one side of US letter, 10.5pt. */
 @page{size:letter;margin:0.4in}
 @media print{
-  .site-head,.offer-top,.words,.confirm-band,.how-band,.faq-band,.end-band,.site-foot,.skip,.crumbs,.card-band > .wrap > h2,.card-band > .wrap > .lede,.langs{display:none !important}
+  .site-head,.proc-crumbs,.proc-hero,.words,.sheet-head-row,.gap-band,.how-band,.end-band,.site-foot,.skip,.langs{display:none !important}
   .sheet{scroll-margin:0}
-  body{background:#ffffff;font-family:Arial,Helvetica,"Liberation Sans",sans-serif}
-  .band-tight{padding:0;border:0}
+  body,main{background:#ffffff !important;font-family:Arial,Helvetica,"Liberation Sans",sans-serif}
+  .proc-band{padding:0;background:#ffffff !important}
   .wrap{padding:0;max-width:none}
   .card{border:1.5pt solid #0f1f33;border-radius:0;box-shadow:none;max-width:none;font-size:10.5pt;line-height:1.18}
   .s-head{-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:8pt 12pt}
@@ -404,24 +660,49 @@
 </div></header>
 
 <main id="main">
-<div class="wrap"><p class="crumbs"><a href="/">Home</a> / Cleaning procedures</p></div>
+<div class="wrap"><p class="proc-crumbs"><a href="/">Home</a> / Cleaning procedures</p></div>
 
-<section class="offer-top" aria-labelledby="offer-h"><div class="wrap">
-  <h1 id="offer-h">Your cleaning jobs, written down your way.</h1>
-  <p class="lede">One sheet per job, from your own words, ready for a new hire.</p>
-  <div class="deal">
-    <p class="price">$249 for five <span>One payment. No subscription.</span></p>
-    <p>Each guide comes in English, Spanish and Portuguese.</p>
-    <p>Back within 3 business days of your last answer, or your money back.</p>
-    <p class="go">To start, click Email to start below, write to hello@wehelpforless.com, or reply to the email that brought you here.</p>
-    <p style="margin-top:16px"><a class="btn proc-primary" href="mailto:hello@wehelpforless.com?subject=Cleaning%20Procedures%20Order%20(%24249)">Email to start ($249)</a></p>
+<section class="proc-hero" aria-labelledby="offer-h"><div class="wrap">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="micro">Bilingual cleaning SOPs · Done for you</p>
+      <h1 id="offer-h">Your cleaning jobs, written down your way.</h1>
+      <p class="hero-lede">One sheet per job, from your own words, ready for a new hire.</p>
+      <div class="hero-acts">
+        <a class="btn" href="mailto:hello@wehelpforless.com?subject=Cleaning%20Procedures%20Order%20(%24249)">Email to start ($249)</a>
+        <a class="jump-link" href="#sample-sheet">Jump to sample sheet</a>
+      </div>
+      <p class="made-up">Sample below. Tidewick Home Cleaning and its owner, Dana, are made up.</p>
+    </div>
+
+    <aside class="deal-ledger" aria-label="Offer summary">
+      <div>
+        <p class="ledger-price">$249</p>
+        <p class="ledger-terms">for five · One payment. No subscription.</p>
+      </div>
+      <dl class="ledger-specs">
+        <div>
+          <dt>Languages</dt>
+          <dd>English, Spanish, and Portuguese</dd>
+        </div>
+        <div>
+          <dt>Turnaround</dt>
+          <dd>Back within 3 business days of your last answer, or your money back</dd>
+        </div>
+        <div>
+          <dt>Revisions</dt>
+          <dd>One round of edits before you sign off</dd>
+        </div>
+      </dl>
+      <p class="ledger-go">To start, click Email to start, write to <a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a>, or reply to the email that brought you here.</p>
+    </aside>
   </div>
-  <p class="made-up">Sample below. Tidewick Home Cleaning and its owner, Dana, are made up.</p>
 </div></section>
 
-<section class="band-tight words" aria-labelledby="words-h"><div class="wrap">
-  <h2 id="words-h">Her words, her sheet</h2>
-  <p class="lede">We asked Dana one question: how do you want the kitchen done? Here is what she said, and the line on her sheet it became.</p>
+<section class="proc-band slate words" aria-labelledby="words-h"><div class="wrap">
+  <p class="micro">Voice to sheet proof</p>
+  <h2 class="sec-h" id="words-h" style="margin-top:8px">Her words, her sheet</h2>
+  <p class="sec-lede">We asked Dana one question: how do you want the kitchen done? Here is what she said, and the line on her sheet it became.</p>
   <ol class="pairs">
     <li class="pair">
       <blockquote>"Pull the toaster out, there's always crumbs under the toaster and behind the coffee maker."</blockquote>
@@ -441,12 +722,18 @@
   </ol>
 </div></section>
 
-<section class="band-tight card-band" aria-labelledby="card-h"><div class="wrap">
-  <h2 id="card-h">The sheet</h2>
-  <p class="lede">One side of letter paper. The numbers on the map match the numbers on the list. Pick a language inside the header bar to switch.</p>
+<section class="proc-band card-band" id="sample-sheet" aria-labelledby="card-h"><div class="wrap">
+  <div class="sheet-head-row">
+    <div>
+      <p class="micro">Printable artifact</p>
+      <h2 class="sec-h" id="card-h" style="margin-top:8px">The sheet</h2>
+      <p class="sec-lede">One side of letter paper. The numbers on the map match the numbers on the list. Pick a language inside the header bar to switch.</p>
+    </div>
+    <button type="button" class="print-btn" id="print-sheet-btn">Print 1-page sample</button>
+  </div>
 
-<div class="sheets">
-<div class="sheet" id="es">
+<div class="sheets" id="sheets-wrap">
+<div class="sheet" id="es" data-lang="es">
   <article class="card" lang="es" aria-label="Hoja de cocina de Tidewick, español">
     <header class="s-head">
       <div>
@@ -454,7 +741,7 @@
         <p class="s-title">Cocina · Visita regular</p>
       </div>
       <div class="s-right">
-        <nav class="langs" aria-label="Idioma"><a href="#en" lang="en">English</a><a href="#es" aria-current="true" lang="es">Español</a><a href="#pt" lang="pt-BR">Português</a></nav>
+        <nav class="langs" aria-label="Idioma"><a href="#en" data-lang-btn="en" lang="en">English</a><a href="#es" data-lang-btn="es" aria-current="true" lang="es">Español</a><a href="#pt" data-lang-btn="pt" lang="pt-BR">Português</a></nav>
         <div class="time-pill">
           <b>30</b>
           <span>min · cocina regular.<br>¿Más de 40? Avísale a Dana.</span>
@@ -494,7 +781,7 @@
       </div>
       <div class="side">
         <div class="map-box">
-          <h3><span>Orden del trabajo · Izquierda desde la puerta</span><span style="color:var(--cobalt)">Sigue 1 al 15</span></h3>
+          <h3><span>Orden del trabajo · Izquierda desde la puerta</span><span style="color:var(--sheet-cobalt)">Sigue 1 al 15</span></h3>
           <svg viewBox="0 0 400 216" role="img" aria-labelledby="map-t-es map-d-es">
             <title id="map-t-es">El orden del trabajo, una vuelta desde la puerta</title>
             <desc id="map-d-es">Empieza en la puerta y ve a la izquierda. Paradas en orden: 3 y 4 refri, 5 microondas, 6 gabinetes, 7 y 8 barras, 9 y 10 estufa, 11 y 12 trastes y fregadero, 13 basura, regresa a la puerta para 14, y 15 pisos al final.</desc>
@@ -560,7 +847,7 @@
   </article>
 </div>
 
-<div class="sheet" id="pt">
+<div class="sheet" id="pt" data-lang="pt">
   <article class="card" lang="pt-BR" aria-label="Folha da cozinha da Tidewick, português">
     <header class="s-head">
       <div>
@@ -568,7 +855,7 @@
         <p class="s-title">Cozinha · Visita normal</p>
       </div>
       <div class="s-right">
-        <nav class="langs" aria-label="Idioma"><a href="#en" lang="en">English</a><a href="#es" lang="es">Español</a><a href="#pt" aria-current="true" lang="pt-BR">Português</a></nav>
+        <nav class="langs" aria-label="Idioma"><a href="#en" data-lang-btn="en" lang="en">English</a><a href="#es" data-lang-btn="es" lang="es">Español</a><a href="#pt" data-lang-btn="pt" aria-current="true" lang="pt-BR">Português</a></nav>
         <div class="time-pill">
           <b>30</b>
           <span>min · cozinha padrão.<br>Passou de 40? Avise a Dana.</span>
@@ -608,7 +895,7 @@
       </div>
       <div class="side">
         <div class="map-box">
-          <h3><span>Ordem do serviço · Esquerda da porta</span><span style="color:var(--cobalt)">Siga 1 a 15</span></h3>
+          <h3><span>Ordem do serviço · Esquerda da porta</span><span style="color:var(--sheet-cobalt)">Siga 1 a 15</span></h3>
           <svg viewBox="0 0 400 216" role="img" aria-labelledby="map-t-pt map-d-pt">
             <title id="map-t-pt">A ordem do serviço, uma volta a partir da porta</title>
             <desc id="map-d-pt">Comece na porta e vá pela esquerda. Paradas em ordem: 3 e 4 geladeira, 5 micro-ondas, 6 armários, 7 e 8 bancadas, 9 e 10 fogão, 11 e 12 louça e pia, 13 lixo, volta à porta no 14, e 15 chão por último.</desc>
@@ -674,7 +961,7 @@
   </article>
 </div>
 
-<div class="sheet" id="en">
+<div class="sheet is-active" id="en" data-lang="en">
   <article class="card" lang="en" aria-label="Tidewick kitchen sheet, English">
     <header class="s-head">
       <div>
@@ -682,7 +969,7 @@
         <p class="s-title">Kitchen · Regular Visit</p>
       </div>
       <div class="s-right">
-        <nav class="langs" aria-label="Language"><a href="#en" aria-current="true" lang="en">English</a><a href="#es" lang="es">Español</a><a href="#pt" lang="pt-BR">Português</a></nav>
+        <nav class="langs" aria-label="Language"><a href="#en" data-lang-btn="en" aria-current="true" lang="en">English</a><a href="#es" data-lang-btn="es" lang="es">Español</a><a href="#pt" data-lang-btn="pt" lang="pt-BR">Português</a></nav>
         <div class="time-pill">
           <b>30</b>
           <span>min · recurring kitchen.<br>Past 40? Text Dana.</span>
@@ -722,7 +1009,7 @@
       </div>
       <div class="side">
         <div class="map-box">
-          <h3><span>Room Loop Map · Left From Door</span><span style="color:var(--cobalt)">Follow 1 to 15</span></h3>
+          <h3><span>Room Loop Map · Left From Door</span><span style="color:var(--sheet-cobalt)">Follow 1 to 15</span></h3>
           <svg viewBox="0 0 400 216" role="img" aria-labelledby="map-t-en map-d-en">
             <title id="map-t-en">The order of work, as a loop from the door</title>
             <desc id="map-d-en">Start at the door and go left. Stops in order: 3 and 4 fridge, 5 microwave, 6 cabinet fronts, 7 and 8 counters, 9 and 10 stove, 11 and 12 dishes and sink, 13 trash, back to the door for 14, then 15 floors last, out to the door.</desc>
@@ -789,51 +1076,61 @@
 </div>
 </div></section>
 
-<section class="band-tight confirm-band" aria-labelledby="confirm-h"><div class="wrap">
-  <div class="confirm">
-    <h2 id="confirm-h">6 things we'd ask Dana before it's final</h2>
-    <p class="rule-line">Every gap is a question for you, never a guess.</p>
-    <ol>
-      <li>The order of work: one lap going left, or the high things all the way around first, then the counters? And where do dishes, trash and the stainless check fall?</li>
-      <li>What spray goes on the fridge, microwave and cabinet fronts?</li>
-      <li>A flat-top stove has no grates. What do you want done there? A sink that isn't stainless?</li>
-      <li>Whose vacuum and mop, and what goes in the mop water?</li>
-      <li>Is 30 minutes for one cleaner or the team of two? Past 40, who do they tell?</li>
-      <li>Something breaks. After the picture and the text, what happens to the pieces?</li>
+<section class="gap-band" aria-labelledby="confirm-h"><div class="wrap">
+  <div class="gap-grid">
+    <div>
+      <p class="micro">Quality check</p>
+      <h2 id="confirm-h">6 things we'd ask Dana before it's final</h2>
+      <p class="gap-rule">Every gap is a question for you, never a guess.</p>
+      <p class="gap-note">AI drafts each sheet from what you told us. A separate check reads every step against what you said and lists anything missing before you sign off.</p>
+    </div>
+    <ol class="gap-list">
+      <li><span class="gap-num">01</span><span>The order of work: one lap going left, or the high things all the way around first, then the counters? And where do dishes, trash and the stainless check fall?</span></li>
+      <li><span class="gap-num">02</span><span>What spray goes on the fridge, microwave and cabinet fronts?</span></li>
+      <li><span class="gap-num">03</span><span>A flat-top stove has no grates. What do you want done there? A sink that isn't stainless?</span></li>
+      <li><span class="gap-num">04</span><span>Whose vacuum and mop, and what goes in the mop water?</span></li>
+      <li><span class="gap-num">05</span><span>Is 30 minutes for one cleaner or the team of two? Past 40, who do they tell?</span></li>
+      <li><span class="gap-num">06</span><span>Something breaks. After the picture and the text, what happens to the pieces?</span></li>
     </ol>
   </div>
 </div></section>
 
-<section class="band-tight how-band" aria-labelledby="how-h"><div class="wrap">
-  <h2 id="how-h">What you get, and what you do</h2>
-  <ol class="how">
-    <li>You pick five jobs: kitchen, bathroom, bedrooms, move-out, or your own.</li>
-    <li>We email you questions about each one. Send your answers within 30 days of paying, and your five sheets come back within 3 business days of your last answer, or we refund your order in full.</li>
-    <li>You answer in your own words. Type it, or talk into your phone.</li>
-    <li>You get five sheets like the one above, each in English, Spanish and Portuguese, with a short list of questions for you.</li>
-    <li>One round of changes. Then you sign off.</li>
+<section class="proc-band how-band" aria-labelledby="how-h"><div class="wrap">
+  <p class="micro">Process</p>
+  <h2 class="sec-h" id="how-h" style="margin-top:8px">What you get, and what you do</h2>
+  <ol class="how-list">
+    <li><span class="how-num">01</span><span>You pick five jobs: kitchen, bathroom, bedrooms, move-out, or your own.</span></li>
+    <li><span class="how-num">02</span><span>We email you questions about each one. Send your answers within 30 days of paying, and your five sheets come back within 3 business days of your last answer, or we refund your order in full.</span></li>
+    <li><span class="how-num">03</span><span>You answer in your own words. Type it, or talk into your phone.</span></li>
+    <li><span class="how-num">04</span><span>You get five sheets like the one above, each in English, Spanish and Portuguese, with a short list of questions for you.</span></li>
+    <li><span class="how-num">05</span><span>One round of changes. Then you sign off.</span></li>
   </ol>
-</div></section>
 
-<section class="band-tight faq-band" id="faq" aria-labelledby="proc-faq-h"><div class="wrap">
-  <h2 id="proc-faq-h">Common questions</h2>
-  <div class="faq">
-    <details><summary>What do I get for $249?</summary><p>Five one-sheet cleaning procedures written from your own words, each delivered in English, Spanish, and Portuguese, plus one round of edits before you sign off. One payment, no subscription.</p></details>
-    <details><summary>Do I have to write out neat notes first?</summary><p>No. Reply to our questions in your own words by email, or record yourself talking into your phone and send us the voice note.</p></details>
-    <details><summary>How fast do I get my five sheets?</summary><p>Within 3 business days of your last answer, or you get a full refund. You have 30 days after paying to send your answers.</p></details>
-    <details><summary>How is AI used on my procedures?</summary><p>AI drafts each sheet from what you told us. A separate check reads every step against what you said and lists any gaps for you to answer, and nothing is final until you sign off.</p></details>
+  <div class="proc-faq" id="faq" aria-labelledby="proc-faq-h">
+    <p class="micro">Answers</p>
+    <h2 class="sec-h" id="proc-faq-h" style="margin-top:8px">Common questions</h2>
+    <div class="faq">
+      <details><summary>What do I get for $249?</summary><p>Five one-sheet cleaning procedures written from your own words, each delivered in English, Spanish, and Portuguese, plus one round of edits before you sign off. One payment, no subscription.</p></details>
+      <details><summary>Do I have to write out neat notes first?</summary><p>No. Reply to our questions in your own words by email, or record yourself talking into your phone and send us the voice note.</p></details>
+      <details><summary>How fast do I get my five sheets?</summary><p>Within 3 business days of your last answer, or you get a full refund. You have 30 days after paying to send your answers.</p></details>
+      <details><summary>How is AI used on my procedures?</summary><p>AI drafts each sheet from what you told us. A separate check reads every step against what you said and lists any gaps for you to answer, and nothing is final until you sign off.</p></details>
+    </div>
   </div>
 </div></section>
 
-<section class="band-tight end-band" aria-labelledby="end-h"><div class="wrap">
-  <h2 id="end-h">Want five of your own?</h2>
-  <div class="deal end">
-    <p class="price">$249 for five <span>One payment. No subscription.</span></p>
-    <p>Five guides within 3 business days of your last answer, or your money back. One round of changes.</p>
-    <p class="go">To start, click Email to start below, write to hello@wehelpforless.com, or reply to the email that brought you here.</p>
-    <p style="margin-top:16px"><a class="btn proc-primary" href="mailto:hello@wehelpforless.com?subject=Cleaning%20Procedures%20Order%20(%24249)">Email to start ($249)</a></p>
+<section class="proc-band slate end-band" aria-labelledby="end-h"><div class="wrap">
+  <div class="end-grid">
+    <div>
+      <p class="micro" id="end-h">Want five of your own?</p>
+      <p class="end-price">$249 for five</p>
+      <p class="end-copy">One payment. No subscription. Five guides within 3 business days of your last answer, or your money back. One round of changes.</p>
+      <p class="end-go">To start, click Email to start, write to <a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a>, or reply to the email that brought you here.</p>
+    </div>
+    <div>
+      <a class="btn" href="mailto:hello@wehelpforless.com?subject=Cleaning%20Procedures%20Order%20(%24249)">Email to start ($249)</a>
+    </div>
   </div>
-  <p class="ai">AI drafts each sheet from the owner's own words. A separate check reads it against what the owner said, and the owner signs off. This page is a sample for a made-up firm.</p>
+  <p class="end-ai">AI drafts each sheet from the owner's own words. A separate check reads it against what the owner said, and the owner signs off. This page is a sample for a made-up firm.</p>
 </div></section>
 
 </main>
@@ -843,5 +1140,67 @@
 <div><p><strong>Services</strong></p><ul><li><a href="/custom-shop/">Custom shop &amp; team gear</a></li><li><a href="/procedures/">Cleaning procedures</a></li><li><a href="/#yard">Leaf cleanup, Lucas, Texas</a></li><li><a href="/draftdesk/">Draftdesk (waitlist)</a></li><li><a href="/league-desk/">League Desk samples</a></li></ul></div>
 <div><p><strong>Company</strong></p><ul><li><a href="/about/">About, mission and values</a></li><li><a href="/terms/">Terms and refunds</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/text/">Texts from us</a></li><li><a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a></li></ul></div>
 </div></footer>
+
+<script>
+(function () {
+  var wrap = document.getElementById("sheets-wrap");
+  var printBtn = document.getElementById("print-sheet-btn");
+  if (printBtn) {
+    printBtn.addEventListener("click", function () { window.print(); });
+  }
+  if (!wrap) return;
+
+  var sheets = wrap.querySelectorAll(".sheet[data-lang]");
+  var links = wrap.querySelectorAll("[data-lang-btn]");
+  if (!sheets.length || !links.length) return;
+
+  function showLang(lang, pushHash) {
+    var matched = false;
+    sheets.forEach(function (sheet) {
+      var active = sheet.getAttribute("data-lang") === lang;
+      if (active) matched = true;
+      sheet.classList.toggle("is-active", active);
+    });
+    if (!matched) {
+      lang = "en";
+      sheets.forEach(function (sheet) {
+        sheet.classList.toggle("is-active", sheet.getAttribute("data-lang") === "en");
+      });
+    }
+    links.forEach(function (link) {
+      if (link.getAttribute("data-lang-btn") === lang) {
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+    if (pushHash && window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", "#" + lang);
+    }
+  }
+
+  wrap.classList.add("js-langs");
+  var initial = (location.hash || "").replace("#", "");
+  if (initial === "es" || initial === "pt" || initial === "en") {
+    showLang(initial, false);
+  } else {
+    showLang("en", false);
+  }
+
+  links.forEach(function (link) {
+    link.addEventListener("click", function (evt) {
+      var lang = link.getAttribute("data-lang-btn");
+      if (!lang) return;
+      evt.preventDefault();
+      showLang(lang, true);
+    });
+  });
+
+  window.addEventListener("hashchange", function () {
+    var h = (location.hash || "").replace("#", "");
+    if (h === "es" || h === "pt" || h === "en") showLang(h, false);
+  });
+})();
+</script>
 </body>
 </html>
