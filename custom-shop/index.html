@@ -618,13 +618,13 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 <article class="shop-card">
 <div class="browser-bar" aria-hidden="true">
 <span class="browser-dots"><span></span><span></span><span></span></span>
-<span class="browser-url">We Help For Less · Live Storefront</span>
+<span class="browser-url">shop.wehelpforless.com</span>
 </div>
 <img class="shop-thumb" src="/custom-shop/img/store-whfl-preview.webp" width="720" height="540" loading="lazy" alt="We Help For Less Shop storefront showing custom stitched quarter-zips and polos.">
 <div class="shop-card-body">
 <h4>We Help For Less Shop</h4>
 <p>Company polos, quarter-zips and private client links.</p>
-<a class="btn primary" href="https://we-help-for-less-shop.fourthwall.com" target="_blank" rel="noopener">Visit shop<span class="sr-only"> We Help For Less Shop (opens in new tab)</span></a>
+<a class="btn primary" href="https://shop.wehelpforless.com" target="_blank" rel="noopener">Visit shop<span class="sr-only"> We Help For Less Shop (opens in new tab)</span></a>
 </div>
 </article>
 
@@ -1676,7 +1676,7 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
         mailBtn.href=safeHref(data.fallbackMailto,"mailto:hello@wehelpforless.com");
         mailBtn.textContent="Email high-res file (optional)";
         row2.appendChild(mailBtn);
-        row2.appendChild(newTabLink("inline-link","https://"+String(data.checkoutDomain||"the-shiva-shop.fourthwall.com").replace(/[^a-zA-Z0-9.-]/g,""),"See live shop"));
+        row2.appendChild(newTabLink("inline-link","https://"+String(data.checkoutDomain||"shop.wehelpforless.com").replace(/[^a-zA-Z0-9.-]/g,""),"See live shop"));
         resBox.appendChild(row2);
       }
       resBox.scrollIntoView({block:"nearest"});
