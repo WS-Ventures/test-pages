@@ -87,6 +87,12 @@ main .btn.ghost:hover,dialog.buy-dialog .btn.ghost:hover{background:#eaeae6}
 .logo-status{display:flex;align-items:center;gap:8px;font-size:.875rem;font-weight:600;color:var(--muted)}
 .logo-thumb{width:40px;height:40px;border-radius:var(--radius);border:1px solid var(--line);background:#efefed;object-fit:contain;padding:4px;display:none;flex-shrink:0}
 .logo-thumb.active{display:block}
+.site-pull-form{display:inline-flex;flex-wrap:nowrap;gap:4px;align-items:center}
+.site-pull-form input{min-height:44px;width:13.5rem;max-width:100%;padding:0 12px;border-radius:var(--radius);border:1px solid #8c9096;background:#ffffff;color:var(--fg);font:inherit;font-size:.875rem}
+.site-pull-form input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.site-pull-form .ghost-toggle{white-space:nowrap;padding:0 12px}
+@media (max-width:34rem){.site-pull-form{width:100%;flex-wrap:wrap}.site-pull-form input{flex:1;min-width:10rem}}
+.quality-warn{background:var(--panel);border:1px solid var(--fg);border-left:4px solid var(--fg);border-radius:var(--radius);padding:12px 16px;font-size:.875rem;line-height:1.4;color:var(--fg);margin:12px 0 0;font-weight:600}
 
 .fact-bar{list-style:none;padding:8px 16px;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);font-size:.875rem;font-weight:700;color:var(--fg)}
 .filter-row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
@@ -315,6 +321,10 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 <div class="wrap logo-bar-inner">
 <div class="logo-controls">
 <label class="upload-label" for="logo-file">Upload your logo<input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+<form class="site-pull-form" id="site-logo-form">
+<input id="site-logo-url" type="text" inputmode="url" autocomplete="url" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="Or enter website (acme.com)" aria-label="Company website to pull preview logo from">
+<button type="submit" class="ghost-toggle" id="site-logo-btn">Pull from site</button>
+</form>
 <div class="seg-control" role="group" aria-label="Logo placement">
 <button type="button" class="seg-btn" data-place-btn="left-chest" aria-pressed="true">Left chest</button>
 <button type="button" class="seg-btn" data-place-btn="full-front" aria-pressed="false">Full front</button>
@@ -326,6 +336,8 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 <img id="bar-logo-thumb" class="logo-thumb active" src="/custom-shop/img/ws-sample-light.svg" width="400" height="330" alt="Active logo preview">
 <span id="logo-status-text" role="status" aria-live="polite">Sample preview shown · Upload your logo</span>
 </div>
+</div>
+<p class="quality-warn" id="logo-quality-warn" role="status" hidden></p>
 </div>
 </div>
 
@@ -907,6 +919,11 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
 <label class="upload-label" for="modal-logo-file"><span id="modal-logo-label">Upload logo</span><input id="modal-logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
 <button type="button" class="ghost-toggle" id="modal-sample-btn">Show sample</button>
 </div>
+<form class="site-pull-form" id="modal-site-form" style="margin-top:8px;width:100%">
+<input id="modal-site-url" type="text" inputmode="url" autocomplete="url" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="Or enter website (acme.com)" aria-label="Company website to pull preview logo from" style="flex:1;min-width:0">
+<button type="submit" class="ghost-toggle" id="modal-site-btn">Pull from site</button>
+</form>
+<p class="quality-warn" id="modal-quality-warn" role="status" hidden></p>
 </div>
 <form class="modal-controls" id="buy-form">
 <p class="modal-price" id="modal-price">$32</p>
@@ -1004,6 +1021,8 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
   var activeLogoUrl="";
   var activeLogoDarkUrl="";
   var activeLogoName="";
+  var activeLogoSource="";
+  var activeLogoDomain="";
   var isSampleLogo=false;
   var activePlacement="left-chest";
   var currentItem=null;
@@ -1104,10 +1123,18 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
     }
     var mLbl=document.getElementById("modal-logo-label");
     if(mLbl)mLbl.textContent=(activeLogoUrl&&!isSampleLogo)?"Change logo":"Upload logo";
+    var qText="Preview only (pulled from "+(activeLogoDomain||"website")+"): website logos are usually not high enough quality for finished garments. Upload your high-res or vector file here, or email it when we send your 1-day proof.";
+    var showWarn=(activeLogoSource==="website_preview"&&Boolean(activeLogoUrl));
+    ["logo-quality-warn","modal-quality-warn"].forEach(function(id){
+      var el=document.getElementById(id);
+      if(!el)return;
+      el.hidden=!showWarn;
+      el.textContent=showWarn?qText:"";
+    });
   }
 
   function clearActiveLogo(msg){
-    activeLogoUrl="";activeLogoDarkUrl="";activeLogoName="";isSampleLogo=false;
+    activeLogoUrl="";activeLogoDarkUrl="";activeLogoName="";activeLogoSource="";activeLogoDomain="";isSampleLogo=false;
     var f1=document.getElementById("logo-file"),f2=document.getElementById("modal-logo-file");
     if(f1)f1.value="";
     if(f2)f2.value="";
@@ -1131,6 +1158,8 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
         activeLogoUrl=c.toDataURL("image/png");
         activeLogoDarkUrl="";
         activeLogoName=file.name;
+        activeLogoSource="upload";
+        activeLogoDomain="";
         isSampleLogo=false;
         applyLogoToAll();
       };
@@ -1149,12 +1178,70 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
     activeLogoUrl=SAMPLE_LIGHT_SVG;
     activeLogoDarkUrl=SAMPLE_DARK_SVG;
     activeLogoName="Wyatt Sparks sample logo";
+    activeLogoSource="sample";
+    activeLogoDomain="";
     isSampleLogo=true;
     applyLogoToAll();
   }
 
+  function pullLogoFromWebsite(rawInput,btn){
+    var raw=String(rawInput||"").trim();
+    if(!raw){
+      document.getElementById("logo-status-text").textContent="Enter a company website first (for example, acme.com).";
+      return;
+    }
+    var origLabel=btn?btn.textContent:"Pull from site";
+    if(btn){btn.disabled=true;btn.textContent="Pulling...";}
+    var s1=document.getElementById("site-logo-url"),s2=document.getElementById("modal-site-url");
+    if(s1)s1.value=raw;
+    if(s2)s2.value=raw;
+    document.getElementById("logo-status-text").textContent="Looking up logo on "+raw+"...";
+    fetch(API_BASE+"/api/logo-from-site?url="+encodeURIComponent(raw)).then(function(r){
+      return r.json().then(function(d){return {ok:r.ok,data:d};});
+    }).then(function(res){
+      var d=res.data||{};
+      if(!res.ok||!d.ok||!d.dataUrl){
+        document.getElementById("logo-status-text").textContent=d.error||"Could not find a logo on that site. Upload your logo file directly.";
+        return;
+      }
+      var img=new Image();
+      img.onload=function(){
+        var max=600,w=img.naturalWidth||img.width||400,h=img.naturalHeight||img.height||400;
+        if(w>max||h>max){
+          if(w>=h){h=Math.max(1,Math.round(h*(max/w)));w=max;}else{w=Math.max(1,Math.round(w*(max/h)));h=max;}
+        }
+        var c=document.createElement("canvas");
+        c.width=w;c.height=h;
+        c.getContext("2d").drawImage(img,0,0,w,h);
+        activeLogoUrl=c.toDataURL("image/png");
+        activeLogoDarkUrl="";
+        activeLogoSource="website_preview";
+        activeLogoDomain=String(d.domain||raw).replace(/^https?:\/\//i,"").replace(/\/.*$/,"");
+        activeLogoName=activeLogoDomain+" (web preview)";
+        isSampleLogo=false;
+        applyLogoToAll();
+      };
+      img.onerror=function(){
+        document.getElementById("logo-status-text").textContent="Found an icon on "+raw+", but it could not be previewed. Please upload your logo file directly.";
+      };
+      img.src=d.dataUrl;
+    }).catch(function(){
+      document.getElementById("logo-status-text").textContent="Could not reach that site right now. Upload your logo file directly.";
+    }).finally(function(){
+      if(btn){btn.disabled=false;btn.textContent=origLabel;}
+    });
+  }
+
   document.getElementById("logo-file").addEventListener("change",function(e){handleFile(e.target.files[0]);});
   document.getElementById("modal-logo-file").addEventListener("change",function(e){handleFile(e.target.files[0]);});
+  document.getElementById("site-logo-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    pullLogoFromWebsite(document.getElementById("site-logo-url").value,document.getElementById("site-logo-btn"));
+  });
+  document.getElementById("modal-site-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    pullLogoFromWebsite(document.getElementById("modal-site-url").value,document.getElementById("modal-site-btn"));
+  });
   document.getElementById("sample-logo-btn").addEventListener("click",function(){
     if(isSampleLogo){clearActiveLogo("");}else{loadSampleLogo();}
   });
@@ -1633,6 +1720,8 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
         placement:document.getElementById("m-place").value,
         logoDataUrl:logoToSend,
         logoFilename:activeLogoName||"logo.png",
+        logoSource:activeLogoSource||"upload",
+        logoSourceDomain:activeLogoDomain||"",
         isSampleLogo:isSampleLogo,
         email:document.getElementById("m-email").value,
         logoRightsConfirmed:document.getElementById("m-rights").checked
@@ -1667,14 +1756,17 @@ dialog.buy-dialog::backdrop{background:rgba(22,24,26,.62);overflow:hidden;oversc
         var s2=document.createElement("strong");
         s2.textContent="Mockup request saved (Ref "+String(data.referenceId||"")+").";
         p2.appendChild(s2);
-        p2.appendChild(document.createTextNode(" We received your logo and will email your production mockup and private checkout link within 1 business day. Want to attach a high-resolution vector or original file too?"));
+        var isWebPrev=(data.logoSource==="website_preview"||activeLogoSource==="website_preview");
+        p2.appendChild(document.createTextNode(isWebPrev
+          ?" We saved your website preview and will email your proof within 1 business day. Because this preview was pulled from your website, please email your high-res PNG, SVG, or vector logo before we print."
+          :" We received your logo and will email your production mockup and private checkout link within 1 business day. Want to attach a high-resolution vector or original file too?"));
         resBox.appendChild(p2);
         var row2=document.createElement("div");
         row2.className="card-acts";
         var mailBtn=document.createElement("a");
         mailBtn.className="btn primary";
         mailBtn.href=safeHref(data.fallbackMailto,"mailto:hello@wehelpforless.com");
-        mailBtn.textContent="Email high-res file (optional)";
+        mailBtn.textContent=isWebPrev?"Email print-ready logo":"Email high-res file (optional)";
         row2.appendChild(mailBtn);
         row2.appendChild(newTabLink("inline-link","https://"+String(data.checkoutDomain||"shop.wehelpforless.com").replace(/[^a-zA-Z0-9.-]/g,""),"See live shop"));
         resBox.appendChild(row2);
