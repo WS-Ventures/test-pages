@@ -22,14 +22,14 @@ Every site, page, taxonomy, and design decision follows this tie-breaker order:
 
 ## 7-Point Studio Craft Gate (John, Dec 19, 2026)
 
-Applied before shipping any flagship retail/service page alongside `build_site.py --check`:
-1. **Figure-Ground & Border Budget:** Cut ~70% of box-in-a-box borders; let unified backdrop tone and spacing ratios (`8 / 24 / 64 / 96px`) carry hierarchy.
-2. **Undertone Harmony (60-30-10):** Every product backdrop and page surface on a given page shares one chromatic temperature (no cool blue-grey cutouts colliding with warm paper).
-3. **4-Step Typographic Architecture:** Tight negative tracking on display headings (`-0.03em`), wide positive tracking on micro-specs (`+0.09em`), `tabular-nums` on prices, max 4 canonical font sizes.
-4. **Truth to Materials:** Default previews show real rendered materials (stitched thread curving across cap seams, matte ink absorbed into canvas, specular shine across ceramic), never flat 2D overlays; custom previews use realistic substrate displacement and weave lighting.
-5. **Editorial Pacing (Squint Test):** Distinct visual acts alternating density and contrast (hero -> borderless gallery -> asymmetric showcase -> dark band).
-6. **Progressive Disclosure:** One clear decision at a time (2-tab docks, calm cards at rest with circular color dots, clickable size pills in PDP modals).
-7. **Restrained Kinetic Polish:** `220ms cubic-bezier(0.22, 1, 0.36, 1)` transitions for swatch cross-fades, subtle hover scale, and active ring shifts, respecting `prefers-reduced-motion`.
+Full cross-category rules, the Stage 0 Moment POV Brief, the "Apparel-Bias Traps Removed" table, and the 4-lens screenshot critique live in [SITE-BUILDER-PLAYBOOK.md](SITE-BUILDER-PLAYBOOK.md). Summary applied alongside `scripts/build_site.py --check`:
+1. **Figure-Ground & Border Budget:** Cut box-in-a-box borders; let unified backdrop tone, spacing ratios, and hairlines carry hierarchy (while keeping structural frames where the real artifact needs them, such as a printable SOP sheet or inbox window).
+2. **Undertone Harmony (60-30-10):** Every surface and artifact backdrop on a page shares one chromatic temperature native to its category (never default every business to `/custom-shop/`'s warm stone and brass).
+3. **4-Step Typographic Architecture:** Tight negative tracking on display headings, wide positive tracking on micro-specs, `tabular-nums` on prices and scores, max 4 canonical font sizes (plus monospace only where software UI warrants it).
+4. **Truth to Artifacts:** Default previews show the real finished artifact for that business (garment weave photo, printable 1-page SOP, realistic inbox draft with source grounding, or multi-page league paper), never generic mock decorations.
+5. **Editorial Pacing (Squint Test):** Distinct visual acts alternating density and contrast tailored to the category (for example hero -> proof artifact -> dark trust/verification band -> process/FAQ -> closing action).
+6. **Progressive Disclosure:** One clear decision at a time (2-tab docks, language switchers, source toggles, swatch dots, or collapsible `<details>` FAQs).
+7. **Restrained Kinetic Polish:** `220ms cubic-bezier(0.22, 1, 0.36, 1)` transitions for state changes, tab switches, and subtle hover shifts, respecting `prefers-reduced-motion` and print stylesheets.
 
 ## What gets added, in order, as the count grows
 

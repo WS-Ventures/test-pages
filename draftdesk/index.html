@@ -17,43 +17,221 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Draftdesk: a customer question and the draft reply waiting for your OK.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#132220">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
 <link rel="stylesheet" href="draftdesk.css">
 <script src="/visits.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Draftdesk","serviceType":"Email reply drafting assistant setup","audience":{"@type":"BusinessAudience","name":"Small distributors and service firms"},"offers":[{"@type":"Offer","name":"Setup","price":"350","priceCurrency":"USD"},{"@type":"Offer","name":"Monthly, up to 2,500 drafts","price":"299","priceCurrency":"USD"}]}</script>
 </head>
-<body>
-<header><a class="brand" href="./">Draftdesk</a></header>
-<main>
-<h1>Replies drafted from your own emails. You approve every one.</h1>
-<p class="for">For small distributors and service firms that answer the same customer questions every day.</p>
-<p class="price">$350 setup, then $299 a month for up to 2,500 drafts. Gmail or Microsoft 365.</p>
-<p class="next">Setups are not open yet. Reply "yes" to our email and we will write to you when they open. Nothing is charged.</p>
+<body class="dd-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="dd-head"><div class="dd-wrap">
+  <div class="dd-brand-group">
+    <a class="dd-brand" href="./">Draftdesk</a>
+    <span class="dd-badge">Waitlist</span>
+  </div>
+  <a class="dd-back" href="/">&#8592; We Help For Less</a>
+</div></header>
 
-<section class="example" aria-label="Example draft">
-<p class="label">Example: a customer asks</p>
-<p>"Do you have the 3/4 inch brass ball valves in stock, and what's the price on a case of 24?"</p>
-<div class="draft">
-<p class="label">The draft the assistant would leave in your inbox</p>
-<p>"Hi Dana, yes, we have them in stock. A case of 24 is $186 per your current price list, and orders placed by 2 p.m. ship the same day. Want me to set one aside?"</p>
-<div class="actions" aria-hidden="true"><span>Edit</span><span>Send</span></div>
-</div>
-<p class="label" style="margin-top:8px">Made-up example. The price and the shipping time come from the price list and FAQ you give us, never from the assistant.</p>
-</section>
+<main id="main">
+<section class="dd-hero" aria-labelledby="dd-hero-h"><div class="dd-wrap">
+  <div class="dd-hero-grid">
+    <div class="dd-hero-copy">
+      <p class="dd-micro">For distributors &amp; service firms · Waitlist</p>
+      <h1 id="dd-hero-h">Replies drafted from your own emails. You approve every one.</h1>
+      <p class="dd-for">For small distributors and service firms that answer the same customer questions every day.</p>
+      <div class="dd-price-strip" aria-label="Planned pricing">
+        <div class="dd-price-item">
+          <span class="dd-price-val">$350</span>
+          <span class="dd-price-lbl">One-time setup</span>
+        </div>
+        <div class="dd-price-item">
+          <span class="dd-price-val">$299/mo</span>
+          <span class="dd-price-lbl">Up to 2,500 drafts</span>
+        </div>
+        <div class="dd-price-item">
+          <span class="dd-price-val">Gmail / M365</span>
+          <span class="dd-price-lbl">Your existing inbox</span>
+        </div>
+      </div>
+      <div class="dd-cta-stack">
+        <a class="dd-btn" href="mailto:hello@wehelpforless.com?subject=Draftdesk%20Waitlist&amp;body=Yes%2C%20please%20let%20me%20know%20when%20Draftdesk%20setups%20open.">Join waitlist by email</a>
+        <p class="dd-next"><strong>Setups are not open yet.</strong> Reply "yes" to our email or write to <a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a> and we will write to you when they open. Nothing is charged.</p>
+      </div>
+    </div>
 
-<section>
-<h2>How it works</h2>
-<ol>
-<li>You send a few of your past replies and your price list or FAQ.</li>
-<li>We connect the assistant to your inbox.</li>
-<li>Drafts appear in your drafts folder. Someone on your team edits and sends them.</li>
-</ol>
-</section>
+    <div class="dd-workbench-wrap">
+      <section class="dd-workbench show-sources" id="dd-workbench" aria-label="Example draft">
+        <div class="dd-wb-bar">
+          <div class="dd-tabs" role="tablist" aria-label="Inbox preview">
+            <button type="button" class="dd-tab" role="tab" aria-selected="true" data-client="gmail">Gmail Drafts</button>
+            <button type="button" class="dd-tab" role="tab" aria-selected="false" data-client="m365">Microsoft 365</button>
+          </div>
+          <button type="button" class="dd-src-toggle" id="dd-src-btn" aria-pressed="true">Show sources</button>
+        </div>
 
-<section>
-<h2>Your inbox stays yours</h2>
-<p>We connect only with your permission, and you can remove access any time from your Gmail or Microsoft 365 settings. The assistant writes drafts; it never sends. It reads your emails only to write those drafts, we keep no copies, and nobody at Draftdesk reads them unless you ask us to help with a reply.</p>
-</section>
+        <div class="dd-thread">
+          <div class="dd-wb-meta">
+            <span><strong>Re:</strong> 3/4 in brass ball valves</span>
+            <span class="dd-folder-label" id="dd-folder-label">gmail / Drafts</span>
+          </div>
+
+          <div>
+            <p class="dd-msg-from">Customer asks</p>
+            <p class="dd-msg-q">"Do you have the 3/4 inch brass ball valves in stock, and what's the price on a case of 24?"</p>
+          </div>
+
+          <div class="dd-draft-card">
+            <div class="dd-draft-top">
+              <span class="dd-draft-badge">Draft · Waiting for your OK</span>
+              <span class="dd-draft-sub">Never sends on its own</span>
+            </div>
+            <p class="dd-draft-text">"Hi Dana, yes, we have them in stock. A case of 24 is <span class="dd-cite">$186</span> per your current price list, and orders placed by <span class="dd-cite">2 p.m. ship the same day</span>. Want me to set one aside?"</p>
+            <div class="dd-sources-strip" aria-label="Where facts come from">
+              <span>$186 -&gt; Your price list</span>
+              <span>2 p.m. same-day -&gt; Your FAQ</span>
+            </div>
+            <div class="dd-draft-actions">
+              <button type="button" class="dd-wb-btn edit" data-action="edit">Edit</button>
+              <button type="button" class="dd-wb-btn send" data-action="send">Send</button>
+            </div>
+            <p class="dd-wb-note" id="dd-wb-note" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+      <p class="dd-example-cap">Made-up example. The price and the shipping time come from the price list and FAQ you give us, never from the assistant.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="dd-band mist" aria-labelledby="dd-how-h"><div class="dd-wrap">
+  <p class="dd-micro">Workflow</p>
+  <h2 class="dd-sec-h" id="dd-how-h">How it works</h2>
+  <p class="dd-sec-lede">Three steps from your past replies to drafts waiting in your folder.</p>
+  <ol class="dd-steps">
+    <li>
+      <span class="dd-step-num">01</span>
+      <h3>Share your references</h3>
+      <p>You send a few of your past replies and your price list or FAQ.</p>
+    </li>
+    <li>
+      <span class="dd-step-num">02</span>
+      <h3>Connect your inbox</h3>
+      <p>We connect the assistant to your Gmail or Microsoft 365 inbox with your permission.</p>
+    </li>
+    <li>
+      <span class="dd-step-num">03</span>
+      <h3>Your team approves</h3>
+      <p>Drafts appear in your drafts folder. Someone on your team edits and sends them.</p>
+    </li>
+  </ol>
+</div></section>
+
+<section class="dd-trust" aria-labelledby="dd-trust-h"><div class="dd-wrap">
+  <p class="dd-micro">Permissions &amp; privacy</p>
+  <h2 id="dd-trust-h">Your inbox stays yours</h2>
+  <p class="dd-trust-lede">We connect only with your permission, and you stay in charge of every outgoing message.</p>
+  <div class="dd-controls">
+    <div class="dd-ctrl">
+      <h3>Writes drafts, never sends</h3>
+      <p>The assistant leaves replies in your drafts folder. Someone on your team reviews and sends every one.</p>
+    </div>
+    <div class="dd-ctrl">
+      <h3>Remove access anytime</h3>
+      <p>You can disconnect access at any time from your Gmail or Microsoft 365 settings.</p>
+    </div>
+    <div class="dd-ctrl">
+      <h3>No copies kept</h3>
+      <p>It reads your emails only to write those drafts. We keep no copies of your messages.</p>
+    </div>
+    <div class="dd-ctrl">
+      <h3>Nobody reads unless asked</h3>
+      <p>Nobody at Draftdesk reads your emails unless you ask us to help with a reply.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="dd-band" aria-labelledby="dd-faq-h"><div class="dd-wrap">
+  <p class="dd-micro">Waitlist details</p>
+  <h2 class="dd-sec-h" id="dd-faq-h">Quick answers</h2>
+  <div class="dd-faq">
+    <details>
+      <summary>What is the planned price?</summary>
+      <p>$350 setup, then $299 a month for up to 2,500 drafts. Works with Gmail or Microsoft 365.</p>
+    </details>
+    <details>
+      <summary>Am I charged anything to join the waitlist?</summary>
+      <p>No. Setups are not open yet. Reply "yes" to our email or send a note to hello@wehelpforless.com and we will write when they open. Nothing is charged.</p>
+    </details>
+    <details>
+      <summary>Where do prices and shipping answers come from?</summary>
+      <p>From your own past replies and the price list or FAQ you give us, never made up by the assistant.</p>
+    </details>
+  </div>
+
+  <div class="dd-close">
+    <div>
+      <h2>Ready to be notified when setups open?</h2>
+      <p>Send a quick email and we will write when Draftdesk opens. Nothing is charged today.</p>
+    </div>
+    <a class="dd-btn" href="mailto:hello@wehelpforless.com?subject=Draftdesk%20Waitlist&amp;body=Yes%2C%20please%20let%20me%20know%20when%20Draftdesk%20setups%20open.">Join waitlist by email</a>
+  </div>
+</div></section>
 </main>
-<footer>Draftdesk is a test. Data holder: Wyatt Sparks Limited. <a href="privacy/">Privacy notice</a> · <a href="../terms/">Terms and refunds</a> · <a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a></footer>
+
+<footer class="dd-foot"><div class="dd-wrap">
+  <p>Draftdesk is a test, from We Help For Less. Data holder: Wyatt Sparks Limited.</p>
+  <div class="dd-foot-links">
+    <a href="privacy/">Privacy notice</a>
+    <a href="../terms/">Terms and refunds</a>
+    <a href="/">We Help For Less</a>
+    <a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a>
+  </div>
+</div></footer>
+
+<script>
+(function () {
+  var wb = document.getElementById("dd-workbench");
+  var srcBtn = document.getElementById("dd-src-btn");
+  var folderLabel = document.getElementById("dd-folder-label");
+  var note = document.getElementById("dd-wb-note");
+  if (!wb) return;
+
+  var tabs = wb.querySelectorAll("[data-client]");
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var client = tab.getAttribute("data-client");
+      tabs.forEach(function (t) {
+        t.setAttribute("aria-selected", t === tab ? "true" : "false");
+      });
+      if (folderLabel) {
+        folderLabel.textContent = client === "m365" ? "Microsoft 365 / Drafts" : "gmail / Drafts";
+      }
+      if (note) note.textContent = "";
+    });
+  });
+
+  if (srcBtn) {
+    srcBtn.addEventListener("click", function () {
+      var on = wb.classList.toggle("show-sources");
+      srcBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  var actionBtns = wb.querySelectorAll("[data-action]");
+  actionBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (!note) return;
+      if (btn.getAttribute("data-action") === "edit") {
+        note.textContent = "Preview only: in your inbox, you can edit any line before sending.";
+      } else {
+        note.textContent = "Preview only: your team always reviews and clicks Send. Draftdesk never sends on its own.";
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
