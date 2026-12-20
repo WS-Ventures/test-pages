@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team apparel &amp; uniform cost calculator | We Help For Less (Central Ohio)</title>
+<meta name="description" content="Estimate mixed youth and adult team apparel orders with no minimums, flat spirit tee pricing, exact 2XL to 5XL surcharges, 1-business-day mockup dates, and shareable roster links.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://wehelpforless.com/custom-shop/team-cost-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="We Help For Less">
+<meta property="og:title" content="Team apparel &amp; uniform cost calculator | We Help For Less">
+<meta property="og:description" content="Free zero-login roster calculator for Central Ohio teams, schools, and companies. Exact per-size pricing, 1-day proof date, and shareable quote links.">
+<meta property="og:url" content="https://wehelpforless.com/custom-shop/team-cost-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141517">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://wehelpforless.com/brand/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="We Help For Less team apparel cost calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<link rel="stylesheet" href="/assets.css">
+<style>
+main{
+  --bg:#f8f6f1;
+  --panel:#edeae2;
+  --fg:#141517;
+  --muted:#57534c;
+  --brass:#7a5120;
+  --line:rgba(20,21,23,.14);
+  --line-strong:rgba(20,21,23,.28);
+  --radius:6px;
+  --ease-craft:cubic-bezier(.22,1,.36,1);
+  background:var(--bg);
+  color:var(--fg);
+}
+main a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+main a:hover{color:var(--brass)}
+.calc-band{padding:32px 0 56px}
+@media (min-width:56rem){.calc-band{padding:48px 0 72px}}
+.calc-band.stone{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.micro{font-size:.75rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--brass);margin:0}
+.crumb{display:flex;flex-wrap:wrap;gap:6px 8px;font-size:.875rem;color:var(--muted);margin:0 0 18px}
+.crumb a{color:var(--muted)}
+.calc-h1{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:8px 0 12px;color:var(--fg);max-width:18ch}
+.calc-lede{font-size:1.05rem;line-height:1.5;color:var(--muted);margin:0 0 24px;max-width:60ch}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.preset-btn{appearance:none;background:transparent;border:1px solid var(--line-strong);border-radius:var(--radius);min-height:44px;padding:0 14px;font:inherit;font-size:.875rem;font-weight:700;color:var(--fg);cursor:pointer;transition:background 220ms var(--ease-craft),color 220ms var(--ease-craft),border-color 220ms var(--ease-craft)}
+.preset-btn:hover,.preset-btn[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:#f8f6f1}
+.calc-layout{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:56rem){.calc-layout{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:40px;align-items:start}}
+.calc-panel{display:grid;gap:20px}
+.field-row{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:40rem){.field-row{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr)}}
+.field-label{display:block;font-size:.75rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+select,input[type="number"]{font:inherit;padding:10px 12px;border:1px solid var(--line-strong);border-radius:var(--radius);background:#ffffff;color:var(--fg);min-height:44px;width:100%}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.size-grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:34rem){.size-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:48rem){.size-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.size-cell{padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);display:grid;gap:6px}
+.size-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.size-name{font-size:.875rem;font-weight:700;color:var(--fg)}
+.size-rate{font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.size-cell input[type="number"]{min-height:44px;padding:6px 10px;text-align:center;font-variant-numeric:tabular-nums}
+.summary-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;gap:14px}
+@media (min-width:56rem){.summary-box{position:sticky;top:24px}}
+.total-num{font-family:var(--font-display);font-size:clamp(2.25rem,4vw,3rem);font-weight:800;line-height:1;margin:0;font-variant-numeric:tabular-nums}
+.per-person{font-size:1rem;font-weight:700;color:var(--muted);margin:0;font-variant-numeric:tabular-nums}
+.breakdown-list{list-style:none;padding:12px 0 0;margin:0;border-top:1px solid var(--line);display:grid;gap:6px;font-size:.9375rem}
+.breakdown-list li{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.breakdown-list .b-muted{color:var(--muted)}
+.dates-dl{margin:4px 0 0;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:.9375rem}
+.dates-dl div{display:flex;justify-content:space-between;gap:12px}
+.dates-dl dt{color:var(--muted)}
+.dates-dl dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.summary-actions{display:grid;gap:10px;margin-top:4px}
+main a.btn.primary,main button.btn.primary{min-height:44px;padding:10px 18px;border-radius:var(--radius);background:var(--fg);border:1px solid var(--fg);color:#f8f6f1;font-weight:700;font-size:1rem;text-decoration:none;text-align:center;cursor:pointer;transition:background 220ms var(--ease-craft),border-color 220ms var(--ease-craft)}
+main a.btn.primary:hover,main button.btn.primary:hover{background:var(--brass);border-color:var(--brass)}
+main button.btn.ghost{min-height:44px;padding:10px 18px;border-radius:var(--radius);background:transparent;border:1px solid var(--fg);color:var(--fg);font-weight:700;font-size:.9375rem;cursor:pointer;transition:background 220ms var(--ease-craft),color 220ms var(--ease-craft)}
+main button.btn.ghost:hover{background:var(--fg);color:#f8f6f1}
+.status-note{font-size:.875rem;color:var(--brass);font-weight:700;min-height:1.25rem;margin:0}
+.fine-note{font-size:.875rem;color:var(--muted);margin:0;line-height:1.45}
+.section-hd{font-family:var(--font-display);font-size:clamp(1.45rem,2.6vw,2rem);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:0 0 10px}
+.table-wrap{overflow-x:auto;margin-top:20px}
+.price-table{width:100%;border-collapse:collapse;font-size:.9375rem;text-align:left;min-width:560px}
+.price-table th,.price-table td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.price-table thead th{font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:700}
+.faq{margin-top:20px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700;font-size:1rem;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brass);font-size:1.3rem;font-weight:400}
+.faq details[open] summary::after{content:"\2212"}
+.faq p{margin:0 0 18px;color:var(--muted);max-width:65ch;line-height:1.55}
+.print-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+@media print{.site-head,.site-foot,.preset-row,.summary-actions,.no-print{display:none!important}main{background:#fff}}
+</style>
+<script src="/visits.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"We Help For Less Team Apparel & Uniform Cost Calculator","url":"https://wehelpforless.com/custom-shop/team-cost-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free zero-login roster cost calculator for custom logo shirts, polos, hoodies, caps, quarter-zips, totes, and mugs with exact per-size pricing and shareable links.","provider":{"@id":"https://wehelpforless.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://wehelpforless.com/"},{"@type":"ListItem","position":2,"name":"Custom shop","item":"https://wehelpforless.com/custom-shop/"},{"@type":"ListItem","position":3,"name":"Team cost calculator","item":"https://wehelpforless.com/custom-shop/team-cost-calculator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much do 12 youth team shirts cost with a logo?","acceptedAnswer":{"@type":"Answer","text":"Twelve youth Group and spirit tees are $20 each, totaling $240 before shipping and sales tax. Adding 2 extra spare shirts brings the order to $280."}},{"@type":"Question","name":"How much do 20 custom team or staff shirts cost?","acceptedAnswer":{"@type":"Answer","text":"Twenty adult Group and spirit tees are $24 each, totaling $480 before shipping and tax, with no surcharge on sizes 2XL through 5XL. Twenty left-chest embroidered polos start at $640 for S through XL ($32 each), plus $2 for 2XL, $4 for 3XL, $6 for 4XL, and $8 for 5XL."}},{"@type":"Question","name":"Are there minimum orders, setup fees, or monthly store fees?","acceptedAnswer":{"@type":"Answer","text":"There is no minimum order and no monthly fee for a hosted company, school, or club store as long as it receives at least 1 order every 6 months ($5/month after 6 inactive months, or pause free anytime). Shipping and sales tax are added at checkout."}},{"@type":"Question","name":"How fast are mockups and delivery?","acceptedAnswer":{"@type":"Answer","text":"Your digital garment mockup arrives within 1 business day. Standard delivery is about two weeks after your written approval and order placement."}},{"@type":"Question","name":"Can we swap sizes after custom items are printed?","acceptedAnswer":{"@type":"Answer","text":"Size swaps are not offered on custom-printed items, so check sizes carefully before ordering. Misprints and damaged items are replaced or refunded."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="/"><img src="/brand/logo.svg" alt="We Help For Less" width="224" height="36"></a>
+<div class="head-tools">
+<nav class="site-nav" aria-label="Main"><a href="/#services">Services</a><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/#contact">Contact</a></nav>
+<a class="nav-phone" href="tel:+18882481333">(888) 248-1333</a>
+</div>
+</div></header>
+
+<main id="main">
+<section class="calc-band" aria-labelledby="calc-h"><div class="wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/custom-shop/">Custom shop</a><span>/</span><span>Team cost calculator</span></nav>
+<p class="micro">Free Tool · Zero Login · No Minimums</p>
+<h1 class="calc-h1" id="calc-h">Team apparel &amp; roster cost calculator.</h1>
+<p class="calc-lede">Enter mixed youth and adult sizes below to see the exact subtotal before shipping and tax, your 1-business-day mockup date, and a shareable link for coaches, athletic directors, or office managers. Built for Columbus, Dublin, Westerville, Grove City, Powell, Worthington, Hilliard, and New Albany teams.</p>
+
+<div class="preset-row no-print" role="group" aria-label="Quick roster presets">
+<button type="button" class="preset-btn" data-preset="youth12" aria-pressed="true">12-player youth roster ($240)</button>
+<button type="button" class="preset-btn" data-preset="team20" aria-pressed="false">20-shirt team order ($480)</button>
+<button type="button" class="preset-btn" data-preset="polos15" aria-pressed="false">15 staff polos (mixed S to 2XL)</button>
+<button type="button" class="preset-btn" data-preset="club50" aria-pressed="false">50-piece club run ($1,200)</button>
+</div>
+
+<div class="calc-layout">
+<div class="calc-panel">
+<div class="field-row">
+<div>
+<label class="field-label" for="sku-select">Garment or item</label>
+<select id="sku-select">
+<option value="group-spirit-tee" selected>Group &amp; spirit tee ($24 adult flat / $20 youth)</option>
+<option value="k500-polo">Team &amp; company polo ($32 base, 2XL to 5XL surcharge)</option>
+<option value="athletic-tee">Performance athletic tee ($28 base, 2XL to 3XL surcharge)</option>
+<option value="ls14014-qzip">Fleece quarter-zip ($39 base, 2XL to 3XL surcharge)</option>
+<option value="heavyweight-hoodie">Heavyweight hoodie ($44 base, 2XL to 3XL surcharge)</option>
+<option value="coach-cap">Coach cap ($26, one size)</option>
+<option value="canvas-tote">Heavy canvas tote ($22, one size)</option>
+<option value="team-mug">11 oz ceramic team mug ($14)</option>
+</select>
+</div>
+<div>
+<label class="field-label" for="spares-select">Extra spare pieces</label>
+<select id="spares-select">
+<option value="0" selected>0 spares</option>
+<option value="1">+1 spare (base adult/one size)</option>
+<option value="2">+2 spares (recommended)</option>
+<option value="3">+3 spares</option>
+</select>
+</div>
+</div>
+
+<div>
+<p class="field-label" id="sizes-heading">Quantities by size</p>
+<div class="size-grid" id="size-grid" role="group" aria-labelledby="sizes-heading"></div>
+</div>
+<p class="fine-note" id="sku-note">Group &amp; spirit tees have no extended-size surcharge for adult 2XL through 5XL. Youth sizes are $20 each.</p>
+</div>
+
+<aside class="summary-box" aria-live="polite" aria-label="Order cost estimate">
+<div>
+<p class="micro">Estimated Subtotal</p>
+<p class="total-num" id="total-out">$240</p>
+<p class="per-person" id="unit-out">$20.00 avg · 12 items</p>
+</div>
+<ul class="breakdown-list" id="breakdown-list"></ul>
+<dl class="dates-dl">
+<div><dt>Mockup proof by</dt><dd id="mockup-date">Next business day</dd></div>
+<div><dt>Est. delivery</dt><dd id="delivery-date">About two weeks</dd></div>
+<div><dt>Minimum order</dt><dd>None (1+)</dd></div>
+</dl>
+<p class="fine-note">Shipping and sales tax are added at checkout. Nothing prints until you give written approval on the mockup.</p>
+<div class="summary-actions no-print">
+<a class="btn primary" href="/custom-shop/">Preview your logo live</a>
+<button type="button" class="btn ghost" id="copy-link-btn">Copy shareable roster link</button>
+<p class="status-note" id="copy-status" role="status"></p>
+</div>
+</aside>
+</div>
+</div></section>
+
+<section class="calc-band stone" aria-labelledby="table-h"><div class="wrap">
+<p class="micro">Transparent Pricing</p>
+<h2 class="section-hd" id="table-h">All 8 custom blanks &amp; size surcharges.</h2>
+<p class="calc-lede" style="margin-bottom:0">Exact per-piece prices match the live catalog on <a href="/custom-shop/">/custom-shop/</a>. No hidden minimums.</p>
+<div class="table-wrap">
+<table class="price-table">
+<thead><tr><th scope="col">Item</th><th scope="col">Base price</th><th scope="col">Extended sizes</th><th scope="col">Placement</th><th scope="col">Proof &amp; delivery</th></tr></thead>
+<tbody>
+<tr><th scope="row">Group &amp; spirit tee</th><td>$24 adult · $20 youth</td><td>S to 5XL flat (no surcharge)</td><td>Full front / left chest</td><td>1-day proof · ~2 wk</td></tr>
+<tr><th scope="row">Team &amp; company polo</th><td>$32 (S to XL)</td><td>2XL +$2, 3XL +$4, 4XL +$6, 5XL +$8</td><td>Left chest</td><td>1-day proof · ~2 wk</td></tr>
+<tr><th scope="row">Performance athletic tee</th><td>$28 (S to XL)</td><td>2XL +$2, 3XL +$4</td><td>Full front / left chest</td><td>1-day proof · ~2 wk</td></tr>
+<tr><th scope="row">Fleece quarter-zip</th><td>$39 (S to XL)</td><td>2XL +$2, 3XL +$4</td><td>Left chest</td><td>1-day proof · ~2 wk</td></tr>
+<tr><th scope="row">Heavyweight hoodie</th><td>$44 (S to XL)</td><td>2XL +$2, 3XL +$4</td><td>Left chest / full front</td><td>1-day proof · ~2 wk</td></tr>
+<tr><th scope="row">Coach cap</th><td>$26</td><td>One size adjustable</td><td>Front panel</td><td>1-day proof · ~2 wk</td></tr>
+<tr><th scope="row">Heavy canvas tote</th><td>$22</td><td>One size</td><td>Front print</td><td>1-day proof · ~2 wk</td></tr>
+<tr><th scope="row">11 oz ceramic team mug</th><td>$14</td><td>11 oz</td><td>Full color</td><td>1-day proof · ~2 wk</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section class="calc-band" aria-labelledby="faq-h"><div class="wrap">
+<p class="micro">Common Questions</p>
+<h2 class="section-hd" id="faq-h">Pricing, proofs, and team store rules.</h2>
+<div class="faq">
+<details open><summary>How much do 12 youth team shirts cost with a logo?</summary><p>Twelve youth Group and spirit tees are $20 each, totaling $240 before shipping and sales tax. Adding 2 extra spare shirts brings the order to $280.</p></details>
+<details><summary>How much do 20 custom team or staff shirts cost?</summary><p>Twenty adult Group and spirit tees are $24 each, totaling $480 before shipping and tax, with no surcharge on sizes 2XL through 5XL. Twenty left-chest embroidered polos start at $640 for S through XL ($32 each), plus $2 for 2XL, $4 for 3XL, $6 for 4XL, and $8 for 5XL.</p></details>
+<details><summary>Are there minimum orders, setup fees, or monthly store fees?</summary><p>There is no minimum order and no monthly fee for a hosted company, school, or club store as long as it receives at least 1 order every 6 months ($5/month after 6 inactive months, or pause free anytime). Shipping and sales tax are added at checkout.</p></details>
+<details><summary>How fast are mockups and delivery?</summary><p>Your digital garment mockup arrives within 1 business day. Standard delivery is about two weeks after your written approval and order placement.</p></details>
+<details><summary>Can we swap sizes after custom items are printed?</summary><p>Size swaps are not offered on custom-printed items, so check sizes carefully before ordering. Misprints and damaged items are replaced or refunded.</p></details>
+</div>
+<div class="print-row no-print">
+<a class="btn primary" href="/custom-shop/">Go to Custom Shop</a>
+<button type="button" class="btn ghost" id="print-btn">Print estimate sheet</button>
+</div>
+</div></section>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+<p>&copy; 2026 We Help For Less &middot; Wyatt Sparks Limited, Columbus, Ohio</p>
+<p class="foot-links"><a href="/about/">About</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="mailto:hello@wehelpforless.com">hello@wehelpforless.com</a> &middot; <a href="tel:+18882481333">(888) 248-1333</a></p>
+</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var SURCHARGE={"2XL":2,"3XL":4,"4XL":6,"5XL":8};
+  var YOUTH_PRICE=20;
+  var CATALOG={
+    "group-spirit-tee":{name:"Group & spirit tee",base:24,flatAdult:true,note:"Group & spirit tees have no extended-size surcharge for adult 2XL through 5XL. Youth sizes are $20 each.",sizes:["Youth S","Youth M","Youth L","S","M","L","XL","2XL","3XL","4XL","5XL"],spareSize:"L"},
+    "k500-polo":{name:"Team & company polo",base:32,flatAdult:false,note:"Base $32 for S to XL. Extended sizes add $2 (2XL), $4 (3XL), $6 (4XL), and $8 (5XL).",sizes:["S","M","L","XL","2XL","3XL","4XL","5XL"],spareSize:"L"},
+    "athletic-tee":{name:"Performance athletic tee",base:28,flatAdult:false,note:"Base $28 for S to XL. Extended sizes add $2 (2XL) and $4 (3XL).",sizes:["S","M","L","XL","2XL","3XL"],spareSize:"L"},
+    "ls14014-qzip":{name:"Fleece quarter-zip",base:39,flatAdult:false,note:"Base $39 for S to XL. Extended sizes add $2 (2XL) and $4 (3XL).",sizes:["S","M","L","XL","2XL","3XL"],spareSize:"L"},
+    "heavyweight-hoodie":{name:"Heavyweight hoodie",base:44,flatAdult:false,note:"Base $44 for S to XL. Extended sizes add $2 (2XL) and $4 (3XL).",sizes:["S","M","L","XL","2XL","3XL"],spareSize:"L"},
+    "coach-cap":{name:"Coach cap",base:26,flatAdult:true,note:"Adjustable one-size cotton twill cap at $26 each.",sizes:["One size"],spareSize:"One size"},
+    "canvas-tote":{name:"Heavy canvas tote",base:22,flatAdult:true,note:"One-size heavy canvas tote bag at $22 each.",sizes:["One size"],spareSize:"One size"},
+    "team-mug":{name:"11 oz ceramic team mug",base:14,flatAdult:true,note:"11 oz full-color ceramic team mug at $14 each.",sizes:["11 oz"],spareSize:"11 oz"}
+  };
+  var PRESETS={
+    youth12:{sku:"group-spirit-tee",spares:0,qtys:{"Youth S":3,"Youth M":5,"Youth L":4}},
+    team20:{sku:"group-spirit-tee",spares:0,qtys:{"S":2,"M":6,"L":7,"XL":3,"2XL":2}},
+    polos15:{sku:"k500-polo",spares:0,qtys:{"S":1,"M":4,"L":5,"XL":3,"2XL":2}},
+    club50:{sku:"group-spirit-tee",spares:0,qtys:{"Youth M":6,"Youth L":6,"S":6,"M":10,"L":12,"XL":6,"2XL":4}}
+  };
+
+  var skuEl=document.getElementById("sku-select");
+  var sparesEl=document.getElementById("spares-select");
+  var sizeGrid=document.getElementById("size-grid");
+  var totalOut=document.getElementById("total-out");
+  var unitOut=document.getElementById("unit-out");
+  var breakdownEl=document.getElementById("breakdown-list");
+  var skuNoteEl=document.getElementById("sku-note");
+  var copyStatus=document.getElementById("copy-status");
+  var dateFmt=new Intl.DateTimeFormat("en-US",{weekday:"short",month:"short",day:"numeric"});
+  var qtyMap={};
+
+  function unitPrice(sku,size){
+    var p=CATALOG[sku];
+    if(size.indexOf("Youth")===0)return YOUTH_PRICE;
+    if(p.flatAdult)return p.base;
+    return p.base+(SURCHARGE[size]||0);
+  }
+  function addBizDays(start,days){
+    var d=new Date(start.getTime()),left=days;
+    while(left>0){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)left-=1;}
+    return d;
+  }
+  function safeInt(v){
+    var n=parseInt(v,10);
+    if(isNaN(n)||n<0)return 0;
+    return Math.min(n,500);
+  }
+  function money(n){
+    return "$"+n.toLocaleString("en-US",{minimumFractionDigits:n%1===0?0:2,maximumFractionDigits:2});
+  }
+  function renderSizes(){
+    var sku=skuEl.value,p=CATALOG[sku];
+    skuNoteEl.textContent=p.note;
+    sizeGrid.innerHTML="";
+    p.sizes.forEach(function(size){
+      var cell=document.createElement("div");cell.className="size-cell";
+      var head=document.createElement("div");head.className="size-head";
+      var nm=document.createElement("label");nm.className="size-name";nm.setAttribute("for","qty-"+size.replace(/\s+/g,"-"));nm.textContent=size;
+      var rt=document.createElement("span");rt.className="size-rate";rt.textContent="$"+unitPrice(sku,size);
+      head.appendChild(nm);head.appendChild(rt);
+      var inp=document.createElement("input");
+      inp.type="number";inp.min="0";inp.max="500";inp.inputMode="numeric";
+      inp.id="qty-"+size.replace(/\s+/g,"-");
+      inp.value=String(safeInt(qtyMap[size]||0));
+      inp.addEventListener("input",function(){qtyMap[size]=safeInt(inp.value);clearPresetActive();updateTotals();});
+      cell.appendChild(head);cell.appendChild(inp);
+      sizeGrid.appendChild(cell);
+    });
+  }
+  function clearPresetActive(){
+    document.querySelectorAll(".preset-btn").forEach(function(b){b.setAttribute("aria-pressed","false");});
+  }
+  function updateTotals(){
+    var sku=skuEl.value,p=CATALOG[sku],spares=safeInt(sparesEl.value);
+    var total=0,count=0,rows=[];
+    p.sizes.forEach(function(size){
+      var q=safeInt(qtyMap[size]||0);
+      if(q>0){
+        var rate=unitPrice(sku,size);
+        var line=q*rate;
+        total+=line;count+=q;
+        rows.push("<li><span>"+q+" &times; "+size+" (@ $"+rate+")</span><span>"+money(line)+"</span></li>");
+      }
+    });
+    if(spares>0){
+      var spRate=unitPrice(sku,p.spareSize);
+      var spLine=spares*spRate;
+      total+=spLine;count+=spares;
+      rows.push("<li class=\"b-muted\"><span>+"+spares+" spare ("+p.spareSize+" @ $"+spRate+")</span><span>"+money(spLine)+"</span></li>");
+    }
+    totalOut.textContent=money(total);
+    unitOut.textContent=count>0?(money(total/count)+" avg · "+count+" "+(count===1?"item":"items")):"0 items selected";
+    breakdownEl.innerHTML=rows.length?rows.join(""):"<li class=\"b-muted\"><span>Enter quantities above to build your quote.</span><span>$0</span></li>";
+    var now=new Date();
+    document.getElementById("mockup-date").textContent=dateFmt.format(addBizDays(now,1));
+    document.getElementById("delivery-date").textContent="Around "+dateFmt.format(addBizDays(now,10));
+  }
+  function applyPreset(key){
+    var pr=PRESETS[key];if(!pr)return;
+    skuEl.value=pr.sku;sparesEl.value=String(pr.spares);
+    qtyMap={};
+    Object.keys(pr.qtys).forEach(function(k){qtyMap[k]=pr.qtys[k];});
+    document.querySelectorAll(".preset-btn").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.preset===key?"true":"false");});
+    renderSizes();updateTotals();
+  }
+  function loadFromQuery(){
+    var params=new URLSearchParams(window.location.search);
+    var sku=params.get("sku");
+    if(!sku||!CATALOG[sku]){applyPreset("youth12");return;}
+    skuEl.value=sku;
+    sparesEl.value=String(Math.min(3,safeInt(params.get("spares")||0)));
+    qtyMap={};
+    var qStr=params.get("q")||"";
+    qStr.split(",").forEach(function(pair){
+      var parts=pair.split(":");
+      if(parts.length===2){
+        var sz=decodeURIComponent(parts[0]);
+        if(CATALOG[sku].sizes.indexOf(sz)!==-1){qtyMap[sz]=safeInt(parts[1]);}
+      }
+    });
+    clearPresetActive();
+    renderSizes();updateTotals();
+  }
+  skuEl.addEventListener("change",function(){
+    var prev=CATALOG[skuEl.value];
+    var nextMap={};
+    prev.sizes.forEach(function(sz){if(qtyMap[sz])nextMap[sz]=qtyMap[sz];});
+    qtyMap=nextMap;
+    clearPresetActive();
+    renderSizes();updateTotals();
+  });
+  sparesEl.addEventListener("change",updateTotals);
+  document.querySelectorAll(".preset-btn").forEach(function(btn){
+    btn.addEventListener("click",function(){applyPreset(btn.dataset.preset);copyStatus.textContent="";});
+  });
+  document.getElementById("copy-link-btn").addEventListener("click",function(){
+    var sku=skuEl.value,p=CATALOG[sku];
+    var pairs=[];
+    p.sizes.forEach(function(sz){
+      var q=safeInt(qtyMap[sz]||0);
+      if(q>0)pairs.push(encodeURIComponent(sz)+":"+q);
+    });
+    var params=new URLSearchParams();
+    params.set("sku",sku);
+    if(safeInt(sparesEl.value)>0)params.set("spares",String(safeInt(sparesEl.value)));
+    if(pairs.length)params.set("q",pairs.join(","));
+    var url=window.location.origin+window.location.pathname+"?"+params.toString();
+    function done(){copyStatus.textContent="Shareable roster link copied.";}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){
+        var t=document.createElement("textarea");t.value=url;document.body.appendChild(t);t.select();document.execCommand("copy");document.body.removeChild(t);done();
+      });
+    }else{
+      var t=document.createElement("textarea");t.value=url;document.body.appendChild(t);t.select();document.execCommand("copy");document.body.removeChild(t);done();
+    }
+  });
+  document.getElementById("print-btn").addEventListener("click",function(){window.print();});
+  loadFromQuery();
+})();
+</script>
+</body>
+</html>

@@ -63,6 +63,13 @@ def build_sitemap_xml(data: dict) -> str:
             if loc not in seen:
                 seen.add(loc)
                 lines.append(f"<url><loc>{loc}</loc><lastmod>{svc['lastmod']}</lastmod></url>")
+    for extra_url, extra_lastmod in (
+        ("/custom-shop/team-cost-calculator/", "2026-12-19"),
+    ):
+        loc = f"{domain}{extra_url}"
+        if loc not in seen and html_path_for_url(extra_url) and html_path_for_url(extra_url).is_file():
+            seen.add(loc)
+            lines.append(f"<url><loc>{loc}</loc><lastmod>{extra_lastmod}</lastmod></url>")
     lines.append("</urlset>")
     return "\n".join(lines) + "\n"
 
@@ -229,6 +236,10 @@ def validate(data: dict, check_sitemap_sync: bool) -> list[str]:
                 if d in descs_seen:
                     errors.append(f"Duplicate meta description on {svc['url']}")
                 descs_seen.add(d)
+
+    # Validate standalone indexable interactive tool pages
+    for tool_rel in ("custom-shop/team-cost-calculator/index.html",):
+        check_page(ROOT / tool_rel, expect_indexable=True, is_live_service=False, errors=errors)
 
     # Validate non-indexed sample and sub-privacy pages
     for extra_rel in (
