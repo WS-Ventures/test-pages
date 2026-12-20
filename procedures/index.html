@@ -85,7 +85,7 @@ main .btn:focus-visible,main a:focus-visible,main button:focus-visible,main summ
 @media (max-width:44rem){
   .site-head .wrap{padding:8px 16px;gap:6px 12px}
   .site-head .brand img{height:28px;width:auto}
-  .site-head .site-nav a,.site-head .nav-phone{font-size:.875rem;min-height:36px}
+  .site-head .site-nav a{font-size:1rem;min-height:44px}.site-head .nav-phone{font-size:.9375rem;min-height:44px}
 }
 
 .proc-crumbs{font-size:.9375rem;color:var(--muted);padding-top:20px;margin:0}
@@ -624,6 +624,19 @@ main .btn:focus-visible,main a:focus-visible,main button:focus-visible,main summ
   .s-head,.scope-bar,.s-body,.s-foot{padding-left:16px;padding-right:16px}
   .langs{width:100%;justify-content:space-between}
   .langs a{flex:1;justify-content:center;padding:0 8px;font-size:12.5px}
+}
+
+/* Mobile type floor: body, price terms, step text and disclosures at 16px+ on phones */
+@media (max-width:34rem){
+  .proc-crumbs a{display:inline-flex;align-items:center;min-height:44px}
+  .proc-crumbs,.jump-link,.made-up,.ledger-terms,.ledger-go,.print-btn,.gap-note,.end-go,.end-ai{font-size:1rem}
+  .ledger-specs div{font-size:1rem}
+  .proc-hero-visual figcaption{font-size:1rem}
+  .card{font-size:16px}
+  .s-brand{font-size:16px;letter-spacing:.06em}
+  .langs a{font-size:16px}
+  .time-pill span,.scope-bar,.scope-note,.steps li,.map-box h3,.map-note,.rag,.rag b,.safety-box h3,.safety-box ul,.wrong-box,.wrong-box h3,.s-foot{font-size:16px}
+  .steps li{grid-template-columns:18px 24px 1fr}
 }
 
 @media (prefers-reduced-motion:reduce){

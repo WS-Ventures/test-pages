@@ -456,3 +456,10 @@ body:not(.dd-page) footer{color:var(--muted);font-size:.95rem;padding-top:20px;p
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none !important;animation:none !important}
 }
+
+/* Mobile type floor: body, price terms, step text and disclosures at 16px+ on phones */
+@media (max-width:34rem){
+  .dd-back,.dd-price-lbl,.dd-next,.dd-example-cap,.dd-steps p,.dd-ctrl p,.dd-faq p,.dd-close p,.dd-foot{font-size:1rem}
+  .dd-wb-meta,.dd-draft-sub,.dd-wb-note,.dd-wb-btn{font-size:1rem}
+  .dd-sources-strip{font-size:1rem}
+}

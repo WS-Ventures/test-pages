@@ -90,4 +90,5 @@ p{margin:0 0 16px}
 .site-foot li{padding:0}
 .site-foot li a{min-height:44px;display:inline-flex;align-items:center}
 @media (max-width:30rem){.brand img{height:30px}}
+@media (max-width:34rem){.site-foot p>a[href^="tel:"]:only-child{display:inline-flex;align-items:center;min-height:44px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none !important;animation:none !important}}
