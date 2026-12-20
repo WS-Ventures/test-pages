@@ -69,7 +69,7 @@ main a.btn.ghost:hover,main button.btn.ghost:hover,dialog.buy-dialog .btn.ghost:
 @media (max-width:44rem){
   .site-head .wrap{padding:8px 16px;gap:6px 12px}
   .site-head .brand img{height:28px;width:auto}
-  .site-head .site-nav a,.site-head .nav-phone{font-size:.875rem;min-height:36px}
+  .site-head .site-nav a{font-size:1rem;min-height:44px}.site-head .nav-phone{font-size:.9375rem;min-height:44px}
 }
 
 /* Act 1: Interactive Monumental Studio Hero */
@@ -335,6 +335,13 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 
 @media (prefers-reduced-motion:reduce){
   .hero-stage img,.hero-stage canvas,.prod-stage img,.prod-stage canvas,.stage-cue,.browser-frame img,.cat-img-wrap img,.uni-stage img,.sw-dot .dot-fill{transition:none!important}
+}
+
+/* Mobile type floor: body, price terms and disclosures at 16px+ on phones; every control 44px+ */
+@media (max-width:34rem){
+  .lookbook-head p,.dock-status,.pick-strip,.deal-cap,.team-cta-box p,.team-cities,.steps-row p,.shop-meta-row p,.modal-note,.uni-card p,.cat-meta,.dot-label{font-size:1rem}
+  .cat-meta{line-height:1.4}
+  .prod-title-btn{min-height:44px}
 }
 </style>
 <script src="/visits.js" defer></script>
