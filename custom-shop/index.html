@@ -126,6 +126,19 @@ main a.btn.ghost:hover,main button.btn.ghost:hover,dialog.buy-dialog .btn.ghost:
 .hero-cfg-link{appearance:none;background:transparent;border:0;padding:8px 0;min-height:44px;font:inherit;font-size:.875rem;font-weight:700;color:var(--brass);cursor:pointer;white-space:nowrap}
 .hero-cfg-link:hover{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 
+/* Craft Proof Band: 6s studio macro embroidery loop */
+.craft-proof-grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media (min-width:56rem){.craft-proof-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px}}
+.craft-media{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--studio-dark);aspect-ratio:16/9}
+.craft-media video{width:100%;height:100%;object-fit:cover;display:block}
+.craft-toggle{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 16px;border-radius:var(--radius);border:1px solid rgba(248,246,241,.4);background:rgba(20,21,23,.86);color:#f8f6f1;font:inherit;font-size:.875rem;font-weight:700;cursor:pointer;transition:background 220ms var(--ease-craft),border-color 220ms var(--ease-craft)}
+.craft-toggle:hover{background:var(--brass);border-color:var(--brass)}
+.craft-toggle:focus-visible{outline:2px solid #f8f6f1;outline-offset:2px}
+.craft-copy{display:grid;gap:14px;align-content:center}
+.craft-copy p{margin:0;color:var(--muted);line-height:1.55;max-width:42ch}
+.craft-copy .craft-link{justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+.craft-copy .craft-link:hover{color:var(--brass);border-bottom-color:var(--brass)}
+
 /* Act 2: Borderless 4-Column Quick-Buy Lookbook */
 .shop-band{padding:64px 0;background:var(--bg)}
 @media (min-width:56rem){.shop-band{padding:96px 0}}
@@ -391,6 +404,24 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 </div>
 <button type="button" class="hero-cfg-link" id="hero-configure-btn">Configure piece &rarr;</button>
 </div>
+</div>
+</div>
+</div></section>
+
+<!-- CRAFT PROOF: 6S MACRO EMBROIDERY LOOP -->
+<section class="shop-band stone craft-proof" id="craft-proof" aria-labelledby="craft-proof-h"><div class="wrap">
+<div class="craft-proof-grid">
+<div class="craft-media">
+<video id="craft-loop-video" autoplay muted loop playsinline preload="metadata" poster="/custom-shop/img/custom-shop-hero.webp" width="1280" height="720" aria-label="Six-second macro push-in showing brass embroidery stitches and zipper teeth on a folded navy fleece quarter-zip.">
+<source src="/custom-shop/img/craft-macro-loop.mp4" type="video/mp4">
+</video>
+<button type="button" class="craft-toggle" id="craft-loop-toggle" aria-pressed="false" aria-label="Pause background craft video">Pause motion</button>
+</div>
+<div class="craft-copy">
+<p class="micro hero-eyebrow">Studio Craft · Up Close</p>
+<h2 class="section-hd" id="craft-proof-h">Heavy blanks, tight stitching.</h2>
+<p>8.25 oz fleece quarter-zips, pique polos, and brushed twill caps built for everyday wear. Every order gets a 1-business-day proof before anything prints, and misprints are replaced or refunded.</p>
+<a class="craft-link" href="#blanks">Browse all 8 blanks &rarr;</a>
 </div>
 </div>
 </div></section>
@@ -1586,6 +1617,29 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
   Promise.all([loadImg(SAMPLE_LIGHT_SVG),loadImg(SAMPLE_DARK_SVG)]).then(function(arr){
     state.sampleLightImg=arr[0];state.sampleDarkImg=arr[1];
   });
+
+  // Respect reduced motion & wire accessible toggle on craft macro loop
+  var craftVid=document.getElementById("craft-loop-video");
+  var craftBtn=document.getElementById("craft-loop-toggle");
+  if(craftVid&&craftBtn){
+    var syncCraftBtn=function(){
+      var paused=craftVid.paused;
+      craftBtn.textContent=paused?"Play motion":"Pause motion";
+      craftBtn.setAttribute("aria-pressed",String(paused));
+      craftBtn.setAttribute("aria-label",paused?"Play background craft video":"Pause background craft video");
+    };
+    if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      craftVid.removeAttribute("autoplay");
+      craftVid.pause();
+    }
+    syncCraftBtn();
+    craftBtn.addEventListener("click",function(){
+      if(craftVid.paused){craftVid.play().catch(function(){});}else{craftVid.pause();}
+      syncCraftBtn();
+    });
+    craftVid.addEventListener("play",syncCraftBtn);
+    craftVid.addEventListener("pause",syncCraftBtn);
+  }
 })();
 </script>
 </body>
