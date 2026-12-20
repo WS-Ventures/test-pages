@@ -1549,9 +1549,9 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
       var bName=document.getElementById("m-name").value.trim(),bEmail=document.getElementById("m-email").value.trim();
       if(!bName||!bEmail){resBox.hidden=false;resBox.textContent="Please enter your name or group and your email address.";return;}
       submitBtn.disabled=true;submitBtn.textContent="Sending request...";
-      fetch(API_BASE+"/api/mockup-request",{
+      fetch(API_BASE+"/api/inquiry",{
         method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({kind:"send_later",name:bName,email:bEmail,sku:p.sku,title:p.title,color:state.modalColor,size:state.modalSize,placement:state.modalPlace,quantity:qty,notes:"Send artwork later. Estimated merchandise total: $"+(unitPriceFor(p.sku,p.base,state.modalSize)*qty)+"."})
+        body:JSON.stringify({kind:"send_later",sourcePage:location.pathname,name:bName,email:bEmail,sku:p.sku,title:p.title,color:state.modalColor,size:state.modalSize,placement:state.modalPlace,quantity:qty,notes:"Send artwork later. Estimated merchandise total: $"+(unitPriceFor(p.sku,p.base,state.modalSize)*qty)+"."})
       }).then(function(r){return r.json();}).then(function(d){
         resBox.hidden=false;
         resBox.textContent=d.ok?("Request saved (Ref "+String(d.referenceId||"")+"). We will email you within 1 business day so you can reply with your logo file."):(d.error||"Could not save request right now.");
@@ -1570,7 +1570,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
     fetch(API_BASE+"/api/mockup-request",{
       method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({
-        kind:"mockup_request",sku:p.sku,productTemplateId:state.templateMap[p.sku]||null,title:p.title,
+        kind:"mockup_request",sourcePage:location.pathname,sku:p.sku,productTemplateId:state.templateMap[p.sku]||null,title:p.title,
         color:state.modalColor,size:state.modalSize,quantity:qty,placement:state.modalPlace,
         logoDataUrl:state.logoDataUrl,logoFilename:state.logoName||"logo.png",
         logoSource:state.logoSource||"upload",logoSourceDomain:state.logoDomain||"",
@@ -1601,7 +1601,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
     btn.disabled=true;btn.textContent="Sending...";
     fetch(API_BASE+"/api/inquiry",{
       method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({name:document.getElementById("inq-name").value,email:document.getElementById("inq-email").value,phone:document.getElementById("inq-phone").value,item:document.getElementById("inq-item").value,notes:document.getElementById("inq-notes").value})
+      body:JSON.stringify({sourcePage:location.pathname,name:document.getElementById("inq-name").value,email:document.getElementById("inq-email").value,phone:document.getElementById("inq-phone").value,item:document.getElementById("inq-item").value,notes:document.getElementById("inq-notes").value})
     }).then(function(r){return r.json();}).then(function(d){
       msg.hidden=false;
       if(d.ok){msg.textContent="Request received (Ref "+d.referenceId+"). We will reply within 1 business day, or call/text (888) 248-1333.";e.target.reset();}
