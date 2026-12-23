@@ -151,6 +151,28 @@
       "indexable": false,
       "lastmod": "2026-12-07",
       "packet_link": "league-desk"
+    },
+    {
+      "slug": "team-uniforms",
+      "name": "Team uniforms (preview)",
+      "url": "/team-uniforms/",
+      "one_line_promise": "Preview only: design a team uniform, add players, and see a proof. Not open for orders.",
+      "price_line": "Example price only. Not open for orders.",
+      "offer_price": null,
+      "offer_currency": "USD",
+      "turnaround": "Not open yet.",
+      "audience": "Youth team organizers",
+      "area": "home-and-family",
+      "subarea": null,
+      "area_served": "Dallas and Fort Worth",
+      "tags": [
+        "apparel",
+        "team-gear"
+      ],
+      "status": "draft",
+      "indexable": false,
+      "lastmod": "2026-12-23",
+      "packet_link": "youth-team-gear"
     }
   ]
 }
