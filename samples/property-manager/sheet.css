@@ -1,0 +1,66 @@
+/* Fernlatch Stays sample set: one Letter side each, readable on a phone. */
+.sheet{--ink:#1c2550;--mute:#4a5273;--ice:#eef1f6;--rule:#cfd5e3;--red:#b3261e;--mark:#ffc53d;background:#fff;color:#1a2038;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;font-size:16px;line-height:1.42}
+.sheet *{box-sizing:border-box}
+.sheet p,.sheet h3,.sheet h4,.sheet ol,.sheet ul{margin:0;padding:0}
+.sheet ol,.sheet ul{list-style:none}
+.sheet q{quotes:"\201C" "\201D";font-weight:700}
+.sh{background:var(--ink);color:#fff;padding:14px 18px}
+.sh .firm{font-size:16px;color:#d5dbf0}
+.sh h3{font-family:var(--font-display);font-size:26px;font-weight:800;line-height:1.12;letter-spacing:-.015em;color:#fff}
+.sheet .when{background:var(--ice);padding:9px 18px;border-bottom:1px solid var(--rule)}
+.bd{display:grid;gap:18px;padding:16px 18px}
+.em{border:2px solid var(--red);border-radius:6px;padding:9px 12px;margin-bottom:10px}
+.em b{color:var(--red)}
+.st li{display:grid;grid-template-columns:20px 24px 1fr;gap:6px;padding:6px 0;border-bottom:1px solid #e4e8f1}
+.st.tk li{grid-template-columns:20px 1fr;gap:10px}
+.bx{display:inline-block;width:16px;height:16px;border:1.75px solid var(--ink);border-radius:3px;margin-top:3px;flex:none}
+.st .n{font-family:var(--font-display);font-weight:800;color:var(--ink);text-align:right;padding-right:4px;font-variant-numeric:tabular-nums}
+.mh{font-family:var(--font-display);font-size:17px;font-weight:800;color:var(--ink);margin:14px 0 4px!important}
+.mn>.mh:first-child{margin-top:0!important}
+.sd{display:grid;gap:12px;align-content:start}
+.bxs{background:var(--ice);border-radius:6px;padding:11px 13px}
+.bxs h4{font-family:var(--font-display);font-size:17px;font-weight:800;color:var(--ink);line-height:1.2;margin-bottom:5px}
+.bxs.red{background:#fdf1f0}.bxs.red h4{color:var(--red)}
+.bxs p+p,.bxs ul+p,.bxs ol+p,.bxs table+p{margin-top:5px}
+.pl li{padding-left:16px;position:relative}
+.pl li::before{content:"";position:absolute;left:3px;top:.62em;width:5px;height:5px;border-radius:50%;background:currentColor}
+ol.pl{counter-reset:a}ol.pl li{counter-increment:a}ol.pl li::before{content:counter(a) ".";background:none;top:0;left:0;width:auto;height:auto;font-weight:700}
+.ph{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tb{width:100%;border-collapse:collapse}
+.tb th,.tb td{text-align:left;vertical-align:top;padding:6px 10px 6px 0;border-bottom:1px solid var(--rule);font-weight:400}
+.tb th{font-weight:700;color:var(--ink)}
+.bxs .tb th{width:42%}
+.try th{width:33%}.msg th{width:42%}.msg .bx{margin:0 8px -2px 0}
+.lad{border-left:4px solid var(--ink);margin:6px 0 6px 26px;padding-left:12px}
+.lad p{display:grid;grid-template-columns:118px 1fr;gap:8px;padding:5px 0}
+.lad b{font-family:var(--font-display);font-variant-numeric:tabular-nums}
+.fill{border:1px solid var(--rule);border-radius:6px;padding:4px 14px 14px;margin-top:8px}
+.fill p{display:flex;gap:8px;padding-top:14px;font-weight:700}.fill i{flex:1;border-bottom:1px solid var(--ink)}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big2 .ph{font-size:19px}
+.nt{color:var(--mute);margin:6px 0!important}
+.rules .pg{font-family:var(--font-display);font-weight:800;text-align:right;padding-right:0;color:var(--ink)}
+.rules th{width:29%}
+.sheet mark{background:linear-gradient(transparent 8%,var(--mark) 8%,var(--mark) 92%,transparent 92%);color:inherit;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 3px}
+.sf{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--ice);border-top:1px solid var(--rule);padding:8px 18px;color:var(--mute)}
+@media (min-width:52rem){.sheet:not(.one) .bd{grid-template-columns:1.5fr 1fr;gap:24px}}
+@media (max-width:40rem){
+ .qs,.qs tbody,.qs tr,.qs th,.qs td{display:block;width:auto}.qs .hd{display:none}
+ .qs tr{padding:10px 0;border-bottom:1px solid var(--rule)}.qs th,.qs td{border:0;padding:2px 0}
+ .qs td::before{content:attr(data-l) ": ";color:var(--mute)}
+ .big2{grid-template-columns:1fr}
+ .bxs .tb th{width:38%}
+}
+@page{size:letter;margin:.4in}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .noprint,.site-head,.site-foot,.skip{display:none!important}
+ html,body,main{background:#fff!important}main,main .wrap{padding:0!important;max-width:none!important}
+ .sheet{break-after:page;break-inside:avoid;border-radius:0;font-size:11.5pt;line-height:1.36;margin:0!important;height:10.15in;display:flex;flex-direction:column}
+ .sheet .bd{flex:1;align-content:start;padding:11pt 13pt}
+ .sheet:not(.one) .bd{grid-template-columns:1.55fr 1fr;gap:16pt}
+ .sh{padding:10pt 13pt}.sh .firm{font-size:11pt}.sh h3{font-size:22pt}.sheet .when{padding:6pt 13pt}.sf{padding:5pt 13pt;font-size:10pt}
+ .mh,.bxs h4{font-size:12pt}.mh{margin-top:9pt!important}
+ #p2,#p4,#p5,#card{font-size:12.3pt;line-height:1.4}#p2 .mh,#p4 .mh,#p5 .mh{margin-top:14pt!important}#p2 .st li,#p5 .st li{padding:7pt 0}#p4 .msg th,#p4 .msg td,#card .rules th,#card .rules td,#p5 .big th,#p5 .big td{padding-top:9pt;padding-bottom:9pt}
+ .sheet:last-of-type{break-after:auto}
+ .ask{font-size:9.4pt;line-height:1.28}.ask .sh h3 br{display:none}.ask .tb th,.ask .tb td{padding:2.4pt 8pt 2.4pt 0}.ask .qs th{width:25%}.ask .qs.g th{width:46%}
+}
