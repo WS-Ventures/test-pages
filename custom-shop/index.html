@@ -175,6 +175,7 @@ main a.btn.ghost:hover,main button.btn.ghost:hover,dialog.buy-dialog .btn.ghost:
 .sw-dot[aria-pressed="true"] .dot-fill{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fg);transform:scale(1.05)}
 .sw-dot:hover .dot-fill{transform:scale(1.1)}
 .sw-dot:focus-visible{outline:2px solid var(--brass);outline-offset:-4px}
+.prod-fit{margin:0;font-size:.8125rem;line-height:1.4;color:var(--muted)}
 .dot-label{font-size:.8125rem;color:var(--muted);margin-left:2px}
 
 /* Quiet Tools Drawers */
@@ -336,7 +337,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 
 /* Mobile type floor: body, price terms and disclosures at 16px+ on phones; every control 44px+ */
 @media (max-width:34rem){
-  .lookbook-head p,.dock-status,.pick-strip,.deal-cap,.team-cta-box p,.team-cities,.steps-row p,.shop-meta-row p,.modal-note,.uni-card p,.cat-meta,.dot-label{font-size:1rem}
+  .lookbook-head p,.dock-status,.pick-strip,.deal-cap,.team-cta-box p,.team-cities,.steps-row p,.shop-meta-row p,.modal-note,.uni-card p,.cat-meta,.dot-label,.prod-fit{font-size:1rem}
   .cat-meta{line-height:1.4}
   .prod-title-btn{min-height:44px}
 }
@@ -362,7 +363,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 <div class="hero-copy">
 <p class="micro hero-eyebrow">Columbus Apparel Studio · No Minimums</p>
 <h1 id="shop-h">Your logo on real gear.</h1>
-<p class="hero-lede">Order 1 printed piece (proof in 1 business day, US delivery estimated 5 to 12 business days from order), or launch a $0 hosted company store.</p>
+<p class="hero-lede">Order 1 printed piece, or launch a $0 hosted company store. US delivery is estimated at 5 to 12 business days from order, longer at the holidays.</p>
 
 <div class="logo-dock" role="region" aria-label="Preview your logo live">
 <div class="dock-tabs" role="tablist" aria-label="Logo input method">
@@ -434,6 +435,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 <p class="micro hero-eyebrow">Quick Buy · No Minimum</p>
 <h2 class="section-hd" id="blanks-h">Pick a blank, get a 1-day proof.</h2>
 <p class="band-sub">Same per-piece price for 1 or 100. 2XL and up cost $2 to $8 more on some items. Shipping and tax at checkout. Misprints replaced or refunded; no size swaps.</p>
+<p class="band-sub">US delivery is an estimate, with no refund for a late order. You can cancel within 1 hour of ordering. Report damaged, misprinted or wrong items within 30 days of delivery, with photos, for a replacement or refund.</p>
 </div>
 </div>
 
@@ -463,6 +465,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 <button type="button" class="prod-title-btn open-buy" data-sku="k500-polo">Team &amp; company polo</button>
 <p class="prod-price">$32</p>
 </div>
+<p class="prod-fit">2XL and up +$2 to +$8. Runs large.</p>
 <div class="dot-row" role="group" aria-label="Polo color">
 <button type="button" class="sw-dot" data-sku="k500-polo" data-color="White" data-tone="light" data-src="/custom-shop/img/blank-polo-white.webp?v=stone2" data-sample="/custom-shop/img/sample-polo-white.webp?v=print1" aria-label="White" aria-pressed="true"><span class="dot-fill" style="background:#ffffff"></span></button>
 <button type="button" class="sw-dot" data-sku="k500-polo" data-color="Navy" data-tone="dark" data-src="/custom-shop/img/blank-polo-navy.webp?v=stone2" data-sample="" aria-label="Navy" aria-pressed="false"><span class="dot-fill" style="background:#1c2a3a"></span></button>
@@ -481,6 +484,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 <button type="button" class="prod-title-btn open-buy" data-sku="ls14014-qzip">Fleece quarter-zip</button>
 <p class="prod-price">$39</p>
 </div>
+<p class="prod-fit">2XL +$2, 3XL +$4.</p>
 <div class="dot-row" role="group" aria-label="Quarter-zip color">
 <button type="button" class="sw-dot" data-sku="ls14014-qzip" data-color="Navy" data-tone="dark" data-src="/custom-shop/img/blank-qzip-navy.webp" data-sample="/custom-shop/img/sample-qzip-navy.webp?v=print1" aria-label="Navy" aria-pressed="true"><span class="dot-fill" style="background:#1c2a3a"></span></button>
 <button type="button" class="sw-dot" data-sku="ls14014-qzip" data-color="Heather grey" data-tone="light" data-src="/custom-shop/img/blank-qzip-grey.webp" data-sample="" aria-label="Heather grey" aria-pressed="false"><span class="dot-fill" style="background:#9a9ea2"></span></button>
@@ -533,6 +537,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 <button type="button" class="prod-title-btn open-buy" data-sku="group-spirit-tee">Group &amp; spirit tee</button>
 <p class="prod-price">$24 / $20</p>
 </div>
+<p class="prod-fit">Same price in every adult size.</p>
 <div class="dot-row" role="group" aria-label="Group tee color">
 <button type="button" class="sw-dot" data-sku="group-spirit-tee" data-color="White" data-tone="light" data-src="/custom-shop/img/blank-tee-white.webp" data-sample="/custom-shop/img/sample-tee-white.webp" aria-label="White" aria-pressed="true"><span class="dot-fill" style="background:#ffffff"></span></button>
 <button type="button" class="sw-dot" data-sku="group-spirit-tee" data-color="Black" data-tone="dark" data-src="/custom-shop/img/blank-tee-black.webp" data-sample="" aria-label="Black" aria-pressed="false"><span class="dot-fill" style="background:#151618"></span></button>
@@ -552,6 +557,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 <button type="button" class="prod-title-btn open-buy" data-sku="heavyweight-hoodie">Heavyweight hoodie</button>
 <p class="prod-price">$44</p>
 </div>
+<p class="prod-fit">2XL +$2, 3XL +$4. Runs small.</p>
 <div class="dot-row" role="group" aria-label="Hoodie color">
 <button type="button" class="sw-dot" data-sku="heavyweight-hoodie" data-color="Navy" data-tone="dark" data-src="/custom-shop/img/blank-hoodie-navy.webp" data-sample="/custom-shop/img/sample-hoodie-navy.webp?v=print1" aria-label="Navy" aria-pressed="true"><span class="dot-fill" style="background:#1c2a3a"></span></button>
 <button type="button" class="sw-dot" data-sku="heavyweight-hoodie" data-color="Heather grey" data-tone="light" data-src="/custom-shop/img/blank-hoodie-grey.webp" data-sample="" aria-label="Heather grey" aria-pressed="false"><span class="dot-fill" style="background:#9a9ea2"></span></button>
@@ -570,6 +576,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 <button type="button" class="prod-title-btn open-buy" data-sku="athletic-tee">Heavyweight cotton tee</button>
 <p class="prod-price">$28</p>
 </div>
+<p class="prod-fit">2XL +$2, 3XL +$4.</p>
 <div class="dot-row" role="group" aria-label="Heavyweight cotton tee color">
 <button type="button" class="sw-dot" data-sku="athletic-tee" data-color="White" data-tone="light" data-src="/custom-shop/img/blank-tee-white.webp" data-sample="/custom-shop/img/sample-tee-white.webp" aria-label="White" aria-pressed="true"><span class="dot-fill" style="background:#ffffff"></span></button>
 <button type="button" class="sw-dot" data-sku="athletic-tee" data-color="Black" data-tone="dark" data-src="/custom-shop/img/blank-tee-black.webp" data-sample="" aria-label="Black" aria-pressed="false"><span class="dot-fill" style="background:#151618"></span></button>
@@ -729,7 +736,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 <div class="lookbook-head" id="store-catalog">
 <div>
 <h3>Extra blanks, quoted separately</h3>
-<p>Tap styles you want in your free store. We confirm price, shipping and delivery time in writing before you pay.</p>
+<p>Tap styles you want in your free store. Before you pay, we confirm in writing the price, shipping, delivery time, how each is decorated and what happens if one is faulty.</p>
 </div>
 <div class="filter-strip" role="group" aria-label="Filter extra store blanks">
 <button type="button" class="filter-tab" data-cat-filter="all" aria-pressed="true">All 12</button>
@@ -800,7 +807,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 </div></section>
 
 <section class="shop-band stone" id="faq" aria-labelledby="shop-faq-h"><div class="wrap">
-<p class="micro hero-eyebrow">Details &amp; Guarantees</p>
+<p class="micro hero-eyebrow">Details &amp; Terms</p>
 <h2 class="section-hd" id="shop-faq-h">Questions buyers ask</h2>
 <div class="faq">
 <details><summary>How does free custom store hosting work?</summary><p>We build and host your custom company, school, or club storefront for $0. Hosting stays $0/month as long as your store receives at least 1 order every 6 months. If 6 months pass without an order, hosting is $5/month to keep the shop live, or you can pause or close it free anytime.</p></details>
@@ -862,6 +869,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 </div>
 <div>
 <span class="field-lbl" id="m-size-lbl">Size</span>
+<p class="modal-note" id="modal-fit" hidden></p>
 <div class="size-pills" id="m-size-pills" role="group" aria-labelledby="m-size-lbl"></div>
 </div>
 <div id="m-place-row">
@@ -891,7 +899,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 <input type="checkbox" id="m-rights" required>
 <span>I own or have permission to print this logo.</span>
 </label>
-<p class="modal-note">Proof in 1 business day · US delivery est. 5 to 12 business days from order, longer at the holidays · Shipping and tax at checkout.</p>
+<p class="modal-note">Proof in 1 business day · US delivery est. 5 to 12 business days from order, longer at the holidays · No refund for a late order · Cancel within 1 hour of ordering · Shipping and tax at checkout.</p>
 <button type="submit" class="btn primary" id="m-submit-btn">Request mockup and checkout link</button>
 <div class="modal-result" id="modal-result" role="status" aria-live="polite" hidden></div>
 </form>
@@ -938,7 +946,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 
   var PRODUCTS={
     "k500-polo":{
-      sku:"k500-polo",title:"Team and company polo",spec:"Printed · Left chest",base:32,kind:"chest",lockPlace:"left-chest",defaultPlace:"left-chest",
+      fit:"2XL and up +$2 to +$8. Runs large.",sku:"k500-polo",title:"Team and company polo",spec:"Printed · Left chest",base:32,kind:"chest",lockPlace:"left-chest",defaultPlace:"left-chest",
       sizeNote:"S to 5XL",sizes:["S","M","L","XL","2XL","3XL","4XL","5XL"],
       colors:[
         {name:"White",hex:"#ffffff",tone:"light",blank:"/custom-shop/img/blank-polo-white.webp?v=stone2",sample:"/custom-shop/img/sample-polo-white.webp?v=print1"},
@@ -949,7 +957,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
       ]
     },
     "ls14014-qzip":{
-      sku:"ls14014-qzip",title:"Fleece quarter-zip",spec:"Printed · 8.25 oz fleece",base:39,kind:"chest",lockPlace:"left-chest",defaultPlace:"left-chest",
+      fit:"2XL +$2, 3XL +$4.",sku:"ls14014-qzip",title:"Fleece quarter-zip",spec:"Printed · 8.25 oz fleece",base:39,kind:"chest",lockPlace:"left-chest",defaultPlace:"left-chest",
       sizeNote:"S to 3XL",sizes:["S","M","L","XL","2XL","3XL"],
       colors:[
         {name:"Navy",hex:"#1c2a3a",tone:"dark",blank:"/custom-shop/img/blank-qzip-navy.webp?v=stone2",sample:"/custom-shop/img/sample-qzip-navy.webp?v=print1"},
@@ -973,7 +981,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
       ]
     },
     "group-spirit-tee":{
-      sku:"group-spirit-tee",title:"Group and spirit shirts",spec:"Printed · Soft cotton, adult & youth",base:24,kind:"tee",lockPlace:"none",defaultPlace:"full-front",
+      fit:"Same price in every adult size.",sku:"group-spirit-tee",title:"Group and spirit shirts",spec:"Printed · Soft cotton, adult & youth",base:24,kind:"tee",lockPlace:"none",defaultPlace:"full-front",
       sizeNote:"Youth S to 5XL",sizes:["Youth S","Youth M","Youth L","S","M","L","XL","2XL","3XL","4XL","5XL"],
       colors:[
         {name:"White",hex:"#ffffff",tone:"light",blank:"/custom-shop/img/blank-tee-white.webp?v=stone2",sample:"/custom-shop/img/sample-tee-white.webp"},
@@ -983,7 +991,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
       ]
     },
     "heavyweight-hoodie":{
-      sku:"heavyweight-hoodie",title:"Heavyweight pullover hoodie",spec:"Printed · 8.5 oz heavyweight",base:44,kind:"hoodie",lockPlace:"none",defaultPlace:"left-chest",
+      fit:"2XL +$2, 3XL +$4. Runs small.",sku:"heavyweight-hoodie",title:"Heavyweight pullover hoodie",spec:"Printed · 8.5 oz heavyweight",base:44,kind:"hoodie",lockPlace:"none",defaultPlace:"left-chest",
       sizeNote:"S to 3XL",sizes:["S","M","L","XL","2XL","3XL"],
       colors:[
         {name:"Navy",hex:"#1c2a3a",tone:"dark",blank:"/custom-shop/img/blank-hoodie-navy.webp?v=stone2",sample:"/custom-shop/img/sample-hoodie-navy.webp?v=print1"},
@@ -992,7 +1000,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
       ]
     },
     "athletic-tee":{
-      sku:"athletic-tee",title:"Heavyweight cotton tee",spec:"Printed · 6 oz, 100% cotton",base:28,kind:"tee",lockPlace:"none",defaultPlace:"full-front",
+      fit:"2XL +$2, 3XL +$4.",sku:"athletic-tee",title:"Heavyweight cotton tee",spec:"Printed · 6 oz, 100% cotton",base:28,kind:"tee",lockPlace:"none",defaultPlace:"full-front",
       sizeNote:"S to 3XL",sizes:["S","M","L","XL","2XL","3XL"],
       colors:[
         {name:"White",hex:"#ffffff",tone:"light",blank:"/custom-shop/img/blank-tee-white.webp?v=stone2",sample:"/custom-shop/img/sample-tee-white.webp"},
@@ -1393,6 +1401,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 
     document.getElementById("modal-title").textContent=p.title;
     document.getElementById("modal-spec").textContent=p.spec;
+    var fitEl=document.getElementById("modal-fit");fitEl.textContent=p.fit||"";fitEl.hidden=!p.fit;
     document.getElementById("m-qty").value=String(safeQty(presetQty||1));
     document.getElementById("modal-result").hidden=true;
 

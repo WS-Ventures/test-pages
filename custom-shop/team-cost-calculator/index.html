@@ -91,6 +91,14 @@ main button.btn.ghost:hover{background:var(--fg);color:#f8f6f1}
 .price-table{width:100%;border-collapse:collapse;font-size:.9375rem;text-align:left;min-width:560px}
 .price-table th,.price-table td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
 .price-table thead th{font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:700}
+@media (max-width:40rem){
+  .price-table{min-width:0}
+  .price-table,.price-table tbody,.price-table tr,.price-table th,.price-table td{display:block}
+  .price-table thead{display:none}
+  .price-table tr{padding:14px 0;border-bottom:1px solid var(--line)}
+  .price-table tbody th{border:0;padding:0 0 6px}
+  .price-table td{border:0;padding:2px 0}
+}
 .faq{margin-top:20px;border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line);padding:4px 0}
 .faq summary{cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700;font-size:1rem;list-style:none}
@@ -187,7 +195,7 @@ main button.btn.ghost:hover{background:var(--fg);color:#f8f6f1}
 <section class="calc-band stone" aria-labelledby="table-h"><div class="wrap">
 <p class="micro">Transparent Pricing</p>
 <h2 class="section-hd" id="table-h">All 8 custom blanks &amp; size surcharges.</h2>
-<p class="calc-lede" style="margin-bottom:0">Exact per-piece prices match the live catalog on <a href="/custom-shop/">/custom-shop/</a>. No hidden minimums.</p>
+<p class="calc-lede" style="margin-bottom:0">All eight items are printed, not embroidered, including the mug. Per-piece prices match the live catalog on <a href="/custom-shop/">/custom-shop/</a>, and 2XL and up cost more on some items. No minimum order.</p>
 <div class="table-wrap">
 <table class="price-table">
 <thead><tr><th scope="col">Item</th><th scope="col">Base price</th><th scope="col">Extended sizes</th><th scope="col">Placement</th><th scope="col">Proof &amp; delivery</th></tr></thead>
