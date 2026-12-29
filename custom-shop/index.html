@@ -272,13 +272,23 @@ main a.btn.ghost:hover,main button.btn.ghost:hover,dialog.buy-dialog .btn.ghost:
 .team-band h2{font-family:var(--font-display);font-size:var(--t-section);font-weight:800;letter-spacing:-.025em;line-height:1.1;color:#f8f6f1;margin:8px 0 12px}
 .team-band .lede{color:var(--studio-muted);font-size:var(--t-body);margin:0;max-width:54ch}
 .uniform-grid{display:grid;gap:32px 16px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px}
-@media (min-width:56rem){.uniform-grid{gap:24px;grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:56rem){.uniform-grid{gap:40px 24px;grid-template-columns:repeat(3,minmax(0,1fr))}}
 .uni-card{display:flex;flex-direction:column;gap:12px}
 .uni-stage{aspect-ratio:1/1;background:var(--panel);border-radius:var(--radius);overflow:hidden;padding:8px}
 .uni-stage img{display:block;width:100%;height:100%;object-fit:contain;transition:transform 360ms var(--ease-craft)}
 .uni-card:hover .uni-stage img{transform:scale(1.03)}
 .uni-card h3{font-family:var(--font-display);font-size:1.05rem;color:#f8f6f1;margin:0}
 .uni-card p{font-size:.875rem;color:var(--studio-muted);margin:0}
+.uni-lead{grid-column:span 2}
+.uni-lead .uni-stage{aspect-ratio:2/1}
+@media (min-width:56rem){.uni-lead .uni-stage{aspect-ratio:auto;flex:1}.uni-lead .uni-stage img{height:0;min-height:100%}}
+.uni-link{font-size:1rem;display:flex;align-items:center;min-height:44px;color:var(--brass-on-dark);font-weight:700;text-underline-offset:4px}
+.uni-link:hover,.sport-list a:hover{color:#f8f6f1}
+.sport-list a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+.team-start{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:24px}
+.team-start p{margin:0;font-size:1rem;color:#f8f6f1;max-width:40ch}
+main .team-build{display:inline-flex;align-items:center;background:var(--brass-on-dark);border:1px solid var(--brass-on-dark);color:var(--studio-dark)}
+main .team-build:hover{background:#f8f6f1;border-color:#f8f6f1;color:var(--studio-dark)}
 .team-foot{display:grid;gap:32px;grid-template-columns:1fr;margin-top:48px;padding-top:32px;border-top:1px solid var(--studio-line);align-items:center}
 @media (min-width:56rem){.team-foot{grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:48px}}
 .sport-list{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.875rem;font-weight:700;color:#f8f6f1}
@@ -393,7 +403,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 <nav class="lane-links" aria-label="Jump to section">
 <a href="#blanks">1. Quick buy ($14-$44)</a>
 <a href="#company-stores">2. Free store ($0)</a>
-<a href="#team-sports">3. Team kits (Soon)</a>
+<a href="#team-sports">3. Team kits (from $58.50)</a>
 </nav>
 </div>
 
@@ -769,28 +779,32 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 
 <!-- ACT 4: DEEP MATTE OBSIDIAN TEAM UNIFORMS BAND -->
 <section class="team-band" id="team-sports" aria-labelledby="team-h"><div class="wrap">
-<p class="micro team-eyebrow">Team Uniforms · Coming Soon</p>
-<h2 id="team-h">Sublimated team uniforms</h2>
-<p class="lede">Full sublimated kits start at $58.50 per player for a basketball jersey and shorts, and $128.50 for a button-up baseball jersey and pants. One team link for parents, or one bulk box.</p>
+<p class="micro team-eyebrow">Team uniforms · Design yours now</p>
+<h2 id="team-h">Design your team's uniforms online</h2>
+<p class="lede">Girls' volleyball jersey and compression short from $62.50 per player. Basketball jersey and shorts from $58.50, button-up baseball jersey and pants from $128.50. Pick your colors and fabric, add logos and text, build your roster, then save or share your design.</p>
+<div class="team-start"><a class="btn team-build" href="https://wehelpforless.custombuilder.app/">Start your design in the builder</a>
+<p>You can't pay in the builder yet. Save your design, then ask us for a quote.</p></div>
 
-<div class="uniform-grid" aria-label="Upcoming team uniform categories">
-<article class="uni-card"><div class="uni-stage"><img src="/custom-shop/img/catalog/uni-basketball.webp" width="480" height="480" loading="lazy" alt="Blue, orange and white reversible sublimated basketball game jersey."></div><h3>Basketball</h3><p>Reversibles, game jerseys &amp; shorts</p></article>
-<article class="uni-card"><div class="uni-stage"><img src="/custom-shop/img/catalog/uni-baseball.webp" width="480" height="480" loading="lazy" alt="Royal blue and grey full-button sublimated baseball jersey."></div><h3>Baseball &amp; softball</h3><p>Button-up jerseys &amp; custom pants</p></article>
-<article class="uni-card"><div class="uni-stage"><img src="/custom-shop/img/catalog/uni-soccer.webp" width="480" height="480" loading="lazy" alt="Navy and red v-neck sublimated match soccer jersey."></div><h3>Soccer &amp; field</h3><p>Match kits, flag football &amp; track</p></article>
-<article class="uni-card"><div class="uni-stage"><img src="/custom-shop/img/catalog/uni-warmup-jacket.webp" width="480" height="480" loading="lazy" alt="Forest green and gold custom sublimated team warm-up jacket."></div><h3>Warm-ups &amp; sideline</h3><p>Jackets, polos &amp; fanwear</p></article>
+<div class="uniform-grid" aria-label="Team uniforms by sport">
+<!-- Volleyball leads (John, Dec 29, 2026). When Content King's dressed sample team is approved, swap this picture and link for that look. -->
+<article class="uni-card uni-lead"><div class="uni-stage"><img src="/custom-shop/img/catalog/uni-volleyball.webp" width="960" height="480" loading="lazy" alt="White girls' volleyball jersey with navy and orange stripes, beside the matching compression short."></div><h3>Volleyball</h3><p>Girls' short-sleeve jersey ($30) and compression short ($32.50). From $62.50 per player.</p><a class="uni-link" href="https://wehelpforless.custombuilder.app/catalog/volleyball">Open volleyball in the builder</a></article>
+<article class="uni-card"><div class="uni-stage"><img src="/custom-shop/img/catalog/uni-basketball.webp" width="480" height="480" loading="lazy" alt="Blue, orange and white reversible sublimated basketball game jersey."></div><h3>Basketball</h3><p>Reversibles, game jerseys &amp; shorts</p><a class="uni-link" href="https://wehelpforless.custombuilder.app/catalog/basketball">Open basketball in the builder</a></article>
+<article class="uni-card"><div class="uni-stage"><img src="/custom-shop/img/catalog/uni-baseball.webp" width="480" height="480" loading="lazy" alt="Royal blue and grey full-button sublimated baseball jersey."></div><h3>Baseball &amp; softball</h3><p>Button-up jerseys &amp; custom pants</p><a class="uni-link" href="https://wehelpforless.custombuilder.app/catalog/baseball">Open baseball in the builder</a><a class="uni-link" href="https://wehelpforless.custombuilder.app/catalog/softball">Open softball in the builder</a></article>
+<article class="uni-card"><div class="uni-stage"><img src="/custom-shop/img/catalog/uni-soccer.webp" width="480" height="480" loading="lazy" alt="Navy and red v-neck sublimated match soccer jersey."></div><h3>Soccer &amp; field</h3><p>Match kits, flag football &amp; track</p><a class="uni-link" href="https://wehelpforless.custombuilder.app/catalog/soccer">Open soccer in the builder</a></article>
+<article class="uni-card"><div class="uni-stage"><img src="/custom-shop/img/catalog/uni-warmup-jacket.webp" width="480" height="480" loading="lazy" alt="Forest green and gold custom sublimated team warm-up jacket."></div><h3>Warm-ups &amp; sideline</h3><p>Jackets, polos &amp; fanwear</p><a class="uni-link" href="https://wehelpforless.custombuilder.app/catalog/warm-ups">Open warm-ups in the builder</a></article>
 </div>
 
 <div class="team-foot">
 <div>
 <ul class="sport-list" aria-label="Sports covered">
-<li>Basketball</li><li>Baseball</li><li>Softball</li><li>Soccer</li><li>Flag football</li><li>Volleyball</li><li>Lacrosse</li><li>Track</li><li>Hockey</li>
+<li><a href="https://wehelpforless.custombuilder.app/catalog/volleyball">Volleyball</a></li><li><a href="https://wehelpforless.custombuilder.app/catalog/basketball">Basketball</a></li><li><a href="https://wehelpforless.custombuilder.app/catalog/baseball">Baseball</a></li><li><a href="https://wehelpforless.custombuilder.app/catalog/softball">Softball</a></li><li><a href="https://wehelpforless.custombuilder.app/catalog/soccer">Soccer</a></li><li><a href="https://wehelpforless.custombuilder.app/catalog/lacrosse">Lacrosse</a></li><li><a href="https://wehelpforless.custombuilder.app/catalog/track">Track</a></li><li><a href="https://wehelpforless.custombuilder.app/catalog/hockey">Hockey</a></li><li>Flag football</li>
 </ul>
 <p class="team-cities">Serving Columbus, Dublin, Westerville, Grove City, Powell, Worthington, Hilliard and New Albany.</p>
 </div>
-<aside class="team-cta-box" aria-label="Reserve early team uniform pricing">
-<h3>Upcoming season?</h3>
-<p>1-business-day roster proof and quote before public launch.</p>
-<button type="button" class="btn primary open-inquiry-modal" data-preset-topic="Early team sports uniform &amp; roster quote">Get early roster pricing</button>
+<aside class="team-cta-box" aria-label="Ask for a team quote">
+<h3>Want a quote for your team?</h3>
+<p>Share your saved design, or just tell us what your team needs. We'll send you a quote.</p>
+<button type="button" class="btn primary open-inquiry-modal" data-preset-topic="Team uniform quote">Ask for a team quote</button>
 </aside>
 </div>
 </div></section>
@@ -1527,7 +1541,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
     btn.addEventListener("click",function(){
       var topic=btn.dataset.presetTopic||"Free custom company / group store";
       var itemIn=document.getElementById("inq-item"),notesIn=document.getElementById("inq-notes");
-      document.getElementById("inq-modal-title").textContent=topic.toLowerCase().indexOf("team")!==-1?"Get early team uniform pricing":"Request your free custom store";
+      document.getElementById("inq-modal-title").textContent=topic.toLowerCase().indexOf("team")!==-1?"Ask for a team uniform quote":"Request your free custom store";
       document.getElementById("inq-msg").hidden=true;
       if(!itemIn.value||itemIn.dataset.autoSet==="1"){itemIn.value=topic;itemIn.dataset.autoSet="1";}
       if(state.picked.length>0){
