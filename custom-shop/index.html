@@ -126,7 +126,7 @@ main a.btn.ghost:hover,main button.btn.ghost:hover,dialog.buy-dialog .btn.ghost:
 .hero-cfg-link{appearance:none;background:transparent;border:0;padding:8px 0;min-height:44px;font:inherit;font-size:.875rem;font-weight:700;color:var(--brass);cursor:pointer;white-space:nowrap}
 .hero-cfg-link:hover{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 
-/* Craft Proof Band: 6s studio macro embroidery loop */
+/* Craft Proof Band: 6s studio macro print loop */
 .craft-proof-grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);align-items:center}
 @media (min-width:56rem){.craft-proof-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px}}
 .craft-media{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--studio-dark);aspect-ratio:16/9}
@@ -385,7 +385,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 </form>
 <div class="dock-status">
 <img id="bar-logo-thumb" class="dock-thumb active" src="/custom-shop/img/ws-sample-light.svg" width="400" height="330" alt="Active logo preview">
-<span id="logo-status-text" role="status" aria-live="polite">Wyatt Sparks sample mark · Stitched &amp; printed previews</span>
+<span id="logo-status-text" role="status" aria-live="polite">Wyatt Sparks sample mark · Printed previews</span>
 </div>
 <p class="quality-warn" id="logo-quality-warn" role="status" hidden></p>
 </div>
@@ -399,7 +399,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 
 <div class="hero-stage-wrap">
 <div class="hero-stage" id="hero-stage" role="button" tabindex="0" aria-label="Configure featured garment">
-<img id="hero-img" src="/custom-shop/img/sample-qzip-navy.webp" width="720" height="720" fetchpriority="high" alt="Navy Lane Seven quarter-zip fleece with realistic left-chest embroidery.">
+<img id="hero-img" src="/custom-shop/img/sample-qzip-navy.webp" width="720" height="720" fetchpriority="high" alt="Navy Lane Seven quarter-zip fleece with crisp left-chest print.">
 <canvas id="hero-canvas" width="720" height="720" hidden></canvas>
 </div>
 <div class="hero-stage-foot">
@@ -415,18 +415,18 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 </div>
 </div></section>
 
-<!-- CRAFT PROOF: 6S MACRO EMBROIDERY LOOP -->
+<!-- CRAFT PROOF: 6S MACRO STUDIO LOOP -->
 <section class="shop-band stone craft-proof" id="craft-proof" aria-labelledby="craft-proof-h"><div class="wrap">
 <div class="craft-proof-grid">
 <div class="craft-media">
-<video id="craft-loop-video" autoplay muted loop playsinline preload="metadata" poster="/custom-shop/img/custom-shop-hero.webp" width="1280" height="720" aria-label="Six-second macro push-in showing brass embroidery stitches and zipper teeth on a folded navy fleece quarter-zip.">
+<video id="craft-loop-video" autoplay muted loop playsinline preload="metadata" poster="/custom-shop/img/custom-shop-hero.webp" width="1280" height="720" aria-label="Six-second macro push-in showing detail and zipper teeth on a folded navy fleece quarter-zip.">
 <source src="/custom-shop/img/craft-macro-loop.mp4" type="video/mp4">
 </video>
 <button type="button" class="craft-toggle" id="craft-loop-toggle" aria-pressed="false" aria-label="Pause background craft video">Pause motion</button>
 </div>
 <div class="craft-copy">
 <p class="micro hero-eyebrow">Studio Craft · Up Close</p>
-<h2 class="section-hd" id="craft-proof-h">Heavy blanks, tight stitching.</h2>
+<h2 class="section-hd" id="craft-proof-h">Heavy blanks, crisp prints.</h2>
 <p>8.25 oz fleece quarter-zips, pique polos, and brushed twill caps built for everyday wear. Every order gets a 1-business-day proof before anything prints, and misprints are replaced or refunded.</p>
 <a class="craft-link" href="#blanks">Browse all 8 blanks &rarr;</a>
 </div>
@@ -460,11 +460,11 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 
 <article class="prod-card" data-cat="fleece" data-sku="k500-polo" data-price="32">
 <button type="button" class="prod-stage open-buy" data-sku="k500-polo" aria-label="Configure Team and company polo">
-<img src="/custom-shop/img/sample-polo-white.webp" width="720" height="720" alt="White Port Authority K500 pique polo with embroidered left-chest mark.">
+<img src="/custom-shop/img/sample-polo-white.webp" width="720" height="720" alt="White Port Authority K500 pique polo with printed left-chest mark.">
 <canvas class="stage-canvas" width="540" height="540" hidden></canvas>
 <span class="stage-cue">Configure &rarr;</span>
 </button>
-<p class="micro prod-spec">Embroidered · Left chest</p>
+<p class="micro prod-spec">Printed · Left chest</p>
 <div class="prod-row">
 <button type="button" class="prod-title-btn open-buy" data-sku="k500-polo">Team &amp; company polo</button>
 <p class="prod-price">$32</p>
@@ -478,7 +478,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 
 <article class="prod-card" data-cat="fleece" data-sku="ls14014-qzip" data-price="39">
 <button type="button" class="prod-stage open-buy" data-sku="ls14014-qzip" aria-label="Configure Fleece quarter-zip">
-<img src="/custom-shop/img/sample-qzip-navy.webp" width="720" height="720" alt="Navy Lane Seven LS14014 fleece quarter-zip with embroidered left-chest mark.">
+<img src="/custom-shop/img/sample-qzip-navy.webp" width="720" height="720" alt="Navy Lane Seven LS14014 fleece quarter-zip with printed left-chest mark.">
 <canvas class="stage-canvas" width="540" height="540" hidden></canvas>
 <span class="stage-cue">Configure &rarr;</span>
 </button>
@@ -496,11 +496,11 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 
 <article class="prod-card" data-cat="gear" data-sku="coach-cap" data-price="26">
 <button type="button" class="prod-stage open-buy" data-sku="coach-cap" aria-label="Configure Coach cap">
-<img src="/custom-shop/img/sample-cap-navy.webp" width="720" height="720" alt="Navy brushed-cotton coach cap with raised 3D front embroidery.">
+<img src="/custom-shop/img/sample-cap-navy.webp" width="720" height="720" alt="Navy brushed-cotton coach cap with crisp front print.">
 <canvas class="stage-canvas" width="540" height="540" hidden></canvas>
 <span class="stage-cue">Configure &rarr;</span>
 </button>
-<p class="micro prod-spec">3D Embroidery · Cotton twill</p>
+<p class="micro prod-spec">Printed · Cotton twill</p>
 <div class="prod-row">
 <button type="button" class="prod-title-btn open-buy" data-sku="coach-cap">Coach cap</button>
 <p class="prod-price">$26</p>
@@ -549,7 +549,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 
 <article class="prod-card" data-cat="fleece" data-sku="heavyweight-hoodie" data-price="44">
 <button type="button" class="prod-stage open-buy" data-sku="heavyweight-hoodie" aria-label="Configure Heavyweight hoodie">
-<img src="/custom-shop/img/sample-hoodie-navy.webp" width="720" height="720" loading="lazy" alt="Navy heavyweight pullover hoodie with left-chest embroidery.">
+<img src="/custom-shop/img/sample-hoodie-navy.webp" width="720" height="720" loading="lazy" alt="Navy heavyweight pullover hoodie with printed left-chest mark.">
 <canvas class="stage-canvas" width="540" height="540" hidden></canvas>
 <span class="stage-cue">Configure &rarr;</span>
 </button>
@@ -703,7 +703,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 <span class="browser-dots"><span></span><span></span><span></span></span>
 <span class="browser-url">shop.wehelpforless.com</span>
 </div>
-<img src="/custom-shop/img/store-whfl-preview.webp" width="720" height="540" loading="lazy" alt="We Help For Less Shop storefront showing custom stitched quarter-zips and polos.">
+<img src="/custom-shop/img/store-whfl-preview.webp" width="720" height="540" loading="lazy" alt="We Help For Less Shop storefront showing custom printed quarter-zips and polos.">
 </a>
 <div class="shop-meta-row">
 <div>
@@ -857,7 +857,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 
 <form class="modal-controls" id="buy-form">
 <div>
-<p class="micro hero-eyebrow" id="modal-spec">Embroidered · Left chest</p>
+<p class="micro hero-eyebrow" id="modal-spec">Printed · Left chest</p>
 <p class="modal-price" id="modal-price">$32</p>
 </div>
 <div>
@@ -896,6 +896,10 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 <input type="checkbox" id="m-rights" required>
 <span>I own or have permission to print this logo.</span>
 </label>
+<label class="check-row" id="m-consent-row">
+<input type="checkbox" id="m-contact-consent" checked>
+<span>Yes, email me updates about this custom shop request.</span>
+</label>
 <p class="modal-note">1-day proof · ~2 wk delivery · Ship &amp; tax at checkout.</p>
 <button type="submit" class="btn primary" id="m-submit-btn">Request mockup and checkout link</button>
 <div class="modal-result" id="modal-result" role="status" aria-live="polite" hidden></div>
@@ -917,6 +921,10 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 <div class="form-row"><label for="inq-phone">Phone or text (optional)</label><input id="inq-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" placeholder="(614) 555-0100"></div>
 <div class="form-row"><label for="inq-item">What are you setting up?</label><input id="inq-item" name="item" type="text" placeholder="Example: Free company store, or 15 youth basketball jerseys"></div>
 <div class="form-row"><label for="inq-notes">Styles, colors, website, or target date</label><textarea id="inq-notes" name="notes" rows="4" placeholder="No logo file needed yet."></textarea></div>
+<label class="check-row" id="inq-consent-row">
+<input type="checkbox" id="inq-contact-consent" checked>
+<span>Yes, email or text me updates about this custom shop request.</span>
+</label>
 <div style="display:flex;flex-wrap:wrap;gap:12px">
 <button type="submit" class="btn primary" id="inq-submit-btn">Send request</button>
 <a class="btn ghost" href="tel:+18882481333">(888) 248-1333</a>
@@ -943,7 +951,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 
   var PRODUCTS={
     "k500-polo":{
-      sku:"k500-polo",title:"Team and company polo",spec:"Embroidered · Left chest",base:32,kind:"chest",lockPlace:"left-chest",defaultPlace:"left-chest",
+      sku:"k500-polo",title:"Team and company polo",spec:"Printed · Left chest",base:32,kind:"chest",lockPlace:"left-chest",defaultPlace:"left-chest",
       sizeNote:"S to 5XL",sizes:["S","M","L","XL","2XL","3XL","4XL","5XL"],
       colors:[
         {name:"White",hex:"#ffffff",tone:"light",blank:"/custom-shop/img/blank-polo-white.webp?v=stone2",sample:"/custom-shop/img/sample-polo-white.webp"},
@@ -964,7 +972,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
       ]
     },
     "coach-cap":{
-      sku:"coach-cap",title:"Coach cap",spec:"3D Embroidery · Cotton twill",base:26,kind:"cap",lockPlace:"full-front",defaultPlace:"full-front",
+      sku:"coach-cap",title:"Coach cap",spec:"Printed · Cotton twill",base:26,kind:"cap",lockPlace:"full-front",defaultPlace:"full-front",
       sizeNote:"Adjustable",sizes:["One size"],
       colors:[
         {name:"Navy",hex:"#1f2c3b",tone:"dark",blank:"/custom-shop/img/blank-cap-navy.webp?v=stone2",sample:"/custom-shop/img/sample-cap-navy.webp"}
@@ -1146,7 +1154,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
 
     if(state.logoSource==="sample"){
       thumb.src=SAMPLE_LIGHT_SVG;thumb.classList.add("active");
-      stTxt.textContent="Wyatt Sparks sample mark · Stitched & printed previews";
+      stTxt.textContent="Wyatt Sparks sample mark · Printed previews";
       sampleBtn.textContent="Hide sample";clearBtn.hidden=true;
       if(mSampleBtn)mSampleBtn.textContent="Hide sample";
       if(mLbl)mLbl.textContent="Upload logo";
@@ -1551,6 +1559,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
     if(!p)return;
     var resBox=document.getElementById("modal-result"),submitBtn=document.getElementById("m-submit-btn");
     var sl=Boolean(sendLaterEl.checked),qty=safeQty(document.getElementById("m-qty").value);
+    var buyConsent=Boolean(document.getElementById("m-contact-consent").checked);
     resBox.textContent="";
     if(sl){
       var bName=document.getElementById("m-name").value.trim(),bEmail=document.getElementById("m-email").value.trim();
@@ -1558,7 +1567,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
       submitBtn.disabled=true;submitBtn.textContent="Sending request...";
       fetch(API_BASE+"/api/inquiry",{
         method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({kind:"send_later",sourcePage:location.pathname,name:bName,email:bEmail,sku:p.sku,title:p.title,color:state.modalColor,size:state.modalSize,placement:state.modalPlace,quantity:qty,notes:"Send artwork later. Estimated merchandise total: $"+(unitPriceFor(p.sku,p.base,state.modalSize)*qty)+"."})
+        body:JSON.stringify({kind:"send_later",sourcePage:location.pathname,contactConsent:buyConsent,name:bName,email:bEmail,sku:p.sku,title:p.title,color:state.modalColor,size:state.modalSize,placement:state.modalPlace,quantity:qty,notes:"Send artwork later. Estimated merchandise total: $"+(unitPriceFor(p.sku,p.base,state.modalSize)*qty)+"."})
       }).then(function(r){return r.json();}).then(function(d){
         resBox.hidden=false;
         resBox.textContent=d.ok?("Request saved (Ref "+String(d.referenceId||"")+"). We will email you within 1 business day so you can reply with your logo file."):(d.error||"Could not save request right now.");
@@ -1577,7 +1586,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
     fetch(API_BASE+"/api/mockup-request",{
       method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({
-        kind:"mockup_request",sourcePage:location.pathname,sku:p.sku,productTemplateId:state.templateMap[p.sku]||null,title:p.title,
+        kind:"mockup_request",sourcePage:location.pathname,contactConsent:buyConsent,sku:p.sku,productTemplateId:state.templateMap[p.sku]||null,title:p.title,
         color:state.modalColor,size:state.modalSize,quantity:qty,placement:state.modalPlace,
         logoDataUrl:state.logoDataUrl,logoFilename:state.logoName||"logo.png",
         logoSource:state.logoSource||"upload",logoSourceDomain:state.logoDomain||"",
@@ -1608,7 +1617,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
     btn.disabled=true;btn.textContent="Sending...";
     fetch(API_BASE+"/api/inquiry",{
       method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({sourcePage:location.pathname,name:document.getElementById("inq-name").value,email:document.getElementById("inq-email").value,phone:document.getElementById("inq-phone").value,item:document.getElementById("inq-item").value,notes:document.getElementById("inq-notes").value})
+      body:JSON.stringify({sourcePage:location.pathname,contactConsent:Boolean(document.getElementById("inq-contact-consent").checked),name:document.getElementById("inq-name").value,email:document.getElementById("inq-email").value,phone:document.getElementById("inq-phone").value,item:document.getElementById("inq-item").value,notes:document.getElementById("inq-notes").value})
     }).then(function(r){return r.json();}).then(function(d){
       msg.hidden=false;
       if(d.ok){msg.textContent="Request received (Ref "+d.referenceId+"). We will reply within 1 business day, or call/text (888) 248-1333.";e.target.reset();}
