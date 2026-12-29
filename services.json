@@ -173,6 +173,28 @@
       "indexable": false,
       "lastmod": "2026-12-23",
       "packet_link": "youth-team-gear"
+    },
+    {
+      "slug": "volleyball-uniforms",
+      "name": "Volleyball uniforms (draft)",
+      "url": "/volleyball-uniforms/",
+      "one_line_promise": "Draft only: pick a volleyball look, send your team's details, and check a proof. Not open for orders.",
+      "price_line": "Jersey and short from $62.50 a player. Not open for orders.",
+      "offer_price": null,
+      "offer_currency": "USD",
+      "turnaround": "Not open yet.",
+      "audience": "Girls' volleyball coaches and club directors",
+      "area": "home-and-family",
+      "subarea": null,
+      "area_served": "Central Ohio",
+      "tags": [
+        "apparel",
+        "team-gear"
+      ],
+      "status": "draft",
+      "indexable": false,
+      "lastmod": "2026-12-29",
+      "packet_link": "youth-team-gear"
     }
   ]
 }
