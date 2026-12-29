@@ -1,7 +1,7 @@
 /* WHFL Studio Engine: real-time 3-layer client-side garment compositor ($0, 0ms).
  * Layer 1: substrate geometry warp (cap dome + center seam, mug cylinder, drape/weave).
  * Layer 2: real garment luminance, weave grain, and fold shadow transfer.
- * Layer 3: finish treatment (3D satin-stitch bevel/shadow, matte ink absorption, ceramic gloss).
+ * Layer 3: finish treatment (flat heat-transfer print, matte ink absorption, ceramic gloss).
  */
 (function (global) {
   'use strict';
@@ -81,7 +81,7 @@
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(logoImg, dx, dy, dw, dh);
     var id = ctx.getImageData(0, 0, bw, bh);
-    // Auto-lift pure black/charcoal text ink on dark garments (like an embroidery shop swapping thread),
+    // Auto-lift pure black/charcoal text ink on dark garments (so the logo stays readable),
     // and remove solid near-white opaque box backgrounds when detected.
     if (isDarkGarment) {
       var d = id.data;
@@ -176,12 +176,13 @@
     }
     var meanLum = Math.max(12, lumSum / n);
 
-    var isEmbroidery = (kind === 'cap' || kind === 'chest' || (kind === 'hoodie' && place === 'left-chest'));
+    // Chest, cap and small hoodie logos are heat-transfer prints: flat, no stitch relief
+    var isTransfer = (kind === 'cap' || kind === 'chest' || (kind === 'hoodie' && place === 'left-chest'));
     var isTote = kind === 'tote';
     var isMug = kind === 'mug';
     var isTee = kind === 'tee' || (kind === 'hoodie' && place === 'full-front');
 
-    // Temporary alpha buffer for crisp stitch bevel & micro drop shadow
+    // Temporary alpha buffer for the warped logo
     var warpedR = new Float32Array(n);
     var warpedG = new Float32Array(n);
     var warpedB = new Float32Array(n);
@@ -256,18 +257,6 @@
 
         var a = warpedA[k];
 
-        // Embroidery micro-shadow cast slightly down-right onto underlying twill/fleece
-        if (isEmbroidery && x >= 1 && y >= 1) {
-          var shA = warpedA[(y - 1) * bw + (x - 1)];
-          if (y >= 2) shA = Math.max(shA, warpedA[(y - 2) * bw + (x - 1)] * 0.65);
-          if (shA > 0.08 && a < 0.96) {
-            var shDark = shA * (kind === 'cap' ? 0.34 : 0.24) * (1 - a);
-            br *= (1 - shDark);
-            bg *= (1 - shDark);
-            bb *= (1 - shDark);
-          }
-        }
-
         if (a <= 0.01) {
           out[o4] = Math.round(clamp(br, 0, 255));
           out[o4 + 1] = Math.round(clamp(bg, 0, 255));
@@ -290,14 +279,9 @@
           var domeLight = 1.0 - 0.14 * (dxx * dxx) - 0.24 * capSeam;
           var twillTex = Math.pow(clamp(ratio, 0.52, 1.38), isDark ? 0.55 : 0.72);
           lightMod = domeLight * twillTex;
-          // Raised satin-stitch top-left highlight & horizontal thread sheen
-          var stitchSheen = 1.0 + 0.045 * Math.sin(y * 1.9 + x * 0.35);
-          var nDown = y < bh - 1 ? warpedA[k + bw] : 0;
-          var nUp = y > 0 ? warpedA[k - bw] : 0;
-          var bevel = (nDown - nUp) * 14.0;
-          lr = clamp(lr * lightMod * stitchSheen + bevel, 0, 255);
-          lg = clamp(lg * lightMod * stitchSheen + bevel, 0, 255);
-          lb = clamp(lb * lightMod * stitchSheen + bevel, 0, 255);
+          lr = clamp(lr * lightMod, 0, 255);
+          lg = clamp(lg * lightMod, 0, 255);
+          lb = clamp(lb * lightMod, 0, 255);
           a = clamp(a * 0.96, 0, 1);
         } else if (isTote) {
           // Strong canvas cross-hatch grain & soft matte ink absorption
@@ -326,15 +310,11 @@
           lg = clamp(lg + (255 - lg) * sheen, 0, 255);
           lb = clamp(lb + (255 - lb) * sheen, 0, 255);
           a = clamp(a * 0.94, 0, 1);
-        } else if (isEmbroidery) {
+        } else if (isTransfer) {
           var knitMod = Math.pow(clamp(ratio, 0.58, 1.32), isDark ? 0.52 : 0.78);
-          var sheenE = 1.0 + 0.04 * Math.sin(y * 2.1);
-          var bDown = y < bh - 1 ? warpedA[k + bw] : 0;
-          var bUp = y > 0 ? warpedA[k - bw] : 0;
-          var bev = (bDown - bUp) * 12.0;
-          lr = clamp(lr * knitMod * sheenE + bev, 0, 255);
-          lg = clamp(lg * knitMod * sheenE + bev, 0, 255);
-          lb = clamp(lb * knitMod * sheenE + bev, 0, 255);
+          lr = clamp(lr * knitMod, 0, 255);
+          lg = clamp(lg * knitMod, 0, 255);
+          lb = clamp(lb * knitMod, 0, 255);
           a = clamp(a * 0.96, 0, 1);
         } else if (isTee) {
           var foldMod = Math.pow(clamp(ratio, 0.58, 1.24), isDark ? 0.62 : 1.12);
