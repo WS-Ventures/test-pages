@@ -30,7 +30,7 @@ Sizes, review, the pull request handoff block and the never list: `STANDARDS.md`
 Five kinds of change go to John on their own, every time, as one question each with a recommendation. They are never folded into a "yes to all", a standing approval or a merge exception:
 
 1. Spend.
-2. Any change to a gate: adding, removing, loosening or rewriting one.
+2. Any change to a gate: adding, removing, loosening or rewriting one. One exception (John, Dec 31, 2026): agents may switch on the five launch checks in `standards/launch.md` of `WyattSparks-source/horizontal-work`, only for a build that hasn't launched, only if switching on and running the checks costs nothing and changes no database, and they tell him the same day.
 3. A database or schema change. Its pull request also carries a line `Registry: <link to the data-registry change>` or `Registry: no change, because <reason>`; where this repo has a schema, CI checks for it.
 4. Identity documents (`johns-*.md` and anything private).
 5. John's voice rules.
