@@ -243,6 +243,7 @@ def validate(data: dict, check_sitemap_sync: bool) -> list[str]:
 
     # Validate non-indexed sample and sub-privacy pages
     for extra_rel in (
+        "custom-shop/approve/index.html",
         "samples/pinewhistle/index.html",
         "draftdesk/privacy/index.html",
         "league-desk/privacy/index.html",

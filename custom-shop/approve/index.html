@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f5f4a">
+<title>Review Your Proof | We Help For Less</title>
+<meta name="description" content="Private proof review and approval page for your We Help For Less custom order.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://wehelpforless.com/custom-shop/approve/">
+<link rel="stylesheet" href="/assets.css">
+<style>
+  .approve-wrap{max-width:44rem;margin:0 auto;padding:32px 24px 64px}
+  .proof-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:24px}
+  .proof-frame{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-align:center;margin:16px 0}
+  .proof-frame img{max-width:100%;height:auto;max-height:28rem;object-fit:contain;display:block;margin:0 auto;border-radius:4px}
+  .summary-grid{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:16px 0 0;font-size:1rem}
+  .summary-grid dt{font-weight:700;color:var(--fg)}
+  .summary-grid dd{margin:0;color:var(--muted)}
+  .decision-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .decision-row .btn{flex:1 1 13rem;min-height:52px}
+  .changes-panel{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+  .changes-panel label{display:block;font-weight:700;margin-bottom:8px}
+  .changes-panel textarea{width:100%;min-height:7rem;padding:12px;border:1px solid var(--muted);border-radius:var(--radius);font:inherit;background:var(--bg);color:var(--fg)}
+  .status-box{margin-top:20px;padding:16px;border-radius:var(--radius);border:1px solid var(--line);background:var(--bg)}
+  .status-box.ok{border-left:4px solid var(--accent)}
+  .status-box.warn{border-left:4px solid #8a4b08;background:#fff8ed}
+  .meta-line{font-size:.9375rem;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to proof</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/">We Help For Less</a>
+    <div class="head-tools">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/custom-shop/">Custom Shop</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="approve-wrap">
+  <p class="muted" style="margin-bottom:8px">Private proof review</p>
+  <h1 id="page-heading" style="font-size:clamp(1.75rem,4vw,2.5rem);margin-bottom:12px">Review your proof</h1>
+  <p class="lede" id="page-lede">Look over your proof carefully. Opening this page never charges you or sends anything to print.</p>
+
+  <div id="status-banner" class="status-box" role="status" aria-live="polite" hidden></div>
+
+  <section id="proof-card" class="proof-card" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+      <h2 id="proof-title" style="margin:0;font-size:1.35rem">Proof</h2>
+      <span id="proof-version" class="meta-line" style="margin:0;font-weight:700"></span>
+    </div>
+    <p id="proof-details" class="muted" style="margin-top:8px"></p>
+
+    <div class="proof-frame">
+      <img id="proof-img" alt="Custom proof preview" hidden>
+      <p id="proof-img-fallback" class="muted" hidden>Preview asset loaded. Check the version details below.</p>
+    </div>
+
+    <dl class="summary-grid" id="proof-summary">
+      <dt>Quantity</dt><dd id="sum-qty"></dd>
+      <dt>Unit price</dt><dd id="sum-unit"></dd>
+      <dt>Total</dt><dd id="sum-total"></dd>
+      <dt>Turnaround</dt><dd id="sum-turnaround"></dd>
+      <dt>Terms</dt><dd id="sum-terms"></dd>
+    </dl>
+
+    <div id="decision-controls" class="decision-row">
+      <button id="btn-approve" type="button" class="btn primary">Approve this proof</button>
+      <button id="btn-request-changes" type="button" class="btn ghost">Request changes</button>
+    </div>
+
+    <form id="changes-form" class="changes-panel" hidden>
+      <label for="revision-note">What would you like changed?</label>
+      <textarea id="revision-note" name="note" maxlength="1500" placeholder="Example: Make the crest slightly larger and use dark green ink instead of black."></textarea>
+      <div class="decision-row" style="margin-top:12px">
+        <button id="btn-submit-changes" type="submit" class="btn primary">Send change request</button>
+        <button id="btn-cancel-changes" type="button" class="btn ghost">Cancel</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <strong>We Help For Less</strong>
+      <p class="muted" style="margin-top:8px">Private order approval link. Search engines are blocked from indexing this page.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/visits.js" defer></script>
+<script src="/custom-shop/approve/approve.js" defer></script>
+</body>
+</html>
