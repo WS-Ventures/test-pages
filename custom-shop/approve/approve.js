@@ -226,7 +226,12 @@
         method: 'POST',
         credentials: 'omit',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ note: note })
+        body: JSON.stringify({
+          action: 'request_changes',
+          version: state.version,
+          proofSha256: state.proofSha256,
+          note: note
+        })
       })
         .then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (body) {
