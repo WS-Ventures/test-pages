@@ -99,8 +99,8 @@
     if (sumQty) sumQty.textContent = String(summary.quantity || 1);
     if (sumUnit) sumUnit.textContent = formatUsd(summary.unit_price_usd);
     if (sumTotal) sumTotal.textContent = formatUsd(summary.total_price_usd);
-    if (sumTurnaround) sumTurnaround.textContent = summary.turnaround_text || '5 to 12 business days after checkout';
-    if (sumTerms) sumTerms.textContent = summary.terms_text || 'Nothing is printed or charged until you press Approve.';
+    if (sumTurnaround) sumTurnaround.textContent = summary.turnaround_text || 'Confirmed before checkout';
+    if (sumTerms) sumTerms.textContent = summary.terms_text || 'Nothing is finalized or charged until you press Approve.';
 
     if (imgEl && data.content_type && String(data.content_type).indexOf('image/') === 0) {
       imgEl.src = endpoint('/asset');

@@ -1524,7 +1524,7 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
   document.getElementById("inq-item").addEventListener("input",function(e){e.target.dataset.autoSet="0";});
   document.getElementById("inq-modal-close").addEventListener("click",function(){inqModal.close();});
 
-  // Stable per-submission idempotency key derived from normalized form payload (prevents double submits)
+  // Stable per-submission idempotency key persisted in sessionStorage across reloads (with 5-min TTL)
   var submissionKeys={};
   function fnv64Hex(str){
     var h1=0x811c9dc5,h2=0x9e3779b9;
@@ -1538,10 +1538,29 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
   function getSubmissionKey(kind,payload){
     var norm=JSON.stringify(payload);
     var fp=kind+":"+strHash(norm);
+    var storageKey="whfl_sub_"+fp;
+    var nowMs=Date.now();
+    try{
+      if(typeof sessionStorage!=="undefined"&&sessionStorage){
+        var raw=sessionStorage.getItem(storageKey);
+        if(raw){
+          var rec=JSON.parse(raw);
+          if(rec&&rec.key&&rec.at&&(nowMs-rec.at)<300000){
+            submissionKeys[fp]=rec.key;
+            return rec.key;
+          }
+        }
+      }
+    }catch(_err){}
     if(!submissionKeys[fp]){
-      var rand=(typeof crypto!=="undefined"&&crypto.randomUUID)?crypto.randomUUID().slice(0,12):fnv64Hex(norm+":"+Date.now());
+      var rand=(typeof crypto!=="undefined"&&crypto.randomUUID)?crypto.randomUUID().slice(0,12):fnv64Hex(norm+":"+nowMs);
       submissionKeys[fp]="web-"+kind+"-"+fnv64Hex(norm)+"-"+rand;
     }
+    try{
+      if(typeof sessionStorage!=="undefined"&&sessionStorage){
+        sessionStorage.setItem(storageKey,JSON.stringify({key:submissionKeys[fp],at:nowMs}));
+      }
+    }catch(_err){}
     return submissionKeys[fp];
   }
   function strHash(s){
