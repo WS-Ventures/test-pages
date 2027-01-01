@@ -1524,6 +1524,31 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
   document.getElementById("inq-item").addEventListener("input",function(e){e.target.dataset.autoSet="0";});
   document.getElementById("inq-modal-close").addEventListener("click",function(){inqModal.close();});
 
+  // Stable per-submission idempotency key derived from normalized form payload (prevents double submits)
+  var submissionKeys={};
+  function fnv64Hex(str){
+    var h1=0x811c9dc5,h2=0x9e3779b9;
+    for(var i=0;i<str.length;i++){
+      var c=str.charCodeAt(i);
+      h1^=c;h1=Math.imul(h1,0x01000193);
+      h2^=c;h2=Math.imul(h2,0x85ebca6b);
+    }
+    return ((h1>>>0).toString(16).padStart(8,"0"))+((h2>>>0).toString(16).padStart(8,"0"));
+  }
+  function getSubmissionKey(kind,payload){
+    var norm=JSON.stringify(payload);
+    var fp=kind+":"+strHash(norm);
+    if(!submissionKeys[fp]){
+      var rand=(typeof crypto!=="undefined"&&crypto.randomUUID)?crypto.randomUUID().slice(0,12):fnv64Hex(norm+":"+Date.now());
+      submissionKeys[fp]="web-"+kind+"-"+fnv64Hex(norm)+"-"+rand;
+    }
+    return submissionKeys[fp];
+  }
+  function strHash(s){
+    var h=fnv64Hex(s);
+    return String(s.length)+"_"+h;
+  }
+
   // Submit mockup request
   document.getElementById("buy-form").addEventListener("submit",function(e){
     e.preventDefault();
@@ -1536,9 +1561,12 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
       var bName=document.getElementById("m-name").value.trim(),bEmail=document.getElementById("m-email").value.trim();
       if(!bName||!bEmail){resBox.hidden=false;resBox.textContent="Please enter your name or group and your email address.";return;}
       submitBtn.disabled=true;submitBtn.textContent="Sending request...";
+      var sendLaterPayload={kind:"send_later",sourcePage:location.pathname,name:bName,email:bEmail,sku:p.sku,title:p.title,color:state.modalColor,size:state.modalSize,placement:state.modalPlace,quantity:qty,notes:"Send artwork later. Estimated merchandise total: $"+(unitPriceFor(p.sku,p.base,state.modalSize)*qty)+"."};
+      var sendLaterKey=getSubmissionKey("sendlater",sendLaterPayload);
+      sendLaterPayload.idempotencyKey=sendLaterKey;
       fetch(API_BASE+"/api/inquiry",{
-        method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({kind:"send_later",sourcePage:location.pathname,name:bName,email:bEmail,sku:p.sku,title:p.title,color:state.modalColor,size:state.modalSize,placement:state.modalPlace,quantity:qty,notes:"Send artwork later. Estimated merchandise total: $"+(unitPriceFor(p.sku,p.base,state.modalSize)*qty)+"."})
+        method:"POST",headers:{"Content-Type":"application/json","Idempotency-Key":sendLaterKey},
+        body:JSON.stringify(sendLaterPayload)
       }).then(function(r){return r.json();}).then(function(d){
         resBox.hidden=false;
         resBox.textContent=d.ok?("Request saved (Ref "+String(d.referenceId||"")+"). We will email you within 2 business days so you can reply with your logo file."):(d.error||"Could not save request right now.");
@@ -1554,15 +1582,18 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
       resBox.hidden=false;resBox.textContent="Please upload your logo file, pull it from your website, or check send-later above.";return;
     }
     submitBtn.disabled=true;submitBtn.textContent="Saving mockup request...";
+    var mockupPayload={
+      kind:"mockup_request",sourcePage:location.pathname,sku:p.sku,productTemplateId:state.templateMap[p.sku]||null,title:p.title,
+      color:state.modalColor,size:state.modalSize,quantity:qty,placement:state.modalPlace,
+      logoDataUrl:state.logoDataUrl,logoFilename:state.logoName||"logo.png",
+      logoSource:state.logoSource||"upload",logoSourceDomain:state.logoDomain||"",
+      isSampleLogo:false,email:document.getElementById("m-email").value,logoRightsConfirmed:document.getElementById("m-rights").checked
+    };
+    var mockupKey=getSubmissionKey("mockup",mockupPayload);
+    mockupPayload.idempotencyKey=mockupKey;
     fetch(API_BASE+"/api/mockup-request",{
-      method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        kind:"mockup_request",sourcePage:location.pathname,sku:p.sku,productTemplateId:state.templateMap[p.sku]||null,title:p.title,
-        color:state.modalColor,size:state.modalSize,quantity:qty,placement:state.modalPlace,
-        logoDataUrl:state.logoDataUrl,logoFilename:state.logoName||"logo.png",
-        logoSource:state.logoSource||"upload",logoSourceDomain:state.logoDomain||"",
-        isSampleLogo:false,email:document.getElementById("m-email").value,logoRightsConfirmed:document.getElementById("m-rights").checked
-      })
+      method:"POST",headers:{"Content-Type":"application/json","Idempotency-Key":mockupKey},
+      body:JSON.stringify(mockupPayload)
     }).then(function(r){return r.json();}).then(function(d){
       resBox.hidden=false;resBox.textContent="";
       if(!d.ok){resBox.textContent=d.error||"Could not save mockup request right now.";return;}
@@ -1586,9 +1617,12 @@ dialog.buy-dialog::backdrop{background:rgba(20,21,23,.68);overscroll-behavior:co
     e.preventDefault();
     var btn=document.getElementById("inq-submit-btn"),msg=document.getElementById("inq-msg");
     btn.disabled=true;btn.textContent="Sending...";
+    var teamPayload={sourcePage:location.pathname,name:document.getElementById("inq-name").value,email:document.getElementById("inq-email").value,phone:document.getElementById("inq-phone").value,item:document.getElementById("inq-item").value,notes:document.getElementById("inq-notes").value};
+    var teamKey=getSubmissionKey("inquiry",teamPayload);
+    teamPayload.idempotencyKey=teamKey;
     fetch(API_BASE+"/api/inquiry",{
-      method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({sourcePage:location.pathname,name:document.getElementById("inq-name").value,email:document.getElementById("inq-email").value,phone:document.getElementById("inq-phone").value,item:document.getElementById("inq-item").value,notes:document.getElementById("inq-notes").value})
+      method:"POST",headers:{"Content-Type":"application/json","Idempotency-Key":teamKey},
+      body:JSON.stringify(teamPayload)
     }).then(function(r){return r.json();}).then(function(d){
       msg.hidden=false;
       if(d.ok){msg.textContent="Request received (Ref "+d.referenceId+"). We will reply within two business days.";e.target.reset();}
