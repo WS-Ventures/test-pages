@@ -100,7 +100,7 @@
     if (sumUnit) sumUnit.textContent = formatUsd(summary.unit_price_usd);
     if (sumTotal) sumTotal.textContent = formatUsd(summary.total_price_usd);
     if (sumTurnaround) sumTurnaround.textContent = summary.turnaround_text || 'Confirmed before checkout';
-    if (sumTerms) sumTerms.textContent = summary.terms_text || 'Approving this proof never charges you. Nothing is finalized or charged until you pay at checkout.';
+    if (sumTerms) sumTerms.textContent = summary.terms_text || 'Approving this proof does not charge you. Nothing is finalized or charged until you pay at checkout.';
 
     if (imgEl && data.content_type && String(data.content_type).indexOf('image/') === 0) {
       imgEl.src = endpoint('/asset');
