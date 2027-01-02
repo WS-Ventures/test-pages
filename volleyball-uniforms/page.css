@@ -1,0 +1,35 @@
+:root{--team:#12284c;--on:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#fff;color:#111;font:17px/1.5 "Atkinson Hyperlegible Next",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Arial,sans-serif;font-stretch:88%;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,8vw,72px)}h2{font-size:clamp(28px,5vw,42px)}h3{font-size:21px}
+p{margin:8px 0;max-width:62ch}.w{max-width:1080px;margin:auto;padding-inline:20px}
+.note{background:#ffe25c;padding:10px 0;font-size:16px}
+.top{padding:7px 0}.top svg{height:30px;width:auto;display:block}
+.hero{background:var(--team);color:var(--on)}.hero .w{padding-block:28px 34px;display:grid;gap:22px}
+.ph{border:2px dashed currentColor;border-radius:6px;display:grid;place-items:center;text-align:center;padding:16px;font-size:16px;aspect-ratio:2/1}
+section{padding:44px 0;border-top:1px solid #ddd}
+.looks{display:grid;gap:18px;margin-top:20px}
+.look{all:unset;box-sizing:border-box;cursor:pointer;display:block;border:2px solid #ccc;border-radius:8px;padding:12px}
+.look .ph{color:#555;aspect-ratio:4/3}.look b{display:block;font-size:20px;margin-top:10px}.look[aria-pressed=true]{border:4px solid #111;padding:10px}.look:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #0a62d0;outline-offset:2px}
+label,legend{font-weight:700;display:block;margin:18px 0 6px;padding:0}fieldset{border:0;padding:0;margin:20px 0 0}
+input,textarea{font:inherit;width:100%;min-height:48px;padding:10px 12px;border:1.5px solid #555;border-radius:6px;background:#fff;color:#111}
+.go{margin-top:10px}legend{margin-top:22px}
+input[type=number]{width:92px}
+.cols{display:flex;gap:18px;flex-wrap:wrap}.cols label{margin-top:0;font-weight:400;display:flex;align-items:center;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid #ddd;padding:12px 0}.row label{margin:0}.row small{font-weight:400;display:block;font-size:16px}
+.sum{display:flex;justify-content:space-between;font:800 26px Archivo,Arial,sans-serif;padding:16px 0 4px}
+.go{font:700 18px "Atkinson Hyperlegible Next",Verdana,sans-serif;background:#111;color:#fff;border:0;border-radius:6px;min-height:52px;padding:12px 22px;cursor:pointer;text-decoration:none;display:inline-block;justify-self:start}.alt{background:#fff;color:#111;border:2px solid #111}
+.hero .go{background:#fff;color:#111}.fine{font-size:16px;color:#444}.warn{background:#ffe9e2;padding:10px 12px;border-radius:6px}
+.two{display:grid;gap:26px}ol{padding-left:22px}li{margin:10px 0}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid #ddd}
+[hidden]{display:none!important}
+@media(min-width:800px){.hero .w,.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px;align-items:center}.two{align-items:start}.looks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:12px;z-index:9}
+.sws{display:flex;flex-wrap:wrap}.sw{width:44px;height:44px;padding:0;border:0;background:none;position:relative;cursor:pointer}.sw:after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0006}.sw[aria-pressed=true]:before{content:"";position:absolute;inset:0;border:3px solid #111;border-radius:50%}
+legend span{font-weight:400;color:#444;margin-left:6px}
+.tick{display:flex;gap:12px;align-items:center;font-weight:400;min-height:44px}.tick input{width:24px;min-height:24px;flex:none}
+.go:hover{opacity:.86}.err{border-color:#a3260f}
+footer{background:#111;color:#fff;padding:28px 0;font-size:16px}footer a{color:#fff;display:inline-block;padding:10px 0;margin-right:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
